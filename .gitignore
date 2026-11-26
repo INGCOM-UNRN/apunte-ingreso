@@ -6,4 +6,5 @@ manual_*
 .jupyter*
 .ipynb_checkpoints
 *.html
+*.zip
 presentaciones
