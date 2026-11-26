@@ -618,7 +618,11 @@ def dividir_seguro(a, b):
         return None  # o return 0, o lanzar un error
     
     return a / b  # Si llegamos acá, sabemos que b != 0
+```
 
+![Si b es cero, se retorna None y la función termina. Si b es distinto de cero, se retorna a dividido por b.](./diagramas/retorno-temprano.svg)
+
+```python
 # ❌ MAL: Anidar todo en un if
 def dividir_anidado(a, b):
     """Versión con anidamiento innecesario."""
@@ -1530,6 +1534,26 @@ original = [1, 2, 3]
 duplicada = duplicar_valores(original)
 print(original)   # [1, 2, 3] ✓
 print(duplicada)  # [2, 4, 6]
+```
+
+El siguiente ejemplo muestra qué cambia cuando modificás la lista y qué cambia cuando reasignás el parámetro.
+
+```python
+def modificar(valores):
+    """Agrega 9 a la lista y luego reasigna el parámetro local."""
+    valores.append(9)
+    valores = [0]
+
+datos = [1, 2]
+modificar(datos)
+print(datos)  # [1, 2, 9]
+```
+
+```{figure} ./diagramas/parametro-mutable.svg
+:alt: Tras append, datos y valores apuntan a la lista A con 1, 2 y 9. Tras la reasignación, valores apunta a la nueva lista B con 0 y datos sigue apuntando a A.
+:align: center
+
+`append(9)` modifica la lista que comparten `valores` y `datos`. Al asignar `[0]`, solo cambia el objeto al que apunta el nombre local `valores`.
 ```
 
 ### 4. No Documentar Funciones

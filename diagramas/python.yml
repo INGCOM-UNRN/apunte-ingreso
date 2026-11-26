@@ -1,0 +1,135 @@
+- id: indices-cadena
+  type: array
+  variant: python_sequence
+  kind: str
+  name: palabra
+  values: Python
+
+- id: indices-lista
+  type: array
+  variant: python_sequence
+  kind: list
+  name: valores
+  values: [10, 20, 30, 40]
+  showNegativeIndices: true
+
+- id: corte-lista
+  type: array
+  variant: python_sequence
+  kind: list
+  name: numeros
+  values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  showBoundaries: true
+  slice: {start: 2, stop: 5}
+
+- id: corte-inverso
+  type: array
+  variant: python_sequence
+  kind: list
+  name: numeros
+  values: [0, 1, 2, 3, 4, 5]
+  slice: {start: 5, stop: 2, step: -1}
+
+- id: referencias-compartidas
+  type: object_heap
+  variant: python
+  zones: {stack: Nombres, heap: Objetos}
+  frames:
+    - function: '<módulo>'
+      vars:
+        - {name: lista1, ref: A}
+        - {name: lista2, ref: A}
+  objects:
+    - {id: A, type: list, elements: [999, 2, 3]}
+
+- id: copia-superficial
+  type: object_heap
+  variant: python
+  zones: {stack: Nombres, heap: Objetos}
+  frames:
+    - function: '<módulo>'
+      vars:
+        - {name: original, ref: A}
+        - {name: copia, ref: B}
+  objects:
+    - {id: A, type: list, elements: [{ref: C}, {ref: D}]}
+    - {id: B, type: list, elements: [{ref: C}, {ref: D}]}
+    - {id: C, type: list, elements: [999, 2]}
+    - {id: D, type: list, elements: [3, 4]}
+
+- id: parametro-mutable
+  type: object_heap
+  variant: python
+  zones: {stack: Ámbitos, heap: Objetos}
+  snapshots:
+    - label: 'Después de valores.append(9)'
+      frames:
+        - function: '<módulo>'
+          vars: [{name: datos, ref: A}]
+        - function: modificar
+          params: [{name: valores, ref: A}]
+      objects:
+        - {id: A, type: list, elements: [1, 2, 9]}
+    - label: 'Después de valores = [0]'
+      frames:
+        - function: '<módulo>'
+          vars: [{name: datos, ref: A}]
+        - function: modificar
+          params: [{name: valores, ref: B}]
+      objects:
+        - {id: A, type: list, elements: [1, 2, 9]}
+        - {id: B, type: list, elements: [0]}
+
+- id: saltos-lazos-anidados
+  type: flowchart
+  steps:
+    - for: '¿Queda un i en range(2)?'
+      do:
+        - for: '¿Queda un j en range(3)?'
+          do:
+            - if: 'j == 0'
+              then:
+                - continue: true
+            - if: 'j == 2'
+              then:
+                - break: true
+            - io: 'print(i, j)'
+        - io: 'print("Fin de fila")'
+
+- id: retorno-temprano
+  type: flowchart
+  start: 'dividir_seguro(a, b)'
+  end: 'Fin de la función'
+  steps:
+    - if: 'b == 0'
+      then:
+        - return: 'None'
+    - return: 'a / b'
+
+- id: traza-centinela
+  type: trace_table
+  variant: program
+  condition: 'numero != 0'
+  columns: [numero, suma]
+  rows:
+    - {stage: initial, step: 'Primera lectura', input: 4, values: [4, 0]}
+    - {stage: iteration, step: 'Evaluar la condición', check: true, values: [4, 0]}
+    - {stage: iteration, step: 'Sumar', values: [4, 4]}
+    - {stage: iteration, step: 'Leer de nuevo', input: 0, values: [0, 4]}
+    - {stage: iteration, step: 'Evaluar la condición', check: false, values: [0, 4]}
+    - {stage: output, step: 'Imprimir', values: [0, 4], output: 4}
+
+- id: flujo-excepciones
+  type: flowchart
+  steps:
+    - try:
+        - step: 'numero = int(texto)'
+      except:
+        - matches: ValueError
+          do:
+            - io: 'print("Entrada inválida")'
+      else:
+        - io: 'print(numero)'
+      finally:
+        - io: 'print("Intento registrado")'
+      propagate: true

@@ -313,24 +313,24 @@ Para llegar al Lobby (planta baja), pedís `pisos[0]`.
 
 Además de contar desde el principio (`0`, `1`, `2`…), Python tiene una característica muy útil: permite contar desde el final hacia atrás usando números negativos. El `-1` es el último elemento, el `-2` el penúltimo, y así sucesivamente.
 
-![Índices de Lista](./3_estructuras/lista_indices.svg)
+![En la lista valores, 10 tiene índices 0 y −4, 20 tiene 1 y −3, 30 tiene 2 y −2, y 40 tiene 3 y −1.](./diagramas/indices-lista.svg)
 
 ```{code-cell} ipython3
-frutas = ["🍎", "🍌", "🍊", "🍐"]
+valores = [10, 20, 30, 40]
 
 # Índices POSITIVOS (de izquierda a derecha)
-print(f"Primera fruta: {frutas[0]}")   # 🍎 manzana
-print(f"Segunda fruta: {frutas[1]}")   # 🍌 banana
-print(f"Tercera fruta: {frutas[2]}")   # 🍊 naranja
-print(f"Cuarta fruta: {frutas[3]}")    # 🍐 pera
+print(f"Primer valor: {valores[0]}")   # 10
+print(f"Segundo valor: {valores[1]}")  # 20
+print(f"Tercer valor: {valores[2]}")   # 30
+print(f"Cuarto valor: {valores[3]}")   # 40
 
 print("\n" + "="*50 + "\n")
 
 # Índices NEGATIVOS (de derecha a izquierda)
-print(f"Última fruta: {frutas[-1]}")     # 🍐 pera
-print(f"Penúltima: {frutas[-2]}")        # 🍊 naranja
-print(f"Antepenúltima: {frutas[-3]}")    # 🍌 banana
-print(f"Primera (con -4): {frutas[-4]}") # 🍎 manzana
+print(f"Último valor: {valores[-1]}")     # 40
+print(f"Penúltimo: {valores[-2]}")        # 30
+print(f"Antepenúltimo: {valores[-3]}")    # 20
+print(f"Primero (con -4): {valores[-4]}")  # 10
 ```
 
 :::{tip} ¿Cuándo usar índices negativos?
@@ -415,7 +415,7 @@ El slicing crea una lista nueva con los elementos de la lista original en las po
 
 La sintaxis completa de slicing tiene tres partes separadas por dos puntos: inicio, fin y paso. Todas son opcionales y tienen valores por defecto si se omiten.
 
-![Slicing Explicado](./3_estructuras/slicing.svg)
+![El corte numeros[2:5] empieza en el índice 2 y termina antes del 5. El resultado es la lista con 2, 3 y 4.](./diagramas/corte-lista.svg)
 
 ```{code-cell} ipython3
 numeros = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
@@ -554,6 +554,8 @@ print("Mal [5:2]:", numeros[5:2])  # [] vacío
 # ✓ Para ir hacia atrás, usá paso negativo
 print("Bien [5:2:-1]:", numeros[5:2:-1])  # [5, 4, 3]
 ```
+
+![Con paso −1, el corte visita los índices 5, 4 y 3 en ese orden. Se detiene antes de incluir el índice 2.](./diagramas/corte-inverso.svg)
 
 **Regla:** Si inicio > fin, necesitás paso negativo.
 :::
@@ -1767,14 +1769,6 @@ graph TD
 
 Cuando trabajás con listas (y otros objetos mutables), es fundamental entender cómo Python maneja la memoria para evitar errores sutiles pero importantes. En Python, las variables son como etiquetas que se pegan a los objetos, no cajas donde se guarda el objeto.
 
-```{figure} ./3_estructuras/memoria_referencias.svg
-:name: fig-memoria-referencias
-:align: center
-:width: 95%
-
-Visualización de cómo Python maneja referencias y memoria para tipos mutables e inmutables
-```
-
 #### El Problema de las Referencias Compartidas
 
 Cuando asignás una lista a otra variable (`lista2 = lista1`), no estás copiando la lista, estás creando una nueva etiqueta para la misma lista en memoria.
@@ -1810,9 +1804,17 @@ print("lista2:", lista2)  # [999, 2, 3]
 print("\n¿Son el mismo objeto?", lista1 is lista2)  # True
 ```
 
+```{figure} ./diagramas/referencias-compartidas.svg
+:name: fig-memoria-referencias
+:alt: Los nombres lista1 y lista2 apuntan a la misma lista A, que contiene 999, 2 y 3.
+:align: center
+
+Después de `lista2[0] = 999`, los dos nombres siguen apuntando a la misma lista.
+```
+
 #### Cómo Copiar Listas Correctamente
 
-Para evitar esto, tenés que crear explícitamente una copia. Esto crea un nuevo objeto en memoria independiente del original.
+Para evitar que ambos nombres apunten a la misma lista, creá una copia explícita. Cada método del ejemplo crea una nueva lista exterior.
 
 ```{code-cell} ipython3
 # ✅ CORRECTO: Estas formas SÍ crean copias independientes
@@ -1854,6 +1856,13 @@ copia[0][0] = 999
 
 print("Original:", original)  # [[999, 2], [3, 4]] ← ¡Se modificó!
 print("Copia:", copia)        # [[999, 2], [3, 4]]
+```
+
+```{figure} ./diagramas/copia-superficial.svg
+:alt: original apunta a la lista A y copia a la lista B. El elemento 0 de ambas apunta a la sublista C, con 999 y 2. El elemento 1 de ambas apunta a D, con 3 y 4.
+:align: center
+
+`original` y `copia` apuntan a dos listas exteriores distintas. Las flechas de sus elementos llegan a las mismas sublistas. Por eso ambas muestran el cambio a `999`.
 ```
 
 Para copiar listas anidadas completamente, necesitás **copia profunda**:

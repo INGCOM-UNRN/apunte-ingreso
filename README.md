@@ -131,6 +131,16 @@ Para profundizar en este tema, consulten el [Apéndice Z: IA en Programación](.
 - ***NO*** Ir muy rápido sin practicar.
 - ***NO*** Frustrarse con los errores (son normales).
 
+## Regenerar las figuras de Python
+
+Las fuentes de las figuras generadas con [Dibu](https://github.com/INGCOM-UNRN/dibu) están en [diagramas/python.yml](./diagramas/python.yml). Desde la raíz del apunte, con una versión de Dibu que incluya las variantes de Python, ejecutá:
+
+```bash
+dibu render diagramas/python.yml --theme ink --output-dir diagramas
+```
+
+Al editar una figura, actualizá el YAML y su SVG. MyST toma los SVG versionados al publicar el apunte.
+
 ## ¡Éxitos!
 
 **Recordá que:**

@@ -490,14 +490,6 @@ def calculadora_segura():
 
 Python ofrece 4 cláusulas para control total. Es como tener un plan A, B, C y D:
 
-```{figure} ./B_excepciones/try_except_else_finally.svg
-:name: fig-try-except-else-finally
-:align: center
-:width: 95%
-
-Flujo completo de Try-Except-Else-Finally
-```
-
 ### Las 4 Cláusulas
 
 ::::{grid} 1 1 2 2
@@ -527,6 +519,29 @@ Limpieza, cerrar archivos, etc.
 :::
 
 ::::
+
+### Seguir el recorrido de una conversión
+
+```python
+texto = "42"
+
+try:
+    numero = int(texto)
+except ValueError:
+    print("Entrada inválida")
+else:
+    print(numero)
+finally:
+    print("Intento registrado")
+```
+
+```{figure} ./diagramas/flujo-excepciones.svg
+:name: fig-try-except-else-finally
+:alt: La conversión exitosa pasa por else. ValueError va a except. Una excepción de otro tipo va a finally y se propaga. Los tres caminos pasan por finally.
+:align: center
+
+Con `"42"`, se ejecuta `else`. Con `"hola"`, la conversión lanza `ValueError` y se ejecuta `except`. Con `None`, la conversión lanza `TypeError`. Python ejecuta `finally` y después propaga ese error.
+```
 
 ### Ejemplo Completo
 
@@ -622,8 +637,7 @@ Nota: `finally` siempre se ejecuta.
 
 A veces VOS querés lanzar una excepción. Es como decir: ”¡Alto! Esto no debería pasar”.
 
-```{figure}
-./B_excepciones/raise_excepcion.svg
+```{figure} ./B_excepciones/raise_excepcion.svg
 :name: fig-raise-excepcion
 :align: center
 :width: 90%

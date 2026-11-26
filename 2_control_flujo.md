@@ -1137,12 +1137,12 @@ En programación, **siempre** empezamos a contar desde el **0**.
 
 ```python
 palabra = "Python"
-# P  y  t  h  o  n
-# 0  1  2  3  4  5
 
 print(palabra[0])  # Imprime 'P'
 print(palabra[2])  # Imprime 't'
 ```
+
+![La cadena palabra tiene seis caracteres. P está en el índice 0 y t en el índice 2.](./diagramas/indices-cadena.svg)
 
 Podemos usar esto dentro de un lazo `while` para recorrer una cadena:
 
@@ -1559,14 +1559,23 @@ Tanto `break` como `continue` **solo afectan al lazo más interno** donde se enc
 :::
 
 ```{code-cell} ipython3
-"""break solo termina el lazo interno."""
+"""Los dos saltos actúan sobre el lazo de j."""
 
-for i in range(3):
-    print(f"Lazo externo: i = {i}")
+for i in range(2):
     for j in range(3):
-        if j == 1:
-            break  # Solo termina el lazo interno
-        print(f"  Lazo interno: j = {j}")
+        if j == 0:
+            continue
+        if j == 2:
+            break
+        print(i, j)
+    print("Fin de fila")
+```
+
+```{figure} ./diagramas/saltos-lazos-anidados.svg
+:alt: La flecha de continue vuelve a la toma del próximo j. La de break sale del lazo interno y llega a print("Fin de fila").
+:align: center
+
+Con `j == 0`, `continue` pasa al siguiente valor de `j`. Con `j == 2`, `break` lleva a `print("Fin de fila")` y el lazo de `i` sigue.
 ```
 
 Para terminar ambos lazos, usamos una {term}`bandera`:

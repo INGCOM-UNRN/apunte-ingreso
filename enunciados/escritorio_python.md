@@ -60,6 +60,26 @@ print(z)
 
 **Resultado:** El programa imprime `15`
 
+### Ejemplo con entrada y lazo
+
+Este programa acumula números hasta que ingresás `0`. Ese valor se llama **centinela** porque indica cuándo terminar.
+
+```python
+suma = 0
+numero = int(input())
+while numero != 0:
+    suma = suma + numero
+    numero = int(input())
+print(suma)
+```
+
+```{figure} ../diagramas/traza-centinela.svg
+:alt: La primera lectura consume 4. La condición es True y suma pasa de 0 a 4. La siguiente lectura consume 0, la condición es False y el programa imprime 4.
+:align: center
+
+Con las entradas `4` y `0`, hay una sola vuelta. La lectura de `0` cambia `numero`, la condición da `False` y recién entonces `print(suma)` emite `4`.
+```
+
 ---
 
 ## Ejercicios de Pruebas de Escritorio
