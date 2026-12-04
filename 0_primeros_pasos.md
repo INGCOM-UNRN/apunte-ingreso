@@ -1328,9 +1328,10 @@ Recordá que esta guía es una aplicación del {ref}`método de Pólya <polya-co
 Para poner en práctica todo lo aprendido, hemos preparado una colección completa de ejercicios organizados por nivel de dificultad y con distintos niveles de ayuda (desde diagramas completos hasta solo enunciados).
 
 
-1. [Enunciados Parsons](./enunciados/parsons_pseudo.md) (_líneas de código mezcladas_) para reforzar la programación.
-2. [Pruebas de Escritorio](./enunciados/escritorio_pseudo.md) para aprender a leer código y seguir su funcionamiento sin depender de la computadora
-3. [Enunciados de programación](./enunciados/programacion.md) para hacer diagramas de flujo y pseudocódigo.
+Están en el [banco de ejercicios](https://ingcom-unrn.github.io/enunciados-python/), organizados en guías:
+
+1. [Algoritmos en pseudocódigo](https://ingcom-unrn.github.io/enunciados-python/guias/pseudocodigo.html): problemas Parsons (_líneas de código mezcladas_) para reforzar la programación, y pruebas de escritorio para aprender a leer código y seguir su funcionamiento sin depender de la computadora.
+2. [Primeros programas](https://ingcom-unrn.github.io/enunciados-python/guias/primeros-programas.html): enunciados con ayuda decreciente, del diagrama de flujo completo al enunciado solo. Cada uno se abre en [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso.
 
 
 Allí encontrarás ejercicios clásicos como sumas, promedios, tablas de multiplicar, factoriales, series de Fibonacci y más. ¡Te recomendamos hacerlos todos!
@@ -1479,3 +1480,22 @@ Depuración
 : Proceso de identificar y corregir errores en un algoritmo o programa.
 ```
 
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Pseudocódigo](https://ingcom-unrn.github.io/enunciados-python/consignas/pseudocodigo/tema-pseudocodigo.html)**: 23 ejercicios en el banco de enunciados.
+  - [Aprobar o desaprobar](https://ingcom-unrn.github.io/enunciados-python/consignas/pseudocodigo/pseudo-parsons-aprobar-o-desaprobar.html) · B2 · ~10 min
+  - [Calcular área de círculo](https://ingcom-unrn.github.io/enunciados-python/consignas/pseudocodigo/pseudo-parsons-calcular-area-de-circulo.html) · B2 · ~10 min
+  - [Calcular doble](https://ingcom-unrn.github.io/enunciados-python/consignas/pseudocodigo/pseudo-parsons-calcular-doble.html) · B2 · ~10 min
+  - [Convertir horas a minutos](https://ingcom-unrn.github.io/enunciados-python/consignas/pseudocodigo/pseudo-parsons-convertir-horas-a-minutos.html) · B2 · ~10 min
+  - [Mayor de edad](https://ingcom-unrn.github.io/enunciados-python/consignas/pseudocodigo/pseudo-parsons-mayor-de-edad.html) · B2 · ~10 min
+- **[Pruebas de escritorio](https://ingcom-unrn.github.io/enunciados-python/consignas/prueba_escritorio/tema-prueba_escritorio.html)**: 10 ejercicios en el banco de enunciados.
+  - [Área de rectángulo](https://ingcom-unrn.github.io/enunciados-python/consignas/prueba_escritorio/pseudo-escritorio-area-de-rectangulo.html) · B3 · ~15 min
+  - [Descuento del 10%](https://ingcom-unrn.github.io/enunciados-python/consignas/prueba_escritorio/pseudo-escritorio-descuento-del-10.html) · B3 · ~15 min
+  - [Número positivo o negativo](https://ingcom-unrn.github.io/enunciados-python/consignas/prueba_escritorio/pseudo-escritorio-numero-positivo-o-negativo.html) · B3 · ~15 min
+  - [Tabla del 5](https://ingcom-unrn.github.io/enunciados-python/consignas/prueba_escritorio/pseudo-escritorio-tabla-del-5.html) · B3 · ~15 min
+  - [Aprobar o desaprobar](https://ingcom-unrn.github.io/enunciados-python/consignas/prueba_escritorio/pseudo-escritorio-aprobar-o-desaprobar.html) · B3 · ~15 min
+
+Desde la página de cada ejercicio, «▶ Abrir en hijitus» lo abre en [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso:
+ahí lo resolvés en texto o con bloques, y lo ejecutás y depurás paso a paso.
+:::
+% deckard export apunte: fin

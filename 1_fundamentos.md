@@ -1610,7 +1610,7 @@ precio_con_iva = precio_sin_iva * (1 + TASA_IVA)
 
 ## Ejercicios
 
-Ya estás listo para encarar los ejercicios del cuaderno [Fundamentos](https://ingcom-unrn.github.io/jupyterlite/lab/index.html?path=1_fundamentos.ipynb) y empezar a visitar el [Gimnasio](./enunciados/gimnasio.md).
+Ya estás listo para encarar los ejercicios del cuaderno [Fundamentos](https://ingcom-unrn.github.io/jupyterlite/lab/index.html?path=1_fundamentos.ipynb) y empezar a visitar el [Gimnasio](https://ingcom-unrn.github.io/enunciados-python/), el banco de ejercicios del curso.
 
 ## Resumen Visual 
 
@@ -1814,3 +1814,29 @@ Truthy y Falsy
 Tiempo de ejecución
 : Momento en el que el programa está corriendo.
 ```
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Variables y asignación](https://ingcom-unrn.github.io/enunciados-python/consignas/variables/tema-variables.html)**: 2 ejercicios en el banco de enunciados.
+  - [Variable no definida](https://ingcom-unrn.github.io/enunciados-python/consignas/variables/depurar-variable-no-definida.html) · B3 · ~10 min
+  - [Intercambio de valores](https://ingcom-unrn.github.io/enunciados-python/consignas/variables/escritorio-intercambio-de-valores.html) · B3 · ~10 min
+- **[Tipos de datos](https://ingcom-unrn.github.io/enunciados-python/consignas/tipos/tema-tipos.html)**: 1 ejercicios en el banco de enunciados.
+  - [Modificación de string](https://ingcom-unrn.github.io/enunciados-python/consignas/tipos/depurar-modificacion-de-string.html) · B3 · ~10 min
+- **[Entrada y salida](https://ingcom-unrn.github.io/enunciados-python/consignas/entrada_salida/tema-entrada_salida.html)**: 3 ejercicios en el banco de enunciados.
+  - [Multiplicar dos números](https://ingcom-unrn.github.io/enunciados-python/consignas/entrada_salida/multiplicar-dos-numeros.html) · B3 · ~10 min
+  - [Saludo simple](https://ingcom-unrn.github.io/enunciados-python/consignas/entrada_salida/parsons-saludo-simple.html) · B3 · ~10 min
+  - [Suma de dos números](https://ingcom-unrn.github.io/enunciados-python/consignas/entrada_salida/suma-dos-numeros.html) · B3 · ~10 min
+- **[Operadores y expresiones](https://ingcom-unrn.github.io/enunciados-python/consignas/operadores/tema-operadores.html)**: 6 ejercicios en el banco de enunciados.
+  - [Operaciones aritméticas](https://ingcom-unrn.github.io/enunciados-python/consignas/operadores/escritorio-operaciones-aritmeticas.html) · B3 · ~10 min
+  - [Área de rectángulo](https://ingcom-unrn.github.io/enunciados-python/consignas/operadores/parsons-area-de-rectangulo.html) · B3 · ~10 min
+  - [Calcular promedio](https://ingcom-unrn.github.io/enunciados-python/consignas/operadores/parsons-calcular-promedio.html) · B3 · ~10 min
+  - [Sumar dos números](https://ingcom-unrn.github.io/enunciados-python/consignas/operadores/parsons-sumar-dos-numeros.html) · B3 · ~10 min
+  - [Precio final con IVA](https://ingcom-unrn.github.io/enunciados-python/consignas/operadores/precio-con-iva.html) · B3 · ~10 min
+- **[Conversiones de tipo](https://ingcom-unrn.github.io/enunciados-python/consignas/conversiones/tema-conversiones.html)**: 2 ejercicios en el banco de enunciados.
+  - [Error de tipo](https://ingcom-unrn.github.io/enunciados-python/consignas/conversiones/depurar-error-de-tipo.html) · B3 · ~10 min
+  - [Concatenación de tipos incompatibles](https://ingcom-unrn.github.io/enunciados-python/consignas/conversiones/depurar-concatenacion-de-tipos-incompatibles.html) · B3 · ~10 min
+
+Desde la página de cada ejercicio, «▶ Abrir en hijitus» lo abre en [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso:
+ahí lo resolvés en texto o con bloques, y lo ejecutás y depurás paso a paso.
+:::
+% deckard export apunte: fin

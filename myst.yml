@@ -44,15 +44,7 @@ project:
         - file: G_markdown.md
         - file: Z_ia.md
     - title: Gimnasio de ejercicios
-      children:
-        - file: enunciados/gimnasio.md
-        - file: enunciados/parsons_pseudo.md
-        - file: enunciados/escritorio_pseudo.md
-        - file: enunciados/programacion.md
-        - file: enunciados/parsons_python.md
-        - file: enunciados/debugging_python.md
-        - file: enunciados/escritorio_python.md
-        - file: enunciados/uso_ia.md
+      url: https://ingcom-unrn.github.io/enunciados-python/
     - title: JupyterLab iCOM UNRN
       url: https://ingcom-unrn.github.io/jupyterlite/lab/index.html
     - title: Campus Bimodal

@@ -2959,3 +2959,19 @@ Descomposición funcional
 Abstracción
 : Ocultar detalles de implementación complejos detrás de una interfaz simple (la función). Los usuarios de la función no necesitan saber **cómo** funciona, solo **qué** hace.
 ```
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Funciones](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/tema-funciones.html)**: 12 ejercicios en el banco de enunciados.
+  - [División por cero](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/depurar-division-por-cero.html) · B3 · ~10 min
+  - [Error de indentación](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/depurar-error-de-indentacion.html) · B3 · ~10 min
+  - [Parámetros faltantes](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/depurar-parametros-faltantes.html) · B3 · ~10 min
+  - [Return en el lugar incorrecto](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/depurar-return-en-el-lugar-incorrecto.html) · B3 · ~10 min
+  - [Error lógico en condición](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/depurar-error-logico-en-condicion.html) · B3 · ~10 min
+- **[Alcance de las variables](https://ingcom-unrn.github.io/enunciados-python/consignas/alcance/tema-alcance.html)**: 1 ejercicios en el banco de enunciados.
+  - [Scope de variables](https://ingcom-unrn.github.io/enunciados-python/consignas/alcance/depurar-scope-de-variables.html) · B3 · ~10 min
+
+Desde la página de cada ejercicio, «▶ Abrir en hijitus» lo abre en [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso:
+ahí lo resolvés en texto o con bloques, y lo ejecutás y depurás paso a paso.
+:::
+% deckard export apunte: fin

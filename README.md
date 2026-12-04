@@ -51,7 +51,7 @@ Les recomendamos leer este capítulo para ayudarlos con los problemas algorítmi
 
 ## Ejercicios
 
-Siendo que la programación se aprende y desarrolla practicando, hemos creado un repositorio muy amplio de ejercicios. Pueden acceder al [Gimnasio](./enunciados/gimnasio.md) para ver con qué pueden desarrollar sus habilidades de programación.
+Siendo que la programación se aprende y desarrolla practicando, hemos creado un repositorio muy amplio de ejercicios. Pueden acceder al [Gimnasio](https://ingcom-unrn.github.io/enunciados-python/) para ver con qué pueden desarrollar sus habilidades de programación.
 
 ## Material Adicional
 

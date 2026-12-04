@@ -1881,10 +1881,11 @@ if edad >= EDAD_MINIMA and edad <= EDAD_MAXIMA:
 
 Estos ejercicios son similares a los de la parte de algoritmos y también están pensados para ser resueltos en papel, o por lo menos, sin que el compilador nos ayude de entrada.
 
-1. [Enunciados Parsons (Python)](./enunciados/parsons_python.md)
-2. [Debugging Python](./enunciados/debugging_python.md)
-3. [Pruebas de Escritorio](./enunciados/escritorio_python.md)
-4. [Programación Python - Control de flujo](https://ingcom-unrn.github.io/jupyterlite/lab/index.html?path=2_control_flujo.ipynb)
+1. [Parsons en Python](https://ingcom-unrn.github.io/enunciados-python/guias/parsons-python.html)
+2. [Depuración](https://ingcom-unrn.github.io/enunciados-python/guias/depuracion.html)
+3. [Pruebas de escritorio en Python](https://ingcom-unrn.github.io/enunciados-python/guias/escritorio-python.html)
+4. [Los ejercicios del capítulo 2](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-2.html), para resolver en [hijitus](https://ingcom-unrn.github.io/hijitus/)
+5. [Programación Python - Control de flujo](https://ingcom-unrn.github.io/jupyterlite/lab/index.html?path=2_control_flujo.ipynb)
 
 ---
 (uso-ia-control-flujo)= 
@@ -2203,3 +2204,29 @@ Iterador
 : Objeto que permite recorrer una secuencia de elementos uno por uno.
 
 ```
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Condicionales](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/tema-condicionales.html)**: 11 ejercicios en el banco de enunciados.
+  - [Clasificación de nota](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/escritorio-clasificacion-de-nota.html) · B3 · ~10 min
+  - [Número mayor](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/escritorio-numero-mayor.html) · B3 · ~10 min
+  - [Mayoría de edad](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/mayoria-de-edad.html) · B3 · ~10 min
+  - [Par o impar](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/par-o-impar.html) · B3 · ~10 min
+  - [Calificación](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/parsons-calificacion.html) · B3 · ~10 min
+- **[El lazo while](https://ingcom-unrn.github.io/enunciados-python/consignas/while/tema-while.html)**: 15 ejercicios en el banco de enunciados.
+  - [Error en bucle infinito](https://ingcom-unrn.github.io/enunciados-python/consignas/while/depurar-error-en-bucle-infinito.html) · B3 · ~10 min
+  - [Contar del 1 al N](https://ingcom-unrn.github.io/enunciados-python/consignas/while/contar-hasta-n.html) · B3 · ~15 min
+  - [Acumulador](https://ingcom-unrn.github.io/enunciados-python/consignas/while/escritorio-acumulador.html) · B3 · ~10 min
+  - [Contar del 1 al 5](https://ingcom-unrn.github.io/enunciados-python/consignas/while/parsons-contar-del-1-al-5.html) · B3 · ~10 min
+  - [Contar dígitos](https://ingcom-unrn.github.io/enunciados-python/consignas/while/parsons-contar-digitos.html) · B3 · ~10 min
+- **[El lazo for](https://ingcom-unrn.github.io/enunciados-python/consignas/for/tema-for.html)**: 5 ejercicios en el banco de enunciados.
+  - [Lazo for con range](https://ingcom-unrn.github.io/enunciados-python/consignas/for/escritorio-lazo-for-con-range.html) · B3 · ~10 min
+  - [Contar pares hasta n](https://ingcom-unrn.github.io/enunciados-python/consignas/for/parsons-contar-pares-hasta-n.html) · B3 · ~10 min
+  - [Encontrar el mayor](https://ingcom-unrn.github.io/enunciados-python/consignas/for/parsons-encontrar-el-mayor.html) · B3 · ~10 min
+  - [Sumar pares e impares](https://ingcom-unrn.github.io/enunciados-python/consignas/for/parsons-sumar-pares-e-impares.html) · B3 · ~10 min
+  - [Tabla de multiplicar](https://ingcom-unrn.github.io/enunciados-python/consignas/for/parsons-tabla-de-multiplicar.html) · B3 · ~10 min
+
+Desde la página de cada ejercicio, «▶ Abrir en hijitus» lo abre en [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso:
+ahí lo resolvés en texto o con bloques, y lo ejecutás y depurás paso a paso.
+:::
+% deckard export apunte: fin

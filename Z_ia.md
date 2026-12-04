@@ -1358,3 +1358,17 @@ El código que entendés profundamente es código que podés mantener, modificar
 **Recordá**: Los ejercicios, evaluaciones y proyectos están diseñados para **construir tu pensamiento computacional**. Si delegás ese proceso a la IA, estás comprometiendo tu desarrollo profesional futuro.
 
 Usá la IA como un maestro paciente que te guía, no como un servicio de fotocopiado. Tu futuro como programador depende de las habilidades que desarrolles hoy.
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Uso responsable de la IA](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/tema-ia.html)**: 15 ejercicios en el banco de enunciados.
+  - [Completar prompts parciales](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/ia-completar-prompts-parciales.html) · B3 · ~15 min
+  - [Debugging guiado](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/ia-debugging-guiado.html) · B3 · ~15 min
+  - [Explicación por capas](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/ia-explicacion-por-capas.html) · B3 · ~15 min
+  - [Identificar prompts deficientes](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/ia-identificar-prompts-deficientes.html) · B3 · ~15 min
+  - [Método de feynman inverso](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/ia-metodo-de-feynman-inverso.html) · B3 · ~15 min
+
+Desde la página de cada ejercicio, «▶ Abrir en hijitus» lo abre en [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso:
+ahí lo resolvés en texto o con bloques, y lo ejecutás y depurás paso a paso.
+:::
+% deckard export apunte: fin
