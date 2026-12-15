@@ -535,13 +535,26 @@ finally:
     print("Intento registrado")
 ```
 
-```{figure} ./diagramas/flujo-excepciones.svg
-:name: fig-try-except-else-finally
+:::{dibu}
+:label: fig-try-except-else-finally
+:caption: Con `"42"`, se ejecuta `else`. Con `"hola"`, la conversión lanza `ValueError` y se ejecuta `except`. Con `None`, la conversión lanza `TypeError`. Python ejecuta `finally` y después propaga ese error.
 :alt: La conversión exitosa pasa por else. ValueError va a except. Una excepción de otro tipo va a finally y se propaga. Los tres caminos pasan por finally.
 :align: center
-
-Con `"42"`, se ejecuta `else`. Con `"hola"`, la conversión lanza `ValueError` y se ejecuta `except`. Con `None`, la conversión lanza `TypeError`. Python ejecuta `finally` y después propaga ese error.
-```
+type: flowchart
+steps:
+  - try:
+      - step: 'numero = int(texto)'
+    except:
+      - matches: ValueError
+        do:
+          - io: 'print("Entrada inválida")'
+    else:
+      - io: 'print(numero)'
+    finally:
+      - io: 'print("Intento registrado")'
+    propagate: true
+:::
+<!-- {dibu} fig-try-except-else-finally -->
 
 ### Ejemplo Completo
 

@@ -1015,6 +1015,26 @@ print(f"La suma de 1 a 10 es: {suma}")
 
 
 (while-contador)= 
+Cuando el lazo termina con un **centinela** (un valor que marca el fin de la entrada), el acumulador suma mientras el número leído no sea `0`. La siguiente figura muestra, paso a paso, cómo cambian `numero` y `suma` con la entrada `4` y después `0`:
+
+:::{dibu}
+:label: fig-traza-centinela
+:caption: Traza de un lazo con centinela. Con la entrada 4 se suma y se lee 0; la condición es falsa y se imprime la suma 4.
+:align: center
+type: trace_table
+variant: program
+condition: 'numero != 0'
+columns: [numero, suma]
+rows:
+  - {stage: initial, step: 'Primera lectura', input: 4, values: [4, 0]}
+  - {stage: iteration, step: 'Evaluar la condición', check: true, values: [4, 0]}
+  - {stage: iteration, step: 'Sumar', values: [4, 4]}
+  - {stage: iteration, step: 'Leer de nuevo', input: 0, values: [0, 4]}
+  - {stage: iteration, step: 'Evaluar la condición', check: false, values: [0, 4]}
+  - {stage: output, step: 'Imprimir', values: [0, 4], output: 4}
+:::
+<!-- {dibu} fig-traza-centinela -->
+
 #### Patrón 2: Contador clásico y reverso
 
 A veces no querés sumar los valores en sí, sino simplemente saber **cuántas veces** ocurre algo o en qué paso estás. Para esto sirve el patrón contador.
@@ -1142,7 +1162,17 @@ print(palabra[0])  # Imprime 'P'
 print(palabra[2])  # Imprime 't'
 ```
 
-![La cadena palabra tiene seis caracteres. P está en el índice 0 y t en el índice 2.](./diagramas/indices-cadena.svg)
+:::{dibu}
+:label: fig-indices-cadena
+:caption: La cadena palabra tiene seis caracteres. P está en el índice 0 y t en el índice 2.
+:align: center
+type: array
+variant: python_sequence
+kind: str
+name: palabra
+values: Python
+:::
+<!-- {dibu} fig-indices-cadena -->
 
 Podemos usar esto dentro de un lazo `while` para recorrer una cadena:
 
@@ -1571,12 +1601,28 @@ for i in range(2):
     print("Fin de fila")
 ```
 
-```{figure} ./diagramas/saltos-lazos-anidados.svg
+
+:::{dibu}
+:label: fig-saltos-lazos-anidados
+:caption: Con `j == 0`, `continue` pasa al siguiente valor de `j`. Con `j == 2`, `break` lleva a `print("Fin de fila")` y el lazo de `i` sigue.
 :alt: La flecha de continue vuelve a la toma del próximo j. La de break sale del lazo interno y llega a print("Fin de fila").
 :align: center
-
-Con `j == 0`, `continue` pasa al siguiente valor de `j`. Con `j == 2`, `break` lleva a `print("Fin de fila")` y el lazo de `i` sigue.
-```
+type: flowchart
+steps:
+  - for: '¿Queda un i en range(2)?'
+    do:
+      - for: '¿Queda un j en range(3)?'
+        do:
+          - if: 'j == 0'
+            then:
+              - continue: true
+          - if: 'j == 2'
+            then:
+              - break: true
+          - io: 'print(i, j)'
+      - io: 'print("Fin de fila")'
+:::
+<!-- {dibu} fig-saltos-lazos-anidados -->
 
 Para terminar ambos lazos, usamos una {term}`bandera`:
 

@@ -22,6 +22,12 @@ project:
           institution: Universidad Nacional de Rio Negro - Sede Andina
           ror: 048zgak80
   github: https://github.com/INGCOM-UNRN/apunte-ingreso
+  plugins:
+    # dibu: dibuja los bloques ```estructura``` / ```statics``` y la directiva {dibu}
+    # https://github.com/INGCOM-UNRN/dibu-myst
+    - plugins/dibu-myst.mjs
+    # Oculta comentarios HTML/MyST que marcan el cierre de fences
+    - plugins/comentarios-fence-myst.mjs
   toc:
     
     - file: README.md

@@ -620,7 +620,19 @@ def dividir_seguro(a, b):
     return a / b  # Si llegamos acá, sabemos que b != 0
 ```
 
-![Si b es cero, se retorna None y la función termina. Si b es distinto de cero, se retorna a dividido por b.](./diagramas/retorno-temprano.svg)
+```{dibu}
+:label: fig-retorno-temprano
+:caption: Si b es cero, se retorna None y la función termina. Si b es distinto de cero, se retorna a dividido por b.
+:align: center
+type: flowchart
+start: 'dividir_seguro(a, b)'
+end: 'Fin de la función'
+steps:
+  - if: 'b == 0'
+    then:
+      - return: 'None'
+  - return: 'a / b'
+```
 
 ```python
 # ❌ MAL: Anidar todo en un if
@@ -1549,12 +1561,34 @@ modificar(datos)
 print(datos)  # [1, 2, 9]
 ```
 
-```{figure} ./diagramas/parametro-mutable.svg
+:::{dibu}
+:label: fig-parametro-mutable
+:caption: `append(9)` modifica la lista que comparten `valores` y `datos`. Al asignar `[0]`, solo cambia el objeto al que apunta el nombre local `valores`.
 :alt: Tras append, datos y valores apuntan a la lista A con 1, 2 y 9. Tras la reasignación, valores apunta a la nueva lista B con 0 y datos sigue apuntando a A.
 :align: center
-
-`append(9)` modifica la lista que comparten `valores` y `datos`. Al asignar `[0]`, solo cambia el objeto al que apunta el nombre local `valores`.
-```
+type: object_heap
+variant: python
+zones: {stack: Ámbitos, heap: Objetos}
+snapshots:
+  - label: 'Después de valores.append(9)'
+    frames:
+      - function: '<módulo>'
+        vars: [{name: datos, ref: A}]
+      - function: modificar
+        params: [{name: valores, ref: A}]
+    objects:
+      - {id: A, type: list, elements: [1, 2, 9]}
+  - label: 'Después de valores = [0]'
+    frames:
+      - function: '<módulo>'
+        vars: [{name: datos, ref: A}]
+      - function: modificar
+        params: [{name: valores, ref: B}]
+    objects:
+      - {id: A, type: list, elements: [1, 2, 9]}
+      - {id: B, type: list, elements: [0]}
+:::
+<!-- {dibu} fig-parametro-mutable -->
 
 ### 4. No Documentar Funciones
 

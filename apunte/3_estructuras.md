@@ -313,7 +313,18 @@ Para llegar al Lobby (planta baja), pedís `pisos[0]`.
 
 Además de contar desde el principio (`0`, `1`, `2`…), Python tiene una característica muy útil: permite contar desde el final hacia atrás usando números negativos. El `-1` es el último elemento, el `-2` el penúltimo, y así sucesivamente.
 
-![En la lista valores, 10 tiene índices 0 y −4, 20 tiene 1 y −3, 30 tiene 2 y −2, y 40 tiene 3 y −1.](./diagramas/indices-lista.svg)
+:::{dibu}
+:label: fig-indices-lista
+:caption: En la lista valores, 10 tiene índices 0 y −4, 20 tiene 1 y −3, 30 tiene 2 y −2, y 40 tiene 3 y −1.
+:align: center
+type: array
+variant: python_sequence
+kind: list
+name: valores
+values: [10, 20, 30, 40]
+showNegativeIndices: true
+:::
+<!-- {dibu} fig-indices-lista -->
 
 ```{code-cell} ipython3
 valores = [10, 20, 30, 40]
@@ -415,7 +426,19 @@ El slicing crea una lista nueva con los elementos de la lista original en las po
 
 La sintaxis completa de slicing tiene tres partes separadas por dos puntos: inicio, fin y paso. Todas son opcionales y tienen valores por defecto si se omiten.
 
-![El corte numeros[2:5] empieza en el índice 2 y termina antes del 5. El resultado es la lista con 2, 3 y 4.](./diagramas/corte-lista.svg)
+:::{dibu}
+:label: fig-corte-lista
+:caption: El corte numeros[2:5] empieza en el índice 2 y termina antes del 5. El resultado es la lista con 2, 3 y 4.
+:align: center
+type: array
+variant: python_sequence
+kind: list
+name: numeros
+values: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+showBoundaries: true
+slice: {start: 2, stop: 5}
+:::
+<!-- {dibu} fig-corte-lista -->
 
 ```{code-cell} ipython3
 numeros = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
@@ -555,7 +578,17 @@ print("Mal [5:2]:", numeros[5:2])  # [] vacío
 print("Bien [5:2:-1]:", numeros[5:2:-1])  # [5, 4, 3]
 ```
 
-![Con paso −1, el corte visita los índices 5, 4 y 3 en ese orden. Se detiene antes de incluir el índice 2.](./diagramas/corte-inverso.svg)
+```{dibu}
+:label: fig-corte-inverso
+:caption: Con paso −1, el corte visita los índices 5, 4 y 3 en ese orden. Se detiene antes de incluir el índice 2.
+:align: center
+type: array
+variant: python_sequence
+kind: list
+name: numeros
+values: [0, 1, 2, 3, 4, 5]
+slice: {start: 5, stop: 2, step: -1}
+```
 
 **Regla:** Si inicio > fin, necesitás paso negativo.
 :::
@@ -1804,13 +1837,23 @@ print("lista2:", lista2)  # [999, 2, 3]
 print("\n¿Son el mismo objeto?", lista1 is lista2)  # True
 ```
 
-```{figure} ./diagramas/referencias-compartidas.svg
-:name: fig-memoria-referencias
+:::{dibu}
+:label: fig-memoria-referencias
+:caption: Después de `lista2[0] = 999`, los dos nombres siguen apuntando a la misma lista.
 :alt: Los nombres lista1 y lista2 apuntan a la misma lista A, que contiene 999, 2 y 3.
 :align: center
-
-Después de `lista2[0] = 999`, los dos nombres siguen apuntando a la misma lista.
-```
+type: object_heap
+variant: python
+zones: {stack: Nombres, heap: Objetos}
+frames:
+  - function: '<módulo>'
+    vars:
+      - {name: lista1, ref: A}
+      - {name: lista2, ref: A}
+objects:
+  - {id: A, type: list, elements: [999, 2, 3]}
+:::
+<!-- {dibu} fig-memoria-referencias -->
 
 #### Cómo Copiar Listas Correctamente
 
@@ -1858,11 +1901,24 @@ print("Original:", original)  # [[999, 2], [3, 4]] ← ¡Se modificó!
 print("Copia:", copia)        # [[999, 2], [3, 4]]
 ```
 
-```{figure} ./diagramas/copia-superficial.svg
+```{dibu}
+:label: fig-copia-superficial
+:caption: `original` y `copia` apuntan a dos listas exteriores distintas. Las flechas de sus elementos llegan a las mismas sublistas. Por eso ambas muestran el cambio a `999`.
 :alt: original apunta a la lista A y copia a la lista B. El elemento 0 de ambas apunta a la sublista C, con 999 y 2. El elemento 1 de ambas apunta a D, con 3 y 4.
 :align: center
-
-`original` y `copia` apuntan a dos listas exteriores distintas. Las flechas de sus elementos llegan a las mismas sublistas. Por eso ambas muestran el cambio a `999`.
+type: object_heap
+variant: python
+zones: {stack: Nombres, heap: Objetos}
+frames:
+  - function: '<módulo>'
+    vars:
+      - {name: original, ref: A}
+      - {name: copia, ref: B}
+objects:
+  - {id: A, type: list, elements: [{ref: C}, {ref: D}]}
+  - {id: B, type: list, elements: [{ref: C}, {ref: D}]}
+  - {id: C, type: list, elements: [999, 2]}
+  - {id: D, type: list, elements: [3, 4]}
 ```
 
 Para copiar listas anidadas completamente, necesitás **copia profunda**:
