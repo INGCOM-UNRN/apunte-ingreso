@@ -274,28 +274,14 @@ Al guardar un valor, o resultado de expresión, utilizaremos `⟸` para distingu
 
 Este es un diagrama de flujo simple que sigue una secuencia lineal (sin decisiones ni lazos). Muestra claramente el flujo de entrada (leer números), proceso (sumar) y salida (mostrar resultado).
 
-```{mermaid}
-flowchart TD
-    Start([INICIO])
-    Input1[/Leer numero1/]
-    Input2[/Leer numero2/]
-    Process[suma = numero1 + numero2]
-    Output[/MOSTRAR suma/]
-    End([FIN])
-    
-    Start --> Input1
-    Input1 --> Input2
-    Input2 --> Process
-    Process --> Output
-    Output ---> End
-    
-    style Start fill:#90EE90
-    style End fill:#FFB6C1
-    style Input1 fill:#87CEEB
-    style Input2 fill:#87CEEB
-    style Output fill:#87CEEB
-    style Process fill:#FFE4B5
-```
+:::{dibu}
+type: flowchart
+steps:
+  - {io: "LEER numero1"}
+  - {io: "LEER numero2"}
+  - "suma = numero1 + numero2"
+  - {io: "MOSTRAR suma"}
+:::
 
 **Explicación paso a paso:** (Que también es el pseudocódigo)
 
@@ -313,29 +299,16 @@ flowchart TD
 
 Aquí introducimos una **decisión**. El rombo evalúa una {term}`condición` (¿edad >= 18?) y divide el flujo en dos caminos posibles: uno si la condición es verdadera ("Sí") y otro si es falsa ("No"). Solo se ejecuta uno de los dos caminos.
 
-```{mermaid}
-flowchart TD
-    Start([INICIO])
-    Input[/LEER edad/]
-    Decision{edad >= 18?}
-    OutputYes[/MOSTRAR<br/>Sos mayor de edad/]
-    OutputNo[/MOSTRAR<br/>Sos menor de edad/]
-    End([FIN])
-    
-    Start --> Input
-    Input --> Decision
-    Decision -->|Sí| OutputYes
-    Decision -->|No| OutputNo
-    OutputYes --> End
-    OutputNo ---> End
-    
-    style Start fill:#90EE90
-    style End fill:#FFB6C1
-    style Input fill:#87CEEB
-    style Decision fill:#FFD700
-    style OutputYes fill:#87CEEB
-    style OutputNo fill:#87CEEB
-```
+:::{dibu}
+type: flowchart
+steps:
+  - {io: "LEER edad"}
+  - if: "edad >= 18"
+    then:
+      - {io: "MOSTRAR Sos mayor de edad"}
+    else:
+      - {io: "MOSTRAR Sos menor de edad"}
+:::
 
 **Explicación paso a paso:**
 
@@ -367,29 +340,15 @@ _Vamos a ver ejemplos más adelante de esto._
 
 Este diagrama muestra un {term}`lazo`. Observá cómo la flecha vuelve hacia atrás después de incrementar el {term}`contador`, creando un ciclo que se repite hasta que la condición (`contador <= 5`) deja de cumplirse.
 
-```{mermaid}
-flowchart TD
-    Start([INICIO])
-    Init[contador = 1]
-    Condition{contador <= 5?}
-    Output[/MOSTRAR contador/]
-    Increment[contador = contador + 1]
-    End([FIN])
-    
-    Start --> Init
-    Init --> Condition
-    Condition -->|Sí| Output
-    Output --> Increment
-    Increment --> Condition
-    Condition ---->|No| End
-    
-    style Start fill:#90EE90
-    style End fill:#FFB6C1
-    style Init fill:#FFE4B5
-    style Condition fill:#FFD700
-    style Output fill:#87CEEB
-    style Increment fill:#FFE4B5
-```
+:::{dibu}
+type: flowchart
+steps:
+  - "contador = 1"
+  - while: "contador <= 5"
+    do:
+      - {io: "MOSTRAR contador"}
+      - "contador = contador + 1"
+:::
 
 **Explicación paso a paso:**
 
@@ -553,47 +512,16 @@ FIN
 
 Este ejemplo combina múltiples conceptos: entrada de datos (leer tres números), procesamiento (sumar y dividir), y salida (mostrar el resultado). El diagrama de flujo que lo acompaña ilustra visualmente cómo se ejecuta el algoritmo paso a paso, mostrando las cajas de entrada, proceso y salida. Es un ejemplo completo de un algoritmo práctico.
 
-```{mermaid}
-flowchart TD
-    Start([INICIO])
-    
-    subgraph Entrada [📥 ENTRADA DE DATOS]
-        Input1[/LEER num1/]
-        Input2[/LEER num2/]
-        Input3[/LEER num3/]
-    end
-    
-    subgraph Proceso [⚙️ PROCESAMIENTO]
-        Calc1[suma = num1 + num2 + num3]
-        Calc2[promedio = suma / 3]
-    end
-    
-    subgraph Salida [📤 SALIDA]
-        Output[/MOSTRAR promedio/]
-    end
-    
-    End([FIN])
-    
-    Start --> Input1
-    Input1 --> Input2
-    Input2 --> Input3
-    Input3 --> Calc1
-    Calc1 --> Calc2
-    Calc2 --> Output
-    Output ---> End
-    
-    style Start fill:#90EE90
-    style End fill:#FFB6C1
-    style Input1 fill:#87CEEB
-    style Input2 fill:#87CEEB
-    style Input3 fill:#87CEEB
-    style Calc1 fill:#FFE4B5
-    style Calc2 fill:#FFE4B5
-    style Output fill:#87CEEB
-    style Entrada fill:#E6F3FF
-    style Proceso fill:#FFF9E6
-    style Salida fill:#F0FFF0
-```
+:::{dibu}
+type: flowchart
+steps:
+  - {io: "LEER num1"}
+  - {io: "LEER num2"}
+  - {io: "LEER num3"}
+  - "suma = num1 + num2 + num3"
+  - "promedio = suma / 3"
+  - {io: "MOSTRAR promedio"}
+:::
 
 **Pseudocódigo correspondiente:**
 
@@ -736,29 +664,16 @@ MOSTRAR promedio
 
 Este ejemplo combina el uso del {term}`operador` módulo (%) con una estructura de decisión. El operador módulo retorna el resto de una división, y es fundamental para determinar si un número es par o impar. El diagrama de flujo muestra claramente cómo la decisión divide el flujo del algoritmo en dos caminos posibles, uno para cada resultado.
 
-```{mermaid}
-flowchart TD
-    Start([INICIO])
-    Input[/LEER numero/]
-    Decision{numero % 2 == 0?}
-    OutputPar[/MOSTRAR<br/>Es par/]
-    OutputImpar[/MOSTRAR<br/>Es impar/]
-    End([FIN])
-    
-    Start --> Input
-    Input --> Decision
-    Decision -->|Sí<br/>resto = 0| OutputPar
-    Decision -->|No<br/>resto = 1| OutputImpar
-    OutputPar --> End
-    OutputImpar ---> End
-    
-    style Start fill:#90EE90
-    style End fill:#FFB6C1
-    style Input fill:#87CEEB
-    style Decision fill:#FFD700
-    style OutputPar fill:#87CEEB
-    style OutputImpar fill:#87CEEB
-```
+:::{dibu}
+type: flowchart
+steps:
+  - {io: "LEER numero"}
+  - if: "numero % 2 == 0"
+    then:
+      - {io: "MOSTRAR Es par"}
+    else:
+      - {io: "MOSTRAR Es impar"}
+:::
 
 **Pseudocódigo:**
 

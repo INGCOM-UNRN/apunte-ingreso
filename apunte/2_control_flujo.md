@@ -80,19 +80,20 @@ else:
 
 Imaginate que sos un auto en una intersección:
 
-```{mermaid}
-graph LR
-    A[Llego al semáforo] --> B{¿Qué color?}
-    B -->|🟢 Verde| C[Paso]
-    B -->|🟡 Amarillo| D[Freno con cuidado]
-    B -->|🔴 Rojo| E[Me detengo]
-    
-    style A fill:#e3f2fd
-    style B fill:#fff9c4
-    style C fill:#c8e6c9
-    style D fill:#fff3e0
-    style E fill:#ffcdd2
-```
+:::{dibu}
+type: flowchart
+steps:
+  - "Llego al semáforo"
+  - if: "está en verde"
+    then:
+      - "Paso"
+    else:
+      - if: "está en amarillo"
+        then:
+          - "Freno con cuidado"
+        else:
+          - "Me detengo (rojo)"
+:::
 
 Eso es **{term}`control de flujo`**: tu programa “mira” la situación y **decide** qué hacer, como vos decidís según el color del semáforo.
 
@@ -171,24 +172,14 @@ mindmap
 
 Las **condicionales** son como las bifurcaciones en un camino: según la situación, tu programa toma un camino u otro.
 
-```{mermaid}
-%%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#e3f2fd','primaryTextColor':'#1565c0','primaryBorderColor':'#1976d2','lineColor':'#1976d2','secondaryColor':'#fff3e0','tertiaryColor':'#f3e5f5','noteBkgColor':'#fff9c4','noteTextColor':'#333'}}}%%
-flowchart TD
-    inicio([Inicio])
-    condicion{edad >= 18?}
-    accion[print: Sos mayor de edad<br/>print: Podés votar]
-    fin([Fin])
-    
-    inicio --> condicion
-    condicion -->|Verdadero| accion
-    condicion -->|Falso| fin
-    accion ---> fin
-    
-    style inicio fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
-    style condicion fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    style accion fill:#c8e6c9,stroke:#388e3c,stroke-width:2px
-    style fin fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
-```
+:::{dibu}
+type: flowchart
+steps:
+  - if: "edad >= 18"
+    then:
+      - {io: "print: Sos mayor de edad"}
+      - {io: "print: Podés votar"}
+:::
 
 ::::{tip} Analogía: El Guardia de Seguridad
 
@@ -311,27 +302,17 @@ print(f"Temperatura actual: {temperatura}°C")
 
 A veces necesitás hacer **una cosa** si se cumple, y **otra cosa diferente** si no se cumple. Ahí usás `if-else`.
 
-```{mermaid}
-%%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#e3f2fd','primaryTextColor':'#1565c0','primaryBorderColor':'#1976d2','lineColor':'#1976d2','secondaryColor':'#fff3e0','tertiaryColor':'#f3e5f5','noteBkgColor':'#fff9c4','noteTextColor':'#333'}}}%%
-flowchart TD
-    inicio([Inicio])
-    condicion{edad >= 18?}
-    si[/print: Sos mayor de edad<br/>print: Podés votar/]
-    no[/print: Sos menor de edad<br/>print: Todavía no podés votar/]
-    fin([Fin])
-    
-    inicio --> condicion
-    condicion -->|Verdadero| si
-    condicion -->|Falso| no
-    si ---> fin
-    no ---> fin
-    
-    style inicio fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
-    style condicion fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    style si fill:#c8e6c9,stroke:#388e3c,stroke-width:2px
-    style no fill:#ffccbc,stroke:#e64a19,stroke-width:2px
-    style fin fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
-```
+:::{dibu}
+type: flowchart
+steps:
+  - if: "edad >= 18"
+    then:
+      - {io: "print: Sos mayor de edad"}
+      - {io: "print: Podés votar"}
+    else:
+      - {io: "print: Sos menor de edad"}
+      - {io: "print: Todavía no podés votar"}
+:::
 
 ::::{tip} Analogía: Moneda al Aire
 
@@ -407,51 +388,28 @@ else:
 
 Cuando tenés **más de 2 opciones** a elegir, usás `elif` (abreviación de “else if”).
 
-```{mermaid}
-%%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#e3f2fd','primaryTextColor':'#1565c0','primaryBorderColor':'#1976d2','lineColor':'#1976d2','secondaryColor':'#fff3e0','tertiaryColor':'#f3e5f5','noteBkgColor':'#fff9c4','noteTextColor':'#333'}}}%%
-flowchart TD
-    inicio([Inicio])
-    var[/input nota/]
-    cond1{nota >= 90?}
-    cond2{nota >= 70?}
-    cond3{nota >= 60?}
-    cond4{nota >= 40?}
-    excelente[/print: Excelente - A/]
-    muybueno[/print: Muy Bueno - B/]
-    bueno[/print: Bueno - C/]
-    regular[/print: Regular - D/]
-    insuficiente[/print: Insuficiente - F/]
-    fin([Fin])
-    
-    inicio --> var
-    var --> cond1
-    cond1 -->|Verdadero| excelente
-    cond1 -->|Falso| cond2
-    cond2 -->|Verdadero| muybueno
-    cond2 -->|Falso| cond3
-    cond3 -->|Verdadero| bueno
-    cond3 -->|Falso| cond4
-    cond4 -->|Verdadero| regular
-    cond4 -->|Falso| insuficiente
-    
-    excelente ---> fin
-    muybueno ---> fin
-    bueno ---> fin
-    regular ---> fin
-    insuficiente ---> fin
-    
-    style inicio fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
-    style cond1 fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    style cond2 fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    style cond3 fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    style cond4 fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    style excelente fill:#c8e6c9,stroke:#388e3c,stroke-width:2px
-    style muybueno fill:#c8e6c9,stroke:#388e3c,stroke-width:2px
-    style bueno fill:#c8e6c9,stroke:#388e3c,stroke-width:2px
-    style regular fill:#ffe0b2,stroke:#f57c00,stroke-width:2px
-    style insuficiente fill:#ffccbc,stroke:#e64a19,stroke-width:2px
-    style fin fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
-```
+:::{dibu}
+type: flowchart
+steps:
+  - {io: "input nota"}
+  - if: "nota >= 90"
+    then:
+      - {io: "print: Excelente - A"}
+    else:
+      - if: "nota >= 70"
+        then:
+          - {io: "print: Muy Bueno - B"}
+        else:
+          - if: "nota >= 60"
+            then:
+              - {io: "print: Bueno - C"}
+            else:
+              - if: "nota >= 40"
+                then:
+                  - {io: "print: Regular - D"}
+                else:
+                  - {io: "print: Insuficiente - F"}
+:::
 
 ::::{tip} Analogía: El Semáforo de 4 Luces
 
@@ -919,15 +877,15 @@ Fin del lazo
 
 **Diagrama de flujo:**
 
-```{mermaid}
-flowchart TD
-    inicio --> A
-    A[contador = 1] --> B{contador <= 5?}
-    B -->|True| C[print contador]
-    C --> D[contador = contador + 1]
-    D --> B
-    B --->|False| E[Fin]
-```
+:::{dibu}
+type: flowchart
+steps:
+  - "contador = 1"
+  - while: "contador <= 5"
+    do:
+      - {io: "print contador"}
+      - "contador = contador + 1"
+:::
 
 ````{danger} 🚨 ¡Cuidado con los Lazos Infinitos!
 
@@ -1262,27 +1220,15 @@ if not entrada_valida:
 
 El lazo `for` se usa cuando querés hacer algo **con cada elemento** de una secuencia (como un texto o un rango de números). Es como decir: ”**Para cada** cosa en este grupo, hacé esto”.
 
-```{mermaid}
-%%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#e3f2fd','primaryTextColor':'#1565c0','primaryBorderColor':'#1976d2','lineColor':'#1976d2','secondaryColor':'#fff3e0','tertiaryColor':'#f3e5f5','noteBkgColor':'#fff9c4','noteTextColor':'#333'}}}%%
-flowchart TD
-    inicio([Inicio])
-    iniciar[secuencia = 'Hola']
-    lazo{¿Hay más<br/>elementos?}
-    procesar[caracter = siguiente elemento<br/>print: caracter]
-    fin([Fin])
-    
-    inicio --> iniciar
-    iniciar --> lazo
-    lazo -->|Sí| procesar
-    lazo -->|No| fin
-    procesar --> lazo
-    
-    style inicio fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
-    style iniciar fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
-    style lazo fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    style procesar fill:#c8e6c9,stroke:#388e3c,stroke-width:2px
-    style fin fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
-```
+:::{dibu}
+type: flowchart
+steps:
+  - "secuencia = 'Hola'"
+  - while: "¿Hay más elementos?"
+    do:
+      - "caracter = siguiente elemento"
+      - {io: "print: caracter"}
+:::
 
 ::::{tip} Analogía: Deletrear una Palabra
 

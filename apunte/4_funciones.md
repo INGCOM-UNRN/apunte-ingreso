@@ -624,6 +624,7 @@ def dividir_seguro(a, b):
 :label: fig-retorno-temprano
 :caption: Si b es cero, se retorna None y la función termina. Si b es distinto de cero, se retorna a dividido por b.
 :align: center
+theme: color
 type: flowchart
 start: 'dividir_seguro(a, b)'
 end: 'Fin de la función'

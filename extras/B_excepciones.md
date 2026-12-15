@@ -621,6 +621,37 @@ Archivo cerrado correctamente
 Nota: `finally` siempre se ejecuta.
 ````
 
+Así se recorre `procesar_archivo` en cada caso: si la apertura falla, el control va al `except` correspondiente; si todo sale bien, pasa por `else`; y el `finally` se ejecuta en todos los caminos.
+
+:::{dibu}
+:label: fig-procesar-archivo
+:caption: Recorrido de procesar_archivo. Un error de apertura va a su except y devuelve None. Si no hay error, pasa por else. El finally corre siempre.
+:align: center
+type: flowchart
+start: "procesar_archivo(nombre)"
+steps:
+  - try:
+      - "archivo = open(nombre)"
+      - "contenido = archivo.read()"
+      - "lineas = líneas de contenido"
+    except:
+      - matches: FileNotFoundError
+        do:
+          - {io: "MOSTRAR Error: el archivo no existe"}
+          - "devolver None"
+      - matches: PermissionError
+        do:
+          - {io: "MOSTRAR Error: sin permisos para leer"}
+          - "devolver None"
+    else:
+      - {io: "MOSTRAR Éxito: lineas procesadas"}
+      - "devolver lineas"
+    finally:
+      - "si archivo: archivo.close()"
+      - {io: "MOSTRAR Limpieza completada"}
+    propagate: true
+:::
+
 ### ¿Cuándo usar cada uno?
 
 ```{list-table}
@@ -778,6 +809,25 @@ def procesar_datos(datos):
         # Re-lanzar para que el llamador también lo maneje
         raise
 ```
+
+Para re-lanzar, el `except` registra el problema y después `raise`, sin argumentos, pasa la misma excepción al llamador. El flujo queda así:
+
+:::{dibu}
+:label: fig-relanzar-excepcion
+:caption: Re-lanzar una excepción. El except registra el error y el raise sin argumentos lo pasa al llamador.
+:align: center
+type: flowchart
+start: "procesar_datos(datos)"
+steps:
+  - try:
+      - "resultado = calcular(datos)"
+      - "devolver resultado"
+    except:
+      - matches: ValueError
+        do:
+          - {io: "MOSTRAR Error registrado"}
+          - "raise: re-lanzar el error"
+:::
 
 ---
 
@@ -1012,23 +1062,24 @@ def funcion_problematica():
 
 ### Estrategia de Debugging
 
-```{mermaid}
-graph TD
-    A[¿Hay un error?] --> B[Leer el traceback]
-    B --> C[Identificar la línea del error]
-    C --> D[¿Entendés el error?]
-    D -->|No| E[Buscar en Google]
-    D -->|Sí| F[Agregar prints]
-    F --> G[Ejecutar de nuevo]
-    G --> H{¿Se resolvió?}
-    H -->|No| I[Simplificar el problema]
-    I --> F
-    H -->|Sí| J[✅ ¡Listo!]
-    E --> F
-    
-    style A fill:#ffebee
-    style J fill:#e8f5e9
-```
+:::{dibu}
+type: flowchart
+steps:
+  - "Leer el traceback"
+  - "Identificar la línea del error"
+  - if: "¿Entendés el error?"
+    then:
+      - "Agregar prints"
+    else:
+      - "Buscar en Google"
+      - "Agregar prints"
+  - doWhile: "¿No se resolvió?"
+    do:
+      - "Ejecutar de nuevo"
+      - "Simplificar el problema"
+      - "Agregar prints"
+  - "¡Listo!"
+:::
 
 ---
 

@@ -1193,32 +1193,15 @@ edad = int(input("Edad: "))  # Si escribe "veinte" → ValueError
 
 Ahora que conocés entrada, salida y procesamiento, veamos cómo se juntan en un programa completo:
 
-```{mermaid}
-%%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#bbdefb','primaryTextColor':'#212121','primaryBorderColor':'#1565c0','lineColor':'#424242','secondaryColor':'#fff9c4','tertiaryColor':'#c8e6c9','tertiaryBorderColor':'#2e7d32','secondaryBorderColor':'#f57f17'}}}%%
-flowchart TD
-    Start([INICIO])
-    Input1[/input: Nombre/]
-    Input2[/input: Edad/]
-    Process1[edad = int edad<br/>conversión a entero]
-    Process2[años_restantes =<br/>100 - edad]
-    Output[/print: resultado/]
-    End([FIN])
-    
-    Start --> Input1
-    Input1 --> Input2
-    Input2 --> Process1
-    Process1 --> Process2
-    Process2 --> Output
-    Output --> End
-    
-    style Start fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
-    style End fill:#c8e6c9,stroke:#2e7d32,stroke-width:2px
-    style Input1 fill:#fff9c4,stroke:#f57f17,stroke-width:2px
-    style Input2 fill:#fff9c4,stroke:#f57f17,stroke-width:2px
-    style Output fill:#fff9c4,stroke:#f57f17,stroke-width:2px
-    style Process1 fill:#bbdefb,stroke:#1565c0,stroke-width:2px
-    style Process2 fill:#bbdefb,stroke:#1565c0,stroke-width:2px
-```
+:::{dibu}
+type: flowchart
+steps:
+  - {io: "input: Nombre"}
+  - {io: "input: Edad"}
+  - "edad = int(edad)  (conversión a entero)"
+  - "años_restantes = 100 - edad"
+  - {io: "print: resultado"}
+:::
 
 Todo programa sigue tres pasos simples:
 1. **Entrada**: Recibir información.

@@ -1067,25 +1067,26 @@ lista = []  # Crea nueva referencia
 
 #### Comparación Visual: Métodos de Eliminación
 
-```{mermaid}
-graph TD
-    A[¿Cómo eliminar?] --> B{¿Conocés el valor?}
-    B -->|Sí| C[remove valor]
-    B -->|No| D{¿Qué posición?}
-    
-    D -->|Último| E[pop ]
-    D -->|Específica| F[pop índice]
-    D -->|Rango| G[del lista inicio:fin]
-    
-    A --> H{¿Vaciar todo?}
-    H -->|Sí| I[clear ]
-    
-    style C fill:#c8e6c9
-    style E fill:#fff9c4
-    style F fill:#fff9c4
-    style G fill:#ffccbc
-    style I fill:#e1bee7
-```
+:::{dibu}
+type: flowchart
+steps:
+  - if: "¿Conocés el valor?"
+    then:
+      - "remove(valor)"
+    else:
+      - if: "¿Es el último elemento?"
+        then:
+          - "pop()"
+        else:
+          - if: "¿Es una posición específica?"
+            then:
+              - "pop(índice)"
+            else:
+              - "del lista[inicio:fin]"
+  - if: "¿Vaciar todo?"
+    then:
+      - "clear()"
+:::
 
 ---
 
@@ -1756,44 +1757,32 @@ Esta tabla consolida todos los métodos esenciales de las listas en Python, orga
 
 #### Cuándo Usar Cada Método: Guía Rápida
 
-```{mermaid}
-graph TD
-    A[¿Qué necesitás hacer?] --> B{Agregar elementos}
-    A --> C{Eliminar elementos}
-    A --> D{Buscar/Consultar}
-    A --> E{Ordenar/Reorganizar}
-    
-    B --> B1[append: agregar 1 al final]
-    B --> B2[insert: agregar en posición]
-    B --> B3[extend: agregar varios]
-    
-    C --> C1[remove: eliminar por valor]
-    C --> C2[pop: sacar y obtener]
-    C --> C3[clear: vaciar todo]
-    C --> C4[del: eliminar por índice/slice]
-    
-    D --> D1[in: ¿existe?]
-    D --> D2[index: ¿dónde está?]
-    D --> D3[count: ¿cuántas veces?]
-    
-    E --> E1[sort: ordenar in-place]
-    E --> E2[sorted: nueva ordenada]
-    E --> E3[reverse: invertir]
-    
-    style B1 fill:#c8e6c9
-    style B2 fill:#c8e6c9
-    style B3 fill:#c8e6c9
-    style C1 fill:#ffccbc
-    style C2 fill:#ffccbc
-    style C3 fill:#ffccbc
-    style C4 fill:#ffccbc
-    style D1 fill:#fff9c4
-    style D2 fill:#fff9c4
-    style D3 fill:#fff9c4
-    style E1 fill:#e1bee7
-    style E2 fill:#e1bee7
-    style E3 fill:#e1bee7
-```
+:::{dibu}
+type: flowchart
+steps:
+  - if: "¿Agregar elementos?"
+    then:
+      - "append: agregar 1 al final"
+      - "insert: agregar en posición"
+      - "extend: agregar varios"
+    else:
+      - if: "¿Eliminar elementos?"
+        then:
+          - "remove: eliminar por valor"
+          - "pop: sacar y obtener"
+          - "clear: vaciar todo"
+          - "del: eliminar por índice o slice"
+        else:
+          - if: "¿Buscar o consultar?"
+            then:
+              - "in: ¿existe?"
+              - "index: ¿dónde está?"
+              - "count: ¿cuántas veces?"
+            else:
+              - "sort: ordenar in-place"
+              - "sorted: nueva ordenada"
+              - "reverse: invertir"
+:::
 
 
 ---
@@ -2076,15 +2065,15 @@ print(dif_simetrica)  # {1, 2, 3, 6, 7, 8}
 
 **Diagrama de operaciones:**
 
-```{mermaid}
-flowchart LR
-    A[Conjunto A<br/>{1,2,3,4,5}]
-    B[Conjunto B<br/>{4,5,6,7,8}]
-    
-    A -->|Unión| U["{1,2,3,4,5,6,7,8}"]
-    A -->|Intersección| I["{4,5}"]
-    A -->|Diferencia A-B| D["{1,2,3}"]
-```
+:::{dibu}
+type: venn
+sets: [A, B]
+shade: ["A ∪ B", "A ∩ B", "A − B"]
+regions:
+  A: [1, 2, 3]
+  "A,B": [4, 5]
+  B: [6, 7, 8]
+:::
 
 ### Métodos de Verificación
 
