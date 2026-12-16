@@ -4,7 +4,7 @@ Bienvenidos a este apunte creado para el Curso de Ingreso a la carrera de Ingeni
 
 ## Contenido del material (y curso)
 
-### [Capítulo 0: Introducción a la Programación](./0_primeros_pasos.md)
+### [Capítulo 0: Introducción a la Programación](apunte/0_primeros_pasos.md)
 
 - Concepto de algoritmo (secuencia de pasos precisos).
 - Las 5 preguntas mágicas (método sistemático de análisis).
@@ -13,7 +13,7 @@ Bienvenidos a este apunte creado para el Curso de Ingreso a la carrera de Ingeni
 - Pruebas de escritorio (validación manual con casos de prueba).
 - Traducción a Python (del diseño a la implementación).
 
-### [Capítulo 1: Fundamentos de Python](./1_fundamentos.md) 
+### [Capítulo 1: Fundamentos de Python](apunte/1_fundamentos.md) 
 
 - Variables y nombres.
 - Tipos de datos (`int`, `float`, `str`, `bool`) con conversiones.
@@ -21,20 +21,21 @@ Bienvenidos a este apunte creado para el Curso de Ingreso a la carrera de Ingeni
 - Entrada/salida (`input` y `print`).
 - Conversión de tipos (casting explícito e implícito).
 
-### [Capítulo 2: Control de Flujo](2_control_flujo.md)
+### [Capítulo 2: Control de Flujo](apunte/2_control_flujo.md)
 
 - Estructuras condicionales (`if`, `elif`, `else`) con diagramas.
 - Lazos `while` y `for` con visualizaciones.
 - Manipulación de lazos (`break`, `continue`).
 
-### [Capítulo 3: Estructuras de Datos](./3_estructuras.md)
+### [Capítulo 3: Estructuras de Datos](apunte/3_estructuras.md)
 
-- Listas (crear, modificar, métodos, slicing).
-- Tuplas (inmutabilidad, unpacking múltiple).
-- Diccionarios (Formas de uso y métodos).
-- Sets (operaciones matemáticas, álgebra de conjuntos).
+- Listas (crear, acceder por índice, modificar, métodos, slicing).
+- Recorrer listas y entender referencias y copias.
+- Sets (elementos únicos, álgebra de conjuntos).
 
-### [Capítulo 4: Funciones](./4_funciones.md)
+Las tuplas, los diccionarios y los métodos de cadenas están en el Apéndice C.
+
+### [Capítulo 4: Funciones](apunte/4_funciones.md)
 
 - Definir y llamar funciones.
 - Parámetros y argumentos.
@@ -43,7 +44,7 @@ Bienvenidos a este apunte creado para el Curso de Ingreso a la carrera de Ingeni
 - Recursión (visualización del stack).
 - Documentación (docstrings completos).
 
-### [Capítulo 5: Método de Pólya](./5_como_pensar.md)
+### [Capítulo 5: Método de Pólya](apunte/5_como_pensar.md)
 
 Guía sistemática para abordar problemas de programación basada en el método del matemático George Pólya. Presenta un marco de cuatro etapas (comprender, planificar, ejecutar y examinar) que estructura el pensamiento algorítmico y reduce errores conceptuales. Especialmente recomendado para quienes se inician en programación, ya que proporciona una metodología clara de resolución de problemas aplicable a cualquier desafío computacional.
 
@@ -57,39 +58,43 @@ Siendo que la programación se aprende y desarrolla practicando, hemos creado un
 
 Estos apéndices complementan el material principal del curso con profundizaciones y herramientas prácticas. Aunque no son estrictamente necesarios para aprobar, proporcionan conocimientos valiosos que mejorarán significativamente la calidad del código y la comprensión de buenas prácticas profesionales.
 
-### [Apéndice A: F-Strings](./A_fstrings.md)
+### [Apéndice A: F-Strings](extras/A_fstrings.md)
 
 Guía completa sobre f-strings (formatted string literals), la forma moderna y elegante de trabajar con texto en Python desde la versión 3.6. Cubre desde sintaxis básica hasta formateo avanzado de números, alineación de texto y expresiones complejas dentro de cadenas. Este apéndice enseña a crear mensajes claros y bien formateados, reemplazando técnicas antiguas de concatenación y `.format()` con una sintaxis más legible y eficiente.
 
-### [Apéndice B: Excepciones](./B_excepciones.md)
+### [Apéndice B: Excepciones](extras/B_excepciones.md)
 
 Introducción al manejo profesional de errores en Python mediante excepciones. Explica cómo anticipar, capturar y gestionar errores de forma controlada usando bloques `try-except-finally`, mejorando la robustez y confiabilidad de los programas. Aunque no es fundamental para aprobar el curso de ingreso, dominar excepciones permite crear código más resiliente que maneja situaciones inesperadas sin fallar abruptamente.
 
-### [Apéndice C: Referencia de Tipos de Datos](./C_modulos.md)
+### [Apéndice C: Referencia de Tipos de Datos](extras/C_modulos.md)
 
 Referencia completa de los métodos más importantes para los cinco tipos de datos fundamentales en Python: strings (`str`), listas (`list`), diccionarios (`dict`), conjuntos (`set`) y tuplas (`tuple`). Funciona como manual de consulta rápida para operaciones comunes, explicando características como mutabilidad, métodos disponibles y casos de uso típicos. Esencial para escribir código idiomático aprovechando las herramientas integradas del lenguaje.
 
-### [Apéndice D: Cuestiones de Estilo](./D_estilo.md)
+### [Apéndice D: Cuestiones de Estilo](extras/D_estilo.md)
 
 Recopilación exhaustiva de reglas de estilo basadas en PEP 8 y buenas prácticas de la comunidad Python. Establece convenciones para nomenclatura, espaciado, estructura de código y documentación que hacen el código más legible y mantenible. Cada regla está numerada (con un número como 0x0000h) para facilitar el feedback y las preguntas. Aunque no se evalúan explícitamente en el exámen, aplicar estas reglas mejora significativamente la calidad profesional del código.
 
-### [Apéndice E: JupyterLab](./E_jupyterlab.md)
+### [Apéndice E: Hijitus](extras/E_hijitus.md)
 
-Guía práctica de JupyterLab, el entorno de desarrollo interactivo utilizado en el curso para ejecutar código Python en el navegador. Explica conceptos básicos como celdas de código, ejecución interactiva, atajos de teclado y gestión de cuadernos (notebooks). Especialmente útil para estudiantes que nunca usaron entornos interactivos, proporciona las herramientas necesarias para aprovechar al máximo los ejercicios prácticos del curso.
+Guía de hijitus, el entorno del curso para escribir, ejecutar y depurar Python en el navegador, sin instalar nada. Explica cómo ejecutar el primer programa, cómo se relacionan el código y los bloques, cómo leer los errores, cómo ejecutar paso a paso y cómo abrir los ejercicios del banco. Conviene leerlo antes del Capítulo 1.
 
-### [Apéndice F: Rúbrica de Evaluación](./F_rubrica.md)
+### [Apéndice F: Rúbrica de Evaluación](extras/F_rubrica.md)
 
 Sistema detallado de evaluación por niveles (0 a 10) para entregas de código práctico. Define criterios transparentes que balancean corrección funcional (40%), legibilidad (30%), diseño (20%) y apropiación de herramientas (10%). Incluye ejemplos concretos de código para cada nivel, penalizaciones por uso de características avanzadas no enseñadas y checklist de autoevaluación. Fundamental para entender qué se espera en cada entrega y cómo mejorar sistemáticamente.
 
-### [Apéndice Z: IA en Programación](./Z_ia.md)
+### [Apéndice G: Markdown](extras/G_markdown.md)
+
+Introducción a Markdown, el formato de texto con estructura (títulos, listas, código) que usan los cuadernos de Jupyter y muchos documentos técnicos.
+
+### [Apéndice Z: IA en Programación](extras/Z_ia.md)
 
 Guía sobre el uso ético y efectivo de la Inteligencia Artificial en el aprendizaje de la programación. Explica cómo utilizar asistentes de código como herramientas de potenciación y no como reemplazos del pensamiento crítico. Incluye estrategias de prompting, advertencias sobre alucinaciones y consejos para mantener la integridad académica.
 
 ## ¿Cómo instalo Python?
 
-Para el curso de ingreso no es necesario instalar nada, solo tenés que visitar nuestro [JupyterLab](https://ingcom-unrn.github.io/jupyterlite/lab/index.html) que tiene todo listo para empezar a programar desde el navegador. También podés consultar la guía de uso en el [Apéndice E: JupyterLab](./E_jupyterlab.md).
+Para el curso de ingreso no es necesario instalar nada: [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso, tiene todo listo para programar desde el navegador. La guía de uso está en el [Apéndice E: Hijitus](extras/E_hijitus.md).
 
-Lo importante de usar esta herramienta es que funciona en cualquier dispositivo, incluyendo televisores inteligentes, teléfonos y tablets, aunque es crucial contar con un teclado físico, ya que es necesario escribir mucho código.
+Funciona en cualquier dispositivo con un navegador moderno, incluyendo teléfonos y tablets, aunque es muy recomendable contar con un teclado físico, ya que es necesario escribir mucho código.
 
 ## Sobre Asistentes de Código e IA Generativa
 
@@ -97,7 +102,7 @@ Estamos ante un cambio de paradigma en el desarrollo de software. No obstante, a
 
 Una advertencia: el “copy-paste” indiscriminado de consignas genera una ilusión de competencia. Si la IA resuelve el problema por ustedes sin su supervisión activa, quien practica es el modelo, mientras que su capacidad de resolución de problemas se atrofia.
 
-Para profundizar en este tema, consulten el [Apéndice Z: IA en Programación](./Z_ia.md).
+Para profundizar en este tema, consulten el [Apéndice Z: IA en Programación](extras/Z_ia.md).
 
 ## ¿Necesitás Ayuda?
 
