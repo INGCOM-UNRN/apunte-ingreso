@@ -1729,7 +1729,22 @@ HASTA QUE edad >= 1 Y edad <= 120
 ---
 
 
-## 8. Resumen y Consejos Finales
+## 8. Ejercicios para Practicar
+
+Para poner en práctica todo lo aprendido, hemos preparado una colección completa de ejercicios organizados por nivel de dificultad y con distintos niveles de ayuda (desde diagramas completos hasta solo enunciados).
+
+
+Están en el [banco de ejercicios](https://ingcom-unrn.github.io/enunciados-python/), organizados en guías:
+
+1. [Algoritmos en pseudocódigo](https://ingcom-unrn.github.io/enunciados-python/guias/pseudocodigo.html): problemas Parsons (_líneas de código mezcladas_) para reforzar la programación, y pruebas de escritorio para aprender a leer código y seguir su funcionamiento sin depender de la computadora.
+2. [Primeros programas](https://ingcom-unrn.github.io/enunciados-python/guias/primeros-programas.html): enunciados con ayuda decreciente, del diagrama de flujo completo al enunciado solo. Cada uno se abre en [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso.
+
+
+Allí encontrarás ejercicios clásicos como sumas, promedios, tablas de multiplicar, factoriales, series de Fibonacci y más. ¡Te recomendamos hacerlos todos!
+
+---
+
+## 9. Resumen
 
 ```{figure} 0_primeros_pasos/proceso_completo.svg
 :label: fig-proceso-completo
@@ -1771,25 +1786,6 @@ El proceso completo es el {ref}`método de Pólya <metodo-polya>`:
 4. **Probá casos extremos:** Números muy grandes, muy chicos, cero, negativos.
 5. **Pedí ayuda:** Si estás trabado más de 30 minutos, consultá.
 
----
-
-## 9. Ejercicios para Practicar
-
-Para poner en práctica todo lo aprendido, hemos preparado una colección completa de ejercicios organizados por nivel de dificultad y con distintos niveles de ayuda (desde diagramas completos hasta solo enunciados).
-
-
-Están en el [banco de ejercicios](https://ingcom-unrn.github.io/enunciados-python/), organizados en guías:
-
-1. [Algoritmos en pseudocódigo](https://ingcom-unrn.github.io/enunciados-python/guias/pseudocodigo.html): problemas Parsons (_líneas de código mezcladas_) para reforzar la programación, y pruebas de escritorio para aprender a leer código y seguir su funcionamiento sin depender de la computadora.
-2. [Primeros programas](https://ingcom-unrn.github.io/enunciados-python/guias/primeros-programas.html): enunciados con ayuda decreciente, del diagrama de flujo completo al enunciado solo. Cada uno se abre en [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso.
-
-
-Allí encontrarás ejercicios clásicos como sumas, promedios, tablas de multiplicar, factoriales, series de Fibonacci y más. ¡Te recomendamos hacerlos todos!
-
----
-
-## 10. Conclusión
-
 ::::{important} Lo Más Importante
 
 **Pensar ANTES de programar** es la habilidad más valiosa que podés desarrollar.
@@ -1801,7 +1797,7 @@ Allí encontrarás ejercicios clásicos como sumas, promedios, tablas de multipl
 **La programación no es tipear rápido, es PENSAR bien.**
 ::::
 
-## 11. Resumen Visual
+### Mapa del capítulo
 
 Repasemos los pasos fundamentales para plantear algoritmos:
 
@@ -1827,26 +1823,6 @@ mindmap
         Corrección temprana
 ```
 
-:::::{grid} 1 1 2 2
-
-::::{grid-item-card} Análisis
-Entender el problema respondiendo las 5 preguntas mágicas.
-::::
-
-::::{grid-item-card} Diseño Visual
-Usar diagramas de flujo para ver el camino lógico.
-::::
-
-::::{grid-item-card} Pseudocódigo
-Escribir la lógica en "español estructurado".
-::::
-
-::::{grid-item-card} Verificación
-Probar en papel antes de escribir código.
-::::
-
-:::::
-
 :::{tip} Checklist de lo aprendido
 
 Marcá lo que ya dominás:
@@ -1861,8 +1837,6 @@ Marcá lo que ya dominás:
 Si marcaste todo, ¡estás listo para el próximo capítulo!
 
 :::
-
----
 
 ### ¿Qué sigue?
 
