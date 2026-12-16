@@ -35,10 +35,21 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
-      - name: Install MyST
-        run: npm install -g mystmd
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install MyST and Mermaid CLI
+        run: npm install -g mystmd @mermaid-js/mermaid-cli
       - name: Build HTML Assets
         run: myst build --html
+      - name: Export and verify apunte for Hijitus
+        run: |
+          python3 herramientas/exportar_hijitus.py \
+            --site _build/site \
+            --salida _build/html/hijitus-apunte \
+            --validar \
+            --verificar-ejemplos
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
