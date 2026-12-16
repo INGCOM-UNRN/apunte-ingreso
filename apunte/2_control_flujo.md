@@ -846,6 +846,113 @@ if nombre != "":
 # Pero documentalo si no es obvio
 ```
 
+### Para practicar
+
+````{exercise}
+:label: ej-c-predecir-if
+¿Qué muestra este programa? Respondé para `temperatura = 25`, después para `30` y después para `5`.
+
+```python
+temperatura = 25
+if temperatura > 30:
+    print("Hace calor")
+elif temperatura > 20:
+    print("Está lindo")
+elif temperatura > 10:
+    print("Está fresco")
+else:
+    print("Hace frío")
+print("Fin")
+```
+````
+
+````{solution} ej-c-predecir-if
+:class: dropdown
+
+- Con `25`: `Está lindo` y `Fin`.
+- Con `30`: `Está lindo` y `Fin`. `30 > 30` es falso, así que no entra en la primera rama.
+- Con `5`: `Hace frío` y `Fin`.
+
+Sólo se ejecuta **una** rama: la primera cuya condición es verdadera. `Fin` se muestra siempre, porque está fuera del `if` (no tiene sangría).
+````
+
+````{exercise}
+:label: ej-c-orden-elif
+Con la nota `9`, este programa muestra `Aprobado` en lugar de `Promocionado`. Encontrá el error y corregilo.
+
+```python
+nota = int(input("Nota: "))
+if nota >= 4:
+    print("Aprobado")
+elif nota >= 7:
+    print("Promocionado")
+else:
+    print("Desaprobado")
+```
+````
+
+````{solution} ej-c-orden-elif
+:class: dropdown
+
+Con `9`, la primera condición (`9 >= 4`) ya es verdadera, así que nunca se llega a preguntar `nota >= 7`. Las condiciones más exigentes tienen que ir primero:
+
+```python
+nota = int(input("Nota: "))
+if nota >= 7:
+    print("Promocionado")
+elif nota >= 4:
+    print("Aprobado")
+else:
+    print("Desaprobado")
+```
+
+Python no da ningún error: es un error de lógica. Por eso conviene probar con un caso de cada rama (por ejemplo 9, 5 y 2).
+````
+
+```{exercise}
+:label: ej-c-flujo-a-python
+Escribí en Python el algoritmo de este diagrama de flujo. Después armá en hijitus el mismo programa con bloques.
+
+:::{dibu}
+type: flowchart
+start: INICIO
+end: FIN
+steps:
+  - {io: "LEER n"}
+  - if: "n % 2 == 0"
+    then:
+      - {io: "MOSTRAR \"par\""}
+    else:
+      - {io: "MOSTRAR \"impar\""}
+:::
+```
+
+````{solution} ej-c-flujo-a-python
+:class: dropdown
+
+Cada símbolo se traduce a una instrucción. El rombo es el `if`, sus dos salidas son las dos ramas y el punto donde se vuelven a juntar es el fin de la sangría (ver {ref}`flujo-bloques`).
+
+```python
+n = int(input("Número: "))
+if n % 2 == 0:
+    print("par")
+else:
+    print("impar")
+```
+
+:::{dibu}
+type: flowchart
+style: blockly
+steps:
+  - "n = int(input(\"Número: \"))"
+  - if: "n % 2 == 0"
+    then:
+      - {io: "print(\"par\")"}
+    else:
+      - {io: "print(\"impar\")"}
+:::
+````
+
 ---
 
 (ejemplos-condicionales)=
@@ -1238,6 +1345,145 @@ Este patrón es **muy común** en programación:
 - Juegos (seguir jugando mientras…). 
 :::
 
+### Para practicar
+
+````{exercise}
+:label: ej-c-traza-while
+Completá la prueba de escritorio. Cada fila es una vuelta del lazo: la condición se evalúa al comienzo y los valores son los del final de la vuelta. ¿Qué muestra el programa?
+
+```python
+n = 20
+pasos = 0
+while n > 1:
+    n = n // 2
+    pasos = pasos + 1
+print(pasos)
+```
+
+:::{dibu}
+type: trace_table
+variant: program
+condition: 'n > 1'
+columns: [n, pasos]
+rows:
+  - {stage: initial, step: 'Valores iniciales', values: [20, 0]}
+  - {stage: iteration, step: 'Vuelta 1', check: null, values: [null, null]}
+  - {stage: iteration, step: 'Vuelta 2', check: null, values: [null, null]}
+  - {stage: iteration, step: 'Vuelta 3', check: null, values: [null, null]}
+  - {stage: iteration, step: 'Vuelta 4', check: null, values: [null, null]}
+  - {stage: iteration, step: 'Evaluar', check: null, values: [null, null]}
+  - {stage: output, step: 'Mostrar', values: [null, null], output: null}
+:::
+````
+
+````{solution} ej-c-traza-while
+:class: dropdown
+
+:::{dibu}
+type: trace_table
+variant: program
+condition: 'n > 1'
+columns: [n, pasos]
+rows:
+  - {stage: initial, step: 'Valores iniciales', values: [20, 0]}
+  - {stage: iteration, step: 'Vuelta 1', check: true, values: [10, 1]}
+  - {stage: iteration, step: 'Vuelta 2', check: true, values: [5, 2]}
+  - {stage: iteration, step: 'Vuelta 3', check: true, values: [2, 3]}
+  - {stage: iteration, step: 'Vuelta 4', check: true, values: [1, 4]}
+  - {stage: iteration, step: 'Evaluar', check: false, values: [1, 4]}
+  - {stage: output, step: 'Mostrar', values: [1, 4], output: 4}
+:::
+
+Muestra `4`: la cantidad de veces que se puede dividir 20 por 2, sin decimales, hasta llegar a 1. Fijate que `5 // 2` es `2`, no `2.5`.
+````
+
+````{exercise}
+:label: ej-c-infinito
+Este programa debería mostrar los números del 1 al 5, pero no termina nunca. ¿Por qué? Corregilo.
+
+```python
+contador = 1
+while contador <= 5:
+    print(contador)
+print("Listo")
+```
+````
+
+````{solution} ej-c-infinito
+:class: dropdown
+
+`contador` vale siempre 1, porque nada lo cambia dentro del lazo: la condición nunca se vuelve falsa. Falta la actualización, **con sangría**, para que quede dentro del lazo:
+
+```python
+contador = 1
+while contador <= 5:
+    print(contador)
+    contador = contador + 1
+print("Listo")
+```
+
+En hijitus, un lazo infinito se corta con `Shift+F5`.
+````
+
+```{exercise}
+:label: ej-c-bloques-a-flujo
+Estos bloques suman números hasta que se ingresa un 0. Dibujá el diagrama de flujo equivalente y decí qué patrón es.
+
+:::{dibu}
+type: flowchart
+style: blockly
+steps:
+  - "suma = 0"
+  - "numero = int(input(\"Número: \"))"
+  - while: "numero != 0"
+    do:
+      - "suma = suma + numero"
+      - "numero = int(input(\"Número: \"))"
+  - {io: "print(suma)"}
+:::
+```
+
+````{solution} ej-c-bloques-a-flujo
+:class: dropdown
+
+Es el patrón {ref}`acumulador <patron-acumulador>`, con un lazo con centinela (el 0). El bloque `while` se convierte en un rombo con una flecha que vuelve; los bloques de adentro son el camino del «Sí».
+
+:::{dibu}
+type: flowchart
+start: INICIO
+end: FIN
+steps:
+  - "suma ⟸ 0"
+  - {io: "LEER numero"}
+  - while: "numero != 0"
+    do:
+      - "suma ⟸ suma + numero"
+      - {io: "LEER numero"}
+  - {io: "MOSTRAR suma"}
+:::
+````
+
+```{exercise}
+:label: ej-c-negativos
+Escribí un programa que lea números hasta que se ingrese un 0 y muestre cuántos de ellos fueron negativos. ¿Qué patrón usás?
+```
+
+````{solution} ej-c-negativos
+:class: dropdown
+
+Es el patrón {ref}`contador <patron-contador>`: empieza en 0 y suma 1 sólo cuando se cumple la condición.
+
+```python
+negativos = 0
+numero = int(input("Número (0 para terminar): "))
+while numero != 0:
+    if numero < 0:
+        negativos = negativos + 1
+    numero = int(input("Número (0 para terminar): "))
+print("Negativos:", negativos)
+```
+````
+
 ---
 
 ## Cadenas como secuencias de caracteres
@@ -1361,6 +1607,32 @@ if not entrada_valida:
 3. **Debugging:** Podés inspeccionar el estado de las banderas.
 4. **Testeo:** Las banderas facilitan las pruebas unitarias.
 
+
+### Para practicar
+
+````{exercise}
+:label: ej-c-bandera
+¿Qué muestra este programa? ¿Y si `palabra` fuera `"zapato"`?
+
+```python
+palabra = "programa"
+tiene_z = False
+i = 0
+while i < len(palabra) and not tiene_z:
+    if palabra[i] == "z":
+        tiene_z = True
+    i = i + 1
+print(tiene_z, i)
+```
+````
+
+````{solution} ej-c-bandera
+:class: dropdown
+
+Con `"programa"` muestra `False 8`: recorre las 8 letras sin encontrar una `z` y el lazo termina porque `i` llega a `len(palabra)`.
+
+Con `"zapato"` muestra `True 1`: la `z` está en la posición 0. En esa vuelta la bandera pasa a `True`, `i` pasa a `1` y la condición `not tiene_z` corta el lazo sin mirar el resto.
+````
 
 ---
 
@@ -1592,6 +1864,92 @@ for letra in frase:
 print(f"La frase tiene {contador_vocales} vocales.")
 ```
 
+### Para practicar
+
+````{exercise}
+:label: ej-c-range
+¿Qué números muestra cada lazo?
+
+```python
+for i in range(4):
+    print(i, end=" ")
+print()
+for i in range(2, 5):
+    print(i, end=" ")
+print()
+for i in range(10, 0, -3):
+    print(i, end=" ")
+print()
+for i in range(5, 5):
+    print(i, end=" ")
+print()
+```
+````
+
+````{solution} ej-c-range
+:class: dropdown
+
+```text
+0 1 2 3
+2 3 4
+10 7 4 1
+```
+
+El último renglón queda vacío: `range(5, 5)` no tiene ningún número, porque el final no se incluye y el inicio ya es el final. El fin de un `range` nunca forma parte de la secuencia.
+````
+
+````{exercise}
+:label: ej-c-while-a-for
+Reescribí este lazo con `for`. ¿Por qué es mejor?
+
+```python
+i = 1
+while i <= 10:
+    print(i * i)
+    i = i + 1
+```
+````
+
+````{solution} ej-c-while-a-for
+:class: dropdown
+
+```python
+for i in range(1, 11):
+    print(i * i)
+```
+
+Se sabe de antemano cuántas vueltas hay (10), así que es un lazo definido. Con `for` no hay que inicializar ni actualizar `i` a mano: no hay forma de olvidarse la actualización y caer en un lazo infinito.
+````
+
+````{exercise}
+:label: ej-c-ordenar
+Estas líneas cuentan cuántas `a` tiene una palabra, pero están desordenadas y sin sangría. Ordenalas y agregá la sangría que haga falta. ¿Qué muestra el programa?
+
+```text
+print(cantidad)
+cantidad = cantidad + 1
+for letra in frase:
+cantidad = 0
+if letra == "a":
+frase = "banana"
+```
+````
+
+````{solution} ej-c-ordenar
+:class: dropdown
+
+```python
+frase = "banana"
+cantidad = 0
+for letra in frase:
+    if letra == "a":
+        cantidad = cantidad + 1
+print(cantidad)
+```
+
+Muestra `3`. El `print` va **fuera** del lazo, sin sangría: si estuviera adentro, mostraría el conteo parcial en cada vuelta.
+````
+
 ---
 
 (while-vs-for)= 
@@ -1809,6 +2167,32 @@ Según la regla {ref}`0x0006h`, es preferible usar {ref}`banderas de control <ba
 - Necesitás controlar lazos anidados.
 - La lógica es compleja y requiere claridad.
 
+### Para practicar
+
+````{exercise}
+:label: ej-c-break-continue
+¿Qué muestra este programa?
+
+```python
+for i in range(1, 8):
+    if i % 3 == 0:
+        continue
+    if i == 7:
+        break
+    print(i, end=" ")
+```
+````
+
+````{solution} ej-c-break-continue
+:class: dropdown
+
+```text
+1 2 4 5
+```
+
+El 3 y el 6 se saltean por el `continue`, que pasa a la vuelta siguiente sin llegar al `print`. Con el 7, el `break` corta el lazo antes de mostrarlo.
+````
+
 (lazos-anidados)= 
 ## Lazos Anidados
 
@@ -1902,6 +2286,39 @@ Los lazos anidados multiplican las iteraciones:
 
 Usalos con precaución.
 :::
+
+### Para practicar
+
+````{exercise}
+:label: ej-c-anidados
+¿Qué dibuja este programa? Después modificalo para que el triángulo quede al revés: primero 3 asteriscos, después 2 y después 1.
+
+```python
+for fila in range(1, 4):
+    for columna in range(fila):
+        print("*", end="")
+    print()
+```
+````
+
+````{solution} ej-c-anidados
+:class: dropdown
+
+```text
+*
+**
+***
+```
+
+En cada fila, el lazo de adentro da `fila` vueltas, y el `print()` vacío termina el renglón. Para invertirlo, alcanza con recorrer las filas al revés:
+
+```python
+for fila in range(3, 0, -1):
+    for columna in range(fila):
+        print("*", end="")
+    print()
+```
+````
 
 ---
 
