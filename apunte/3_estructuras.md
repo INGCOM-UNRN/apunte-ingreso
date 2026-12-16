@@ -392,6 +392,26 @@ print(frutas[5])    # ❌ IndexError: list index out of range
 El mensaje `list index out of range` dice exactamente eso: el índice está fuera del rango de la lista.
 :::
 
+#### Para practicar
+
+````{exercise}
+:label: ej-e-indices
+Con `numeros = [10, 20, 30, 40, 50]`, ¿qué muestra cada línea? Una de ellas termina con un error: ¿cuál, y qué dice?
+
+```python
+print(numeros[0])
+print(numeros[-1])
+print(numeros[2])
+print(numeros[5])
+```
+````
+
+````{solution} ej-e-indices
+:class: dropdown
+
+`10`, `50` y `30`. La última termina con `IndexError: list index out of range`: la lista tiene 5 elementos, así que los índices válidos van de `0` a `4` (o de `-1` a `-5`). El índice del último elemento siempre es `len(numeros) - 1`.
+````
+
 ### Slicing: Cortar Rebanadas de la Lista 🍰
 
 #### ¿Qué es Slicing?
@@ -604,6 +624,31 @@ slice: {start: 5, stop: 2, step: -1}
 | `[-n:]` | Últimos n | `lst[-3:]` | Últimos 3 |
 | `[:-n]` | Todos menos últimos n | `lst[:-2]` | Sin últimos 2 |
 
+#### Para practicar
+
+````{exercise}
+:label: ej-e-slicing
+Con `numeros = [10, 20, 30, 40, 50]`, predecí:
+
+```python
+print(numeros[1:3])
+print(numeros[:2])
+print(numeros[::2])
+```
+````
+
+````{solution} ej-e-slicing
+:class: dropdown
+
+```text
+[20, 30]
+[10, 20]
+[10, 30, 50]
+```
+
+Como en `range`, el final del corte no se incluye: `[1:3]` toma los índices 1 y 2.
+````
+
 ---
 
 ### Modificar Listas: El Poder de lo Mutable 
@@ -734,6 +779,25 @@ numeros = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 numeros[3:6] = []  # Elimina posiciones 3, 4, 5
 print("Después de eliminar [3:6]:", numeros)  # [0, 1, 2, 6, 7, 8, 9]
 ```
+
+#### Para practicar
+
+````{exercise}
+:label: ej-e-modificar
+Después de cada línea, ¿cómo queda la lista?
+
+```python
+compras = ["pan", "leche", "yerba"]
+compras[1] = "queso"
+compras[-1] = "café"
+```
+````
+
+````{solution} ej-e-modificar
+:class: dropdown
+
+`["pan", "queso", "yerba"]` y después `["pan", "queso", "café"]`. Una lista es mutable: asignar a una posición reemplaza ese elemento y deja los demás como estaban.
+````
 
 ---
 
@@ -1541,6 +1605,64 @@ print(f"¿Alguno True? {any(booleanos)}")  # True
 print(f"¿Todos True? {all(booleanos)}")   # False
 ```
 
+#### Para practicar
+
+````{exercise}
+:label: ej-e-metodos
+¿Qué muestra este programa?
+
+```python
+lista = [3, 1, 2]
+lista.append(5)
+lista.insert(0, 9)
+ultimo = lista.pop()
+lista.remove(1)
+print(lista, ultimo)
+```
+````
+
+````{solution} ej-e-metodos
+:class: dropdown
+
+Paso a paso:
+- `[3, 1, 2]`
+- `[3, 1, 2, 5]`
+- `[9, 3, 1, 2, 5]`
+- `pop()` saca el último: `ultimo` vale `5` y queda `[9, 3, 1, 2]`.
+- `remove(1)` borra el **valor** 1, no la posición 1: queda `[9, 3, 2]`.
+
+Muestra `[9, 3, 2] 5`.
+````
+
+````{exercise}
+:label: ej-e-sort
+Este programa debería mostrar la lista ordenada, pero muestra `None`. ¿Por qué? Corregilo de dos formas.
+
+```python
+notas = [7, 4, 9]
+ordenadas = notas.sort()
+print(ordenadas)
+```
+````
+
+````{solution} ej-e-sort
+:class: dropdown
+
+`sort()` ordena la lista **en su lugar** y devuelve `None`. Es lo que se guarda en `ordenadas`.
+
+```python
+# Forma 1: ordenar la lista y mostrarla
+notas = [7, 4, 9]
+notas.sort()
+print(notas)
+
+# Forma 2: crear una lista ordenada nueva
+notas = [7, 4, 9]
+ordenadas = sorted(notas)
+print(ordenadas)
+```
+````
+
 ---
 
 ### Iterar sobre Listas: Las 3 Formas
@@ -1779,6 +1901,32 @@ steps:
 :::
 
 
+#### Para practicar
+
+```{exercise}
+:label: ej-e-recorrer
+Escribí un programa que, dada `temperaturas = [12, 18, 9, 21, 15]`, muestre la temperatura más baja y **en qué posición** está, sin usar `min()`.
+```
+
+````{solution} ej-e-recorrer
+:class: dropdown
+
+Es el patrón del {ref}`máximo <patron-maximo>`, con `<`, guardando también la posición. Como hace falta el índice, se recorre con `range(len(...))`:
+
+```python
+temperaturas = [12, 18, 9, 21, 15]
+
+posicion_minima = 0
+for i in range(len(temperaturas)):
+    if temperaturas[i] < temperaturas[posicion_minima]:
+        posicion_minima = i
+
+print("Mínima:", temperaturas[posicion_minima], "en la posición", posicion_minima)
+```
+
+Muestra `Mínima: 9 en la posición 2`. Guardar la posición alcanza: el valor se obtiene con ella.
+````
+
 ---
 
 (referencias-memoria)=
@@ -1960,6 +2108,59 @@ lista_b = lista_a  # Referencia compartida
 lista_b[0] = 999   # lista_a también cambió a [999, 2, 3]
 ```
 :::
+
+#### Para practicar
+
+````{exercise}
+:label: ej-e-referencias
+Después de este programa, ¿a qué lista apunta cada nombre? Dibujá las flechas y completá los valores de cada lista. ¿Qué muestra el `print`?
+
+```python
+a = [1, 2, 3]
+b = a
+c = a.copy()
+b.append(4)
+print(a, b, c)
+```
+
+:::{dibu}
+type: object_heap
+variant: python
+zones: {stack: Nombres, heap: Objetos}
+blankRefs: true
+blankValues: true
+frames:
+  - function: '<módulo>'
+    vars:
+      - {name: a, ref: L1}
+      - {name: b, ref: L1}
+      - {name: c, ref: L2}
+objects:
+  - {id: L1, type: list, elements: [1, 2, 3, 4]}
+  - {id: L2, type: list, elements: [1, 2, 3]}
+:::
+````
+
+````{solution} ej-e-referencias
+:class: dropdown
+
+:::{dibu}
+type: object_heap
+variant: python
+zones: {stack: Nombres, heap: Objetos}
+frames:
+  - function: '<módulo>'
+    vars:
+      - {name: a, ref: L1}
+      - {name: b, ref: L1}
+      - {name: c, ref: L2}
+objects:
+  - {id: L1, type: list, elements: [1, 2, 3, 4]}
+  - {id: L2, type: list, elements: [1, 2, 3]}
+:::
+
+Muestra `[1, 2, 3, 4] [1, 2, 3, 4] [1, 2, 3]`. `b = a` no copia: pega otro nombre a la misma lista, así que el `append` se ve desde `a` y desde `b`. `copy()` crea una lista nueva, y `c` no se entera.
+````
 
 ---
 
