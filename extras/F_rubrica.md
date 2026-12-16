@@ -842,7 +842,7 @@ Las políticas de entregas tardías son independientes de esta rúbrica y se esp
 ### Antes de Entregar
 
 1. **Revisá las reglas de estilo:** {ref}`0x0000h` y siguientes
-2. **Aplicá el método de Pólya:** Ver {ref}`polya-comprender`
+2. **Aplicá el método de Pólya:** Ver {ref}`metodo-polya`
 3. **Probá tu código exhaustivamente**
 4. **Pedí feedback a compañeros** (sin copiar código)
 
@@ -885,6 +885,6 @@ Lo más importante no es el nivel que alcanzás hoy, sino la **trayectoria de me
 ## Referencias
 
 - {ref}`0x0000h` - Reglas de estilo completas
-- {ref}`polya-comprender` - Método de resolución de problemas
+- {ref}`metodo-polya` - Método de resolución de problemas
 - {ref}`pep-8-ref` - Guía de estilo oficial de Python
 - [Código limpio en Python](https://realpython.com/python-code-quality/)

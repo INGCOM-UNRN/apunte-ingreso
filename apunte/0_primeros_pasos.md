@@ -13,7 +13,7 @@ subtitle: Guía práctica paso a paso para diseñar soluciones antes de programa
 
 En este capítulo vas a aprender:
 - **Qué es un algoritmo** y por qué es importante diseñarlo antes de programar.
-- **Cómo analizar un problema** con preguntas clave.
+- **Cómo encarar un problema** con el método de Pólya y cinco preguntas clave.
 - **Diagramas de flujo:** representar tu solución visualmente.
 - **Pseudocódigo:** escribir la solución en "español estructurado".
 - **Pruebas de escritorio:** verificar que tu algoritmo funciona **antes** de escribir código.
@@ -146,10 +146,28 @@ Un algoritmo debe ser:
 
 ---
 
-(las-cinco-preguntas)=
-## 2. Las 5 Preguntas Mágicas
+(metodo-polya)=
+## 2. Cómo Encarar un Problema: el Método de Pólya
 
-Antes de diseñar cualquier algoritmo, respondé estas 5 preguntas. **No te saltes este paso.**
+El matemático George Pólya (1887-1985) estudió cómo resolvemos problemas y lo resumió en un libro, *Cómo plantear y resolver problemas* (1945). Su propuesta es separar el trabajo en cuatro etapas, y no pasar a la siguiente hasta terminar la anterior. Aunque la pensó para la matemática, sirve igual para programar, y es la forma de trabajo que vamos a usar en todo el apunte.
+
+| Etapa | La pregunta de fondo | Con qué herramienta, en este capítulo |
+|:--|:--|:--|
+| **1. Comprender el problema** | ¿Qué me piden? ¿Con qué datos cuento? | Las 5 preguntas (1, 2 y 4) |
+| **2. Concebir un plan** | ¿Qué pasos llevan de los datos al resultado? | Las 5 preguntas (3 y 5) |
+| **3. Ejecutar el plan** | ¿Cómo escribo esos pasos sin ambigüedad? | Diagrama de flujo o pseudocódigo (y, más adelante, Python) |
+| **4. Examinar la solución** | ¿Funciona? ¿Para todos los casos? | Prueba de escritorio (y, más adelante, ejecutar en hijitus) |
+
+:::{important} El error más común
+Saltar directo a la etapa 3: empezar a escribir sin haber entendido el problema ni tener un plan. Casi siempre termina en una solución que resuelve otro problema, o en horas buscando un error que en realidad es un malentendido.
+:::
+
+En el {ref}`capítulo 5 <polya-comprender>` vas a aplicar las cuatro etapas a problemas completos, con todo lo que aprendiste de Python.
+
+(las-cinco-preguntas)=
+### Las 5 Preguntas Mágicas
+
+Las dos primeras etapas son las más difíciles de empezar, porque no hay nada escrito todavía. Para eso sirven estas 5 preguntas: respondelas antes de diseñar cualquier algoritmo. **No te saltes este paso.**
 
 ```{figure} 0_primeros_pasos/cinco_preguntas.svg
 :label: fig-cinco-preguntas
@@ -167,17 +185,6 @@ Las 5 Preguntas Mágicas para analizar cualquier problema algorítmico
 4. **¿Hay situaciones especiales?** (Casos especiales)
 5. **¿Necesito repetir algo?** (Repeticiones)
 ::::
-
-### ¿De donde salen estas preguntas?
-
-Esta guía es una aplicación directa del {ref}`método de Pólya <polya-comprender>`:
-
-| Etapa de Pólya | Preguntas que Usamos |
-|:---------------|:---------------------|
-| 1. Comprender el problema | Preguntas 1, 2 y 4 |
-| 2. Concebir un plan | Pregunta 3 y 5 |
-| 3. Ejecutar el plan | Diagrama de flujo / Pseudocódigo |
-| 4. Examinar la solución | Pruebas de escritorio |
 
 ### Ejemplo Completo: Promedio de 3 Números
 
@@ -1404,8 +1411,11 @@ print(f"La suma total es: {suma}")
 
 ## 7. Patrones Comunes que Vas a Ver Siempre
 
-Hay ciertos "patrones" que aparecen una y otra vez en programación. Si los reconocés, programar es mucho más fácil.
+Hay ciertos "patrones" que aparecen una y otra vez en programación. Si los reconocés, programar es mucho más fácil: en lugar de inventar una solución desde cero, reconocés qué patrón pide el problema y lo adaptás.
 
+Acá los vas a ver en pseudocódigo. En el {ref}`capítulo 2 <control-flujo>` aparecen los mismos cinco, con los mismos nombres, escritos en Python.
+
+(patron-acumulador)=
 ### Patrón 1: El Acumulador
 
 El {term}`acumulador` es uno de los patrones más fundamentales en programación. Consiste en una {term}`variable` que va "acumulando" o "juntando" valores a medida que se procesan datos. Es especialmente útil para calcular sumas, productos, o cualquier operación que necesite combinar múltiples valores en uno solo. El concepto clave es mantener un total parcial que se actualiza en cada iteración.
@@ -1425,6 +1435,9 @@ FIN_PARA
 - Empezar en 0 (o 1 para multiplicación).
 - En cada vuelta, sumar (o multiplicar) y guardar el resultado.
 
+**En Python:** {ref}`capítulo 2 <while-acumulador>`.
+
+(patron-contador)=
 ### Patrón 2: El Contador
 
 El {term}`contador` es otro patrón esencial que aparece constantemente en programación. A diferencia del acumulador que suma valores, el contador simplemente cuenta cuántas veces ocurre algo. Es útil para estadísticas, validaciones, o cualquier situación donde necesitás saber "cuántos" elementos cumplen cierta condición. La clave es incrementar en 1 cada vez que se cumple la condición.
@@ -1446,6 +1459,9 @@ FIN_PARA
 - Empezar en 0.
 - Cuando pasa lo que querés contar, sumar 1.
 
+**En Python:** {ref}`capítulo 2 <py-patron-contador>`.
+
+(patron-maximo)=
 ### Patrón 3: Buscar el Máximo (o Mínimo)
 
 Encontrar el valor máximo o mínimo en un conjunto de datos es un problema clásico en programación. Este patrón mantiene el "mejor" valor encontrado hasta el momento y lo compara con cada nuevo valor. Si se encuentra uno mejor, se reemplaza. Es fundamental para ordenamiento, búsquedas, y optimización. El truco está en empezar con el primer valor como candidato inicial.
@@ -1467,6 +1483,9 @@ FIN_PARA
 - Empezar con el primer valor.
 - Si encontrás uno más grande, reemplazarlo.
 
+**En Python:** {ref}`capítulo 2 <py-patron-maximo>`.
+
+(patron-bandera)=
 ### Patrón 4: La Bandera (Flag)
 
 La {term}`bandera` o flag es una {term}`variable` {term}`booleana<Booleano>` (Verdadero/Falso) que "recuerda" si algo ocurrió durante el procesamiento. Es útil cuando necesitás verificar la presencia de algo sin importar cuántas veces ocurra. Una vez que la bandera se activa (cambia a Verdadero), permanece así. Este patrón es común en validaciones, búsquedas, y control de flujo.
@@ -1493,6 +1512,9 @@ FIN_SI
 - Cuando encontrás lo que buscás, cambiar a Verdadero.
 - Al final, chequear el valor.
 
+**En Python:** {ref}`capítulo 2 <banderas-control>`.
+
+(patron-validacion)=
 ### Patrón 5: Validación de Entrada
 
 La validación de entrada es crucial para crear programas robustos. Este patrón usa un {term}`lazo` que se repite hasta que el usuario ingrese un dato válido. Es esencial para prevenir errores y garantizar que el programa reciba datos dentro del rango esperado. Combina lazos con condiciones para crear una experiencia de usuario más amigable y programas más confiables.
@@ -1516,6 +1538,8 @@ HASTA QUE edad >= 1 Y edad <= 120
 **Clave:**
 - Usar un {term}`lazo` que repite hasta tener un valor válido.
 - Dar feedback al usuario si se equivoca.
+
+**En Python:** {ref}`capítulo 2 <while-compuesto>`. Python no tiene `REPETIR ... HASTA QUE`: se escribe con un `while` que pregunta lo contrario («mientras sea inválido»).
 
 ---
 
@@ -1547,12 +1571,12 @@ Proceso completo de 4 pasos: de problema a código con tiempos estimados
 
 ### Conexión con el Método de Pólya
 
-Recordá que esta guía es una aplicación del {ref}`método de Pólya <polya-comprender>`:
+El proceso completo es el {ref}`método de Pólya <metodo-polya>`:
 
-1. **Comprender** → Las 5 preguntas.
-2. **Planificar** → Diagrama de flujo / Pseudocódigo.
-3. **Ejecutar** → Prueba de escritorio.
-4. **Verificar** → Código Python y pruebas.
+1. **Comprender** → Las 5 preguntas (entrada, salida, casos especiales).
+2. **Planificar** → Las 5 preguntas (proceso, repeticiones).
+3. **Ejecutar** → Diagrama de flujo o pseudocódigo, y después Python.
+4. **Examinar** → Prueba de escritorio, y después ejecutar con los mismos casos.
 
 ### Consejos de Oro
 

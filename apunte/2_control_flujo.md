@@ -1042,14 +1042,16 @@ while contador <= 5:
 
 ### Patrones de lazos `while`
 
-Los patrones son fragmentos de código con estructuras comunes. Estos mismos patrones también se aplican a lazos `for`.
+Los patrones son fragmentos de código con estructuras comunes. Son los mismos cinco que viste en pseudocódigo en el {ref}`capítulo 0 <patron-acumulador>`, con los mismos nombres: acumulador, contador, máximo, bandera y validación de entrada. Acá están escritos en Python. También se aplican a lazos `for`.
 
 :::{important} Patrones universales
 Estos patrones son **independientes del tipo de lazo**. Lo que importa es la lógica del patrón, no si usás `while` o `for`. Aprendé a reconocer el patrón y luego elegí el lazo más apropiado para tu problema.
 :::
 
 (while-acumulador)= 
-#### Patrón 1: Acumulador (Sumar números)
+#### Patrón Acumulador
+
+En pseudocódigo: {ref}`patron-acumulador`.
 
 Este patrón se utiliza cuando necesitás **acumular** un resultado a través de múltiples iteraciones. La clave es tener una variable externa que guarda el “total” hasta el momento.
 
@@ -1103,7 +1105,10 @@ rows:
 :::
 <!-- {dibu} fig-traza-centinela -->
 
-#### Patrón 2: Contador clásico y reverso
+(py-patron-contador)=
+#### Patrón Contador
+
+En pseudocódigo: {ref}`patron-contador`.
 
 A veces no querés sumar los valores en sí, sino simplemente saber **cuántas veces** ocurre algo o en qué paso estás. Para esto sirve el patrón contador.
 
@@ -1145,8 +1150,40 @@ while numero > 0:
 print("   ¡DESPEGUE! ")
 ```
 
+(py-patron-maximo)=
+#### Patrón Máximo
+
+En pseudocódigo: {ref}`patron-maximo`.
+
+Para encontrar el valor más grande, se guarda el mejor visto hasta ahora y se lo compara con cada valor nuevo. El primer valor leído es el candidato inicial. En este ejemplo los números se leen hasta un `0`, que funciona como centinela:
+
+```python
+numero = int(input("Número (0 para terminar): "))
+
+if numero == 0:
+    print("No se ingresaron números")
+else:
+    maximo = numero  # el primero es el mejor hasta ahora
+    while numero != 0:
+        if numero > maximo:
+            maximo = numero  # apareció uno mejor
+        numero = int(input("Número (0 para terminar): "))
+    print(f"El mayor es {maximo}")
+```
+
+El `if` de afuera cubre el caso en que el primer número ya es el centinela: no hay ningún valor para comparar. Para el **mínimo** sólo cambia la comparación: `numero < minimo`.
+
+:::{tip} Patrón Máximo
+**Estructura:**
+1. El primer valor es el máximo provisional.
+2. En cada vuelta, si el valor nuevo es mayor, lo reemplaza.
+3. Al final, el máximo provisional es el definitivo.
+:::
+
 (while-compuesto)= 
-#### Patrón 3: Validación con Repetición (Condiciones compuestas)
+#### Patrón Validación de Entrada
+
+En pseudocódigo: {ref}`patron-validacion`.
 
 Este es uno de los usos más potentes del `while`: **garantizar que un dato sea válido**.
 
@@ -1260,13 +1297,15 @@ Aunque esto funciona, Python nos ofrece una herramienta mucho más elegante y di
 (banderas-control)= 
 ## Banderas de Control
 
+En pseudocódigo: {ref}`patron-bandera`.
+
 A veces, la condición para detener un lazo no es simple (como llegar a un número) sino que depende de que ocurra un evento específico (encontrar un dato, que el usuario cancele, que ocurra un error).
 
 El patrón de **bandera** (flag) utiliza una variable booleana (True/False) para señalar si ese evento ha ocurrido. El lazo continúa ejecutándose mientras la bandera esté en un estado (ej: `no_encontrado`) y se detiene cuando cambia.
 
 Según la regla de estilo {ref}`0x0006h`, en lugar de usar `break` y `continue` para salir abruptamente de lazos complejos, es preferible usar **banderas**. Esto hace que la lógica de salida sea explícita en la condición del `while`, facilitando la lectura.
 
-### Patrón 4: Bandera Simple
+### Patrón Bandera
 
 En este ejemplo, usamos la bandera `encontrado` para controlar el lazo. Inicialmente es `False`. Si encontramos el objetivo, la cambiamos a `True`, lo que hará que el `while` termine limpiamente en la próxima evaluación.
 
@@ -1288,7 +1327,7 @@ if not encontrado:
     print("No se encontró el caracter")
 ```
 
-### Patrón 5: Múltiples Banderas
+### Bandera con varias condiciones de salida
 
 Las banderas brillan cuando tenés múltiples razones para detenerte. En lugar de tener `break` esparcidos por todo el código, combinás las condiciones en el encabezado del `while`.
 
