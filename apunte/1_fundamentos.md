@@ -1201,11 +1201,12 @@ Ahora que conocés entrada, salida y procesamiento, veamos cómo se juntan en un
 :::{dibu}
 type: flowchart
 steps:
-  - {io: "input: Nombre"}
-  - {io: "input: Edad"}
-  - "edad = int(edad)  (conversión a entero)"
-  - "años_restantes = 100 - edad"
-  - {io: "print: resultado"}
+  - {io: 'base = float(input("Base: "))'}
+  - {io: 'altura = float(input("Altura: "))'}
+  - "area = base * altura"
+  - "perimetro = 2 * (base + altura)"
+  - {io: 'print("Área:", area)'}
+  - {io: 'print("Perímetro:", perimetro)'}
 :::
 ::::
 ::::{tab-item} Bloques
@@ -1213,11 +1214,12 @@ steps:
 :::{dibu}
 type: flowchart
 steps:
-  - {io: "input: Nombre"}
-  - {io: "input: Edad"}
-  - "edad = int(edad)  (conversión a entero)"
-  - "años_restantes = 100 - edad"
-  - {io: "print: resultado"}
+  - {io: 'base = float(input("Base: "))'}
+  - {io: 'altura = float(input("Altura: "))'}
+  - "area = base * altura"
+  - "perimetro = 2 * (base + altura)"
+  - {io: 'print("Área:", area)'}
+  - {io: 'print("Perímetro:", perimetro)'}
 style: blockly
 :::
 ::::

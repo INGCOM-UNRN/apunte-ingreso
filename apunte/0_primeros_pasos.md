@@ -245,8 +245,8 @@ Símbolos estándar de diagramas de flujo
 | **Óvalo** |  Comienzo | `INICIO` |
 | **Rectángulo** | Proceso | `suma ⟸ a + b` |
 | **Paralelogramo** | Entrada o Salida | `LEER numero`, `MOSTRAR numero` |
-| **Rombo** | Decisión (Sí/No) | `SI ¿edad >= 18?: ... SINO ... FINSI`|
-| **Rombo** | {term}`Lazo` | `MIENTRAS ¿edad >= 18? ... FIN MIENTRAS`|
+| **Rombo** | Decisión (Sí/No) | `SI edad >= 18 ENTONCES ... SINO ... FIN_SI` |
+| **Rombo** | {term}`Lazo` | `MIENTRAS contador <= 5 HACER ... FIN_MIENTRAS` |
 | **Óvalo** | Fin | `FIN` |
 
 Al guardar un valor, o resultado de expresión, utilizaremos `⟸` para distinguirlo del uso en las comparaciones.
@@ -255,7 +255,7 @@ Al guardar un valor, o resultado de expresión, utilizaremos `⟸` para distingu
 
 1. **Guardaespacio (`...`):** Los puntos suspensivos actúan como un *placeholder* o guardaespacio en los "Símbolos del {term}`lazo`". Indican la existencia de un bloque de instrucciones arbitrario. (Los `...` no son parte del pseudocódigo, simplemente una llamada a que _puede ir ahí_).
 
-2. **Delimitadores de Alcance (`FIN`, `SINO`):** En pseudocódigo lineal, cláusulas como `FIN SI` o `FIN MIENTRAS` son obligatorias para definir el alcance (*scope*) léxico de la estructura. A diferencia de los diagramas de flujo (donde las flechas indican el cierre) o lenguajes como Python (que usan indentación), estos delimitadores evitan la ambigüedad sintáctica, especialmente al anidar múltiples estructuras de decisión o iteración. 
+2. **Delimitadores de Alcance (`FIN`, `SINO`):** En pseudocódigo lineal, cláusulas como `FIN_SI` o `FIN_MIENTRAS` son obligatorias para definir el alcance (*scope*) léxico de la estructura. A diferencia de los diagramas de flujo (donde las flechas indican el cierre) o lenguajes como Python (que usan indentación), estos delimitadores evitan la ambigüedad sintáctica, especialmente al anidar múltiples estructuras de decisión o iteración. 
 
 :::
 
@@ -279,12 +279,12 @@ Por eso, en los ejemplos del apunte vas a encontrar dos pestañas, "Diagrama de 
 |:--|:--|:--|:--|
 | Óvalo | Bloque gris de inicio o fin | `INICIO` / `FIN` | (no se escribe) |
 | Paralelogramo | Bloque marrón | `LEER` / `MOSTRAR` | `input()` / `print()` |
-| Rectángulo | Bloque de instrucción (violeta si es una {term}`asignación`) | `suma ⟸ a + b` | `suma = a + b` |
+| Rectángulo | Bloque de instrucción (violeta si es una {term}`asignación`, escrita `suma = a + b`) | `suma ⟸ a + b` | `suma = a + b` |
 | Flecha hacia el paso siguiente | Encastre con el bloque de abajo | Renglón siguiente | Línea siguiente |
 | Rombo con una o dos ramas | Bloque azul `if` / `else` que abraza a sus instrucciones | `SI` ... `SINO` ... `FIN_SI` | `if` / `else` |
 | Rombo con una flecha que vuelve | Bloque azul `while` que abraza al cuerpo | `MIENTRAS` ... `FIN_MIENTRAS` | `while` |
 
-Los bloques usan las palabras de Python (`if`, `else`, `while`) aunque las instrucciones de adentro sigan en pseudocódigo. Los colores ayudan a leer, pero lo que define a la estructura es la forma.
+Los bloques usan la sintaxis de Python para las estructuras (`if`, `else`, `while`) y para la asignación (`=`), igual que en hijitus, aunque la entrada y la salida sigan en pseudocódigo (`LEER`, `MOSTRAR`). En el diagrama de flujo y en el pseudocódigo, la asignación se escribe con `⟸`. Los colores ayudan a leer, pero lo que define a la estructura es la forma.
 
 #### Secuencia
 
@@ -298,7 +298,7 @@ start: false
 end: false
 steps:
   - {io: "LEER a"}
-  - "doble = a * 2"
+  - "doble ⟸ a * 2"
   - {io: "MOSTRAR doble"}
 :::
 
@@ -393,7 +393,7 @@ steps:
   - while: "n > 0"
     do:
       - {io: "MOSTRAR n"}
-      - "n = n - 1"
+      - "n ⟸ n - 1"
 :::
 
 :::{dibu}
@@ -438,7 +438,7 @@ type: flowchart
 steps:
   - {io: "LEER numero1"}
   - {io: "LEER numero2"}
-  - "suma = numero1 + numero2"
+  - "suma ⟸ numero1 + numero2"
   - {io: "MOSTRAR suma"}
 :::
 ::::
@@ -459,9 +459,9 @@ style: blockly
 **Explicación paso a paso:** (Que también es el pseudocódigo)
 
 1. `INICIO` ➠ Arrancamos acá.
-2. `Leer numero1` ➠ Le pedimos al usuario el primer número.
-3. `Leer numero2` ➠ Le pedimos el segundo número.
-4. `suma = numero1 + numero2` ➠ Hacemos la cuenta.
+2. `LEER numero1` ➠ Le pedimos al usuario el primer número.
+3. `LEER numero2` ➠ Le pedimos el segundo número.
+4. `suma ⟸ numero1 + numero2` ➠ Hacemos la cuenta.
 5. `MOSTRAR suma` ➠ Le mostramos el resultado al usuario.
 6. `FIN` ➠ Terminó el programa.
 
@@ -506,10 +506,10 @@ style: blockly
 
 1. `INICIO` ➠ Arrancamos.
 2. `LEER edad` ➠ Pedimos la edad.
-3. `SI ¿edad >= 18?:` **DECISIÓN** ➠ Acá el camino se divide.
+3. `SI edad >= 18 ENTONCES` **DECISIÓN** ➠ Acá el camino se divide.
   - **4 Si** `MOSTRAR "Sos mayor de edad"` ➠ cuando la respuesta es `Sí` (edad es 18 o más).
   - `SINO` ➠ pasamos a las instrucciones cuando la condición es falsa.
-  - **4 No** `"MOSTRAR Sos menor de edad"` ➠ cuando la respuesta es `No` (edad es menos de 18).
+  - **4 No** `MOSTRAR "Sos menor de edad"` ➠ cuando la respuesta es `No` (edad es menos de 18).
   - `FIN_SI` ➠ finalizamos el bloque de instrucciones del `SI`.
 5. `FIN` ➠ Los dos caminos se juntan y termina.
 
@@ -538,11 +538,11 @@ Este diagrama muestra un {term}`lazo`. Observá cómo la flecha vuelve hacia atr
 :::{dibu}
 type: flowchart
 steps:
-  - "contador = 1"
+  - "contador ⟸ 1"
   - while: "contador <= 5"
     do:
       - {io: "MOSTRAR contador"}
-      - "contador = contador + 1"
+      - "contador ⟸ contador + 1"
 :::
 ::::
 ::::{tab-item} Bloques
@@ -563,12 +563,12 @@ style: blockly
 **Explicación paso a paso:**
 
 1. `INICIO` ➠ Arrancamos.
-1. `contador ⟸ 1` ➠ Empezamos a contar desde 1.
-2. `MIENTRAS ¿contador <= 5?` ➠ Preguntamos: "¿El contador es 5 o menos?".
-     - 2.1. `MOSTRAR contador` ➠ Imprimimos el número actual.
-     - 2.2. `contador = contador + 1` ➠ Le sumamos 1 al contador.
-     - 2.3. `FIN_MIENTRAS` ➠ Volvemos al condicional.
-3. `FIN` 
+2. `contador ⟸ 1` ➠ Empezamos a contar desde 1.
+3. `MIENTRAS contador <= 5 HACER` ➠ Preguntamos: "¿El contador es 5 o menos?".
+     - 3.1. `MOSTRAR contador` ➠ Imprimimos el número actual.
+     - 3.2. `contador ⟸ contador + 1` ➠ Le sumamos 1 al contador.
+     - 3.3. `FIN_MIENTRAS` ➠ Volvemos al condicional.
+4. `FIN`
 
 ::::{warning} ¡Atención!
 
@@ -617,19 +617,23 @@ Además de las instrucciones traducidas de forma 'directa' de los diagramas de f
 | `LEER` | Pedir entrada del usuario | `LEER edad` |
 | `MOSTRAR` | Mostrar algo en pantalla | `MOSTRAR "Hola"` |
 | `⟸` | {term}`Asignación` | `suma ⟸ a + b` |
-| `SI ... :` | {term}`Condicional` | `SI edad >= 18 ENTONCES` |
+| `SI ... ENTONCES` | {term}`Condicional` | `SI edad >= 18 ENTONCES` |
 | `SINO` | Camino NO del `SI` | `SINO` |
+| `SINO SI ... ENTONCES` | Otra condición, si la anterior fue falsa | `SINO SI edad >= 13 ENTONCES` |
 | `FIN_SI` | Fin de condición | `FIN_SI` |
+| `Y`, `O`, `NO` | Combinar condiciones | `SI edad >= 18 Y edad < 65 ENTONCES` |
 | `#` | Comentario | `# Esto es un comentario` |
 
 Y vamos a usar tres tipos de lazos que veremos a continuación.
 
 | Palabra | Significado | Ejemplo |
 |:--------|:------------|:--------|
-| `MIENTRAS` | Lazo mientras | `MIENTRAS contador <= 5` |
+| `MIENTRAS ... HACER` | Lazo mientras | `MIENTRAS contador <= 5 HACER` |
 | `FIN_MIENTRAS` | Fin del lazo | `FIN_MIENTRAS` |
-| `PARA` | Lazo para | `PARA i DESDE 1 HASTA 10` |
+| `PARA ... HACER` | Lazo para | `PARA i DESDE 1 HASTA 10 HACER`, `PARA cada numero HACER` |
 | `FIN_PARA` | Fin del lazo para | `FIN_PARA` |
+| `REPETIR` | Lazo que se ejecuta al menos una vez | `REPETIR` |
+| `HASTA QUE` | Fin del lazo: termina cuando la condición se cumple | `HASTA QUE edad >= 1` |
 
 ### Plantilla Básica
 
@@ -731,8 +735,8 @@ steps:
   - {io: "LEER num1"}
   - {io: "LEER num2"}
   - {io: "LEER num3"}
-  - "suma = num1 + num2 + num3"
-  - "promedio = suma / 3"
+  - "suma ⟸ num1 + num2 + num3"
+  - "promedio ⟸ suma / 3"
   - {io: "MOSTRAR promedio"}
 :::
 ::::

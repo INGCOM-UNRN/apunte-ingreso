@@ -664,18 +664,18 @@ steps:
     except:
       - matches: FileNotFoundError
         do:
-          - {io: "MOSTRAR Error: el archivo no existe"}
+          - {io: 'print("ERROR: El archivo no existe")'}
           - "devolver None"
       - matches: PermissionError
         do:
-          - {io: "MOSTRAR Error: sin permisos para leer"}
+          - {io: 'print("ERROR: Sin permisos para leer")'}
           - "devolver None"
     else:
-      - {io: "MOSTRAR Éxito: lineas procesadas"}
+      - {io: 'print(f"ÉXITO: {len(lineas)} líneas procesadas")'}
       - "devolver lineas"
     finally:
       - "si archivo: archivo.close()"
-      - {io: "MOSTRAR Limpieza completada"}
+      - {io: 'print("Limpieza completada")'}
     propagate: true
 :::
 ::::
@@ -692,18 +692,18 @@ steps:
     except:
       - matches: FileNotFoundError
         do:
-          - {io: "MOSTRAR Error: el archivo no existe"}
+          - {io: 'print("ERROR: El archivo no existe")'}
           - "devolver None"
       - matches: PermissionError
         do:
-          - {io: "MOSTRAR Error: sin permisos para leer"}
+          - {io: 'print("ERROR: Sin permisos para leer")'}
           - "devolver None"
     else:
-      - {io: "MOSTRAR Éxito: lineas procesadas"}
+      - {io: 'print(f"ÉXITO: {len(lineas)} líneas procesadas")'}
       - "devolver lineas"
     finally:
       - "si archivo: archivo.close()"
-      - {io: "MOSTRAR Limpieza completada"}
+      - {io: 'print("Limpieza completada")'}
     propagate: true
 style: blockly
 :::
@@ -886,7 +886,7 @@ steps:
     except:
       - matches: ValueError
         do:
-          - {io: "MOSTRAR Error registrado"}
+          - {io: 'print(f"Error registrado: {e}")'}
           - "raise: re-lanzar el error"
 :::
 ::::
@@ -902,7 +902,7 @@ steps:
     except:
       - matches: ValueError
         do:
-          - {io: "MOSTRAR Error registrado"}
+          - {io: 'print(f"Error registrado: {e}")'}
           - "raise: re-lanzar el error"
 style: blockly
 :::

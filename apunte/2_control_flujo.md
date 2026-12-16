@@ -203,8 +203,8 @@ type: flowchart
 steps:
   - if: "edad >= 18"
     then:
-      - {io: "print: Sos mayor de edad"}
-      - {io: "print: Podés votar"}
+      - {io: 'print("Sos mayor de edad")'}
+      - {io: 'print("Podés votar")'}
 :::
 ::::
 ::::{tab-item} Bloques
@@ -214,8 +214,8 @@ type: flowchart
 steps:
   - if: "edad >= 18"
     then:
-      - {io: "print: Sos mayor de edad"}
-      - {io: "print: Podés votar"}
+      - {io: 'print("Sos mayor de edad")'}
+      - {io: 'print("Podés votar")'}
 style: blockly
 :::
 ::::
@@ -350,11 +350,11 @@ type: flowchart
 steps:
   - if: "edad >= 18"
     then:
-      - {io: "print: Sos mayor de edad"}
-      - {io: "print: Podés votar"}
+      - {io: 'print("Sos mayor de edad")'}
+      - {io: 'print("Podés votar")'}
     else:
-      - {io: "print: Sos menor de edad"}
-      - {io: "print: Todavía no podés votar"}
+      - {io: 'print("Sos menor de edad")'}
+      - {io: 'print("Todavía no podés votar")'}
 :::
 ::::
 ::::{tab-item} Bloques
@@ -364,11 +364,11 @@ type: flowchart
 steps:
   - if: "edad >= 18"
     then:
-      - {io: "print: Sos mayor de edad"}
-      - {io: "print: Podés votar"}
+      - {io: 'print("Sos mayor de edad")'}
+      - {io: 'print("Podés votar")'}
     else:
-      - {io: "print: Sos menor de edad"}
-      - {io: "print: Todavía no podés votar"}
+      - {io: 'print("Sos menor de edad")'}
+      - {io: 'print("Todavía no podés votar")'}
 style: blockly
 :::
 ::::
@@ -454,24 +454,24 @@ Cuando tenés **más de 2 opciones** a elegir, usás `elif` (abreviación de “
 :::{dibu}
 type: flowchart
 steps:
-  - {io: "input nota"}
+  - {io: 'nota = int(input("Nota: "))'}
   - if: "nota >= 90"
     then:
-      - {io: "print: Excelente - A"}
+      - {io: 'print("Excelente - A")'}
     else:
       - if: "nota >= 70"
         then:
-          - {io: "print: Muy Bueno - B"}
+          - {io: 'print("Muy Bueno - B")'}
         else:
           - if: "nota >= 60"
             then:
-              - {io: "print: Bueno - C"}
+              - {io: 'print("Bueno - C")'}
             else:
               - if: "nota >= 40"
                 then:
-                  - {io: "print: Regular - D"}
+                  - {io: 'print("Regular - D")'}
                 else:
-                  - {io: "print: Insuficiente - F"}
+                  - {io: 'print("Insuficiente - F")'}
 :::
 ::::
 ::::{tab-item} Bloques
@@ -479,24 +479,24 @@ steps:
 :::{dibu}
 type: flowchart
 steps:
-  - {io: "input nota"}
+  - {io: 'nota = int(input("Nota: "))'}
   - if: "nota >= 90"
     then:
-      - {io: "print: Excelente - A"}
+      - {io: 'print("Excelente - A")'}
     else:
       - if: "nota >= 70"
         then:
-          - {io: "print: Muy Bueno - B"}
+          - {io: 'print("Muy Bueno - B")'}
         else:
           - if: "nota >= 60"
             then:
-              - {io: "print: Bueno - C"}
+              - {io: 'print("Bueno - C")'}
             else:
               - if: "nota >= 40"
                 then:
-                  - {io: "print: Regular - D"}
+                  - {io: 'print("Regular - D")'}
                 else:
-                  - {io: "print: Insuficiente - F"}
+                  - {io: 'print("Insuficiente - F")'}
 style: blockly
 :::
 ::::
@@ -977,7 +977,7 @@ steps:
   - "contador = 1"
   - while: "contador <= 5"
     do:
-      - {io: "print contador"}
+      - {io: "print(contador)"}
       - "contador = contador + 1"
 :::
 ::::
@@ -989,7 +989,7 @@ steps:
   - "contador = 1"
   - while: "contador <= 5"
     do:
-      - {io: "print contador"}
+      - {io: "print(contador)"}
       - "contador = contador + 1"
 style: blockly
 :::
@@ -1339,7 +1339,7 @@ steps:
   - while: "¿Hay más elementos?"
     do:
       - "caracter = siguiente elemento"
-      - {io: "print: caracter"}
+      - {io: "print(caracter)"}
 :::
 ::::
 ::::{tab-item} Bloques
@@ -1351,7 +1351,7 @@ steps:
   - while: "¿Hay más elementos?"
     do:
       - "caracter = siguiente elemento"
-      - {io: "print: caracter"}
+      - {io: "print(caracter)"}
 style: blockly
 :::
 ::::
