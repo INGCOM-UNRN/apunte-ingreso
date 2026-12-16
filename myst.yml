@@ -49,6 +49,7 @@ project:
         - file: extras/F_rubrica.md
         - file: extras/G_markdown.md
         - file: extras/H_diccionarios.md
+        - file: extras/I_descomposicion.md
         - file: extras/Z_ia.md
     - title: Gimnasio de ejercicios
       url: https://ingcom-unrn.github.io/enunciados-python/

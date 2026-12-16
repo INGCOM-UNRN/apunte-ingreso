@@ -90,6 +90,10 @@ Introducción a Markdown, el formato de texto con estructura (títulos, listas, 
 
 Introducción paso a paso a los diccionarios, para guardar datos que se buscan por un nombre en lugar de por posición: crearlos, consultar, modificar y recorrer, los patrones de contador y acumulador por clave, y los errores más comunes. Incluye ejercicios con solución. Conviene leerlo después del Capítulo 3.
 
+### [Apéndice I: Descomposición en Profundidad](extras/I_descomposicion.md)
+
+Continuación de la descomposición funcional del Capítulo 4 con programas más grandes: los niveles de descomposición, dos casos de estudio completos (un validador de contraseñas y una calculadora de IMC) y ejercicios. Usa herramientas de los apéndices A, B, C y H.
+
 ### [Apéndice Z: IA en Programación](extras/Z_ia.md)
 
 Guía sobre el uso ético y efectivo de la Inteligencia Artificial en el aprendizaje de la programación. Explica cómo utilizar asistentes de código como herramientas de potenciación y no como reemplazos del pensamiento crítico. Incluye estrategias de prompting, advertencias sobre alucinaciones y consejos para mantener la integridad académica.
