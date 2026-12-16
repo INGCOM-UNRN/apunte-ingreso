@@ -274,6 +274,9 @@ Al guardar un valor, o resultado de expresión, utilizaremos `⟸` para distingu
 
 Este es un diagrama de flujo simple que sigue una secuencia lineal (sin decisiones ni lazos). Muestra claramente el flujo de entrada (leer números), proceso (sumar) y salida (mostrar resultado).
 
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
 type: flowchart
 steps:
@@ -282,6 +285,20 @@ steps:
   - "suma = numero1 + numero2"
   - {io: "MOSTRAR suma"}
 :::
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+steps:
+  - {io: "LEER numero1"}
+  - {io: "LEER numero2"}
+  - "suma = numero1 + numero2"
+  - {io: "MOSTRAR suma"}
+style: blockly
+:::
+::::
+:::::
 
 **Explicación paso a paso:** (Que también es el pseudocódigo)
 
@@ -299,6 +316,9 @@ steps:
 
 Aquí introducimos una **decisión**. El rombo evalúa una {term}`condición` (¿edad >= 18?) y divide el flujo en dos caminos posibles: uno si la condición es verdadera ("Sí") y otro si es falsa ("No"). Solo se ejecuta uno de los dos caminos.
 
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
 type: flowchart
 steps:
@@ -309,6 +329,22 @@ steps:
     else:
       - {io: "MOSTRAR Sos menor de edad"}
 :::
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+steps:
+  - {io: "LEER edad"}
+  - if: "edad >= 18"
+    then:
+      - {io: "MOSTRAR Sos mayor de edad"}
+    else:
+      - {io: "MOSTRAR Sos menor de edad"}
+style: blockly
+:::
+::::
+:::::
 
 **Explicación paso a paso:**
 
@@ -340,6 +376,9 @@ _Vamos a ver ejemplos más adelante de esto._
 
 Este diagrama muestra un {term}`lazo`. Observá cómo la flecha vuelve hacia atrás después de incrementar el {term}`contador`, creando un ciclo que se repite hasta que la condición (`contador <= 5`) deja de cumplirse.
 
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
 type: flowchart
 steps:
@@ -349,6 +388,21 @@ steps:
       - {io: "MOSTRAR contador"}
       - "contador = contador + 1"
 :::
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+steps:
+  - "contador = 1"
+  - while: "contador <= 5"
+    do:
+      - {io: "MOSTRAR contador"}
+      - "contador = contador + 1"
+style: blockly
+:::
+::::
+:::::
 
 **Explicación paso a paso:**
 
@@ -512,6 +566,9 @@ FIN
 
 Este ejemplo combina múltiples conceptos: entrada de datos (leer tres números), procesamiento (sumar y dividir), y salida (mostrar el resultado). El diagrama de flujo que lo acompaña ilustra visualmente cómo se ejecuta el algoritmo paso a paso, mostrando las cajas de entrada, proceso y salida. Es un ejemplo completo de un algoritmo práctico.
 
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
 type: flowchart
 steps:
@@ -522,6 +579,22 @@ steps:
   - "promedio = suma / 3"
   - {io: "MOSTRAR promedio"}
 :::
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+steps:
+  - {io: "LEER num1"}
+  - {io: "LEER num2"}
+  - {io: "LEER num3"}
+  - "suma = num1 + num2 + num3"
+  - "promedio = suma / 3"
+  - {io: "MOSTRAR promedio"}
+style: blockly
+:::
+::::
+:::::
 
 **Pseudocódigo correspondiente:**
 
@@ -664,6 +737,9 @@ MOSTRAR promedio
 
 Este ejemplo combina el uso del {term}`operador` módulo (%) con una estructura de decisión. El operador módulo retorna el resto de una división, y es fundamental para determinar si un número es par o impar. El diagrama de flujo muestra claramente cómo la decisión divide el flujo del algoritmo en dos caminos posibles, uno para cada resultado.
 
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
 type: flowchart
 steps:
@@ -674,6 +750,22 @@ steps:
     else:
       - {io: "MOSTRAR Es impar"}
 :::
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+steps:
+  - {io: "LEER numero"}
+  - if: "numero % 2 == 0"
+    then:
+      - {io: "MOSTRAR Es par"}
+    else:
+      - {io: "MOSTRAR Es impar"}
+style: blockly
+:::
+::::
+:::::
 
 **Pseudocódigo:**
 

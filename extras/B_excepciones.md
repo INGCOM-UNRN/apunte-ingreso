@@ -535,6 +535,9 @@ finally:
     print("Intento registrado")
 ```
 
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
 :label: fig-try-except-else-finally
 :caption: Con `"42"`, se ejecuta `else`. Con `"hola"`, la conversión lanza `ValueError` y se ejecuta `except`. Con `None`, la conversión lanza `TypeError`. Python ejecuta `finally` y después propaga ese error.
@@ -554,6 +557,27 @@ steps:
       - io: 'print("Intento registrado")'
     propagate: true
 :::
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+steps:
+  - try:
+      - step: 'numero = int(texto)'
+    except:
+      - matches: ValueError
+        do:
+          - io: 'print("Entrada inválida")'
+    else:
+      - io: 'print(numero)'
+    finally:
+      - io: 'print("Intento registrado")'
+    propagate: true
+style: blockly
+:::
+::::
+:::::
 <!-- {dibu} fig-try-except-else-finally -->
 
 ### Ejemplo Completo
@@ -623,6 +647,9 @@ Nota: `finally` siempre se ejecuta.
 
 Así se recorre `procesar_archivo` en cada caso: si la apertura falla, el control va al `except` correspondiente; si todo sale bien, pasa por `else`; y el `finally` se ejecuta en todos los caminos.
 
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
 :label: fig-procesar-archivo
 :caption: Recorrido de procesar_archivo. Un error de apertura va a su except y devuelve None. Si no hay error, pasa por else. El finally corre siempre.
@@ -651,6 +678,37 @@ steps:
       - {io: "MOSTRAR Limpieza completada"}
     propagate: true
 :::
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+start: "procesar_archivo(nombre)"
+steps:
+  - try:
+      - "archivo = open(nombre)"
+      - "contenido = archivo.read()"
+      - "lineas = líneas de contenido"
+    except:
+      - matches: FileNotFoundError
+        do:
+          - {io: "MOSTRAR Error: el archivo no existe"}
+          - "devolver None"
+      - matches: PermissionError
+        do:
+          - {io: "MOSTRAR Error: sin permisos para leer"}
+          - "devolver None"
+    else:
+      - {io: "MOSTRAR Éxito: lineas procesadas"}
+      - "devolver lineas"
+    finally:
+      - "si archivo: archivo.close()"
+      - {io: "MOSTRAR Limpieza completada"}
+    propagate: true
+style: blockly
+:::
+::::
+:::::
 
 ### ¿Cuándo usar cada uno?
 
@@ -812,6 +870,9 @@ def procesar_datos(datos):
 
 Para re-lanzar, el `except` registra el problema y después `raise`, sin argumentos, pasa la misma excepción al llamador. El flujo queda así:
 
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
 :label: fig-relanzar-excepcion
 :caption: Re-lanzar una excepción. El except registra el error y el raise sin argumentos lo pasa al llamador.
@@ -828,6 +889,25 @@ steps:
           - {io: "MOSTRAR Error registrado"}
           - "raise: re-lanzar el error"
 :::
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+start: "procesar_datos(datos)"
+steps:
+  - try:
+      - "resultado = calcular(datos)"
+      - "devolver resultado"
+    except:
+      - matches: ValueError
+        do:
+          - {io: "MOSTRAR Error registrado"}
+          - "raise: re-lanzar el error"
+style: blockly
+:::
+::::
+:::::
 
 ---
 

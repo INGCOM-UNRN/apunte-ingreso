@@ -1193,6 +1193,9 @@ edad = int(input("Edad: "))  # Si escribe "veinte" → ValueError
 
 Ahora que conocés entrada, salida y procesamiento, veamos cómo se juntan en un programa completo:
 
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
 type: flowchart
 steps:
@@ -1202,6 +1205,21 @@ steps:
   - "años_restantes = 100 - edad"
   - {io: "print: resultado"}
 :::
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+steps:
+  - {io: "input: Nombre"}
+  - {io: "input: Edad"}
+  - "edad = int(edad)  (conversión a entero)"
+  - "años_restantes = 100 - edad"
+  - {io: "print: resultado"}
+style: blockly
+:::
+::::
+:::::
 
 Todo programa sigue tres pasos simples:
 1. **Entrada**: Recibir información.

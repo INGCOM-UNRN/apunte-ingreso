@@ -80,6 +80,9 @@ else:
 
 Imaginate que sos un auto en una intersección:
 
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
 type: flowchart
 steps:
@@ -94,6 +97,26 @@ steps:
         else:
           - "Me detengo (rojo)"
 :::
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+steps:
+  - "Llego al semáforo"
+  - if: "está en verde"
+    then:
+      - "Paso"
+    else:
+      - if: "está en amarillo"
+        then:
+          - "Freno con cuidado"
+        else:
+          - "Me detengo (rojo)"
+style: blockly
+:::
+::::
+:::::
 
 Eso es **{term}`control de flujo`**: tu programa “mira” la situación y **decide** qué hacer, como vos decidís según el color del semáforo.
 
@@ -172,6 +195,9 @@ mindmap
 
 Las **condicionales** son como las bifurcaciones en un camino: según la situación, tu programa toma un camino u otro.
 
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
 type: flowchart
 steps:
@@ -180,6 +206,20 @@ steps:
       - {io: "print: Sos mayor de edad"}
       - {io: "print: Podés votar"}
 :::
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+steps:
+  - if: "edad >= 18"
+    then:
+      - {io: "print: Sos mayor de edad"}
+      - {io: "print: Podés votar"}
+style: blockly
+:::
+::::
+:::::
 
 ::::{tip} Analogía: El Guardia de Seguridad
 
@@ -302,6 +342,9 @@ print(f"Temperatura actual: {temperatura}°C")
 
 A veces necesitás hacer **una cosa** si se cumple, y **otra cosa diferente** si no se cumple. Ahí usás `if-else`.
 
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
 type: flowchart
 steps:
@@ -313,6 +356,23 @@ steps:
       - {io: "print: Sos menor de edad"}
       - {io: "print: Todavía no podés votar"}
 :::
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+steps:
+  - if: "edad >= 18"
+    then:
+      - {io: "print: Sos mayor de edad"}
+      - {io: "print: Podés votar"}
+    else:
+      - {io: "print: Sos menor de edad"}
+      - {io: "print: Todavía no podés votar"}
+style: blockly
+:::
+::::
+:::::
 
 ::::{tip} Analogía: Moneda al Aire
 
@@ -388,6 +448,9 @@ else:
 
 Cuando tenés **más de 2 opciones** a elegir, usás `elif` (abreviación de “else if”).
 
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
 type: flowchart
 steps:
@@ -410,6 +473,34 @@ steps:
                 else:
                   - {io: "print: Insuficiente - F"}
 :::
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+steps:
+  - {io: "input nota"}
+  - if: "nota >= 90"
+    then:
+      - {io: "print: Excelente - A"}
+    else:
+      - if: "nota >= 70"
+        then:
+          - {io: "print: Muy Bueno - B"}
+        else:
+          - if: "nota >= 60"
+            then:
+              - {io: "print: Bueno - C"}
+            else:
+              - if: "nota >= 40"
+                then:
+                  - {io: "print: Regular - D"}
+                else:
+                  - {io: "print: Insuficiente - F"}
+style: blockly
+:::
+::::
+:::::
 
 ::::{tip} Analogía: El Semáforo de 4 Luces
 
@@ -877,6 +968,9 @@ Fin del lazo
 
 **Diagrama de flujo:**
 
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
 type: flowchart
 steps:
@@ -886,6 +980,21 @@ steps:
       - {io: "print contador"}
       - "contador = contador + 1"
 :::
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+steps:
+  - "contador = 1"
+  - while: "contador <= 5"
+    do:
+      - {io: "print contador"}
+      - "contador = contador + 1"
+style: blockly
+:::
+::::
+:::::
 
 ````{danger} 🚨 ¡Cuidado con los Lazos Infinitos!
 
@@ -1220,6 +1329,9 @@ if not entrada_valida:
 
 El lazo `for` se usa cuando querés hacer algo **con cada elemento** de una secuencia (como un texto o un rango de números). Es como decir: ”**Para cada** cosa en este grupo, hacé esto”.
 
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
 type: flowchart
 steps:
@@ -1229,6 +1341,23 @@ steps:
       - "caracter = siguiente elemento"
       - {io: "print: caracter"}
 :::
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+steps:
+  - "secuencia = 'Hola'"
+  - while: "¿Hay más elementos?"
+    do:
+      - "caracter = siguiente elemento"
+      - {io: "print: caracter"}
+style: blockly
+:::
+::::
+:::::
+
+En la pestaña de bloques, el lazo aparece como un `while` con la pregunta del rombo. En Python, este recorrido se escribe directamente con `for caracter in secuencia:`.
 
 ::::{tip} Analogía: Deletrear una Palabra
 
@@ -1548,6 +1677,9 @@ for i in range(2):
 ```
 
 
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
 :label: fig-saltos-lazos-anidados
 :caption: Con `j == 0`, `continue` pasa al siguiente valor de `j`. Con `j == 2`, `break` lleva a `print("Fin de fila")` y el lazo de `i` sigue.
@@ -1568,6 +1700,30 @@ steps:
           - io: 'print(i, j)'
       - io: 'print("Fin de fila")'
 :::
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+steps:
+  - for: '¿Queda un i en range(2)?'
+    do:
+      - for: '¿Queda un j en range(3)?'
+        do:
+          - if: 'j == 0'
+            then:
+              - continue: true
+          - if: 'j == 2'
+            then:
+              - break: true
+          - io: 'print(i, j)'
+      - io: 'print("Fin de fila")'
+style: blockly
+:::
+::::
+:::::
+
+Los bloques muestran cada `for` en su forma de `while`, con la misma pregunta del rombo: en Python son `for i in range(2):` y `for j in range(3):`. Ahí no hay flechas para `continue` y `break`: ambos actúan sobre el lazo que los contiene más de cerca.
 <!-- {dibu} fig-saltos-lazos-anidados -->
 
 Para terminar ambos lazos, usamos una {term}`bandera`:
