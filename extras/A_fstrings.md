@@ -442,17 +442,17 @@ print(f"Estado: {'Aprobado ✓' if nota >= 6 else 'Desaprobado ✗'}")
 # Estado: Aprobado ✓
 
 temperatura = 30
-print(f"Clima: {'calor 🥵' if temperatura > 25 else 'frío 🥶'}")
-# Clima: calor 🥵
+print(f"Clima: {'calor' if temperatura > 25 else 'frío'}")
+# Clima: calor
 ```
 
 ### Listas y Diccionarios
 
 ```python
 # Acceder a elementos de listas
-frutas = ["🍎 manzana", "🍌 banana", "🍊 naranja"]
-print(f"Primera fruta: {frutas[0]}")              # Primera fruta: 🍎 manzana
-print(f"Última fruta: {frutas[-1]}")              # Última fruta: 🍊 naranja
+frutas = ["manzana", "banana", "naranja"]
+print(f"Primera fruta: {frutas[0]}") # Primera fruta: manzana
+print(f"Última fruta: {frutas[-1]}") # Última fruta: naranja
 print(f"Cantidad: {len(frutas)}")                 # Cantidad: 3
 
 # Acceder a elementos de diccionarios
@@ -746,7 +746,7 @@ print(f"Edad: {ana.edad}")        # Edad: 25
 ```python
 nombre = "Ana"
 
-# ❌ Error: sin 'f'
+# ✗ Error: sin 'f'
 print("Hola {nombre}")          # Imprime literal: Hola {nombre}
 
 # ✓ Correcto: con 'f'
@@ -756,10 +756,10 @@ print(f"Hola {nombre}")         # Imprime: Hola Ana
 ### Error 2: Llaves No Balanceadas
 
 ```python
-# ❌ Error: llave de cierre extra
+# ✗ Error: llave de cierre extra
 print(f"Valor: {x}}")           # SyntaxError
 
-# ❌ Error: falta llave de cierre
+# ✗ Error: falta llave de cierre
 print(f"Valor: {x}")             # SyntaxError
 
 # ✓ Correcto
@@ -769,10 +769,10 @@ print(f"Valor: {x}")
 ### Error 3: Expresiones Inválidas
 
 ```python
-# ❌ Error: no podés usar asignaciones
+# ✗ Error: no podés usar asignaciones
 print(f"{x = 5}")               # SyntaxError (Python < 3.8)
 
-# ❌ Error: backslash en expresión (Python < 3.12)
+# ✗ Error: backslash en expresión (Python < 3.12)
 print(f"{nombre\n}")            # SyntaxError
 
 # ✓ Correcto: backslash fuera de llaves
@@ -783,7 +783,7 @@ print(f"{nombre}
 ### Error 4: Comillas No Escapadas
 
 ```python
-# ❌ Error: comillas conflictivas (nota: ejemplo corregido)
+# ✗ Error: comillas conflictivas (nota: ejemplo corregido)
 # print(f"Dijo: "{nombre}"")      # SyntaxError
 
 # ✓ Solución 1: alternar comillas
@@ -831,13 +831,13 @@ nombre = "Ana"
 edad = 25
 ciudad = "Rosario"
 
-# ❌ Concatenación: difícil de leer
+# ✗ Concatenación: difícil de leer
 msg = "Me llamo " + nombre + ", tengo " + str(edad) + " años y vivo en " + ciudad
 
-# ❌ .format(): desconectado
+# ✗ .format(): desconectado
 msg = "Me llamo {}, tengo {} años y vivo en {}".format(nombre, edad, ciudad)
 
-# ❌ .format() con índices: confuso
+# ✗ .format() con índices: confuso
 msg = "Me llamo {0}, tengo {1} años y vivo en {2}".format(nombre, edad, ciudad)
 
 # ✓ F-string: claro y directo
@@ -854,7 +854,7 @@ msg = f"Me llamo {nombre}, tengo {edad} años y vivo en {ciudad}"
 # ✓ Preferir siempre
 mensaje = f"Hola, {nombre}"
 
-# ❌ Evitar
+# ✗ Evitar
 mensaje = "Hola, " + nombre
 mensaje = "Hola, {}".format(nombre)
 mensaje = "Hola, %s" % nombre
@@ -867,7 +867,7 @@ mensaje = "Hola, %s" % nombre
 edad = 25
 mensaje = f"Tengo {edad} años"
 
-# ❌ Demasiado complejo
+# ✗ Demasiado complejo
 mensaje = f"Tengo {sum([int(x) for x in str(datetime.now().year - 1998)])} años"
 
 # ✓ Mejor: separar lógica
@@ -1013,14 +1013,14 @@ print(f"\nPromedio diario: ${total/len(ventas):,.2f}")
 
 ### Cuándo Usar F-Strings
 
-✅ **Usar f-strings para:**
+✓ **Usar f-strings para:**
 - Concatenar texto y variables.
 - Formatear números (decimales, porcentajes, etc.).
 - Crear mensajes dinámicos.
 - {term}`Debugging` (con el operador `=`).
 - Cualquier tipo de formateo de strings.
 
-❌ **No usar f-strings cuando:**
+✗ **No usar f-strings cuando:**
 - Trabajás con Python < 3.6 (usar `.format()`)
 - El string debe ser traducido (usar `.format()` para i18n)
 
@@ -1057,4 +1057,4 @@ La mejor forma de dominar las f-strings es **usarlas constantemente**. En cualqu
 
 ---
 
-¡Ahora sos un experto en f-strings! 🎉 Usá este conocimiento para escribir código más limpio, legible y Pythonic. 🐍✨
+¡Ahora sos un experto en f-strings! Usá este conocimiento para escribir código más limpio, legible y Pythonic.

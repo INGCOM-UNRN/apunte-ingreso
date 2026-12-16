@@ -71,7 +71,7 @@ Programar es igual:
 
 :::::{grid} 1 1 2 2
 
-::::{grid-item-card} Receta de Panqueques 🥞
+::::{grid-item-card} Receta de Panqueques
 **Ingredientes (Entrada):**
 - 2 huevos
 - 1 taza de harina
@@ -88,7 +88,7 @@ Programar es igual:
 - Panqueques listos.
 ::::
 
-::::{grid-item-card} Algoritmo: Promedio de 2 Números 🔢
+::::{grid-item-card} Algoritmo: Promedio de 2 Números
 **Entrada:**
 - Primer número
 - Segundo número
@@ -110,20 +110,20 @@ Programar es igual:
 Un algoritmo debe ser:
 
 1. **Preciso:** Cada paso debe ser super claro.
-   - ❌ "Mezclar"
-   - ✅ "Mezclar con batidora eléctrica durante 2 minutos u 8 minutos con batidora manual"
+   - ✗ "Mezclar"
+   - ✓ "Mezclar con batidora eléctrica durante 2 minutos u 8 minutos con batidora manual"
 
 2. **Finito:** Debe terminar en algún momento.
-   - ❌ "Seguí cocinando"
-   - ✅ "Cocinar hasta que esté dorado (aprox. 2 min)"
+   - ✗ "Seguí cocinando"
+   - ✓ "Cocinar hasta que esté dorado (aprox. 2 min)"
 
 3. **Efectivo:** Debe ser posible realizarlo.
-   - ❌ "Volar hasta la luna"
-   - ✅ "Caminar hasta la panadería"
+   - ✗ "Volar hasta la luna"
+   - ✓ "Caminar hasta la panadería"
 
 4. **Ordenado:** Los pasos deben seguir un orden lógico.
-   - ❌ "Servir la sopa, calentar el agua, cortar verduras"
-   - ✅ "Cortar verduras, calentar el agua, servir la sopa"
+   - ✗ "Servir la sopa, calentar el agua, cortar verduras"
+   - ✓ "Cortar verduras, calentar el agua, servir la sopa"
 
 ::::{note} Quiz Rápido
 
@@ -552,12 +552,12 @@ style: blockly
 
 **Explicación paso a paso:** (Que también es el pseudocódigo)
 
-1. `INICIO` ➠ Arrancamos acá.
-2. `LEER numero1` ➠ Le pedimos al usuario el primer número.
-3. `LEER numero2` ➠ Le pedimos el segundo número.
-4. `suma ⟸ numero1 + numero2` ➠ Hacemos la cuenta.
-5. `MOSTRAR suma` ➠ Le mostramos el resultado al usuario.
-6. `FIN` ➠ Terminó el programa.
+1. `INICIO` Arrancamos acá.
+2. `LEER numero1` Le pedimos al usuario el primer número.
+3. `LEER numero2` Le pedimos el segundo número.
+4. `suma ⟸ numero1 + numero2` Hacemos la cuenta.
+5. `MOSTRAR suma` Le mostramos el resultado al usuario.
+6. `FIN` Terminó el programa.
 
 
 ### Ejemplo 2: ¿Es Mayor de Edad?
@@ -598,14 +598,14 @@ style: blockly
 
 **Explicación paso a paso:**
 
-1. `INICIO` ➠ Arrancamos.
-2. `LEER edad` ➠ Pedimos la edad.
-3. `SI edad >= 18 ENTONCES` **DECISIÓN** ➠ Acá el camino se divide.
-  - **4 Si** `MOSTRAR "Sos mayor de edad"` ➠ cuando la respuesta es `Sí` (edad es 18 o más).
-  - `SINO` ➠ pasamos a las instrucciones cuando la condición es falsa.
-  - **4 No** `MOSTRAR "Sos menor de edad"` ➠ cuando la respuesta es `No` (edad es menos de 18).
-  - `FIN_SI` ➠ finalizamos el bloque de instrucciones del `SI`.
-5. `FIN` ➠ Los dos caminos se juntan y termina.
+1. `INICIO` Arrancamos.
+2. `LEER edad` Pedimos la edad.
+3. `SI edad >= 18 ENTONCES` **DECISIÓN** Acá el camino se divide.
+  - **4 Si** `MOSTRAR "Sos mayor de edad"` cuando la respuesta es `Sí` (edad es 18 o más).
+  - `SINO` pasamos a las instrucciones cuando la condición es falsa.
+  - **4 No** `MOSTRAR "Sos menor de edad"` cuando la respuesta es `No` (edad es menos de 18).
+  - `FIN_SI` finalizamos el bloque de instrucciones del `SI`.
+5. `FIN` Los dos caminos se juntan y termina.
 
 Es importante destacar que, como la respuesta depende del valor de `edad`, el resultado va a ser único, en función de si cumple o no la condición lógica del rombo.
 
@@ -656,12 +656,12 @@ style: blockly
 
 **Explicación paso a paso:**
 
-1. `INICIO` ➠ Arrancamos.
-2. `contador ⟸ 1` ➠ Empezamos a contar desde 1.
-3. `MIENTRAS contador <= 5 HACER` ➠ Preguntamos: "¿El contador es 5 o menos?".
-     - 3.1. `MOSTRAR contador` ➠ Imprimimos el número actual.
-     - 3.2. `contador ⟸ contador + 1` ➠ Le sumamos 1 al contador.
-     - 3.3. `FIN_MIENTRAS` ➠ Volvemos al condicional.
+1. `INICIO` Arrancamos.
+2. `contador ⟸ 1` Empezamos a contar desde 1.
+3. `MIENTRAS contador <= 5 HACER` Preguntamos: "¿El contador es 5 o menos?".
+     - 3.1. `MOSTRAR contador` Imprimimos el número actual.
+     - 3.2. `contador ⟸ contador + 1` Le sumamos 1 al contador.
+     - 3.3. `FIN_MIENTRAS` Volvemos al condicional.
 4. `FIN`
 
 ::::{warning} ¡Atención!
@@ -1071,8 +1071,8 @@ MOSTRAR promedio
 | 5 | MOSTRAR promedio | 8 | 12 | 20 | 10 | "El promedio es: 10" |
 
 **Verificación:**
-- ¿20 / 2 = 10? ✅ Sí.
-- ¿El promedio de 8 y 12 es 10? ✅ Sí.
+- ¿20 / 2 = 10? ✓ Sí.
+- ¿El promedio de 8 y 12 es 10? ✓ Sí.
 - **¡Funciona!**
 
 ### Ejemplo con Decisión: Par o Impar
@@ -1137,8 +1137,8 @@ FIN_SI
 | 3 | 7 | 1 | Entra al SINO | "Es impar" |
 
 **Verificación:**
-- 6 es par ✅
-- 7 es impar ✅
+- 6 es par ✓
+- 7 es impar ✓
 - **¡Funciona para ambos casos!**
 
 ::::{note} Recordatorio del Operador %
@@ -1192,8 +1192,8 @@ MOSTRAR suma
 | 19 | 6 | 15 | - | - | "La suma es: 15" |
 
 **Verificación:**
-- 1 + 2 + 3 + 4 + 5 = 15 ✅
-- El lazo se ejecutó 5 veces ✅
+- 1 + 2 + 3 + 4 + 5 = 15 ✓
+- El lazo se ejecutó 5 veces ✓
 - **¡Funciona!**
 
 ::::{warning} Observación Importante
@@ -1339,7 +1339,7 @@ FIN
 | 4 | 10 | "+" | 5 | 15 | - |
 | 5 | 10 | "+" | 5 | 15 | "El resultado es: 15" |
 
-**Verificación:** 10 + 5 = 15 ✅
+**Verificación:** 10 + 5 = 15 ✓
 
 **Caso 2:** `num1 = 10`, `operacion = "/"`, `num2 = 0`
 
@@ -1351,7 +1351,7 @@ FIN
 | 4 | 10 | "/" | 0 | operacion == "/" → Sí | - |
 | 5 | 10 | "/" | 0 | num2 != 0 → No | "Error: No se puede dividir por cero" |
 
-**Verificación:** Detecta el error ✅
+**Verificación:** Detecta el error ✓
 
 #### Paso 4: Un vistazo a Python
 
@@ -1546,7 +1546,7 @@ FIN
 | 12 | 0 | 30 | 0 != 0 → Falso | - |
 | 13 | 0 | 30 | Sale del lazo | "La suma total es: 30" |
 
-**Verificación:** 5 + 10 + 15 = 30 ✅
+**Verificación:** 5 + 10 + 15 = 30 ✓
 
 #### Paso 4: Un vistazo a Python
 

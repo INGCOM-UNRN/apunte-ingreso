@@ -463,7 +463,7 @@ registrar_usuario("Bruno", "bruno@mail.com", 22, True, False)
 registrar_usuario(nombre="Carlos", email="carlos@mail.com", edad=21, premium=True, notificaciones=True)
 ```
 
-:::{error} ❌ Error Común
+:::{error} ✗ Error Común
 ```python
 # ✗ MAL: keyword antes de posicionales
 registrar_usuario(nombre="Ana", "ana@mail.com", 20, False, True)
@@ -549,9 +549,9 @@ print(total)
 # Muestra: None ← ¡No retorna nada!
 ```
 
-❌ No podés usar el resultado.  
-❌ Solo sirve para ver en pantalla.  
-❌ Se pierde el valor.
+✗ No podés usar el resultado.  
+✗ Solo sirve para ver en pantalla.  
+✗ Se pierde el valor.
 :::
 
 :::{grid-item-card} return - Devuelve el Valor
@@ -608,7 +608,7 @@ print(f"El doble es: {sumar(5, 3) * 2}")  # El doble es: 16
 Miremos el mismo problema resuelto de dos formas:
 
 ```python
-# ❌ MAL: Usando print (no es reutilizable)
+# ✗ MAL: Usando print (no es reutilizable)
 def calcular_area_mala(base, altura):
     """Calcula el área pero solo la imprime."""
     area = base * altura
@@ -653,7 +653,7 @@ def clasificar_nota(nota):
     """
     # Validación temprana (early return)
     if nota < 0 or nota > 10:
-        return "❌ Nota inválida"  # ← Sale aquí si es inválida
+        return "✗ Nota inválida"  # ← Sale aquí si es inválida
     
     # Si llegamos acá, la nota es válida
     if nota >= 6:
@@ -664,7 +664,7 @@ def clasificar_nota(nota):
 # Probar diferentes casos
 print(clasificar_nota(8))    # ✓ Aprobado
 print(clasificar_nota(4))    # ✗ Desaprobado
-print(clasificar_nota(11))   # ❌ Nota inválida
+print(clasificar_nota(11))   # ✗ Nota inválida
 ```
 
 :::{tip} Early Return (Retorno Temprano)
@@ -716,7 +716,7 @@ style: blockly
 `````
 
 ```python
-# ❌ MAL: Anidar todo en un if
+# ✗ MAL: Anidar todo en un if
 def dividir_anidado(a, b):
     """Versión con anidamiento innecesario."""
     if b != 0:
@@ -926,7 +926,7 @@ Como la función devuelve el valor en lugar de mostrarlo, el resultado se puede 
 
 El {term}`scope` (alcance) es como el “territorio” donde vive una variable. Determina **dónde podés usar** una variable en tu código.
 
-:::{tip} 🏠 Pensalo Como Casas
+:::{tip} Pensalo Como Casas
 
 Imaginate que cada función es una casa:
 - Las variables **dentro** de la casa son **privadas** (locales) - solo existen ahí.
@@ -959,10 +959,10 @@ def calcular_promedio():
 resultado = calcular_promedio()
 print(f"Promedio: {resultado}")  # ✓ Funciona
 
-# print(nota1)  # ❌ Error: NameError: name 'nota1' is not defined
+# print(nota1)  # ✗ Error: NameError: name 'nota1' is not defined
 ```
 
-:::{important} 📍 Características de Variables Locales
+:::{important} Características de Variables Locales
 1. **Nacen** cuando se ejecuta la función.
 2. **Mueren** cuando la función termina.
 3. **No se ven** desde afuera de la función.
@@ -1007,12 +1007,12 @@ Las funciones pueden **leer** variables globales, pero NO deberían **modificarl
 puntos = 100  # Variable global
 
 def sumar_puntos_mal():
-    """❌ MAL: Intenta modificar variable global."""
-    # puntos = puntos + 10  # ❌ Error: UnboundLocalError
+    """✗ MAL: Intenta modificar variable global."""
+    # puntos = puntos + 10  # ✗ Error: UnboundLocalError
     # Python piensa que 'puntos' es local porque le asignamos
 
 def sumar_puntos_global():
-    """❌ FUNCIONA pero es mala práctica."""
+    """✗ FUNCIONA pero es mala práctica."""
     global puntos  # ← Palabra clave para modificar globales
     puntos = puntos + 10
 
@@ -1102,8 +1102,8 @@ def calcular_precio_final(precio_base, es_premium):
 total = calcular_precio_final(100, True)
 
 # Variables locales NO existen acá
-# print(descuento)  # ❌ Error: NameError
-# print(precio_final)  # ❌ Error: NameError
+# print(descuento)  # ✗ Error: NameError
+# print(precio_final)  # ✗ Error: NameError
 ```
 
 ### Shadowing: Cuando se Ocultan Variables
@@ -1122,13 +1122,13 @@ funcion_con_shadow()
 print(f"Fuera de la función: {x}")  # global ← No cambió
 ```
 
-:::{error} ❌ Error Común: Confundir Scope
+:::{error} ✗ Error Común: Confundir Scope
 ```python
 total = 0  # Global
 
 def sumar_malo(numero):
     """Intenta modificar variable global sin global."""
-    # total = total + numero  # ❌ UnboundLocalError
+    # total = total + numero  # ✗ UnboundLocalError
     # Python ve que le asignamos a 'total', entonces cree que es local
     # Pero al intentar leer 'total + numero', todavía no está definida localmente
     pass
@@ -1175,10 +1175,10 @@ def funcion_externa():
         print(z)  # Puede acceder a local
     
     funcion_interna()
-    # print(z)  # ❌ Error: z no existe aquí
+    # print(z)  # ✗ Error: z no existe aquí
 
 funcion_externa()
-# print(y)  # ❌ Error: y no existe aquí
+# print(y)  # ✗ Error: y no existe aquí
 ```
 
 ### Para practicar
@@ -1243,7 +1243,7 @@ Los parámetros con valores por defecto deben ir **después** de los obligatorio
 def presentar(nombre, edad, ciudad="Buenos Aires"):
     print(f"{nombre}, {edad} años, {ciudad}")
 
-# ❌ Incorrecto - SyntaxError
+# ✗ Incorrecto - SyntaxError
 # def presentar(nombre, ciudad="Buenos Aires", edad):
 #     print(f"{nombre}, {edad} años, {ciudad}")
 ```
@@ -1254,7 +1254,7 @@ def presentar(nombre, edad, ciudad="Buenos Aires"):
 Los valores por defecto mutables se crean una sola vez:
 
 ```python
-# ❌ Problema común
+# ✗ Problema común
 def agregar_item(item, lista=[]):
     lista.append(item)
     return lista
@@ -1507,7 +1507,7 @@ print(suma_recursiva(5))  # 15
 Sin caso base, la función se llamará infinitamente:
 
 ```python
-# ❌ Recursión infinita
+# ✗ Recursión infinita
 def mala_recursion(n):
     return mala_recursion(n - 1)  # No hay caso base!
 
@@ -1525,7 +1525,7 @@ def mala_recursion(n):
 Según la {ref}`0x000Ch`, cada función debe hacer una sola cosa:
 
 ```python
-# ❌ Hace demasiado
+# ✗ Hace demasiado
 def procesar_y_mostrar_datos(datos):
     """Procesa y muestra datos."""
     # Valida
@@ -1566,7 +1566,7 @@ print(texto)
 Los nombres de funciones y parámetros deben comunicar claramente su propósito. Un nombre descriptivo hace que el código sea autoexplicativo, eliminando la necesidad de comentarios adicionales. Usá verbos para funciones (calculan, obtienen, verifican) y sustantivos descriptivos para parámetros. Evitá abreviaturas crípticas o nombres de una sola letra excepto en contextos muy específicos como índices de loops.
 
 ```python
-# ❌ Nombres poco claros
+# ✗ Nombres poco claros
 def calc(x, y):
     return x / y
 
@@ -1581,7 +1581,7 @@ def calcular_promedio(suma_total, cantidad_elementos):
 Las funciones deben evitar modificar argumentos mutables:
 
 ```python
-# ❌ Modifica el argumento
+# ✗ Modifica el argumento
 def agregar_iva_mal(precios):
     """Agrega IVA a lista de precios."""
     for i in range(len(precios)):
@@ -1602,7 +1602,7 @@ def agregar_iva(precios):
 No uses demasiados parámetros:
 
 ```python
-# ❌ Demasiados parámetros
+# ✗ Demasiados parámetros
 def crear_usuario(nombre, apellido, edad, email, telefono, 
                   direccion, ciudad, codigo_postal, pais):
     pass
@@ -1647,7 +1647,7 @@ def procesar_inscripcion(datos):
 Las funciones deben retornar valores, no imprimirlos. Imprimir dentro de una función mezcla la lógica de cálculo con la presentación, haciendo la función menos reutilizable. Si una función imprime directamente, no podés usar su resultado en cálculos posteriores, guardarlo en un archivo, o mostrarlo de forma diferente. Separar la lógica de la presentación es un principio fundamental del buen diseño de software.
 
 ```python
-# ❌ Imprime en lugar de retornar
+# ✗ Imprime en lugar de retornar
 def calcular_total(precios):
     total = sum(precios)
     print(f"Total: ${total}")  # Mezcla lógica con presentación
@@ -1679,7 +1679,7 @@ print(f"Total: ${total}")
 Uno de los errores más frecuentes es olvidar la sentencia `return`, especialmente cuando venís de lenguajes donde las funciones pueden “devolver” valores automáticamente. En Python, si una función no tiene `return`, retorna `None` implícitamente. Esto causa que tu función calcule algo pero no lo devuelva, haciendo imposible usar ese resultado.
 
 ```python
-# ❌ Olvidó return
+# ✗ Olvidó return
 def sumar(a, b):
     resultado = a + b  # No retorna nada
 
@@ -1699,11 +1699,11 @@ print(total)  # 8
 Los parámetros son las variables que defines en la función, mientras que los argumentos son los valores concretos que pasás cuando la llamás. Un error común es pasar una cantidad incorrecta de argumentos o en el orden equivocado. Python te avisará con un `TypeError` si la cantidad no coincide, pero el orden incorrecto puede causar resultados erróneos sin error explícito.
 
 ```python
-# ❌ Cantidad incorrecta de argumentos
+# ✗ Cantidad incorrecta de argumentos
 def saludar(nombre, edad):
     print(f"Hola {nombre}, tenés {edad} años")
 
-saludar("Ana")  # ❌ TypeError: saludar() missing 1 required positional argument: 'edad'
+saludar("Ana")  # ✗ TypeError: saludar() missing 1 required positional argument: 'edad'
 
 # ✓ Argumentos correctos
 saludar("Ana", 20)
@@ -1714,7 +1714,7 @@ saludar("Ana", 20)
 Cuando pasás un objeto mutable (como una lista o diccionario) a una función y lo modificás dentro, estás modificando el objeto original, no una copia. Esto puede causar efectos secundarios inesperados que son difíciles de rastrear. La solución es crear una nueva estructura de datos en lugar de modificar la que recibiste, o documentar explícitamente que la función modifica el argumento.
 
 ```python
-# ❌ Efecto secundario inesperado
+# ✗ Efecto secundario inesperado
 def duplicar_valores(lista):
     for i in range(len(lista)):
         lista[i] *= 2
@@ -1785,7 +1785,7 @@ snapshots:
 Según las reglas de estilo del curso, toda función debe tener un docstring. Sin documentación, otros programadores (incluido vos en el futuro) tienen que leer todo el código para entender qué hace la función. Un buen docstring explica qué hace la función, qué parámetros recibe, qué retorna, y cualquier comportamiento especial o excepciones que pueda lanzar.
 
 ```python
-# ❌ Sin documentación
+# ✗ Sin documentación
 def calc(x, y, z):
     return x * y + z
 
@@ -1809,7 +1809,7 @@ def calcular_costo_total(precio_unitario, cantidad, envio):
 Este es uno de los errores más sutiles y peligrosos en Python. Los valores por defecto se evalúan una sola vez cuando se define la función, no cada vez que se llama. Si usás un objeto mutable (lista, diccionario) como valor por defecto, ese mismo objeto será compartido entre todas las llamadas a la función, causando comportamiento inesperado y bugs muy difíciles de encontrar.
 
 ```python
-# ❌ PELIGRO: Lista mutable como default
+# ✗ PELIGRO: Lista mutable como default
 def agregar_tarea(tarea, lista=[]):
     """¡Lista compartida entre llamadas!"""
     lista.append(tarea)
@@ -1834,7 +1834,7 @@ print(agregar_tarea("Ejercitar"))   # ['Ejercitar'] ✓
 print(agregar_tarea("Descansar"))   # ['Descansar'] ✓
 ```
 
-:::{danger} 🚨 Error Sutil pero Crítico
+:::{danger} Error Sutil pero Crítico
 Los valores por defecto se evalúan **UNA SOLA VEZ** cuando se define la función. Si usás una lista o diccionario como default, ¡será compartido entre todas las llamadas!
 :::
 
@@ -1843,7 +1843,7 @@ Los valores por defecto se evalúan **UNA SOLA VEZ** cuando se define la funció
 Cuando una función tiene múltiples parámetros booleanos o del mismo tipo, pasar argumentos posicionalmente hace el código difícil de leer. No queda claro qué significa cada valor. Usar argumentos con nombre (keyword arguments) hace el código autoexplicativo y previene errores de orden. Es especialmente importante para parámetros opcionales o booleanos.
 
 ```python
-# ❌ Difícil de entender
+# ✗ Difícil de entender
 def crear_cuenta(activa, tipo, creditos, notificaciones):
     pass
 
@@ -1876,7 +1876,7 @@ Es como desarmar un motor complejo en sus piezas individuales: pistones, bielas,
 Imaginate que tenés que escribir un programa de gestión de biblioteca. Si intentás escribir todo en una sola función gigante, terminás con algo así:
 
 ```python
-# ❌ Código monolítico (todo junto)
+# ✗ Código monolítico (todo junto)
 def sistema_biblioteca():
     """Función gigante que hace TODO."""
     # 300 líneas de código mezclando:
@@ -1889,11 +1889,11 @@ def sistema_biblioteca():
 ```
 
 **Problemas de este enfoque:**
-- 🐛 **Difícil de debuggear**: Si hay un error, ¿dónde está?
-- 🔍 **Difícil de entender**: ¿Qué hace exactamente?
-- ♻️ **No se puede reutilizar**: Todo está mezclado.
-- 🧪 **No se puede testear**: No se puede probar cada parte.
-- 👥 **Difícil trabajar en equipo**: Todos tocan el mismo código.
+- **Difícil de debuggear**: Si hay un error, ¿dónde está?
+- **Difícil de entender**: ¿Qué hace exactamente?
+- **No se puede reutilizar**: Todo está mezclado.
+- **No se puede testear**: No se puede probar cada parte.
+- **Difícil trabajar en equipo**: Todos tocan el mismo código.
 
 ### Principios de Descomposición
 
@@ -1902,7 +1902,7 @@ def sistema_biblioteca():
 Cada función debe hacer **una sola cosa**, y hacerla bien.
 
 ```python
-# ❌ Hace demasiadas cosas
+# ✗ Hace demasiadas cosas
 def procesar_pedido(cliente, items):
     # Valida cliente
     # Valida stock
@@ -1963,7 +1963,7 @@ def procesar_pedido(cliente, items):
 Si hacés algo más de una vez, probablemente debería ser una función.
 
 ```python
-# ❌ Código repetitivo
+# ✗ Código repetitivo
 edad1 = 2024 - 1998
 edad2 = 2024 - 2005
 edad3 = 2024 - 1990
@@ -2077,13 +2077,13 @@ def mostrar_resultado(promedio, aprobado):
     print(f"Promedio: {promedio:.2f}")
     
     if aprobado:
-        print("Estado: ✅ APROBADO")
+        print("Estado: ✓ APROBADO")
         if promedio >= 8:
             print("¡Excelente trabajo!")
         else:
             print("Buen trabajo.")
     else:
-        print("Estado: ❌ DESAPROBADO")
+        print("Estado: ✗ DESAPROBADO")
     print(f"{'='*40}\n")
 
 
@@ -2133,7 +2133,7 @@ Comparemos:
 
 ::::{grid} 1 1 2 2
 
-:::{grid-item-card} ❌ Sin Descomposición
+:::{grid-item-card} ✗ Sin Descomposición
 ```python
 # Todo en una función
 def sistema_notas():
@@ -2150,7 +2150,7 @@ def sistema_notas():
 - Cambiar la lógica de input rompe todo.
 :::
 
-:::{grid-item-card} ✅ Con Descomposición
+:::{grid-item-card} ✓ Con Descomposición
 ```python
 # Funciones separadas
 pedir_notas()
@@ -2162,10 +2162,10 @@ main()
 ```
 
 **Ventajas:**
-- ✅ Cada función se puede testear sola.
-- ✅ `calcular_promedio` se reutiliza en otros programas.
-- ✅ Cambiar input no afecta cálculos.
-- ✅ Fácil de entender y mantener.
+- ✓ Cada función se puede testear sola.
+- ✓ `calcular_promedio` se reutiliza en otros programas.
+- ✓ Cambiar input no afecta cálculos.
+- ✓ Fácil de entender y mantener.
 :::
 
 ::::
@@ -2228,7 +2228,7 @@ Vamos a descomponer un programa que valida contraseñas.
 #### Solución Sin Descomponer (Monolítica)
 
 ```python
-# ❌ Todo en una función
+# ✗ Todo en una función
 def validar_password(password):
     """Valida una contraseña según criterios."""
     if len(password) < 8:
@@ -2269,7 +2269,7 @@ def validar_password(password):
 #### Solución Descompuesta (Modular)
 
 ```python
-# ✅ Descompuesto en funciones especializadas
+# ✓ Descompuesto en funciones especializadas
 
 def tiene_longitud_minima(password, minimo=8):
     """Verifica si la contraseña tiene la longitud mínima.
@@ -2371,7 +2371,7 @@ def validar_password(password):
     
     if errores:
         return False, " | ".join(errores)
-    return True, "✅ Contraseña válida"
+    return True, "✓ Contraseña válida"
 
 
 def solicitar_password():
@@ -2402,7 +2402,7 @@ def main():
     print("  • Al menos un carácter especial (!@#$...)\n")
     
     password = solicitar_password()
-    print(f"\n✅ Contraseña creada exitosamente!")
+    print(f"\n✓ Contraseña creada exitosamente!")
 
 
 if __name__ == "__main__":
@@ -2476,11 +2476,11 @@ def solicitar_numero_positivo(mensaje, nombre_campo):
         try:
             valor = float(input(mensaje))
             if valor <= 0:
-                print(f"❌ {nombre_campo} debe ser positivo")
+                print(f"✗ {nombre_campo} debe ser positivo")
                 continue
             return valor
         except ValueError:
-            print(f"❌ Ingresá un número válido para {nombre_campo}")
+            print(f"✗ Ingresá un número válido para {nombre_campo}")
 
 
 def calcular_imc(peso, altura):
@@ -2532,12 +2532,12 @@ def obtener_emoji_clasificacion(clasificacion):
         str: Emoji representativo.
     """
     emojis = {
-        "Bajo peso": "⚠️",
-        "Peso normal": "✅",
-        "Sobrepeso": "⚠️",
-        "Obesidad I": "❌",
-        "Obesidad II": "❌",
-        "Obesidad III": "🚨"
+        "Bajo peso": "",
+        "Peso normal": "✓",
+        "Sobrepeso": "",
+        "Obesidad I": "✗",
+        "Obesidad II": "✗",
+        "Obesidad III": ""
     }
     return emojis.get(clasificacion, "")
 
@@ -2592,15 +2592,15 @@ def mostrar_reporte(peso, altura, imc, clasificacion):
     print("\n" + "="*50)
     print("         REPORTE DE ÍNDICE DE MASA CORPORAL")
     print("="*50)
-    print(f"\n📊 Datos ingresados:")
+    print(f"\nDatos ingresados:")
     print(f"   • Peso: {peso:.1f} kg")
     print(f"   • Altura: {altura:.2f} m")
-    print(f"\n📈 Resultados:")
+    print(f"\nResultados:")
     print(f"   • IMC: {imc:.2f}")
     print(f"   • Clasificación: {emoji} {clasificacion}")
-    print(f"\n💡 Recomendación:")
+    print(f"\nRecomendación:")
     print(f"   {recomendacion}")
-    print(f"\n🎯 Rango de peso saludable para tu altura:")
+    print(f"\nRango de peso saludable para tu altura:")
     print(f"   {peso_min:.1f} kg - {peso_max:.1f} kg")
     print("="*50)
 
@@ -2630,7 +2630,7 @@ def main():
         
         respuesta = input("\n¿Calcular otro IMC? (s/n): ").lower()
         if respuesta != 's':
-            print("\n¡Hasta luego! Cuidá tu salud. 💪")
+            print("\n¡Hasta luego! Cuidá tu salud.")
             break
         print("\n")
 
@@ -2643,15 +2643,15 @@ if __name__ == "__main__":
 
 | Función | Responsabilidad | Nivel | Reutilizable |
 |---------|----------------|-------|--------------|
-| `solicitar_numero_positivo` | Input validado | Bajo | ✅ Muy |
-| `calcular_imc` | Cálculo puro | Bajo | ✅ Muy |
-| `clasificar_imc` | Lógica de negocio | Medio | ✅ Sí |
-| `obtener_emoji_clasificacion` | Presentación | Bajo | ✅ Sí |
-| `generar_recomendacion` | Lógica de negocio | Medio | ✅ Sí |
-| `calcular_peso_ideal` | Cálculo derivado | Medio | ✅ Sí |
-| `mostrar_reporte` | Output formateado | Medio | ⚠️ Parcial |
-| `ejecutar_calculadora_imc` | Orquestación | Alto | ❌ No |
-| `main` | Control flujo | Muy Alto | ❌ No |
+| `solicitar_numero_positivo` | Input validado | Bajo | ✓ Muy |
+| `calcular_imc` | Cálculo puro | Bajo | ✓ Muy |
+| `clasificar_imc` | Lógica de negocio | Medio | ✓ Sí |
+| `obtener_emoji_clasificacion` | Presentación | Bajo | ✓ Sí |
+| `generar_recomendacion` | Lógica de negocio | Medio | ✓ Sí |
+| `calcular_peso_ideal` | Cálculo derivado | Medio | ✓ Sí |
+| `mostrar_reporte` | Output formateado | Medio | Parcial |
+| `ejecutar_calculadora_imc` | Orquestación | Alto | ✗ No |
+| `main` | Control flujo | Muy Alto | ✗ No |
 
 ### Estrategias de Descomposición
 
@@ -2744,7 +2744,7 @@ def cargar_desde_archivo(archivo):
 
 ### Indicadores de que Necesitás Descomponer
 
-:::{danger} Señales de Alerta 🚨
+:::{danger} Señales de Alerta
 
 Tu función probablemente necesita descomponerse si:
 
@@ -2822,7 +2822,7 @@ def procesar():
 ```
 
 <details>
-<summary>💡 Ver Solución</summary>
+<summary>Ver Solución</summary>
 
 ```python
 def solicitar_nombre():
@@ -2878,7 +2878,7 @@ def main():
 4. Cómo se relacionan entre sí
 
 <details>
-<summary>💡 Ver Diseño Sugerido</summary>
+<summary>Ver Diseño Sugerido</summary>
 
 ```python
 # === OPERACIONES BÁSICAS (CRUD) ===

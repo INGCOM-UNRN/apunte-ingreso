@@ -1,4 +1,4 @@
-# 🐍 Apunte de Ingreso - Ingeniería en Computación
+# Apunte de Ingreso - Ingeniería en Computación
 
 Bienvenidos a este apunte creado para el Curso de Ingreso a la carrera de Ingeniería en Computación. Este material introduce la programación desde cero utilizando Python como lenguaje de enseñanza.
 

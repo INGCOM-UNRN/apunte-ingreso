@@ -539,7 +539,7 @@ El uso de características del lenguaje que **no han sido cubiertas** en el curs
 - Funciones built-in no presentadas
 
 ```python
-# ❌ Penalización si no se vieron comprehensions
+# ✗ Penalización si no se vieron comprehensions
 aprobados = [n for n in notas if n >= 6]
 
 # ✓ Correcto en nivel básico
@@ -808,7 +808,7 @@ Si es un uso menor y el resto del código demuestra comprensión apropiada, prob
 Un buen test: ¿Otra persona que lee tu código puede entender qué hace la variable sin contexto adicional? ({ref}`0x0001h`)
 
 ```python
-# ❌ Poco descriptivo
+# ✗ Poco descriptivo
 x = 25
 t = 100
 
@@ -822,7 +822,7 @@ tiempo_espera_segundos = 100
 **Solo si son útiles.** Comentarios que explican lo obvio no aportan:
 
 ```python
-# ❌ Comentario redundante
+# ✗ Comentario redundante
 i = i + 1  # Incrementa i en 1
 
 # ✓ Comentario útil

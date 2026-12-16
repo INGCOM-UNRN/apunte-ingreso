@@ -21,7 +21,7 @@ estudiante1 = "Ana"
 estudiante2 = "Bruno"
 estudiante3 = "Carlos"
 estudiante4 = "Diana"
-# ... ¿y si tenés 1000 estudiantes? 😱
+# ... ¿y si tenés 1000 estudiantes?
 ```
 
 **Con estructuras de datos:**
@@ -61,19 +61,19 @@ mindmap
 
 **Al finalizar este capítulo podrás:**
 
-✅ Crear y manipular listas eficientemente
-✅ Aplicar slicing y comprensiones de listas
-✅ Usar sets para elementos únicos
-✅ Realizar operaciones de conjuntos (unión, intersección, diferencia)
-✅ Elegir entre lista o set según el problema
+✓ Crear y manipular listas eficientemente
+✓ Aplicar slicing y comprensiones de listas
+✓ Usar sets para elementos únicos
+✓ Realizar operaciones de conjuntos (unión, intersección, diferencia)
+✓ Elegir entre lista o set según el problema
 :::
 
 :::{card} Comparación Rápida
 
 | Estructura | Mutable | Ordenada | Indexable | Única |
 |------------|---------|----------|-----------|-------|
-| **Lista**  | ✅      | ✅       | ✅        | ❌    |
-| **Set**    | ✅      | ❌       | ❌        | ✅    |
+| **Lista**  | ✓      | ✓       | ✓        | ✗    |
+| **Set**    | ✓      | ✗       | ✗        | ✓    |
 
 **Lista**: Secuencia ordenada que permite duplicados  
 **Set**: Colección desordenada de elementos únicos
@@ -111,7 +111,7 @@ Imaginate que tenés que llevar 50 cosas a la escuela. Sin una mochila, llevás:
 - 1 cosa en la mano derecha.
 - 1 cosa en la mano izquierda.
 - 1 cosa en el bolsillo.
-- ¿Y las otras 47? 😰
+- ¿Y las otras 47?
 
 **Código:**
 ```python
@@ -226,10 +226,10 @@ Una lista de Python es como tu lista del supermercado:
 compras = ["pan", "leche", "huevos", "queso"]
 ```
 
-- ✅ Está **ordenada** (pan es primero, queso último).
-- ✅ Podés **tachar** cosas (eliminar elementos).
-- ✅ Podés **agregar** más cosas (`append`).
-- ✅ Podés tener “pan” dos veces si querés.
+- ✓ Está **ordenada** (pan es primero, queso último).
+- ✓ Podés **tachar** cosas (eliminar elementos).
+- ✓ Podés **agregar** más cosas (`append`).
+- ✓ Podés tener “pan” dos veces si querés.
 
 **En la vida real:** Escribís en papel.  
 **En Python:** Usás corchetes `[]`.
@@ -242,16 +242,16 @@ compras = ["pan", "leche", "huevos", "queso"]
 Existen varias formas de crear listas en Python, cada una apropiada para diferentes situaciones. Podés crear listas vacías que llenarás después, listas con elementos iniciales, o incluso listas que contengan diferentes tipos de datos mezclados. La sintaxis básica usa corchetes `[]` para definir los elementos de la lista.
 
 ```{code-cell} ipython3
-# 1️⃣ Lista vacía (para ir agregando después)
+# 1. Lista vacía (para ir agregando después)
 mi_lista = []
 otra_vacia = list()  # Alternativa
 
-# 2️⃣ Lista con elementos (lo más común)
+# 2. Lista con elementos (lo más común)
 numeros = [1, 2, 3, 4, 5]
 frutas = ["manzana", "banana", "naranja"]
 precios = [10.5, 20.0, 15.75]
 
-# 3️⃣ Lista mixta (diferentes tipos)
+# 3. Lista mixta (diferentes tipos)
 mixta = [1, "dos", 3.0, True, ["lista", "dentro"]]
 print(f"Una lista puede tener {len(mixta)} tipos diferentes!")
 ```
@@ -267,13 +267,13 @@ Python es **flexible**. Una lista puede contener números, strings, booleanos, e
 ```{code-cell} ipython3
 # Cuando la lista es larga, formato multi-línea
 colores_arcoiris = [
-    "rojo",      # 🔴
-    "naranja",   # 🟠
-    "amarillo",  # 🟡
-    "verde",     # 🟢
-    "azul",      # 🔵
-    "añil",      # 🔵
-    "violeta",   # 🟣
+    "rojo",      #
+    "naranja",   #
+    "amarillo",  #
+    "verde",     #
+    "azul",      #
+    "añil",      #
+    "violeta",   #
 ]  # ← Nota: coma final permitida (buena práctica)
 
 print(f"El arcoíris tiene {len(colores_arcoiris)} colores")
@@ -355,7 +355,7 @@ print(f"Primero (con -4): {valores[-4]}")  # 10
 
 :::::{grid} 1 1 2 2
 
-::::{grid-item-card} ✅ Índice Válido
+::::{grid-item-card} ✓ Índice Válido
 ```python
 letras = ['A', 'B', 'C', 'D']
 print(letras[0])  # 'A' ✓
@@ -363,15 +363,15 @@ print(letras[3])  # 'D' ✓
 print(letras[-1]) # 'D' ✓
 ```
 
-**Resultado:** ✅ Funciona perfecto
+**Resultado:** ✓ Funciona perfecto
 ::::
 
-::::{grid-item-card} ❌ Índice Fuera de Rango
+::::{grid-item-card} ✗ Índice Fuera de Rango
 ```python
 letras = ['A', 'B', 'C', 'D']
-print(letras[4])   # ❌ Error
-print(letras[100]) # ❌ Error
-print(letras[-5])  # ❌ Error
+print(letras[4])   # ✗ Error
+print(letras[100]) # ✗ Error
+print(letras[-5])  # ✗ Error
 ```
 
 **Resultado:** `IndexError: list index out of range`
@@ -379,14 +379,14 @@ print(letras[-5])  # ❌ Error
 
 :::::
 
-:::{danger} 🚨 Error Común: Índice Fuera de Rango
+:::{danger} Error Común: Índice Fuera de Rango
 
 Intentar acceder a un índice que no existe (por ejemplo, índice 5 en una lista de 2 elementos) causará un error `IndexError`. Siempre verificá el tamaño de la lista si no estás seguro.
 
 ```python
-frutas = ["🍎", "🍌"]
+frutas = ["manzana", "banana"]
 print(len(frutas))  # 2: los índices válidos son 0 y 1
-print(frutas[5])    # ❌ IndexError: list index out of range
+print(frutas[5])    # ✗ IndexError: list index out of range
 ```
 
 El mensaje `list index out of range` dice exactamente eso: el índice está fuera del rango de la lista.
@@ -412,7 +412,7 @@ print(numeros[5])
 `10`, `50` y `30`. La última termina con `IndexError: list index out of range`: la lista tiene 5 elementos, así que los índices válidos van de `0` a `4` (o de `-1` a `-5`). El índice del último elemento siempre es `len(numeros) - 1`.
 ````
 
-### Slicing: Cortar Rebanadas de la Lista 🍰
+### Slicing: Cortar Rebanadas de la Lista
 
 #### ¿Qué es Slicing?
 
@@ -458,23 +458,23 @@ slice: {start: 2, stop: 5}
 ```{code-cell} ipython3
 numeros = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 
-# 1️⃣ [inicio:fin] - desde inicio hasta fin-1 (¡el fin NO se incluye!)
+# 1. [inicio:fin] - desde inicio hasta fin-1 (¡el fin NO se incluye!)
 print("Elementos [2:5]:", numeros[2:5])    # [2, 3, 4] (NO incluye el 5)
 
-# 2️⃣ [inicio:] - desde inicio hasta el final
+# 2. [inicio:] - desde inicio hasta el final
 print("Elementos [5:]:", numeros[5:])      # [5, 6, 7, 8, 9]
 
-# 3️⃣ [:fin] - desde el inicio hasta fin-1
+# 3. [:fin] - desde el inicio hasta fin-1
 print("Elementos [:4]:", numeros[:4])      # [0, 1, 2, 3]
 
-# 4️⃣ [:] - copia toda la lista
+# 4. [:] - copia toda la lista
 print("Copia [:]:", numeros[:])            # [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 
-# 5️⃣ [inicio:fin:paso] - con incremento (saltos)
+# 5. [inicio:fin:paso] - con incremento (saltos)
 print("Cada 2 [::2]:", numeros[::2])       # [0, 2, 4, 6, 8]
 print("Cada 3 [::3]:", numeros[::3])       # [0, 3, 6, 9]
 
-# 6️⃣ Paso negativo - invertir
+# 6. Paso negativo - invertir
 print("Invertido [::-1]:", numeros[::-1])  # [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
 ```
 
@@ -579,14 +579,14 @@ print("[-3:-1]:", letras[-3:-1])  # ['D', 'E']
 print("[-4::2]:", letras[-4::2])  # ['C', 'E']
 ```
 
-:::{danger} 🚨 Error Común: Orden Invertido
+:::{danger} Error Común: Orden Invertido
 
 Si usás un inicio mayor que el fin con un paso positivo, obtendrás una lista vacía porque Python intenta ir hacia adelante y “se pasa” antes de empezar.
 
 ```{code-cell} ipython3
 numeros = [0, 1, 2, 3, 4, 5]
 
-# ❌ Esto da lista vacía (inicio > fin con paso positivo)
+# ✗ Esto da lista vacía (inicio > fin con paso positivo)
 print("Mal [5:2]:", numeros[5:2])  # [] vacío
 
 # ✓ Para ir hacia atrás, usá paso negativo
@@ -692,15 +692,15 @@ frutas = ["manzana", "banana", "naranja"]
 
 print("Original:", frutas)
 
-# 1️⃣ Modificar UN elemento por índice
+# 1. Modificar UN elemento por índice
 frutas[1] = "pera"
 print("Después de [1]='pera':", frutas)
 
-# 2️⃣ Modificar VARIOS elementos con slice
+# 2. Modificar VARIOS elementos con slice
 frutas[0:2] = ["kiwi", "uva"]
 print("Después de [0:2]=['kiwi','uva']:", frutas)
 
-# 3️⃣ Reemplazar con diferente cantidad
+# 3. Reemplazar con diferente cantidad
 colores = ["rojo", "verde", "azul"]
 colores[1:2] = ["amarillo", "naranja", "violeta"]  # 1 por 3
 print("Reemplazo de diferente tamaño:", colores)
@@ -825,15 +825,15 @@ Imaginate una fila de personas esperando:
 frutas = ["manzana", "banana"]
 print("Inicial:", frutas)
 
-# 1️⃣ append(elemento) - agrega UN elemento al final
+# 1. append(elemento) - agrega UN elemento al final
 frutas.append("naranja")
 print("Después de append:", frutas)
 
-# 2️⃣ insert(índice, elemento) - inserta en posición específica
+# 2. insert(índice, elemento) - inserta en posición específica
 frutas.insert(1, "pera")  # Inserta en posición 1
 print("Después de insert(1):", frutas)
 
-# 3️⃣ extend(iterable) - agrega VARIOS elementos al final
+# 3. extend(iterable) - agrega VARIOS elementos al final
 frutas.extend(["kiwi", "uva"])
 print("Después de extend:", frutas)
 ```
@@ -979,31 +979,31 @@ Hay 4 formas de sacar a alguien de la fila:
 Usá `remove()` cuando sabés **qué** querés eliminar pero no dónde está.
 
 ```{code-cell} ipython3
-frutas = ["🍎 manzana", "🍌 banana", "🍊 naranja", "🍐 pera", "🍌 banana"]
+frutas = ["manzana", "banana", "naranja", "pera", "banana"]
 print("Original:", frutas)
 
 # remove(valor) - elimina la PRIMERA ocurrencia
-frutas.remove("🍌 banana")
+frutas.remove("banana")
 print("Después de remove:", frutas)  # Solo elimina la primera banana
 ```
 
-:::{danger} 🚨 Error si el {term}`valor<Value>` no existe
+:::{danger} Error si el {term}`valor<Value>` no existe
 
 Si intentás remover algo que no está, Python lanza un error.
 
 ```python
-frutas = ["🍎 manzana", "🍊 naranja"]
-frutas.remove("🍌 banana")  # ❌ ValueError: list.remove(x): x not in list
+frutas = ["manzana", "naranja"]
+frutas.remove("banana") # ✗ ValueError: list.remove(x): x not in list
 ```
 
 Para evitarlo, se verifica antes con `in`, que con una lista pregunta si el valor es uno de sus elementos:
 
 ```{code-cell} ipython3
-frutas = ["🍎 manzana", "🍊 naranja"]
+frutas = ["manzana", "naranja"]
 
 # ✓ Verificar antes de eliminar
-if "🍌 banana" in frutas:
-    frutas.remove("🍌 banana")
+if "banana" in frutas:
+    frutas.remove("banana")
 else:
     print("Banana no está en la lista")
 ```
@@ -1019,17 +1019,17 @@ Usá `pop()` cuando querés sacar un elemento (generalmente el último) y **usar
 pila_libros = ["libro1", "libro2", "libro3", "libro4"]
 print("Pila inicial:", pila_libros)
 
-# 1️⃣ pop() sin argumentos - elimina y retorna el ÚLTIMO
+# 1. pop() sin argumentos - elimina y retorna el ÚLTIMO
 ultimo = pila_libros.pop()
 print(f"Sacaste: {ultimo}")
 print(f"Quedan: {pila_libros}")
 
-# 2️⃣ pop(índice) - elimina y retorna elemento en posición específica
+# 2. pop(índice) - elimina y retorna elemento en posición específica
 segundo = pila_libros.pop(1)
 print(f"Sacaste el segundo: {segundo}")
 print(f"Quedan: {pila_libros}")
 
-# 3️⃣ pop(0) - saca el primero (uso común en colas)
+# 3. pop(0) - saca el primero (uso común en colas)
 primero = pila_libros.pop(0)
 print(f"Sacaste el primero: {primero}")
 print(f"Quedan: {pila_libros}")
@@ -1039,9 +1039,9 @@ print(f"Quedan: {pila_libros}")
 
 | Método | Elimina por | Retorna el elemento | Error si vacía |
 |--------|-------------|---------------------|----------------|
-| `remove(valor)` | Valor | ❌ No (`None`) | `ValueError` si no existe |
-| `pop()` | Posición (último) | ✅ Sí | `IndexError` si vacía |
-| `pop(n)` | Posición n | ✅ Sí | `IndexError` si índice inválido |
+| `remove(valor)` | Valor | ✗ No (`None`) | `ValueError` si no existe |
+| `pop()` | Posición (último) | ✓ Sí | `IndexError` si vacía |
+| `pop(n)` | Posición n | ✓ Sí | `IndexError` si índice inválido |
 
 **Usa `pop()`** cuando necesitás el {term}`elemento` eliminado (ej: pila, cola).  
 **Usa `remove()`** cuando solo querés eliminar algo específico.
@@ -1057,15 +1057,15 @@ La sentencia `del` es una instrucción de Python (no un método de lista) que el
 numeros = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 print("Original:", numeros)
 
-# 1️⃣ del lista[índice] - elimina un elemento
+# 1. del lista[índice] - elimina un elemento
 del numeros[5]
 print("Después de del [5]:", numeros)
 
-# 2️⃣ del lista[inicio:fin] - elimina un rango
+# 2. del lista[inicio:fin] - elimina un rango
 del numeros[2:5]
 print("Después de del [2:5]:", numeros)
 
-# 3️⃣ del lista[::paso] - elimina con patrón
+# 3. del lista[::paso] - elimina con patrón
 numeros = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 del numeros[::2]  # Elimina elementos en posiciones pares
 print("Después de del [::2]:", numeros)  # [1, 3, 5, 7, 9]
@@ -1183,11 +1183,11 @@ print(f"El 10 aparece {veces_10} veces")  # 0 (no da error)
 
 ```{code-cell} ipython3
 # Contar votos
-votos = ["🍎 manzana", "🍌 banana", "🍎 manzana", "🍊 naranja", "🍎 manzana"]
+votos = ["manzana", "banana", "manzana", "naranja", "manzana"]
 
-print(f"Votos por manzana: {votos.count('🍎 manzana')}")
-print(f"Votos por banana: {votos.count('🍌 banana')}")
-print(f"Votos por naranja: {votos.count('🍊 naranja')}")
+print(f"Votos por manzana: {votos.count('manzana')}")
+print(f"Votos por banana: {votos.count('banana')}")
+print(f"Votos por naranja: {votos.count('naranja')}")
 ```
 
 ---
@@ -1197,36 +1197,36 @@ print(f"Votos por naranja: {votos.count('🍊 naranja')}")
 Retorna el índice donde se encuentra el elemento por primera vez.
 
 ```{code-cell} ipython3
-frutas = ["🍎 manzana", "🍌 banana", "🍊 naranja", "🍐 pera", "🍌 banana"]
+frutas = ["manzana", "banana", "naranja", "pera", "banana"]
 print("Lista:", frutas)
 
 # Encontrar la primera posición de banana
-posicion = frutas.index("🍌 banana")
+posicion = frutas.index("banana")
 print(f"Primera banana está en posición: {posicion}")  # 1
 
 # index() con rango de búsqueda
 # Buscar banana después de la posición 2
-segunda_banana = frutas.index("🍌 banana", 2)  # Busca desde índice 2
+segunda_banana = frutas.index("banana", 2) # Busca desde índice 2
 print(f"Segunda banana está en posición: {segunda_banana}")  # 4
 ```
 
-:::{danger} 🚨 Error si no existe
+:::{danger} Error si no existe
 
 Si el elemento no está en la lista, `index()` falla con un error.
 
 ```python
-frutas = ["🍎 manzana", "🍌 banana"]
-pos = frutas.index("🍇 uva")  # ❌ ValueError: '🍇 uva' is not in list
+frutas = ["manzana", "banana"]
+pos = frutas.index("uva") # ✗ ValueError: 'uva' is not in list
 ```
 
 Igual que con `remove()`, se verifica antes con `in`:
 
 ```{code-cell} ipython3
-frutas = ["🍎 manzana", "🍌 banana"]
+frutas = ["manzana", "banana"]
 
 # ✓ Verificar antes de buscar
-if "🍇 uva" in frutas:
-    pos = frutas.index("🍇 uva")
+if "uva" in frutas:
+    pos = frutas.index("uva")
     print(f"Posición: {pos}")
 else:
     print("Uva no está en la lista")
@@ -1338,11 +1338,11 @@ Ordena la lista original. ¡Cuidado! Los datos originales cambian de posición.
 numeros = [5, 2, 8, 1, 9, 3, 7, 4, 6]
 print("Original:", numeros)
 
-# 1️⃣ sort() - ordena de menor a mayor (modifica la lista)
+# 1. sort() - ordena de menor a mayor (modifica la lista)
 numeros.sort()
 print("Después de sort():", numeros)
 
-# 2️⃣ sort(reverse=True) - orden descendente
+# 2. sort(reverse=True) - orden descendente
 numeros.sort(reverse=True)
 print("Descendente:", numeros)
 ```
@@ -1350,7 +1350,7 @@ print("Descendente:", numeros)
 **Con strings:**
 
 ```{code-cell} ipython3
-frutas = ["🍊 naranja", "🍎 manzana", "🍐 pera", "🍌 banana"]
+frutas = ["naranja", "manzana", "pera", "banana"]
 print("Original:", frutas)
 
 # Orden alfabético
@@ -1547,7 +1547,7 @@ print("Lista3:", lista3)  # [1, 2, 3] ← No cambió ✓
 print("Lista4:", lista4)  # [555, 2, 3]
 ```
 
-:::{danger} 🚨 Copia Superficial vs Profunda
+:::{danger} Copia Superficial vs Profunda
 
 `copy()` hace una copia “superficial”. Si la lista contiene otras listas dentro, esas sub-listas seguirán siendo compartidas. Para una copia total, se usa `deepcopy`.
 
@@ -1584,7 +1584,7 @@ print("Copia profunda:", copia_profunda)   # [[777, 2], [3, 4]]
 Python proporciona funciones integradas (built-in) que trabajan con cualquier tipo de colección, incluyendo listas. Estas funciones te permiten obtener información básica sobre la lista (como su longitud), realizar cálculos matemáticos (suma, mínimo, máximo), o verificar condiciones sobre todos los elementos.
 
 ```{code-cell} ipython3
-frutas = ["🍎 manzana", "🍌 banana", "🍊 naranja"]
+frutas = ["manzana", "banana", "naranja"]
 
 # len() - cantidad de elementos
 print(f"Cantidad: {len(frutas)}")  # 3
@@ -1680,12 +1680,12 @@ Imaginate que tenés que saludar a cada persona en una fila:
 
 ---
 
-#### Forma 1: Iterar sobre elementos (Pythonic 🐍)
+#### Forma 1: Iterar sobre elementos (Pythonic)
 
 Esta es la forma directa y preferida cuando no necesitás el índice.
 
 ```{code-cell} ipython3
-frutas = ["🍎 manzana", "🍌 banana", "🍊 naranja"]
+frutas = ["manzana", "banana", "naranja"]
 
 # La forma más común y legible
 for fruta in frutas:
@@ -1693,10 +1693,10 @@ for fruta in frutas:
 ```
 
 **Ventajas:**
-- ✅ Más legible.
-- ✅ Menos propenso a errores.
-- ✅ Más eficiente.
-- ✅ **Estilo Pythonic**.
+- ✓ Más legible.
+- ✓ Menos propenso a errores.
+- ✓ Más eficiente.
+- ✓ **Estilo Pythonic**.
 
 ---
 
@@ -1705,7 +1705,7 @@ for fruta in frutas:
 Usá `enumerate` cuando necesitás tanto el valor como su posición.
 
 ```{code-cell} ipython3
-frutas = ["🍎 manzana", "🍌 banana", "🍊 naranja"]
+frutas = ["manzana", "banana", "naranja"]
 
 # enumerate() te da (índice, elemento)
 for i, fruta in enumerate(frutas):
@@ -1728,7 +1728,7 @@ for i, fruta in enumerate(frutas, 1):
 Esta forma manual es común en otros lenguajes, pero se considera poco elegante en Python.
 
 ```{code-cell} ipython3
-frutas = ["🍎 manzana", "🍌 banana", "🍊 naranja"]
+frutas = ["manzana", "banana", "naranja"]
 
 # Forma "antigua" (menos Pythonic)
 for i in range(len(frutas)):
@@ -1757,7 +1757,7 @@ for item in lista:
 
 **Uso:** 90% de los casos.  
 **Legibilidad:** Alta.
-**Pythonic:** ✅
+**Pythonic:** ✓
 ::::
 
 ::::{grid-item-card} Con Índice
@@ -1768,7 +1768,7 @@ for i, item in enumerate(lista):
 
 **Uso:** Cuando necesitás posición.  
 **Legibilidad:** Media.
-**Pythonic:** ✅
+**Pythonic:** ✓
 ::::
 
 ::::{grid-item-card} Solo Índices
@@ -1779,7 +1779,7 @@ for i in range(len(lista)):
 
 **Uso:** Casos específicos.  
 **Legibilidad:** Baja.
-**Pythonic:** ❌
+**Pythonic:** ✗
 ::::
 
 :::::
@@ -1803,7 +1803,7 @@ for num in numeros:
         print(f"{num} es par")
 
 # Ejemplo 3: Enumerar con formato
-tareas = ["Estudiar", "💻 Programar", "🏃 Ejercicio"]
+tareas = ["Estudiar", "Programar", "Ejercicio"]
 print("MI LISTA DE TAREAS:")
 for i, tarea in enumerate(tareas, 1):
     print(f"  {i}. {tarea}")
@@ -1820,14 +1820,14 @@ Esta tabla consolida todos los métodos esenciales de las listas en Python, orga
 
 | Método | Descripción | Modifica | Retorna | Ejemplo |
 |--------|-------------|----------|---------|---------|
-| `append(x)` | Agrega `x` al final | ✅ | `None` | `lista.append(5)` |
-| `insert(i, x)` | Inserta `x` en posición i | ✅ | `None` | `lista.insert(0, 5)` |
-| `extend(iterable)` | Agrega elementos de iterable | ✅ | `None` | `lista.extend([1,2,3])` |
-| `remove(x)` | Elimina primera ocurrencia de `x` | ✅ | `None` | `lista.remove(5)` |
-| `pop([i])` | Elimina y retorna elemento en i (último si no se especifica) | ✅ | Elemento | `x = lista.pop()` |
-| `clear()` | Vacía la lista completamente | ✅ | `None` | `lista.clear()` |
-| `sort(key, reverse)` | Ordena la lista in-place | ✅ | `None` | `lista.sort()` |
-| `reverse()` | Invierte el orden de la lista | ✅ | `None` | `lista.reverse()` |
+| `append(x)` | Agrega `x` al final | ✓ | `None` | `lista.append(5)` |
+| `insert(i, x)` | Inserta `x` en posición i | ✓ | `None` | `lista.insert(0, 5)` |
+| `extend(iterable)` | Agrega elementos de iterable | ✓ | `None` | `lista.extend([1,2,3])` |
+| `remove(x)` | Elimina primera ocurrencia de `x` | ✓ | `None` | `lista.remove(5)` |
+| `pop([i])` | Elimina y retorna elemento en i (último si no se especifica) | ✓ | Elemento | `x = lista.pop()` |
+| `clear()` | Vacía la lista completamente | ✓ | `None` | `lista.clear()` |
+| `sort(key, reverse)` | Ordena la lista in-place | ✓ | `None` | `lista.sort()` |
+| `reverse()` | Invierte el orden de la lista | ✓ | `None` | `lista.reverse()` |
 
 ---
 
@@ -1845,15 +1845,15 @@ Esta tabla consolida todos los métodos esenciales de las listas en Python, orga
 
 | Función | Descripción | Modifica | Retorna | Ejemplo |
 |---------|-------------|----------|---------|---------|
-| `len(lista)` | Cantidad de elementos | ❌ | `int` | `n = len(lista)` |
-| `sorted(lista)` | Nueva lista ordenada | ❌ | `list` | `nueva = sorted(lista)` |
-| `min(lista)` | Elemento mínimo | ❌ | Elemento | `m = min(lista)` |
-| `max(lista)` | Elemento máximo | ❌ | Elemento | `m = max(lista)` |
-| `sum(lista)` | Suma de elementos (numéricos) | ❌ | Número | `s = sum(lista)` |
-| `any(lista)` | ¿Alguno es `True`? | ❌ | `bool` | `b = any(lista)` |
-| `all(lista)` | ¿Todos son `True`? | ❌ | `bool` | `b = all(lista)` |
-| `reversed(lista)` | Iterador invertido | ❌ | iterator | `for x in reversed(lista)` |
-| `enumerate(lista)` | Iterador (índice, valor) | ❌ | iterator | `for i, v in enumerate(lista)` |
+| `len(lista)` | Cantidad de elementos | ✗ | `int` | `n = len(lista)` |
+| `sorted(lista)` | Nueva lista ordenada | ✗ | `list` | `nueva = sorted(lista)` |
+| `min(lista)` | Elemento mínimo | ✗ | Elemento | `m = min(lista)` |
+| `max(lista)` | Elemento máximo | ✗ | Elemento | `m = max(lista)` |
+| `sum(lista)` | Suma de elementos (numéricos) | ✗ | Número | `s = sum(lista)` |
+| `any(lista)` | ¿Alguno es `True`? | ✗ | `bool` | `b = any(lista)` |
+| `all(lista)` | ¿Todos son `True`? | ✗ | `bool` | `b = all(lista)` |
+| `reversed(lista)` | Iterador invertido | ✗ | iterator | `for x in reversed(lista)` |
+| `enumerate(lista)` | Iterador (índice, valor) | ✗ | iterator | `for i, v in enumerate(lista)` |
 
 ---
 
@@ -1992,7 +1992,7 @@ objects:
 Para evitar que ambos nombres apunten a la misma lista, creá una copia explícita. Cada método del ejemplo crea una nueva lista exterior.
 
 ```{code-cell} ipython3
-# ✅ CORRECTO: Estas formas SÍ crean copias independientes
+# ✓ CORRECTO: Estas formas SÍ crean copias independientes
 
 # Método 1: Slicing [:]
 original = [1, 2, 3]
@@ -2373,7 +2373,7 @@ Trabajar con estructuras de datos implica enfrentar trampas comunes que todos lo
 Modificar una lista mientras la estás iterando es un error clásico que puede causar comportamiento inesperado. Cuando eliminás elementos durante la iteración, los índices cambian y el loop puede saltear elementos o lanzar errores. La solución es crear una nueva lista con los elementos que querés mantener usando `filter()`.
 
 ```python
-# ❌ Incorrecto
+# ✗ Incorrecto
 numeros = [1, 2, 3, 4, 5]
 for n in numeros:
     if n % 2 == 0:
@@ -2392,7 +2392,7 @@ for n in numeros:
 Algunos métodos de listas modifican la lista en su lugar y retornan `None` (como `sort()`, `reverse()`, `append()`), mientras que otros retornan una nueva estructura sin modificar la original (como `sorted()`, `reversed()`). Confundir estos dos comportamientos es un error común. Siempre verificá la documentación para saber si un método modifica in-place o retorna un nuevo valor.
 
 ```python
-# ❌ sort() modifica, no retorna
+# ✗ sort() modifica, no retorna
 numeros = [3, 1, 4]
 ordenados = numeros.sort()  # ordenados es None!
 
@@ -2410,7 +2410,7 @@ ordenados = sorted(numeros)  # Retorna nueva lista
 Los sets son colecciones no ordenadas, por lo que no podés acceder a elementos por índice como lo harías con listas. Si necesitás orden y acceso por índice, usá una lista. Si necesitás tanto las ventajas de un set (unicidad, operaciones rápidas) como acceso ocasional por índice, convertí temporalmente a lista.
 
 ```python
-# ❌ Incorrecto
+# ✗ Incorrecto
 conjunto = {3, 1, 4, 1, 5}
 # primero = conjunto[0]  # TypeError
 
@@ -2495,7 +2495,7 @@ Los nombres de variables deben describir qué contienen, no su tipo. Nombres com
 estudiantes_aprobados = ["Ana", "Bruno"]
 notas_del_parcial = [7, 9, 4]
 
-# ❌ Poco claro
+# ✗ Poco claro
 lista1 = ["Ana", "Bruno"]
 datos2 = [7, 9, 4]
 ```
@@ -2554,9 +2554,9 @@ unicos = {1, 2, 3, 3}
 | Característica | Lista | Set |
 | :--- | :---: | :---: |
 | **Sintaxis** | `[]` | `{}` (vacío: `set()`) |
-| **Ordenado** | ✅ | ❌ |
-| **Mutable** | ✅ | ✅ |
-| **Duplicados** | ✅ | ❌ |
+| **Ordenado** | ✓ | ✗ |
+| **Mutable** | ✓ | ✓ |
+| **Duplicados** | ✓ | ✗ |
 | **Acceso** | Índice | No |
 
 Las tuplas están en el {ref}`Apéndice C <referencia-tipos>` y los diccionarios en el {ref}`Apéndice H <diccionarios>`.

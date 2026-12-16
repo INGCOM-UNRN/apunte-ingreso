@@ -28,7 +28,7 @@ graph TD
     style F fill:#c8e6c9
 ```
 
-**⏱️ Tiempo estimado:** 5-7 horas
+**Tiempo estimado:** 5-7 horas
 
 **Lo que vas a aprender:**
 - Cómo hacer que tu programa tome decisiones (`if`, `elif`, `else`)
@@ -77,7 +77,7 @@ else:
 
 :::::
 
-### Analogía del Semáforo 🚦
+### Analogía del Semáforo
 
 Imaginate que sos un auto en una intersección:
 
@@ -136,25 +136,25 @@ Todos estos usan {term}`control de flujo`:
 
 :::::{grid} 1 1 2 2
 
-::::{grid-item-card} 🏧 Cajero Automático
+::::{grid-item-card} Cajero Automático
 - **Decisión:** ¿El PIN es correcto?
 - **Repetición:** Permitir 3 intentos.
 - **Menú:** Repetir hasta que elija “Salir”.
 ::::
 
-::::{grid-item-card} 🎮 Videojuego
+::::{grid-item-card} Videojuego
 - **Decisión:** ¿El jugador chocó?
 - **Repetición:** Lazo principal del juego.
 - **Validación:** ¿Quedan vidas?
 ::::
 
-::::{grid-item-card} 🌡️ Termostato
+::::{grid-item-card} Termostato
 - **Decisión:** ¿Temperatura baja?
 - **Repetición:** Revisar cada minuto.
 - **Acción:** Encender/apagar calefacción.
 ::::
 
-::::{grid-item-card} 📱 Aplicación de Mensajes
+::::{grid-item-card} Aplicación de Mensajes
 - **Decisión:** ¿Hay conexión?
 - **Repetición:** Revisar nuevos mensajes.
 - **Validación:** ¿Mensaje válido?
@@ -292,11 +292,11 @@ Esto significa que:
 ![Indentación](./2_control_flujo/indentacion.svg)
 
 **Reglas:**
-- ✅ Usá **4 espacios** por nivel.
-- ✅ Sé **consistente** (siempre 4).
-- ✅ Revisá que las instrucciones que deben ir juntas en el bloque, _lo están_.
-- ❌ NO mezcles espacios con tabuladores.
-- ❌ NO olvidar los dos puntos `: `.
+- ✓ Usá **4 espacios** por nivel.
+- ✓ Sé **consistente** (siempre 4).
+- ✓ Revisá que las instrucciones que deben ir juntas en el bloque, _lo están_.
+- ✗ NO mezcles espacios con tabuladores.
+- ✗ NO olvidar los dos puntos `: `.
 
 ```python
 # ✓ CORRECTO
@@ -325,11 +325,11 @@ if edad >= 18:
 temperatura = 25
 
 if temperatura > 30:
-    print("🔥 Hace mucho calor!")
+    print("Hace mucho calor!")
     print("   Mejor quedarse adentro")
 
 if temperatura < 10:
-    print("🥶 Hace mucho frío!")
+    print("Hace mucho frío!")
     print("   Abrigate bien")
 
 if temperatura >= 10 and temperatura <= 30:
@@ -429,7 +429,7 @@ if soleado:
     print("¡Vamos al parque!")
 # Si no es soleado, no pasa nada
 ```
-**Problema:** ¿Y si llueve? 🤷
+**Problema:** ¿Y si llueve?
 ::::
 
 ::::{grid-item-card} Con `if-else`
@@ -440,7 +440,7 @@ else:
     print("Nos quedamos en casa")
 # Siempre hacemos algo ✓
 ```
-**Mejor:** Cubrimos ambos casos ✅
+**Mejor:** Cubrimos ambos casos ✓
 ::::
 
 :::::
@@ -511,13 +511,13 @@ Imaginate un semáforo especial con 4 luces que indica velocidades:
 velocidad = 80
 
 if velocidad > 120:
-    print("🔴 ¡Peligro! Muy rápido")
+    print("¡Peligro! Muy rápido")
 elif velocidad > 80:
-    print("🟡 Cuidado, reducí velocidad")
+    print("Cuidado, reducí velocidad")
 elif velocidad > 40:
-    print("🟢 Velocidad normal, bien")
+    print("Velocidad normal, bien")
 else:
-    print("🔵 Muy lento, podés acelerar")
+    print("Muy lento, podés acelerar")
 ```
 
 Python revisa **en orden** hasta encontrar la primera que es verdadera. Una vez que encuentra una, **se detiene y no revisa las demás**.
@@ -529,19 +529,19 @@ Python revisa **en orden** hasta encontrar la primera que es verdadera. Una vez 
 nota = 85
 
 if nota >= 90:
-    print("Excelente - Calificación: A")     # 1️⃣ 🟡
+    print("Excelente - Calificación: A")     # 1.
     print("   ¡Felicitaciones!")
 elif nota >= 70:
-    print("Muy Bueno - Calificación: B")     # 2️⃣ ✅
+    print("Muy Bueno - Calificación: B")     # 2. ✓
     print("   Buen trabajo")
 elif nota >= 60:
-    print("Bueno - Calificación: C")         # 3️⃣ 🔴
+    print("Bueno - Calificación: C")         # 3.
     print("   Aprobado")
 elif nota >= 40:
-    print("Regular - Calificación: D")       # 4️⃣ 🔴
+    print("Regular - Calificación: D")       # 4.
     print("   Necesitás mejorar")
 else:
-    print("Insuficiente - Calificación: F")  # 5️⃣ 🔴
+    print("Insuficiente - Calificación: F")  # 5.
     print("   Reprobado")
 
 print(f"\nTu nota fue: {nota}")
@@ -551,16 +551,16 @@ print(f"\nTu nota fue: {nota}")
 
 **Flujo de evaluación para `nota = 85`**
 
-- 1️⃣ ¿`nota >= 90`? → *No* (85 < 90)
-   🟡 Pasa a la siguiente
+- **1.** ¿`nota >= 90`? → *No* (85 < 90)
+   Pasa a la siguiente
 
-- 2️⃣ ¿`nota >= 70`? → **¡Sí!** (85 >= 70)  
-   ✅ Ejecuta este bloque  
-   🛑 **Se detiene acá**, NO se evalúa el resto
+- **2.** ¿`nota >= 70`? → **¡Sí!** (85 >= 70)  
+   ✓ Ejecuta este bloque  
+   **Se detiene acá**, NO se evalúa el resto
 
-- 3️⃣ ~~ ¿`nota >= 60`? ~~ → No se evalúa 🔴
-- 4️⃣ ~~ ¿`nota >= 40`? ~~ → No se evalúa 🔴
-- 5️⃣ ~~ `else` ~~ → No se ejecuta 🔴
+- **3.** ~~ ¿`nota >= 60`? ~~ → No se evalúa
+- **4.** ~~ ¿`nota >= 40`? ~~ → No se evalúa
+- **5.** ~~ `else` ~~ → No se ejecuta
 
 ::::
 
@@ -571,7 +571,7 @@ El **orden es fundamental**. Python evalúa de arriba hacia abajo y ejecuta **so
 
 :::::{grid} 1 1 2 2
 
-::::{grid-item-card} ✅ CORRECTO
+::::{grid-item-card} ✓ CORRECTO
 ```python
 numero = 85
 
@@ -589,7 +589,7 @@ else:
 **Funciona bien:** 85 no pasa el primer filtro, pero sí el segundo.
 ::::
 
-::::{grid-item-card} ❌ INCORRECTO
+::::{grid-item-card} ✗ INCORRECTO
 ```python
 numero = 85
 
@@ -670,19 +670,19 @@ Como es una única estructura condicional, obtenemos un solo resultado, el prime
 temperatura = 25
 
 if temperatura >= 35:
-    print("🥵 ¡Mucho calor!")
+    print("¡Mucho calor!")
     print("   Recomendación: Quedáte en casa con AC")
 elif temperatura >= 25:
-    print("☀️ Clima cálido")
+    print("Clima cálido")
     print("   Recomendación: Playa o pileta")
 elif temperatura >= 15:
     print(" Clima agradable")
     print("   Recomendación: Caminar o hacer deporte")
 elif temperatura >= 5:
-    print("🧥 Hace frío")
+    print("Hace frío")
     print("   Recomendación: Abrigate bien")
 else:
-    print("🥶 ¡Mucho frío!")
+    print("¡Mucho frío!")
     print("   Recomendación: Quedáte adentro")
 
 print(f"\nTemperatura actual: {temperatura}°C")
@@ -1104,7 +1104,7 @@ style: blockly
 ::::
 :::::
 
-````{danger} 🚨 ¡Cuidado con los Lazos Infinitos!
+````{danger} ¡Cuidado con los Lazos Infinitos!
 
 Si la condición **nunca** se vuelve `False`, el lazo se ejecutará **para siempre**:
 
@@ -1120,11 +1120,11 @@ while contador <= 5:
 ```
 
 **Problema:** `contador` siempre vale 1  
-**Resultado:** Imprime "1" infinitamente 😱
+**Resultado:** Imprime "1" infinitamente
 **Solución:** Cortá la ejecución con **Terminar** (`Shift+F5`) en hijitus.
 ::::
 
-::::{grid-item-card} ✅ Lazo Correcto
+::::{grid-item-card} ✓ Lazo Correcto
 ```python
 contador = 1
 while contador <= 5:
@@ -1307,10 +1307,10 @@ contraseña = input("Ingrese la contraseña: ")
 
 # Este lazo se lee: "Mientras la contraseña sea incorrecta..."
 while contraseña != PASSWORD_CORRECTA:
-    print(f"❌ Contraseña incorrecta.")
+    print(f"✗ Contraseña incorrecta.")
     contraseña = input("Ingrese la contraseña: ")
 
-print("✅ ¡Acceso concedido!")
+print("✓ ¡Acceso concedido!")
 ```
 
 Para evitar quedarnos atrapados en un lazo infinito si el usuario no sabe la contraseña, podemos combinar condiciones lógicas (usando `and`). Así, el lazo continúa solo si la contraseña es incorrecta **Y** todavía quedan intentos disponibles.
@@ -1327,12 +1327,12 @@ intentos = intentos + 1
 # Este lazo se lee:
 # "Mientras la contraseña sea incorrecta Y queden intentos..."
 while contraseña != PASSWORD_CORRECTA and intentos < MAX_INTENTOS:
-    print(f"❌ Contraseña incorrecta. Te quedan {MAX_INTENTOS - intentos} intentos.")
+    print(f"✗ Contraseña incorrecta. Te quedan {MAX_INTENTOS - intentos} intentos.")
     contraseña = input("Ingrese la contraseña: ")
     intentos = intentos + 1
 
 if contraseña == PASSWORD_CORRECTA:
-    print("✅ ¡Acceso concedido!")
+    print("✓ ¡Acceso concedido!")
 else:
     print("Cuenta bloqueada por seguridad")
 ```
@@ -1791,7 +1791,7 @@ Según la regla {ref}`0x0007h`, en Python es preferible iterar directamente sobr
 ```{code-cell} ipython3
 palabra = "Programar"
 
-# ❌ Menos Pythonico (estilo C/Java antiguo)
+# ✗ Menos Pythonico (estilo C/Java antiguo)
 for i in range(len(palabra)):
     print(palabra[i])
 
@@ -2330,7 +2330,7 @@ for fila in range(3, 0, -1):
 El error más frecuente al empezar con Python es olvidar los espacios al inicio de las líneas dentro de un bloque. Recordá que Python usa la indentación para saber qué código pertenece al `if` o al lazo.
 
 ```python
-# ❌ Error de sintaxis
+# ✗ Error de sintaxis
 if edad >= 18:
 print("Mayor de edad")  # IndentationError
 
@@ -2344,7 +2344,7 @@ if edad >= 18:
 Es fácil confundir el operador de asignación (`=`) con el de comparación (`==`). Si usás un solo igual en una condición `if` o `while`, Python te dará un error de sintaxis porque estás intentando guardar un valor en lugar de comparar.
 
 ```python
-# ❌ Asignación en lugar de comparación
+# ✗ Asignación en lugar de comparación
 if edad = 18:  # SyntaxError
     print("Tiene 18")
 
@@ -2358,7 +2358,7 @@ if edad == 18:
 En los lazos `while`, es crucial asegurarse de que la condición eventualmente se vuelva falsa. Si olvidás actualizar la variable que controla el lazo (como un contador), el programa se quedará “colgado” ejecutando el mismo código eternamente.
 
 ```python
-# ❌ Lazo infinito
+# ✗ Lazo infinito
 contador = 0
 while contador < 10:
     print(contador)
@@ -2376,7 +2376,7 @@ while contador < 10:
 Cuando clasificamos valores en rangos (como notas o edades), el orden importa mucho. Si chequeamos rangos intermedios antes que los extremos, o si usamos operadores incorrectos, podemos dejar casos sin cubrir o clasificarlos mal. Siempre ordená de más específico a más general.
 
 ```python
-# ❌ Lógica incorrecta
+# ✗ Lógica incorrecta
 nota = 85
 if nota >= 60 and nota < 90:  # No captura 60-69
     print("Bueno")
@@ -2397,7 +2397,7 @@ elif nota >= 60:
 Intentar cambiar manualmente el valor de la variable iteradora (la `i` en `for i in...`) dentro del lazo suele ser mala idea en Python. El lazo `for` reasigna la variable automáticamente en cada vuelta, por lo que tus cambios manuales se perderán o crearán confusión.
 
 ```{code-cell} ipython3
-# ❌ Confuso y propenso a errores
+# ✗ Confuso y propenso a errores
 for i in range(5):
     print(i)
     i = 10  # Esto NO afecta la siguiente iteración del for en Python como esperás
@@ -2422,7 +2422,7 @@ while i < 5:
 Las variables booleanas (banderas) deben tener nombres que indiquen claramente qué estado representan, usualmente como una afirmación (ej. `es_valido`, `tiene_acceso`). Evitá nombres genéricos como `flag` o letras sueltas.
 
 ```{code-cell} ipython3
-# ❌ Poco claro
+# ✗ Poco claro
 flag = True
 x = False
 
@@ -2436,7 +2436,7 @@ datos_validos = False
 Si tenés un `if` con muchas condiciones unidas por `and` u `or`, es difícil de leer y entender. Es mejor asignar esas condiciones a variables booleanas con nombres explicativos antes del `if`.
 
 ```{code-cell} ipython3
-# ❌ Difícil de leer
+# ✗ Difícil de leer
 if a > 18 and b == True and c != 0 and (d == "admin" or d == "superuser"):
     hacer_algo()
 
@@ -2455,7 +2455,7 @@ if es_mayor_edad and esta_activo and tiene_saldo and es_administrador:
 Tener muchos `if` dentro de otros `if` (código “flecha”) hace que el programa sea difícil de seguir. A menudo podés simplificar combinando condiciones con `and` o usando “cláusulas de guarda” (retornar o usar `continue` temprano).
 
 ```{code-cell} ipython3
-# ❌ Muy anidado (Spaghetti code)
+# ✗ Muy anidado (Spaghetti code)
 if condicion1:
     if condicion2:
         if condicion3:
@@ -2472,7 +2472,7 @@ if condicion1 and condicion2 and condicion3 and condicion4:
 Evitá usar números sueltos en tus condiciones (como `18` o `65`) porque nadie sabrá qué significan si leen tu código después. Definí constantes con nombres claros en mayúsculas al principio de tu programa.
 
 ```{code-cell} ipython3
-# ❌ "Números mágicos" (18 y 65 aparecen de la nada)
+# ✗ "Números mágicos" (18 y 65 aparecen de la nada)
 if edad >= 18 and edad <= 65:
     calcular_descuento()
 
@@ -2695,19 +2695,19 @@ No pases al siguiente capítulo hasta que puedas:
 
 
 **En el Capítulo 3: Listas aprenderás:**
-- 📋 Crear y manipular listas de datos
-- 🔍 Acceder y modificar elementos
-- ➕ Agregar y eliminar elementos
-- 🔄 Iterar sobre listas con `for`
-- 🎯 Combinar listas con {term}`control de flujo` para resolver problemas reales
+- Crear y manipular listas de datos
+- Acceder y modificar elementos
+- Agregar y eliminar elementos
+- Iterar sobre listas con `for`
+- Combinar listas con {term}`control de flujo` para resolver problemas reales
 
-:::{tip} 💪 La Práctica Hace al Maestro
+:::{tip} La Práctica Hace al Maestro
 El {term}`control de flujo` **se domina practicando**. 
 
 **Tu plan de acción:**
-1. ✍️ Hacé todos los ejercicios del capítulo
+1. Hacé todos los ejercicios del capítulo
 2. Repasá los ejemplos y modificalos
-3. 🎮 Creá tus propios programas pequeños
+3. Creá tus propios programas pequeños
 4.  Debuggeá errores (aprendés mucho así)
 5. Combiná condicionales y lazos creativamente
 

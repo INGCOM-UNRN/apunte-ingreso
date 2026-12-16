@@ -98,7 +98,7 @@ En Python, la indentación forzada ya promueve la claridad. Aprovechá esto escr
 - Módulos: `snake_case` (nombres cortos, todo en minúsculas)
 
 ```python
-# ❌ Incorrecto: identificadores poco descriptivos
+# ✗ Incorrecto: identificadores poco descriptivos
 a, b = get_price(), None
 b = calc(a)
 
@@ -110,7 +110,7 @@ precio_con_descuento = calcular_descuento(precio_original)
 #### Nombres de Variables
 
 ```python
-# ❌ Incorrecto
+# ✗ Incorrecto
 x = 25
 d = 86400
 l = []
@@ -138,7 +138,7 @@ for i in range(10):
 # ✓ Aceptable: comprensión simple
 cuadrados = [x**2 for x in range(10)]
 
-# ❌ Incorrecto: nombre muy corto sin contexto claro
+# ✗ Incorrecto: nombre muy corto sin contexto claro
 for x in estudiantes:
     p(x)  # ¿Qué hace p?
 
@@ -151,13 +151,13 @@ for estudiante in estudiantes:
 
 | Tipo | Convención | Ejemplo | PEP 8 |
 |------|------------|---------|-------|
-| Variables | `snake_case` | `edad_usuario` | ✅ |
-| Funciones | `snake_case` | `calcular_promedio()` | ✅ |
-| Constantes | `UPPER_SNAKE_CASE` | `MAX_INTENTOS = 3` | ✅ |
-| Clases | `PascalCase` | `class UsuarioActivo:` | ✅ |
-| Módulos | `snake_case` | `mi_modulo.py` | ✅ |
-| Métodos privados | `_snake_case` | `def _validar()` | ✅ |
-| Muy privados | `__snake_case` | `self.__contador` | ✅ |
+| Variables | `snake_case` | `edad_usuario` | ✓ |
+| Funciones | `snake_case` | `calcular_promedio()` | ✓ |
+| Constantes | `UPPER_SNAKE_CASE` | `MAX_INTENTOS = 3` | ✓ |
+| Clases | `PascalCase` | `class UsuarioActivo:` | ✓ |
+| Módulos | `snake_case` | `mi_modulo.py` | ✓ |
+| Métodos privados | `_snake_case` | `def _validar()` | ✓ |
+| Muy privados | `__snake_case` | `self.__contador` | ✓ |
 
 #### Buenos nombres para valores lógicos
 
@@ -169,7 +169,7 @@ Tanto para decisiones
 Como para lazos
 > Mientras puede_editar…
 ```python
-# ✅ Prefijos claros para booleanos
+# ✓ Prefijos claros para booleanos
 es_valido = True
 esta_activo = False
 tiene_permisos = verificar_permisos()
@@ -217,7 +217,7 @@ primero, *medio, ultimo = lista
 # ✓ Aceptable: desempaquetado de funciones que retornan múltiples valores
 ancho, alto = obtener_dimensiones()
 
-# ❌ Evitar: cadenas complejas
+# ✗ Evitar: cadenas complejas
 a, b, c = x, y, z = calcular(), procesar(), validar()
 ```
 
@@ -229,7 +229,7 @@ a, b, c = x, y, z = calcular(), procesar(), validar()
 **Principio:** En Python, las variables no existen hasta que se les asigna un valor. Es importante inicializar contadores, acumuladores y variables de control con valores explícitos antes de usarlos.
 
 ```python
-# ❌ Incorrecto: variable no inicializada
+# ✗ Incorrecto: variable no inicializada
 for i in range(10):
     contador += 1  # NameError: name 'contador' is not defined
 
@@ -384,7 +384,7 @@ Python no permite esta mezcla y esto provocará errores de sintaxis cuando suced
 **Principio:** Aunque Python permite `break` y `continue`, en este curso preferimos usar **banderas de control**(variables booleanas) para gestionar la terminación de loops. Esto produce código más predecible y estructurado.
 
 ```python
-# ❌ Evitar (aunque Python lo permite)
+# ✗ Evitar (aunque Python lo permite)
 for numero in numeros:
     if numero < 0:
         continue
@@ -487,7 +487,7 @@ Al aprender a programar, es siempre posible utilizar cualquier tipo de lazo, aun
 **Principio:** Limitar una función a un único `return` facilita el seguimiento del flujo de control.
 
 ```python
-# ❌ Evitar: múltiples returns
+# ✗ Evitar: múltiples returns
 def calcular_descuento(precio, es_cliente_vip, es_oferta):
     if precio < 0:
         return 0
@@ -537,11 +537,11 @@ Usá tu criterio: si múltiples returns hacen el código **más claro**, pueden 
 **Principio:** Las funciones deben estar desacopladas de la interacción con el usuario para maximizar su reutilización y facilitar las pruebas.
 
 ```python
-# ❌ Incorrecto: mezcla lógica con I/O
+# ✗ Incorrecto: mezcla lógica con I/O
 def calcular_promedio(numeros):
     suma = sum(numeros)
     promedio = suma / len(numeros)
-    print(f"El promedio es: {promedio}")  # ❌ I/O dentro de función de cálculo
+    print(f"El promedio es: {promedio}")  # ✗ I/O dentro de función de cálculo
     return promedio
 
 # ✓ Correcto: función pura, sin I/O
@@ -645,7 +645,7 @@ def sumar(a, b):
 Y teniendo en cuenta que el código debe ser autoexplicativo (el “qué”). Los comentarios deben explicar el razonamiento (el “por qué”).
 
 ```python
-# ❌ Incorrecto: comentarios obvios
+# ✗ Incorrecto: comentarios obvios
 i += 1  # Incrementa i en 1
 x = x * 2  # Multiplica x por 2
 lista.append(elemento)  # Agrega elemento a la lista
@@ -708,7 +708,7 @@ Por lo que se lo recomendamos fuertemente.
 **Principio:** Las variables globales pueden ser modificadas desde cualquier parte del programa, causando efectos secundarios impredecibles.
 
 ```python
-# ❌ Incorrecto: variable global
+# ✗ Incorrecto: variable global
 contador_global = 0
 
 def incrementar_contador():
@@ -776,7 +776,7 @@ Si necesitás compartir estado:
 **Principio (Single Responsibility Principle):** Una función debe hacer una cosa y hacerla bien. Si necesitás usar “y” para describir qué hace una función, *probablemente* hace demasiadas cosas.
 
 ```python
-# ❌ Incorrecto: función con múltiples responsabilidades
+# ✗ Incorrecto: función con múltiples responsabilidades
 def procesar_estudiante(nombre, notas):
     # Validación
     if not nombre:
@@ -846,7 +846,7 @@ def procesar_estudiante(nombre, notas):
 **Principio:** Las expresiones booleanas complejas deben descomponerse en variables con nombres descriptivos para mejorar la legibilidad.
 
 ```python
-# ❌ Difícil de leer
+# ✗ Difícil de leer
 if (edad >= 18 and tiene_dni and not esta_inhabilitado) or (es_emancipado and tiene_autorizacion):
     permitir_acceso()
 ```
@@ -894,7 +894,7 @@ if puede_acceder(edad, tiene_dni, esta_inhabilitado, es_emancipado, tiene_autori
 **Principio:** Los números literales en el código (excepto 0, 1, -1 en contextos obvios) deben ser reemplazados por constantes con nombres descriptivos.
 
 ```python
-# ❌ Números mágicos
+# ✗ Números mágicos
 def calcular_impuesto(precio):
     return precio * 0.21
 
@@ -939,7 +939,7 @@ DIAS_POR_SEMANA = 7
 **Principio:** Las líneas no deben exceder 79 caracteres para facilitar la lectura y visualización en múltiples ventanas.
 
 ```python
-# ❌ Línea demasiado larga
+# ✗ Línea demasiado larga
 mensaje_muy_largo = f"Este es un mensaje extremadamente largo que definitivamente excede el límite de 79 caracteres establecido en PEP 8"
 
 # ✓ Dividir en múltiples líneas
@@ -1008,7 +1008,7 @@ PEP 8 permite hasta 99 caracteres para comentarios y docstrings, pero recomienda
 A este principio, le podemos sumar una sugerencia sobre los nombres de variables lógicas booleanas, utilizar para pertenencia el prefijo `es_`, que hace de la lectura del condicional aún más fácil.
 
 ```python
-# ❌ Incorrecto
+# ✗ Incorrecto
 if valido == True:
     hacer_algo()
 
@@ -1068,7 +1068,7 @@ if nombre:  # True si nombre no está vacío
 **Principio:** Las variables deben declararse en el ámbito más pequeño posible donde sean necesarias. Esto reduce confusión, facilita el debugging y hace el código más predecible.
 
 ```python
-# ❌ Incorrecto: variable con alcance innecesariamente amplio
+# ✗ Incorrecto: variable con alcance innecesariamente amplio
 def procesar_datos():
     resultado = None  # Declarada muy arriba, sin uso inmediato
     contador = 0       # Alcance demasiado amplio
@@ -1107,7 +1107,7 @@ def procesar_datos():
 **Principio:** Los valores de retorno especiales (como -1 para “no encontrado”) deben ser constantes con nombres descriptivos, o mejor aún, usar `None` cuando sea apropiado.
 
 ```python
-# ❌ Incorrecto: número mágico
+# ✗ Incorrecto: número mágico
 def buscar_elemento(lista, elemento):
     for i, item in enumerate(lista):
         if item == elemento:
@@ -1169,7 +1169,7 @@ else:
 **Principio:** Nunca confiar en que el usuario ingresará datos válidos. Siempre validar tipo, rango y formato.
 
 ```python
-# ❌ Incorrecto: sin validación (propenso a errores)
+# ✗ Incorrecto: sin validación (propenso a errores)
 edad = int(input("Ingrese su edad: "))  # ValueError si no es número
 anos_restantes = 100 - edad             # Valores negativos posibles
 
@@ -1219,7 +1219,7 @@ edad = solicitar_edad()
 **Principio:** Incluso en ejercicios simples, organizar el código en funciones mejora la claridad, ayuda a probarlo y finalmente a su reutilización.
 
 ```python
-# ❌ Incorrecto: lógica suelta en programa principal
+# ✗ Incorrecto: lógica suelta en programa principal
 base = 10
 altura = 5
 area = base * altura
@@ -1296,7 +1296,7 @@ if __name__ == "__main__":
 **Principio:** Python tiene operadores poderosos para verificar pertenencia. Usarlos en lugar de lazos manuales hace el código más facil de leer.
 
 ```python
-# ❌ Incorrecto: búsqueda manual
+# ✗ Incorrecto: búsqueda manual
 encontrado = False
 for elemento in lista:
     if elemento == objetivo:
@@ -1345,7 +1345,7 @@ if objetivo not in lista_prohibidos:
 ```python
 nombres = ['Ana', 'Luis', 'Carlos']
 
-# ❌ Incorrecto: range(len()) es anti-Pythonic
+# ✗ Incorrecto: range(len()) es anti-Pythonic
 for i in range(len(nombres)):
     print(f"{i}: {nombres[i]}")
 
@@ -1382,10 +1382,10 @@ nombre = "Ana"
 edad = 25
 altura = 1.68
 
-# ❌ Antiguo: concatenación (evitar)
+# ✗ Antiguo: concatenación (evitar)
 mensaje = "Hola, me llamo " + nombre + " y tengo " + str(edad) + " años"
 
-# ❌ Antiguo: format() (funciona pero menos legible)
+# ✗ Antiguo: format() (funciona pero menos legible)
 mensaje = "Hola, me llamo {} y tengo {} años".format(nombre, edad)
 
 # ✓ Moderno: f-strings (preferido)
@@ -1437,7 +1437,7 @@ print(f"{numero_grande:,}") # 1,000,000
 ```python
 usuario = {'nombre': 'Ana', 'edad': 25}
 
-# ❌ Incorrecto: acceso directo (puede fallar)
+# ✗ Incorrecto: acceso directo (puede fallar)
 ciudad = usuario['ciudad']  # KeyError: 'ciudad'
 
 # ✓ Correcto: get() retorna None si no existe

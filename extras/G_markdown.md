@@ -16,10 +16,10 @@ Cuando trabajás en un cuaderno de Jupyter, hay dos tipos de celdas principales:
 Esta guía te enseña a usar **Markdown**, un lenguaje de formato de texto súper simple que te permite crear documentos con títulos, listas, énfasis, enlaces y más, todo escribiendo texto plano.
 
 :::{tip} ¿Por qué aprender Markdown?
-- 📝 **Documentá tu código**: Explicá qué hace cada parte de tu programa
-- 📚 **Organizá tu trabajo**: Dividí tu notebook en secciones claras
-- 🎨 **Mejorá la presentación**: Hacé que tus entregas se vean profesionales
-- 🚀 **Habilidad transferible**: Markdown se usa en GitHub, foros, documentación técnica, etc.
+- **Documentá tu código**: Explicá qué hace cada parte de tu programa
+- **Organizá tu trabajo**: Dividí tu notebook en secciones claras
+- **Mejorá la presentación**: Hacé que tus entregas se vean profesionales
+- **Habilidad transferible**: Markdown se usa en GitHub, foros, documentación técnica, etc.
 :::
 
 :::{note} Recordatorio
@@ -578,7 +578,7 @@ Probé el programa con los siguientes casos:
 
 ## Consejos para Usar Markdown en tus Notebooks
 
-### ✅ Buenas prácticas
+### ✓ Buenas prácticas
 
 1. **Documentá mientras escribís**: No dejes la documentación para el final
 2. **Sé claro y conciso**: No escribas párrafos gigantes, usá listas
@@ -586,7 +586,7 @@ Probé el programa con los siguientes casos:
 4. **Incluí tu razonamiento**: Explicá *por qué* elegiste una solución, no solo el código
 5. **Probá el formato**: Ejecutá la celda Markdown (`Shift+Enter`) para ver cómo queda
 
-### ❌ Errores comunes
+### ✗ Errores comunes
 
 1. **Olvidar espacios**: Después del `#` o `-` debe haber un espacio
    ```markdown
@@ -599,7 +599,7 @@ Probé el programa con los siguientes casos:
 
 2. **Mezclar código con markdown**: Si querés mostrar código, usá los backticks
    ```markdown
-   ❌ Usá la función print() para mostrar texto
+   ✗ Usá la función print() para mostrar texto
    ✓ Usá la función `print()` para mostrar texto
    ```
 
@@ -615,7 +615,7 @@ Probé el programa con los siguientes casos:
 
 4. **Abusar del formato**: No uses negrita y cursiva en todo
    ```markdown
-   ❌ **La *función* `print()` es *muy* importante y la *usamos* para *mostrar***
+   ✗ **La *función* `print()` es *muy* importante y la *usamos* para *mostrar***
    ✓ La función `print()` muestra texto en pantalla.
    ```
 
@@ -707,4 +707,4 @@ La mejor forma de dominar Markdown es usarlo regularmente. Empezá documentando 
 
 ---
 
-**¡Ahora te toca a vos!** Abrí un notebook de Jupyter, creá una celda Markdown, y empezá a practicar. 🚀
+**¡Ahora te toca a vos!** Abrí un notebook de Jupyter, creá una celda Markdown, y empezá a practicar.

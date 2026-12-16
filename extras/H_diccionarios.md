@@ -115,7 +115,7 @@ print(precios["yerba"])  # 3400
 Si la clave no existe, el programa se detiene con un error:
 
 ```python
-print(precios["café"])  # ❌ KeyError: 'café'
+print(precios["café"])  # ✗ KeyError: 'café'
 ```
 
 El mensaje `KeyError` dice cuál es la clave que no se encontró. Hay dos formas de evitarlo.
@@ -312,7 +312,7 @@ print(notas)  # {'Ana': 4}: la nota 9 se perdió
 
 ```python
 for nombre in notas:
-    del notas[nombre]  # ❌ RuntimeError: dictionary changed size during iteration
+    del notas[nombre]  # ✗ RuntimeError: dictionary changed size during iteration
 ```
 
 Cambiar el **valor** de una clave durante el recorrido sí se puede; lo que no se puede es cambiar cuántas claves hay.
@@ -320,7 +320,7 @@ Cambiar el **valor** de una clave durante el recorrido sí se puede; lo que no s
 **5. Usar una lista como clave.** Las claves tienen que ser valores que no cambian, como textos o números:
 
 ```python
-datos = {[1, 2]: "a"}  # ❌ TypeError
+datos = {[1, 2]: "a"}  # ✗ TypeError
 ```
 
 El mensaje dice `unhashable type: 'list'`: una lista puede cambiar, y por eso no sirve como clave.

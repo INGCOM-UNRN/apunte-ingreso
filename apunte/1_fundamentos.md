@@ -55,7 +55,7 @@ Imaginate que tenés un robot muy obediente, pero que solo entiende instruccione
 
 La computadora es como ese robot: increíblemente rápida y precisa, pero necesita que le expliques **exactamente** qué hacer. A través de este capítulo, vas a aprender el "lenguaje" para comunicarte con ella.
 
-### ¿Por qué Python? 🐍
+### ¿Por qué Python?
 
 Python es como el español de los lenguajes de programación: es claro, fácil de leer y lo entiende mucha gente (o mejor dicho, muchas computadoras). Compará estos dos ejemplos:
 
@@ -1825,7 +1825,7 @@ Incluso los programadores con años de experiencia cometen errores TODO el tiemp
 
 :::::{grid} 1 1 2 2
 
-::::{grid-item-card} ❌ Error común
+::::{grid-item-card} ✗ Error común
 ```python
 print(total)  # NameError: name 'total' is not defined
 ```
@@ -1841,7 +1841,7 @@ NameError: name 'total' is not defined
 :::
 ::::
 
-::::{grid-item-card} ✅ Solución
+::::{grid-item-card} ✓ Solución
 ```python
 total = 0  # Primero la creamos
 print(total)  # Ahora sí podemos usarla
@@ -1861,7 +1861,7 @@ Primero le decimos a Python "existe una variable llamada `total` y vale 0", **de
 
 :::::{grid} 1 1 2 2
 
-::::{grid-item-card} ❌ Error común
+::::{grid-item-card} ✗ Error común
 ```python
 edad = 20
 edad = 18    # Quería preguntar si edad es 18...
@@ -1874,7 +1874,7 @@ print(edad)  # Muestra: 18 (¡la cambiamos!)
 
 ::::
 
-::::{grid-item-card} ✅ Solución
+::::{grid-item-card} ✓ Solución
 ```python
 edad = 20
 print(edad == 18)  # Pregunta: muestra False
@@ -1892,7 +1892,7 @@ print(edad)        # edad sigue valiendo 20
 
 :::::{grid} 1 1 2 2
 
-::::{grid-item-card} ❌ Error común
+::::{grid-item-card} ✗ Error común
 ```python
 numero = input("Ingrese un número: ")
 # Usuario ingresa: 5
@@ -1907,7 +1907,7 @@ print(resultado)  # Muestra: 55 (WTF)
 `"5" * 2` repite el texto 2 veces → `"55"`
 ::::
 
-::::{grid-item-card} ✅ Solución
+::::{grid-item-card} ✓ Solución
 Hacer la {ref}`conversion-tipos`
 ```python
 numero = input("Ingrese un número: ")
@@ -1932,7 +1932,7 @@ Matemáticamente, dividir por cero es indefinido. En programación, intentar hac
 
 ```python
 divisor = 0
-resultado = 10 / divisor  # ❌ ZeroDivisionError: division by zero
+resultado = 10 / divisor  # ✗ ZeroDivisionError: division by zero
 ```
 
 En el {ref}`capítulo 2 <condicionales>` vas a ver cómo hacer que el programa compruebe el divisor antes de dividir.
@@ -1943,7 +1943,7 @@ Python usa los espacios al comienzo de una línea (la {term}`indentación`) para
 
 ```python
 nombre = "Ana"
-    print(nombre)  # ❌ IndentationError: unexpected indent
+    print(nombre)  # ✗ IndentationError: unexpected indent
 ```
 
 ```python

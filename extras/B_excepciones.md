@@ -15,7 +15,7 @@ Este tema no es fundamental para aprobar el curso de ingreso, está para ayudarl
 Dominarás el arte de manejar errores en Python para crear programas robustos y confiables.
 :::
 
-:::{grid-item-card} ⏱️ Tiempo estimado
+:::{grid-item-card} Tiempo estimado
 60-90 minutos de lectura y práctica.
 :::
 ::::
@@ -28,7 +28,7 @@ Los errores no son tus enemigos, ¡son oportunidades para hacer tu código más 
 ```
 ````
 
-Imaginá que estás construyendo un puente 🌉. ¿Qué pasa si viene un terremoto? ¿Una inundación? ¿Mucho tráfico? Un buen ingeniero no solo construye el puente, sino que también planifica qué hacer cuando las cosas salen mal.
+Imaginá que estás construyendo un puente. ¿Qué pasa si viene un terremoto? ¿Una inundación? ¿Mucho tráfico? Un buen ingeniero no solo construye el puente, sino que también planifica qué hacer cuando las cosas salen mal.
 
 En programación es igual. Tu código puede enfrentar:
 - Usuarios que ingresan datos incorrectos.
@@ -46,10 +46,10 @@ edad = int(input("Edad: "))
 # Usuario escribe "abc"
 # ¡Boom! Programa sale directamente.
 ```
-**Resultado:** 💀 Programa terminado abruptamente.
+**Resultado:** Programa terminado abruptamente.
 :::
 
-:::{grid-item-card} ✅ Con manejo de excepciones
+:::{grid-item-card} ✓ Con manejo de excepciones
 ```python
 try:
     edad = int(input("Edad: "))
@@ -106,7 +106,7 @@ ZeroDivisionError: division by zero
 
 :::{tab-item} Error de Sintaxis
 ```python
-# ❌ Python ni siquiera puede leer esto
+# ✗ Python ni siquiera puede leer esto
 if x = 5:  # SyntaxError
     print(x)
 ```
@@ -196,8 +196,8 @@ Jerarquía de excepciones en Python
 
 ```python
 # Ejemplos de ValueError
-numero = int("abc")  # ❌ "abc" no es un número
-edad = int("25.5")   # ❌ tiene punto decimal
+numero = int("abc")  # ✗ "abc" no es un número
+edad = int("25.5")   # ✗ tiene punto decimal
 ```
 
 **Analogía:** Es como pedirle a alguien un número entre `1` y `10`, y te dicen `"banana"`.
@@ -208,9 +208,9 @@ edad = int("25.5")   # ❌ tiene punto decimal
 
 ```python
 # Ejemplos de TypeError
-resultado = "5" + 3        # ❌ texto + número
-longitud = len(42)         # ❌ los números no tienen longitud
-lista[1.5]                 # ❌ índice debe ser entero
+resultado = "5" + 3        # ✗ texto + número
+longitud = len(42)         # ✗ los números no tienen longitud
+lista[1.5]                 # ✗ índice debe ser entero
 ```
 
 **Analogía:** Es como intentar usar un destornillador para clavar un clavo.
@@ -221,7 +221,7 @@ lista[1.5]                 # ❌ índice debe ser entero
 
 ```python
 persona = {"nombre": "Ana", "edad": 20}
-ciudad = persona["ciudad"]  # ❌ no existe "ciudad"
+ciudad = persona["ciudad"]  # ✗ no existe "ciudad"
 ```
 
 **Analogía:** Buscás la llave de un cuarto que no existe en tu casa.
@@ -231,8 +231,8 @@ ciudad = persona["ciudad"]  # ❌ no existe "ciudad"
 **Problema:** Intentaste acceder a una posición que no existe en una lista.
 
 ```python
-frutas = ["🍎", "🍌", "🍊"]
-fruta = frutas[10]  # ❌ solo hay 3 elementos (0, 1, 2)
+frutas = ["manzana", "banana", "naranja"]
+fruta = frutas[10]  # ✗ solo hay 3 elementos (0, 1, 2)
 ```
 
 **Analogía:** Intentás ir al piso 20 de un edificio de 5 pisos.
@@ -242,7 +242,7 @@ fruta = frutas[10]  # ❌ solo hay 3 elementos (0, 1, 2)
 **Problema:** El archivo que buscás no existe.
 
 ```python
-archivo = open("datos_secretos.txt")  # ❌ archivo no existe
+archivo = open("datos_secretos.txt")  # ✗ archivo no existe
 ```
 
 **Analogía:** Buscás un libro en la biblioteca que nunca fue comprado.
@@ -252,8 +252,8 @@ archivo = open("datos_secretos.txt")  # ❌ archivo no existe
 **Problema:** Intentaste dividir por cero (¡matemáticamente imposible!).
 
 ```python
-resultado = 10 / 0   # ❌ división por cero
-resto = 10 % 0       # ❌ módulo por cero
+resultado = 10 / 0   # ✗ división por cero
+resto = 10 % 0       # ✗ módulo por cero
 ```
 
 **Analogía:** Intentás repartir `10` pizzas entre `0` personas.
@@ -264,10 +264,10 @@ resto = 10 % 0       # ❌ módulo por cero
 
 ```python
 texto = "hola"
-texto.append("!")  # ❌ strings no tienen .append()
+texto.append("!")  # ✗ strings no tienen .append()
 
 numero = 42
-numero.upper()     # ❌ números no tienen .upper()
+numero.upper()     # ✗ números no tienen .upper()
 ```
 
 **Analogía:** Le pedís a un gato que ladre.
@@ -277,8 +277,8 @@ numero.upper()     # ❌ números no tienen .upper()
 **Problema:** No se puede importar el módulo.
 
 ```python
-import modulo_magico  # ❌ ese módulo no existe
-from math import funcion_secreta  # ❌ no está en math
+import modulo_magico  # ✗ ese módulo no existe
+from math import funcion_secreta  # ✗ no está en math
 ```
 
 **Analogía:** Intentás usar una herramienta que no está en tu caja.
@@ -323,9 +323,9 @@ graph TD
 (try-except)= 
 ## Try-Except: Tu Escudo Protector
 
-`try-except` es como un paracaídas 🪂: esperás no necesitarlo, pero te salva cuando las cosas salen mal.
+`try-except` es como un paracaídas: esperás no necesitarlo, pero te salva cuando las cosas salen mal.
 
-### 🎮 Sintaxis Básica
+### Sintaxis Básica
 
 ```python
 try:
@@ -341,13 +341,13 @@ except:
 Usar `except` sin especificar el tipo es como poner una red para capturar cualquier cosa:
 
 ```python
-# ❌ MAL: Oculta todos los errores
+# ✗ MAL: Oculta todos los errores
 try:
     codigo_peligroso()
 except:
     pass  # ¿Qué pasó? ¡No sabemos!
 
-# ✅ BIEN: Específico y claro
+# ✓ BIEN: Específico y claro
 try:
     codigo_peligroso()
 except ValueError:
@@ -367,13 +367,13 @@ try:
     edad = int(entrada)
     print(f"En 10 años tendrás {edad + 10}")
 except ValueError:
-    print("❌ Eso no parece un número")
+    print("✗ Eso no parece un número")
     print("Intenta escribir solo dígitos: 25")
 ```
 
 **¿Cuándo se ejecuta `except`?**
-- ✅ Si el usuario escribe “veinte” → `ValueError`.
-- ❌ Si el usuario escribe “20” → No hay error, salta el except.
+- ✓ Si el usuario escribe “veinte” → `ValueError`.
+- ✗ Si el usuario escribe “20” → No hay error, salta el except.
 ::::
 
 ::::{tab-item} Múltiples errores (separados)
@@ -384,9 +384,9 @@ try:
     numero = int(entrada)
     resultado = 10 / numero
 except ValueError:
-    print("❌ Número inválido")
+    print("✗ Número inválido")
 except ZeroDivisionError:
-    print("❌ No podés dividir por cero")
+    print("✗ No podés dividir por cero")
 ```
 
 Python prueba cada `except` en orden hasta encontrar el correcto.
@@ -399,7 +399,7 @@ try:
     numero = int(entrada)
     resultado = 10 / numero
 except (ValueError, ZeroDivisionError) as error:
-    print(f"❌ Error en el cálculo: {error}")
+    print(f"✗ Error en el cálculo: {error}")
 ```
 
 Útil cuando querés manejar varios errores de la misma forma.
@@ -416,15 +416,15 @@ try:
     numero = int("abc")
 except ValueError as error:
     print(f" Mensaje del error: {error}")
-    print(f"🏷️  Tipo de error: {type(error)}")
+    print(f" Tipo de error: {type(error)}")
     print(f" Argumentos: {error.args}")
 ```
 
-````{dropdown} 👁️ Ver ejemplo de salida
+````{dropdown} Ver ejemplo de salida
 Si el usuario escribe "abc":
 ```
  Mensaje del error: invalid literal for int() with base 10: 'abc'
-🏷️  Tipo de error: <class 'ValueError'>
+ Tipo de error: <class 'ValueError'>
  Argumentos: ("invalid literal for int() with base 10: 'abc'",)
 ```
 ````
@@ -459,24 +459,24 @@ def calculadora_segura():
             elif op == '/':
                 resultado = num1 / num2
             else:
-                print("❌ Operación no válida")
+                print("✗ Operación no válida")
                 continue
             
             # Mostrar resultado
-            print(f"✅ Resultado: {num1} {op} {num2} = {resultado}")
+            print(f"✓ Resultado: {num1} {op} {num2} = {resultado}")
             
         except ValueError:
             # Usuario escribió texto en vez de número
-            print("❌ Por favor ingresá números válidos")
+            print("✗ Por favor ingresá números válidos")
             
         except ZeroDivisionError:
             # Intentó dividir por cero
-            print("❌ ¡No podés dividir por cero!")
+            print("✗ ¡No podés dividir por cero!")
             print("En matemáticas, esto es indefinido")
             
         except KeyboardInterrupt:
             # Usuario presionó Ctrl+C
-            print("\n👋 ¡Hasta luego!")
+            print("\n¡Hasta luego!")
             break
 
 # Para probarla, descomentá la siguiente línea:
@@ -494,25 +494,25 @@ Python ofrece 4 cláusulas para control total. Es como tener un plan A, B, C y D
 
 ::::{grid} 1 1 2 2
 
-:::{grid-item-card} 🔵 try
+:::{grid-item-card} try
 **Siempre se ejecuta primero**
 
 Intenta ejecutar código que puede fallar.
 :::
 
-:::{grid-item-card} 🔴 except
+:::{grid-item-card} except
 **Solo si hay error**
 
 Maneja el error específico.
 :::
 
-:::{grid-item-card} 🟢 else
+:::{grid-item-card} else
 **Solo si NO hay error**
 
 Código para cuando todo salió bien.
 :::
 
-:::{grid-item-card} 🟡 finally
+:::{grid-item-card} finally
 **SIEMPRE se ejecuta**
 
 Limpieza, cerrar archivos, etc.
@@ -585,32 +585,32 @@ style: blockly
 ```python
 def procesar_archivo(nombre):
     """Procesa un archivo con manejo completo de errores."""
-    print(f"📂 Procesando: {nombre}")
+    print(f"Procesando: {nombre}")
     print("-" * 40)
     
     archivo = None  # Importante inicializar
     
     try:
-        print("1️⃣ Intentando abrir archivo...")
+        print("1. Intentando abrir archivo...")
         archivo = open(nombre, 'r')
         
-        print("2️⃣ Leyendo contenido...")
+        print("2. Leyendo contenido...")
         contenido = archivo.read()
         
-        print("3️⃣ Procesando datos...")
+        print("3. Procesando datos...")
         lineas = contenido.split('\n')
         
     except FileNotFoundError:
-        print("❌ ERROR: El archivo no existe")
+        print("✗ ERROR: El archivo no existe")
         return None
         
     except PermissionError:
-        print("❌ ERROR: Sin permisos para leer")
+        print("✗ ERROR: Sin permisos para leer")
         return None
         
     else:
         # Solo se ejecuta si TODO salió bien
-        print(f"✅ ÉXITO: {len(lineas)} líneas procesadas")
+        print(f"✓ ÉXITO: {len(lineas)} líneas procesadas")
         return lineas
         
     finally:
@@ -618,28 +618,28 @@ def procesar_archivo(nombre):
         if archivo:
             archivo.close()
             print("Archivo cerrado correctamente")
-        print("4️⃣ Limpieza completada")
+        print("4. Limpieza completada")
 
 # Prueba (fallará si no existe el archivo, pero controladamente)
 resultado = procesar_archivo("datos_inexistentes.txt")
 ```
 
-````{dropdown} 👁️ Ver flujo de ejecución
+````{dropdown} Ver flujo de ejecución
 **Caso 1: Archivo existe y todo sale bien**
 ```
-1️⃣ Intentando abrir archivo...
-2️⃣ Leyendo contenido...
-3️⃣ Procesando datos...
-✅ ÉXITO: 10 líneas procesadas
+1. Intentando abrir archivo...
+2. Leyendo contenido...
+3. Procesando datos...
+✓ ÉXITO: 10 líneas procesadas
 Archivo cerrado correctamente
-4️⃣ Limpieza completada
+4. Limpieza completada
 ```
 
 **Caso 2: Archivo no existe**
 ```
-1️⃣ Intentando abrir archivo...
-❌ ERROR: El archivo no existe
-4️⃣ Limpieza completada
+1. Intentando abrir archivo...
+✗ ERROR: El archivo no existe
+4. Limpieza completada
 ```
 
 Nota: `finally` siempre se ejecuta.
@@ -767,7 +767,7 @@ def validar_edad(edad):
 try:
     edad = validar_edad(-5)
 except ValueError as e:
-    print(f"❌ Error de validación: {e}")
+    print(f"✗ Error de validación: {e}")
 ```
 
 ### Ejemplos Prácticos
@@ -790,7 +790,7 @@ def calcular_raiz_cuadrada(numero):
 try:
     resultado = calcular_raiz_cuadrada(-25)
 except ValueError as e:
-    print(f"❌ {e}")
+    print(f"✗ {e}")
     print("Usá números positivos")
 ```
 ::::
@@ -816,7 +816,7 @@ def dividir_pizza(porciones, personas):
 try:
     por_persona = dividir_pizza(8, 0)
 except ValueError as e:
-    print(f"❌ {e}")
+    print(f"✗ {e}")
 ```
 ::::
 
@@ -845,7 +845,7 @@ cuenta = CuentaBancaria(100)
 try:
     cuenta.retirar(150)
 except ValueError as e:
-    print(f"❌ {e}")
+    print(f"✗ {e}")
 ```
 ::::
 
@@ -916,7 +916,7 @@ style: blockly
 
 Podés crear tus propias excepciones para situaciones específicas de tu programa.
 
-### 🏗️ Creando Excepciones Personalizadas
+### Creando Excepciones Personalizadas
 
 ```python
 # Excepción básica
@@ -990,18 +990,18 @@ def crear_usuario_seguro(nombre, edad):
     """Crea un usuario con manejo completo de errores."""
     try:
         usuario = Usuario(nombre, edad)
-        print(f"✅ Usuario creado: {usuario}")
+        print(f"✓ Usuario creado: {usuario}")
         return usuario
         
     except NombreInvalidoError as e:
-        print(f"❌ Error en el nombre: {e}")
+        print(f"✗ Error en el nombre: {e}")
         
     except EdadInvalidaError as e:
-        print(f"❌ Error en la edad: {e}")
+        print(f"✗ Error en la edad: {e}")
         
     except UsuarioError as e:
         # Captura cualquier otro error de usuario
-        print(f"❌ Error de usuario: {e}")
+        print(f"✗ Error de usuario: {e}")
         
     return None
 
@@ -1016,7 +1016,7 @@ print("\nPrueba 3: Edad inválida")
 crear_usuario_seguro("Juan Pérez", -5)
 ```
 
-### 🌳 Jerarquía de Excepciones Personalizadas
+### Jerarquía de Excepciones Personalizadas
 
 ```python
 # Crear una jerarquía de excepciones
@@ -1108,7 +1108,7 @@ def calcular_factorial(n):
 try:
     calcular_factorial(-5)
 except AssertionError as e:
-    print(f"❌ Assertion falló: {e}")
+    print(f"✗ Assertion falló: {e}")
 ```
 
 **Ventajas:** Documenta suposiciones en el código.
@@ -1164,7 +1164,7 @@ steps:
 ---
 
 (validacion-datos)= 
-## ✅ Validación de Datos
+## ✓ Validación de Datos
 
 La validación es el arte de asegurarte de que los datos sean correctos ANTES de usarlos.
 
@@ -1177,7 +1177,7 @@ La validación es el arte de asegurarte de que los datos sean correctos ANTES de
 - Los usuarios cometen errores.
 - Las APIs pueden cambiar.
 - Los archivos pueden corromperse.
-- **Siempre validá** ✅.
+- **Siempre validá** ✓.
 ```
 
 ### Validador Genérico
@@ -1215,12 +1215,12 @@ class Validador:
 try:
     edad = Validador.validar_entero(150, "edad", minimo=0, maximo=120)
 except ValueError as e:
-    print(f"❌ {e}")
+    print(f"✗ {e}")
 
 try:
     nombre = Validador.validar_texto("Ab", "nombre", min_largo=3)
 except ValueError as e:
-    print(f"❌ {e}")
+    print(f"✗ {e}")
 ```
 
 :::{note} Métodos Estáticos
@@ -1236,15 +1236,15 @@ Los métodos marcados con `@staticmethod` no necesitan una instancia de la clase
 
 ::::{grid} 1 1 2 2
 
-:::{grid-item-card} 1️⃣ Específico, no genérico
+:::{grid-item-card} 1. Específico, no genérico
 ```python
-# ❌ MAL
+# ✗ MAL
 try:
     codigo()
 except:
     pass
 
-# ✅ BIEN
+# ✓ BIEN
 try:
     codigo()
 except ValueError:
@@ -1252,22 +1252,22 @@ except ValueError:
 ```
 :::
 
-:::{grid-item-card} 2️⃣ No silencies errores
+:::{grid-item-card} 2. No silencies errores
 ```python
-# ❌ MAL
+# ✗ MAL
 except Exception:
     pass  # Oculta todo
 
-# ✅ BIEN
+# ✓ BIEN
 except Exception as e:
     print(f"Error: {e}")
     raise  # Re-lanza si no podés manejarlo
 ```
 :::
 
-:::{grid-item-card} 3️⃣ Capturá lo más específico primero
+:::{grid-item-card} 3. Capturá lo más específico primero
 ```python
-# ✅ BIEN: del más específico al más general
+# ✓ BIEN: del más específico al más general
 try:
     codigo()
 except FileNotFoundError:
@@ -1279,16 +1279,16 @@ except Exception:
 ```
 :::
 
-:::{grid-item-card} 4️⃣ Usá context managers
+:::{grid-item-card} 4. Usá context managers
 ```python
-# ✅ BIEN
+# ✓ BIEN
 with open("archivo.txt") as f:
     contenido = f.read()
 # Se cierra automáticamente
 ```
 :::
 
-:::{grid-item-card} 5️⃣ Documentá excepciones
+:::{grid-item-card} 5. Documentá excepciones
 ```python
 def dividir(a, b):
     """Divide a entre b.
@@ -1301,9 +1301,9 @@ def dividir(a, b):
 ```
 :::
 
-:::{grid-item-card} 6️⃣ Validá temprano
+:::{grid-item-card} 6. Validá temprano
 ```python
-# ✅ BIEN: Valida al inicio
+# ✓ BIEN: Valida al inicio
 def procesar(datos):
     if not datos:
         raise ValueError("datos no puede estar vacío")
@@ -1355,7 +1355,7 @@ except KeyError:
 - Los **context managers** (`with`) garantizan limpieza de recursos.
 :::
 
-:::{grid-item-card} ✅ Checklist de Buenas Prácticas
+:::{grid-item-card} ✓ Checklist de Buenas Prácticas
 - [ ] Capturo excepciones específicas, no genéricas.
 - [ ] No silencio errores con `pass`.
 - [ ] Uso `with` para archivos y recursos.
@@ -1369,7 +1369,7 @@ except KeyError:
 
 ---
 
-## 💪 Ejercicios
+## Ejercicios
 
 ### Ejercicio 1: Calculadora Segura
 Creá una calculadora que maneje todos los errores posibles.
@@ -1388,7 +1388,7 @@ Implementá un validador completo para un formulario de registro.
 ---
 
 (glosario-excepciones)= 
-## Glosario de Terminología 📖
+## Glosario de Terminología
 
 ```{glossary}
 Excepción

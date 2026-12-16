@@ -35,7 +35,7 @@ Python viene con una **biblioteca estándar** muy completa. Cada tipo de dato ti
 
 ::::{grid} 1 1 2 2
 
-:::{grid-item-card} 📚 Tipos Mutables
+:::{grid-item-card} Tipos Mutables
 
 Pueden modificarse después de crearse:
 - **`list`** - Listas.
@@ -43,7 +43,7 @@ Pueden modificarse después de crearse:
 - **`set`** - Conjuntos.
 :::
 
-:::{grid-item-card} 🔒 Tipos Inmutables
+:::{grid-item-card} Tipos Inmutables
 
 No pueden modificarse una vez creados:
 - **`str`** - Cadenas.
@@ -442,7 +442,7 @@ Aunque parece al revés, `join()` es un método del **separador**, no de la list
 # ✓ Correcto
 "-".join(["a", "b", "c"])  # "a-b-c"
 
-# ❌ Incorrecto
+# ✗ Incorrecto
 ["a", "b", "c"].join("-")  # AttributeError!
 ```
 
@@ -658,7 +658,7 @@ print(frutas)  # ['manzana', 'banana', 'naranja', 'pera', 'uva']
 
 :::{danger} Error Común - Retorno None
 ```python
-# ❌ Incorrecto - append() retorna None
+# ✗ Incorrecto - append() retorna None
 lista = [1, 2, 3]
 lista = lista.append(4)  # lista ahora es None!
 print(lista)  # None
@@ -1062,24 +1062,24 @@ print(f"Copia: {copia}")        # [999, 2, [3, 4, 5]]
 
 | Categoría | Método | Descripción | Retorna | Modifica |
 |-----------|--------|-------------|---------|----------|
-| **Agregar** | `append(x)` | Agrega al final | `None` | ✅ |
-| | `extend(iter)` | Agrega múltiples | `None` | ✅ |
-| | `insert(i, x)` | Inserta en posición | `None` | ✅ |
-| **Eliminar** | `remove(x)` | Elimina primera aparición | `None` | ✅ |
-| | `pop(i=-1)` | Elimina y retorna | elemento | ✅ |
-| | `clear()` | Elimina todo | `None` | ✅ |
-| **Buscar** | `index(x)` | Encuentra índice | int | ❌ |
-| | `count(x)` | Cuenta apariciones | int | ❌ |
-| **Ordenar** | `sort()` | Ordena en lugar | `None` | ✅ |
-| | `reverse()` | Invierte orden | `None` | ✅ |
-| **Copiar** | `copy()` | Copia superficial | list | ❌ |
+| **Agregar** | `append(x)` | Agrega al final | `None` | ✓ |
+| | `extend(iter)` | Agrega múltiples | `None` | ✓ |
+| | `insert(i, x)` | Inserta en posición | `None` | ✓ |
+| **Eliminar** | `remove(x)` | Elimina primera aparición | `None` | ✓ |
+| | `pop(i=-1)` | Elimina y retorna | elemento | ✓ |
+| | `clear()` | Elimina todo | `None` | ✓ |
+| **Buscar** | `index(x)` | Encuentra índice | int | ✗ |
+| | `count(x)` | Cuenta apariciones | int | ✗ |
+| **Ordenar** | `sort()` | Ordena en lugar | `None` | ✓ |
+| | `reverse()` | Invierte orden | `None` | ✓ |
+| **Copiar** | `copy()` | Copia superficial | list | ✗ |
 
 :::{important} Patrón de Modificación
 Los métodos que **modifican** la lista retornan `None`.
 Los métodos que **no modifican** retornan un nuevo valor.
 
 ```python
-# ❌ Error común
+# ✗ Error común
 lista = lista.append(4)  # lista es None ahora!
 
 # ✓ Correcto
@@ -1137,7 +1137,7 @@ Las claves deben ser {term}`inmutables<Inmutable>` como strings, números, tupla
 # ✓ Válido
 d = {"nombre": "Ana", 1: "uno", (1,2): "tupla"}
 
-# ❌ Inválido
+# ✗ Inválido
 # d = {[1,2]: "lista"}  # TypeError: unhashable type: 'list'
 ```
 :::
@@ -1173,7 +1173,7 @@ print(nota)  # 0
 Es preferible usar `get()` cuando no estás seguro si la {term}`clave <Key>` existe:
 
 ```python
-# ❌ Puede dar error
+# ✗ Puede dar error
 # valor = diccionario[clave]  # KeyError si no existe
 
 # ✓ Más seguro
@@ -1601,12 +1601,12 @@ dvd[0] = "Otra canción"  # ✗ ERROR
 | Característica | Lista `[]` | Tupla `()` |
 |----------------|------------|------------|
 | **Sintaxis**| Corchetes `[]` | Paréntesis `()` |
-| **Mutable**| ✅ Sí | ❌ No |
+| **Mutable**| ✓ Sí | ✗ No |
 | **Velocidad**| Más lenta | Más rápida |
 | **Uso de memoria**| Más | Menos |
 | **Cuándo usar**| Datos que cambian | Datos constantes |
 | **Métodos**| Muchos (append, etc.) | Solo 2 (count, index) |
-| **Como clave de dict**| ❌ No | ✅ Sí |
+| **Como clave de dict**| ✗ No | ✓ Sí |
 
 --- 
 
@@ -1615,34 +1615,34 @@ dvd[0] = "Otra canción"  # ✗ ERROR
 Python ofrece múltiples formas de crear tuplas, cada una con su propósito. Podés usar paréntesis explícitos, aprovechar el empaquetado automático de Python, o incluso crear tuplas de un solo elemento (con cuidado especial en la sintaxis). La flexibilidad de Python permite elegir la sintaxis más clara para cada situación.
 
 ```{code-cell} ipython3
-# 1️⃣ Con paréntesis (forma común)
+# 1. Con paréntesis (forma común)
 coordenadas = (10, 20)
-colores = ("🔴 rojo", "🟢 verde", "🔵 azul")
+colores = ("rojo", "verde", "azul")
 print("Coordenadas:", coordenadas)
 print("Colores:", colores)
 
-# 2️⃣ Sin paréntesis (tuple packing)
+# 2. Sin paréntesis (tuple packing)
 punto = 5, 10, 15  # Python entiende que es tupla
 print("Punto:", punto)
 
-# 3️⃣ Tupla de un elemento (requiere coma final)
+# 3. Tupla de un elemento (requiere coma final)
 solo_uno = (5,)   # ✓ Esto ES una tupla
 no_tupla = (5)    # ✗ Esto es un int (paréntesis de agrupación)
 print(f"solo_uno es tupla: {type(solo_uno)}")
 print(f"no_tupla es int: {type(no_tupla)}")
 
-# 4️⃣ Tupla vacía
+# 4. Tupla vacía
 vacia = ()
 tambien_vacia = tuple()
 print(f"Tupla vacía: {vacia}, longitud: {len(vacia)}")
 ```
 
-:::{danger} 🚨 Error Común: Tupla de 1 Elemento
+:::{danger} Error Común: Tupla de 1 Elemento
 
 Es fácil confundir un paréntesis de agrupación matemática `(5)` con una tupla. La coma es lo que define a la tupla, no el paréntesis.
 
 ```{code-cell} ipython3
-# ❌ INCORRECTO - Es un entero, no tupla
+# ✗ INCORRECTO - Es un entero, no tupla
 numero = (42)
 print(f"Tipo: {type(numero)}, valor: {numero}")  # <class 'int'>
 
@@ -1700,23 +1700,23 @@ print(f"[::2]: {numeros[::2]}")       # (0, 2, 4, 6, 8)
 print(f"[::-1]: {numeros[::-1]}")     # Invertida
 
 # Iterar (igual que listas)
-colores = ("🔴", "🟢", "🔵")
+colores = ("rojo", "verde", "azul")
 for color in colores:
     print(color)
 ```
 
 :::{tip} Operaciones de Lectura
 Todas las operaciones de **lectura** de listas funcionan igual en tuplas:
-- ✅ Acceso por índice: `tupla[i]`
-- ✅ Slicing: `tupla[inicio:fin]`
-- ✅ Iteración: `for x in tupla`
-- ✅ Búsqueda: `x in tupla`
-- ✅ Longitud: `len(tupla)`
+- ✓ Acceso por índice: `tupla[i]`
+- ✓ Slicing: `tupla[inicio:fin]`
+- ✓ Iteración: `for x in tupla`
+- ✓ Búsqueda: `x in tupla`
+- ✓ Longitud: `len(tupla)`
 
 Lo que **NO funciona** son operaciones de **escritura**:
-- ❌ Modificar: `tupla[i] = x`
-- ❌ Agregar: `tupla.append(x)`
-- ❌ Eliminar: `tupla.remove(x)`
+- ✗ Modificar: `tupla[i] = x`
+- ✗ Agregar: `tupla.append(x)`
+- ✗ Eliminar: `tupla.remove(x)`
 :::
 
 ---
@@ -1756,7 +1756,7 @@ print("Tupla original:", tupla)
 try:
     tupla[0] = 999  # ✗ Error
 except TypeError as e:
-    print(f"❌ ERROR: {e}")
+    print(f"✗ ERROR: {e}")
     print("✓ Las tuplas NO se pueden modificar")
 ```
 
@@ -1769,29 +1769,29 @@ Debido a su inmutabilidad, muchas operaciones que funcionan en listas simplement
 ```{code-cell} ipython3
 mi_tupla = (10, 20, 30)
 
-# ❌ No podés modificar elementos
+# ✗ No podés modificar elementos
 try:
     mi_tupla[0] = 99
 except TypeError:
-    print("❌ No se puede modificar elementos")
+    print("✗ No se puede modificar elementos")
 
-# ❌ No podés agregar elementos
+# ✗ No podés agregar elementos
 try:
     mi_tupla.append(40)
 except AttributeError:
-    print("❌ No existe método append()")
+    print("✗ No existe método append()")
 
-# ❌ No podés eliminar elementos
+# ✗ No podés eliminar elementos
 try:
     mi_tupla.remove(20)
 except AttributeError:
-    print("❌ No existe método remove()")
+    print("✗ No existe método remove()")
 
-# ❌ No podés ordenar in-place
+# ✗ No podés ordenar in-place
 try:
     mi_tupla.sort()
 except AttributeError:
-    print("❌ No existe método sort()")
+    print("✗ No existe método sort()")
 ```
 
 --- 
@@ -1802,7 +1802,7 @@ Si las tuplas no se pueden modificar, ¿para qué usarlas? La inmutabilidad trae
 
 :::::{grid} 1 1 2 2
 
-::::{grid-item-card} 1️⃣ Datos Constantes
+::::{grid-item-card} 1. Datos Constantes
 **Cuando los datos NO deben cambiar:**
 
 ```python
@@ -1822,7 +1822,7 @@ dias = ("Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom")
 **Ventaja:** Evitás modificaciones accidentales.
 ::::
 
-::::{grid-item-card} 2️⃣ Mejor Rendimiento
+::::{grid-item-card} 2. Mejor Rendimiento
 **Las tuplas son más rápidas:**
 
 ```python
@@ -1839,7 +1839,7 @@ lista = [1, 2, 3, 4, 5]
 - Acceso más eficiente.
 ::::
 
-::::{grid-item-card} 3️⃣ Claves de Diccionarios
+::::{grid-item-card} 3. Claves de Diccionarios
 **Solo tuplas pueden ser claves:**
 
 ```python
@@ -1856,7 +1856,7 @@ cache[coordenada] = "Tesoro"
 **Ventaja:** Puede ser clave (hashable).
 ::::
 
-::::{grid-item-card} 4️⃣ Retornar Múltiples Valores
+::::{grid-item-card} 4. Retornar Múltiples Valores
 **Funciones retornan tuplas:**
 
 ```python
@@ -1871,7 +1871,7 @@ x, y, z = obtener_coordenadas()
 
 :::::
 
-::::{grid-item-card} 5️⃣ Protección de Datos
+::::{grid-item-card} 5. Protección de Datos
 **Pasar datos sin riesgo de modificación:**
 
 ```python
@@ -1899,11 +1899,11 @@ Las tuplas tienen **solo 2 métodos** (vs 11 de las listas): `count` y `index`. 
 ```{code-cell} ipython3
 numeros = (1, 3, 5, 3, 7, 3)
 
-# 1️⃣ count() - cuenta ocurrencias
+# 1. count() - cuenta ocurrencias
 cantidad = numeros.count(3)
 print(f"El 3 aparece {cantidad} veces")
 
-# 2️⃣ index() - encuentra posición de primera ocurrencia
+# 2. index() - encuentra posición de primera ocurrencia
 posicion = numeros.index(5)
 print(f"El 5 está en posición {posicion}")
 
@@ -1914,7 +1914,7 @@ print(f"Segundo 3 está en posición {segunda_pos}")
 
 ---
 
-### Desempaquetado (Unpacking): El Super Poder de las Tuplas 🎁
+### Desempaquetado (Unpacking): El Super Poder de las Tuplas
 
 El {term}`desempaquetado` (unpacking) es una característica poderosa que permite extraer los elementos de una tupla (o cualquier iterable) en variables individuales de forma concisa.
 
@@ -1923,7 +1923,7 @@ El {term}`desempaquetado` (unpacking) es una característica poderosa que permit
 Imaginate que recibís una caja con 3 regalos:
 
 ```python
-caja = (🎁, 🎁, 🎁)
+caja = (,,)
 ```
 
 **Desempaquetar** es sacar cada regalo y ponerlo en su propio lugar:
@@ -1964,13 +1964,13 @@ El número de variables a la izquierda debe coincidir exactamente con el número
 ```{code-cell} ipython3
 tupla = (1, 2, 3)
 
-# ❌ Muy pocas variables
+# ✗ Muy pocas variables
 try:
     a, b = tupla  # Espera 2, hay 3
 except ValueError as e:
     print(f"ERROR: {e}")
 
-# ❌ Demasiadas variables
+# ✗ Demasiadas variables
 try:
     a, b, c, d = tupla  # Espera 4, hay 3
 except ValueError as e:
@@ -1992,14 +1992,14 @@ El asterisco `*` permite capturar múltiples elementos restantes en una lista.
 # El * captura "el resto" de los elementos
 numeros = (1, 2, 3, 4, 5, 6, 7, 8, 9)
 
-# 1️⃣ Primero y el resto
+# 1. Primero y el resto
 primero, *resto = numeros
 print(f"Primero: {primero}")
 print(f"Resto: {resto}")
 
 print("\n" + "="*50 + "\n")
 
-# 2️⃣ Primero, resto y último
+# 2. Primero, resto y último
 primero, *medio, ultimo = numeros
 print(f"Primero: {primero}")
 print(f"Medio: {medio}")
@@ -2007,7 +2007,7 @@ print(f"Último: {ultimo}")
 
 print("\n" + "="*50 + "\n")
 
-# 3️⃣ Primeros dos y el resto
+# 3. Primeros dos y el resto
 a, b, *resto = numeros
 print(f"a={a}, b={b}")
 print(f"Resto: {resto}")
@@ -2049,7 +2049,7 @@ a = 5
 b = 10
 print(f"Antes: a={a}, b={b}")
 
-a, b = b, a  # ✨ ¡Intercambio elegante!
+a, b = b, a # ¡Intercambio elegante!
 print(f"Después (Pythonic): a={a}, b={b}")
 ```
 
@@ -2101,9 +2101,9 @@ Podés desempaquetar directamente dentro de un bucle `for`.
 ```{code-cell} ipython3
 # Lista de tuplas
 personas = [
-    ("Ana", 25, "🇦🇷"),
-    ("Bruno", 30, "🇧🇷"),
-    ("Carlos", 28, "🇲🇽")
+    ("Ana", 25, "Argentina"),
+    ("Bruno", 30, "Brasil"),
+    ("Carlos", 28, "México")
 ]
 
 # Desempaquetar cada tupla en el loop
@@ -2113,7 +2113,7 @@ for nombre, edad, pais in personas:
 print("\n" + "="*50 + "\n")
 
 # Con enumerate
-frutas = ("🍎 manzana", "🍌 banana", "🍊 naranja")
+frutas = ("manzana", "banana", "naranja")
 for i, fruta in enumerate(frutas, start=1):
     print(f"{i}. {fruta}")
 ```
@@ -2222,23 +2222,23 @@ print(lista)  # [4, 5, 6]
 
 | Tipo | Mutable | Hashable | Puede ser clave de dict | Puede estar en set |
 |------|---------|----------|-------------------------|-------------------|
-| **str** | ❌ | ✅ | ✅ | ✅ |
-| **int, float** | ❌ | ✅ | ✅ | ✅ |
-| **list** | ✅ | ❌ | ❌ | ❌ |
-| **tuple** | ❌ | ✅* | ✅* | ✅* |
-| **dict** | ✅ | ❌ | ❌ | ❌ |
-| **set** | ✅ | ❌ | ❌ | ❌ |
-| **frozenset** | ❌ | ✅ | ✅ | ✅ |
+| **str** | ✗ | ✓ | ✓ | ✓ |
+| **int, float** | ✗ | ✓ | ✓ | ✓ |
+| **list** | ✓ | ✗ | ✗ | ✗ |
+| **tuple** | ✗ | ✓* | ✓* | ✓* |
+| **dict** | ✓ | ✗ | ✗ | ✗ |
+| **set** | ✓ | ✗ | ✗ | ✗ |
+| **frozenset** | ✗ | ✓ | ✓ | ✓ |
 
 *Tupla es hashable solo si todos sus elementos son hashables.
 
 ### Cuándo Usar Cada Tipo
 
 #### Usa `str` cuando:
-✅ Trabajás con texto.
-✅ Necesitás inmutabilidad.
-✅ Vas a usar como clave de diccionario.
-✅ Procesás datos de entrada/salida.
+✓ Trabajás con texto.
+✓ Necesitás inmutabilidad.
+✓ Vas a usar como clave de diccionario.
+✓ Procesás datos de entrada/salida.
 
 ```{code-cell} ipython3
 # Ejemplos de uso
@@ -2248,10 +2248,10 @@ mensaje = f"Hola {nombre}, tu email es {email}"
 ```
 
 #### Usa `list` cuando:
-✅ Necesitás secuencia ordenada.
-✅ Vas a modificar elementos.
-✅ El orden importa.
-✅ Pueden haber duplicados.
+✓ Necesitás secuencia ordenada.
+✓ Vas a modificar elementos.
+✓ El orden importa.
+✓ Pueden haber duplicados.
 
 ```{code-cell} ipython3
 # Ejemplos de uso
@@ -2261,10 +2261,10 @@ tareas.append("estudiar")  # Mutable
 ```
 
 #### Usa `dict` cuando:
-✅ Necesitás mapeo clave-valor.
-✅ Acceso rápido por clave (O(1)).
-✅ Datos estructurados.
-✅ Configuraciones o metadatos.
+✓ Necesitás mapeo clave-valor.
+✓ Acceso rápido por clave (O(1)).
+✓ Datos estructurados.
+✓ Configuraciones o metadatos.
 
 ```{code-cell} ipython3
 # Ejemplos de uso
@@ -2274,10 +2274,10 @@ contador = {"manzanas": 5, "bananas": 3}
 ```
 
 #### Usa `set` cuando:
-✅ Necesitás elementos únicos.
-✅ Operaciones de conjuntos (unión, intersección).
-✅ El orden no importa.
-✅ Verificar pertenencia rápida (O(1)).
+✓ Necesitás elementos únicos.
+✓ Operaciones de conjuntos (unión, intersección).
+✓ El orden no importa.
+✓ Verificar pertenencia rápida (O(1)).
 
 ```{code-cell} ipython3
 # Ejemplos de uso
@@ -2290,10 +2290,10 @@ unicos = list(set(numeros))  # [1, 2, 3]
 ```
 
 #### Usa `tuple` cuando:
-✅ Secuencia inmutable.
-✅ Retornar múltiples valores.
-✅ Usarla como clave de diccionario.
-✅ Datos que no deben cambiar.
+✓ Secuencia inmutable.
+✓ Retornar múltiples valores.
+✓ Usarla como clave de diccionario.
+✓ Datos que no deben cambiar.
 
 ```{code-cell} ipython3
 # Ejemplos de uso

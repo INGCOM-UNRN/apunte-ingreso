@@ -93,7 +93,7 @@ El objetivo de usar IA en tu aprendizaje no es obtener respuestas rápidas, sino
 
 ## Cuándo Usar IA
 
-### ✅ Usos Apropiados
+### ✓ Usos Apropiados
 
 **Durante el Aprendizaje:**
 
@@ -110,7 +110,7 @@ El objetivo de usar IA en tu aprendizaje no es obtener respuestas rápidas, sino
 - Generar casos de prueba adicionales
 - Obtener feedback sobre estilo y claridad
 
-### ❌ Usos Inapropiados
+### ✗ Usos Inapropiados
 
 - **Copiar soluciones completas** de ejercicios sin comprenderlas
 - **Generar código para evaluaciones** sin intentar resolverlas primero
@@ -259,7 +259,7 @@ de cada caso donde se note claramente por qué uno es mejor que el otro.
 
 Veamos la diferencia en la práctica:
 
-❌ **Prompt Pobre:**
+✗ **Prompt Pobre:**
 ```text
 dame codigo para sumar numeros
 ```
@@ -272,7 +272,7 @@ dame codigo para sumar numeros
 
 **Resultado probable:** Un código que funciona pero que no entendés, posiblemente usando técnicas que no conocés.
 
-✅ **Prompt Efectivo:**
+✓ **Prompt Efectivo:**
 ```text
 Estoy aprendiendo sobre lazos en Python. Necesito escribir un programa que:
 - Pida números al usuario hasta que ingrese 0
@@ -294,23 +294,23 @@ No me des la solución completa. Primero explicame qué estructuras debo usar y 
 
 #### Error 1: Pedir código directamente
 
-❌ "Dame el código para ordenar una lista"
-✅ "Explicame cómo funciona el algoritmo de ordenamiento burbuja. Después de que lo entienda, voy a intentar implementarlo yo"
+✗ "Dame el código para ordenar una lista"
+✓ "Explicame cómo funciona el algoritmo de ordenamiento burbuja. Después de que lo entienda, voy a intentar implementarlo yo"
 
 #### Error 2: No dar contexto de nivel
 
-❌ "¿Cómo hago para que no se repitan elementos?"
-✅ "Soy principiante en Python y solo conozco listas. ¿Cómo puedo evitar agregar elementos duplicados a una lista?"
+✗ "¿Cómo hago para que no se repitan elementos?"
+✓ "Soy principiante en Python y solo conozco listas. ¿Cómo puedo evitar agregar elementos duplicados a una lista?"
 
 #### Error 3: Preguntas demasiado amplias
 
-❌ "Explicame funciones"
-✅ "Explicame para qué sirve el `return` en una función. Entiendo que las funciones agrupan código, pero no entiendo qué hace `return`"
+✗ "Explicame funciones"
+✓ "Explicame para qué sirve el `return` en una función. Entiendo que las funciones agrupan código, pero no entiendo qué hace `return`"
 
 #### Error 4: No especificar qué tipo de ayuda necesitás
 
-❌ "Mi código no funciona" + [código]
-✅ "Mi código debería sumar los pares de la lista pero suma todos. ¿Podés ayudarme a encontrar dónde está el error sin corregirlo directamente?"
+✗ "Mi código no funciona" + [código]
+✓ "Mi código debería sumar los pares de la lista pero suma todos. ¿Podés ayudarme a encontrar dónde está el error sin corregirlo directamente?"
 
 ### Checklist para Antes de Enviar un Prompt
 
@@ -656,7 +656,7 @@ flowchart TD
 
 **Situación**: No entendés cómo funcionan las funciones con parámetros
 
-**🤔 Tu Prompt:**
+**Tu Prompt:**
 ```text
 Estoy aprendiendo sobre funciones en Python. Entiendo que son bloques de código reutilizables, pero me confunde cómo funcionan los parámetros.
 
@@ -668,7 +668,7 @@ Específicamente:
 Explicamelo con ejemplos simples, comparando qué pasa con números vs listas.
 ```
 
-**💡 Por qué es efectivo:**
+**Por qué es efectivo:**
 - Muestra qué entendés y qué no
 - Hace preguntas específicas
 - Pide ejemplos concretos
@@ -678,7 +678,7 @@ Explicamelo con ejemplos simples, comparando qué pasa con números vs listas.
 
 **Situación**: Tu programa da un resultado incorrecto
 
-**🤔 Tu Prompt:**
+**Tu Prompt:**
 ::::{code-block}
 Escribí este código para calcular el promedio de números positivos:
 
@@ -701,7 +701,7 @@ No me des la corrección directa. Ayudame a razonar:
 3. ¿Qué podría agregar para ver qué está pasando?
 ```text
 
-**💡 Por qué es efectivo:**
+**Por qué es efectivo:**
 - Muestra el código y el error específico
 - Explica qué esperabas
 - Pide guía, no solución
@@ -730,7 +730,7 @@ Funciona correctamente, pero me gustaría mejorarlo.
 Para cada punto, explicame POR QUÉ sería una mejora, no solo QUÉ cambiar.
 ::::
 
-**💡 Por qué es efectivo:**
+**Por qué es efectivo:**
 - Ya tenés una solución funcionando
 - Pedís feedback específico
 - Referenciás reglas de estilo
@@ -738,7 +738,7 @@ Para cada punto, explicame POR QUÉ sería una mejora, no solo QUÉ cambiar.
 
 ## Evitando Dependencia de la IA
 
-### Señales de Alerta 🚨
+### Señales de Alerta
 
 Estás usando la IA de forma contraproducente si:
 
