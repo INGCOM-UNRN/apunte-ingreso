@@ -1059,45 +1059,39 @@ Ahora vamos a resolver problemas completos, siguiendo TODOS los pasos que aprend
 #### Paso 2: Pseudocódigo
 
 ```
-ALGORITMO Calculadora
-    INICIO
-        # Variables
-        num1, num2, resultado: Real
-        operacion: Texto
-        
-        # Entrada
-        MOSTRAR "Ingrese el primer número:"
-        LEER num1
-        
-        MOSTRAR "Ingrese la operación (+, -, *, /):"
-        LEER operacion
-        
-        MOSTRAR "Ingrese el segundo número:"
-        LEER num2
-        
-        # Procesamiento
-        SI operacion == "+" ENTONCES
-            resultado ⟸ num1 + num2
-        SINO SI operacion == "-" ENTONCES
-            resultado ⟸ num1 - num2
-        SINO SI operacion == "*" ENTONCES
-            resultado ⟸ num1 * num2
-        SINO SI operacion == "/" ENTONCES
-            SI num2 != 0 ENTONCES
-                resultado ⟸ num1 / num2
-            SINO
-                MOSTRAR "Error: No se puede dividir por cero"
-                FIN
-            FIN_SI
+INICIO Calculadora
+    # Entrada
+    MOSTRAR "Ingrese el primer número:"
+    LEER num1
+    
+    MOSTRAR "Ingrese la operación (+, -, *, /):"
+    LEER operacion
+    
+    MOSTRAR "Ingrese el segundo número:"
+    LEER num2
+    
+    # Procesamiento
+    SI operacion == "+" ENTONCES
+        resultado ⟸ num1 + num2
+    SINO SI operacion == "-" ENTONCES
+        resultado ⟸ num1 - num2
+    SINO SI operacion == "*" ENTONCES
+        resultado ⟸ num1 * num2
+    SINO SI operacion == "/" ENTONCES
+        SI num2 != 0 ENTONCES
+            resultado ⟸ num1 / num2
         SINO
-            MOSTRAR "Operación inválida"
+            MOSTRAR "Error: No se puede dividir por cero"
             FIN
         FIN_SI
-        
-        # Salida
-        MOSTRAR "El resultado es:", resultado
-    FIN
-FIN_ALGORITMO
+    SINO
+        MOSTRAR "Operación inválida"
+        FIN
+    FIN_SI
+    
+    # Salida
+    MOSTRAR "El resultado es:", resultado
+FIN
 ```
 
 #### Paso 3: Prueba de Escritorio
@@ -1168,26 +1162,28 @@ else:
 #### Paso 2: Pseudocódigo
 
 ```
-ALGORITMO PositivoNegativoCero
-    INICIO
-        numero: {term}`Flotante<Real>`
-        
-        MOSTRAR "Ingrese un número:"
-        LEER numero
-        
-        SI numero > 0 ENTONCES
-            MOSTRAR "El número es positivo"
-        SINO SI numero < 0 ENTONCES
-            MOSTRAR "El número es negativo"
-        SINO
-            MOSTRAR "El número es cero"
-        FIN_SI
-    FIN
-FIN_ALGORITMO
+INICIO PositivoNegativoCero
+    MOSTRAR "Ingrese un número:"
+    LEER numero
+    
+    SI numero > 0 ENTONCES
+        MOSTRAR "El número es positivo"
+    SINO SI numero < 0 ENTONCES
+        MOSTRAR "El número es negativo"
+    SINO
+        MOSTRAR "El número es cero"
+    FIN_SI
+FIN
 ```
 
-#### Paso 3: Python
+#### Paso 3: Un vistazo a Python
 
+:::{note} Todavía no hace falta entenderlo
+:class: dropdown
+
+Así queda este algoritmo escrito en Python. Las instrucciones se ven en el {ref}`capítulo 1 <fundamentos>` (`input`, `print`) y en el {ref}`capítulo 2 <control-flujo>` (`if`, `while`, `for`). Cuando llegues ahí, volvé a este ejemplo y compará cada línea con el pseudocódigo.
+
+% chequeo: omitir
 ```python
 numero = float(input("Ingrese un número: "))
 
@@ -1214,21 +1210,17 @@ else:
 #### Paso 2: Pseudocódigo
 
 ```
-ALGORITMO TablaMultiplicar
-    INICIO
-        numero, i, resultado: {term}`Entero`
-        
-        MOSTRAR "Ingrese un número:"
-        LEER numero
-        
-        MOSTRAR "Tabla del", numero, ":"
-        
-        PARA i DESDE 1 HASTA 10 HACER
-            resultado ⟸ numero * i
-            MOSTRAR numero, "x", i, "=", resultado
-        FIN_PARA
-    FIN
-FIN_ALGORITMO
+INICIO TablaMultiplicar
+    MOSTRAR "Ingrese un número:"
+    LEER numero
+    
+    MOSTRAR "Tabla del", numero, ":"
+    
+    PARA i DESDE 1 HASTA 10 HACER
+        resultado ⟸ numero * i
+        MOSTRAR numero, "x", i, "=", resultado
+    FIN_PARA
+FIN
 ```
 
 #### Paso 3: Prueba de Escritorio (parcial)
@@ -1270,24 +1262,20 @@ for i in range(1, 11):
 #### Paso 2: Pseudocódigo
 
 ```
-ALGORITMO SumaHastaCero
-    INICIO
-        numero, suma: {term}`Flotante<Real>`
-        
-        suma ⟸ 0
-        
-        MOSTRAR "Ingrese un número (0 para terminar):"
+INICIO SumaHastaCero
+    suma ⟸ 0
+    
+    MOSTRAR "Ingrese un número (0 para terminar):"
+    LEER numero
+    
+    MIENTRAS numero != 0 HACER
+        suma ⟸ suma + numero
+        MOSTRAR "Ingrese otro número (0 para terminar):"
         LEER numero
-        
-        MIENTRAS numero != 0 HACER
-            suma ⟸ suma + numero
-            MOSTRAR "Ingrese otro número (0 para terminar):"
-            LEER numero
-        FIN_MIENTRAS
-        
-        MOSTRAR "La suma total es:", suma
-    FIN
-FIN_ALGORITMO
+    FIN_MIENTRAS
+    
+    MOSTRAR "La suma total es:", suma
+FIN
 ```
 
 #### Paso 3: Prueba de Escritorio
