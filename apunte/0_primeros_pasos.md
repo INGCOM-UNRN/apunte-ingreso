@@ -1324,7 +1324,7 @@ print(f"La suma total es: {suma}")
 
 ---
 
-## 8. Patrones Comunes que Vas a Ver Siempre
+## 7. Patrones Comunes que Vas a Ver Siempre
 
 Hay ciertos "patrones" que aparecen una y otra vez en programación. Si los reconocés, programar es mucho más fácil.
 
@@ -1442,7 +1442,7 @@ HASTA QUE edad >= 1 Y edad <= 120
 ---
 
 
-## 9. Resumen y Consejos Finales
+## 8. Resumen y Consejos Finales
 
 ```{figure} 0_primeros_pasos/proceso_completo.svg
 :label: fig-proceso-completo
@@ -1486,7 +1486,7 @@ Recordá que esta guía es una aplicación del {ref}`método de Pólya <polya-co
 
 ---
 
-## 10. Ejercicios para Practicar
+## 9. Ejercicios para Practicar
 
 Para poner en práctica todo lo aprendido, hemos preparado una colección completa de ejercicios organizados por nivel de dificultad y con distintos niveles de ayuda (desde diagramas completos hasta solo enunciados).
 
@@ -1501,7 +1501,7 @@ Allí encontrarás ejercicios clásicos como sumas, promedios, tablas de multipl
 
 ---
 
-## 11. Conclusión
+## 10. Conclusión
 
 ::::{important} Lo Más Importante
 
@@ -1514,7 +1514,7 @@ Allí encontrarás ejercicios clásicos como sumas, promedios, tablas de multipl
 **La programación no es tipear rápido, es PENSAR bien.**
 ::::
 
-## 12. Resumen Visual
+## 11. Resumen Visual
 
 Repasemos los pasos fundamentales para plantear algoritmos:
 
