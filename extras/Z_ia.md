@@ -679,7 +679,7 @@ Explicamelo con ejemplos simples, comparando qué pasa con números vs listas.
 **Situación**: Tu programa da un resultado incorrecto
 
 **Tu Prompt:**
-::::{code-block}
+::::{code-block} text
 Escribí este código para calcular el promedio de números positivos:
 
 ```python
