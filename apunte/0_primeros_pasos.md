@@ -1120,8 +1120,14 @@ FIN
 
 **Verificación:** Detecta el error ✅
 
-#### Paso 4: Código Python
+#### Paso 4: Un vistazo a Python
 
+:::{note} Todavía no hace falta entenderlo
+:class: dropdown
+
+Así queda este algoritmo escrito en Python. Las instrucciones se ven en el {ref}`capítulo 1 <fundamentos>` (`input`, `print`) y en el {ref}`capítulo 2 <control-flujo>` (`if`, `while`, `for`). Cuando llegues ahí, volvé a este ejemplo y compará cada línea con el pseudocódigo.
+
+% chequeo: omitir
 ```python
 # Calculadora simple
 num1 = float(input("Ingrese el primer número: "))
@@ -1146,6 +1152,7 @@ elif operacion == "/":
 else:
     print("Operación inválida")
 ```
+:::
 
 ### Ejercicio 2: Número Positivo, Negativo o Cero
 
@@ -1194,6 +1201,7 @@ elif numero < 0:
 else:
     print("El número es cero")
 ```
+:::
 
 ### Ejercicio 3: Tabla de Multiplicar
 
@@ -1235,8 +1243,14 @@ FIN
 | ... | ... | ... |
 | 10 | 50 | "5 x 10 = 50" |
 
-#### Paso 4: Python
+#### Paso 4: Un vistazo a Python
 
+:::{note} Todavía no hace falta entenderlo
+:class: dropdown
+
+Así queda este algoritmo escrito en Python. Las instrucciones se ven en el {ref}`capítulo 1 <fundamentos>` (`input`, `print`) y en el {ref}`capítulo 2 <control-flujo>` (`if`, `while`, `for`). Cuando llegues ahí, volvé a este ejemplo y compará cada línea con el pseudocódigo.
+
+% chequeo: omitir
 ```python
 numero = int(input("Ingrese un número: "))
 
@@ -1246,6 +1260,7 @@ for i in range(1, 11):
     resultado = numero * i
     print(f"{numero} x {i} = {resultado}")
 ```
+:::
 
 ### Ejercicio 4: Suma de Números Hasta que el Usuario Diga "Basta"
 
@@ -1300,8 +1315,14 @@ FIN
 
 **Verificación:** 5 + 10 + 15 = 30 ✅
 
-#### Paso 4: Python
+#### Paso 4: Un vistazo a Python
 
+:::{note} Todavía no hace falta entenderlo
+:class: dropdown
+
+Así queda este algoritmo escrito en Python. Las instrucciones se ven en el {ref}`capítulo 1 <fundamentos>` (`input`, `print`) y en el {ref}`capítulo 2 <control-flujo>` (`if`, `while`, `for`). Cuando llegues ahí, volvé a este ejemplo y compará cada línea con el pseudocódigo.
+
+% chequeo: omitir
 ```python
 suma = 0
 
@@ -1313,6 +1334,7 @@ while numero != 0:
 
 print(f"La suma total es: {suma}")
 ```
+:::
 
 ---
 
