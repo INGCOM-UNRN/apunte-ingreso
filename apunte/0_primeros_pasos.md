@@ -217,6 +217,29 @@ Las 5 Preguntas Mágicas para analizar cualquier problema algorítmico
 **5. ¿Necesito repetir algo?**
 - No, solo calculo un promedio.
 
+### Para practicar
+
+```{exercise}
+:label: ej-p-preguntas
+Respondé las 5 preguntas para este problema, sin escribir todavía ningún algoritmo:
+
+*Un comercio hace un 10 % de descuento en las compras de más de $10000. Hay que calcular cuánto paga el cliente.*
+
+Agregá dos ejemplos concretos de entrada y salida, uno con descuento y otro sin.
+```
+
+````{solution} ej-p-preguntas
+:class: dropdown
+
+1. **¿Qué datos entran?** El monto de la compra.
+2. **¿Qué resultado sale?** El monto a pagar.
+3. **¿Qué pasos hay en el medio?** Fijarse si el monto supera $10000. Si lo supera, restarle el 10 %; si no, queda igual.
+4. **¿Qué casos especiales hay?** Una compra de exactamente $10000: «más de» quiere decir que **no** tiene descuento. También, un monto negativo, que no tiene sentido.
+5. **¿Hay algo que se repite?** No: se calcula una sola compra.
+
+**Ejemplos:** una compra de $20000 paga $18000; una de $5000 paga $5000.
+````
+
 ---
 
 ## 3. Herramientas para Diseñar: Diagramas de Flujo
@@ -652,6 +675,69 @@ Este es un {term}`lazo` o {term}`bucle`. Es cuando una parte del diagrama se rep
 - Y sale del {term}`lazo`.
 ::::
 
+### Para practicar
+
+```{exercise}
+:label: ej-p-simbolos
+¿Con qué símbolo se dibuja cada paso?
+
+1. `LEER edad`
+2. `total ⟸ precio * cantidad`
+3. ¿`saldo < 0`?
+4. `MOSTRAR total`
+5. El comienzo del algoritmo
+```
+
+````{solution} ej-p-simbolos
+:class: dropdown
+
+1. Paralelogramo: entrada.
+2. Rectángulo: proceso.
+3. Rombo: decisión.
+4. Paralelogramo: salida.
+5. Óvalo.
+````
+
+```{exercise}
+:label: ej-p-flujo-bloques
+Este diagrama muestra el mayor de dos números. Dibujá los bloques equivalentes, con la traducción de {ref}`flujo-bloques`.
+
+:::{dibu}
+type: flowchart
+start: INICIO
+end: FIN
+steps:
+  - {io: "LEER a, b"}
+  - if: "a > b"
+    then:
+      - "mayor ⟸ a"
+    else:
+      - "mayor ⟸ b"
+  - {io: "MOSTRAR mayor"}
+:::
+```
+
+````{solution} ej-p-flujo-bloques
+:class: dropdown
+
+El rombo y sus dos ramas son un solo bloque `if` con dos huecos. `MOSTRAR mayor` va **debajo** del bloque, fuera de él, porque en el diagrama está después de que se juntan las flechas.
+
+:::{dibu}
+type: flowchart
+start: false
+end: false
+style: blockly
+steps:
+  - {io: "LEER a, b"}
+  - if: "a > b"
+    then:
+      - "mayor = a"
+    else:
+      - "mayor = b"
+  - {io: "MOSTRAR mayor"}
+:::
+````
+
 ---
 
 ## 4. Herramientas para Diseñar: Pseudocódigo
@@ -860,6 +946,31 @@ Fijate que organizamos el pseudocódigo en 3 secciones:
 
 Esto hace que sea mucho más fácil de leer y entender.
 ::::
+
+### Para practicar
+
+```{exercise}
+:label: ej-p-pseudo
+Escribí el pseudocódigo del problema del descuento del ejercicio {ref}`ej-p-preguntas`, con la plantilla `INICIO ... FIN`.
+```
+
+````{solution} ej-p-pseudo
+:class: dropdown
+
+```text
+INICIO PrecioConDescuento
+    LEER monto
+    SI monto > 10000 ENTONCES
+        a_pagar ⟸ monto - monto * 10 / 100
+    SINO
+        a_pagar ⟸ monto
+    FIN_SI
+    MOSTRAR a_pagar
+FIN
+```
+
+Una variante igual de válida es `a_pagar ⟸ monto * 0.9`. Lo importante es que la comparación sea `>` y no `>=`: así lo decidimos en la pregunta 4.
+````
 
 ---
 
@@ -1093,6 +1204,57 @@ Fijate que en cada vuelta del {term}`lazo`:
 
 Si nos olvidamos de `i ⟸ i + 1`, el lazo sería **infinito** porque `i` siempre sería 1.
 ::::
+
+### Para practicar
+
+````{exercise}
+:label: ej-p-traza
+Hacé la prueba de escritorio de este algoritmo. ¿Qué muestra?
+
+```text
+INICIO Misterio
+    x ⟸ 1
+    MIENTRAS x < 20 HACER
+        x ⟸ x * 3
+    FIN_MIENTRAS
+    MOSTRAR x
+FIN
+```
+
+:::{dibu}
+type: trace_table
+variant: program
+condition: 'x < 20'
+columns: [x]
+rows:
+  - {stage: initial, step: 'x ⟸ 1', values: [1]}
+  - {stage: iteration, step: 'Vuelta 1', check: null, values: [null]}
+  - {stage: iteration, step: 'Vuelta 2', check: null, values: [null]}
+  - {stage: iteration, step: 'Vuelta 3', check: null, values: [null]}
+  - {stage: iteration, step: 'Evaluar', check: null, values: [null]}
+  - {stage: output, step: 'MOSTRAR x', values: [null], output: null}
+:::
+````
+
+````{solution} ej-p-traza
+:class: dropdown
+
+:::{dibu}
+type: trace_table
+variant: program
+condition: 'x < 20'
+columns: [x]
+rows:
+  - {stage: initial, step: 'x ⟸ 1', values: [1]}
+  - {stage: iteration, step: 'Vuelta 1', check: true, values: [3]}
+  - {stage: iteration, step: 'Vuelta 2', check: true, values: [9]}
+  - {stage: iteration, step: 'Vuelta 3', check: true, values: [27]}
+  - {stage: iteration, step: 'Evaluar', check: false, values: [27]}
+  - {stage: output, step: 'MOSTRAR x', values: [27], output: 27}
+:::
+
+Muestra `27`, que **no** es menor que 20. La condición se revisa al comienzo de cada vuelta, así que el lazo termina recién cuando `x` ya se pasó.
+````
 
 ---
 
@@ -1540,6 +1702,29 @@ HASTA QUE edad >= 1 Y edad <= 120
 - Dar feedback al usuario si se equivoca.
 
 **En Python:** {ref}`capítulo 2 <while-compuesto>`. Python no tiene `REPETIR ... HASTA QUE`: se escribe con un `while` que pregunta lo contrario («mientras sea inválido»).
+
+### Para practicar
+
+```{exercise}
+:label: ej-p-patrones
+¿Qué patrón resuelve cada problema?
+
+1. El total recaudado por un comercio en el día.
+2. Cuántos estudiantes aprobaron un parcial.
+3. La temperatura más baja de la semana.
+4. Saber si algún producto se quedó sin stock.
+5. Pedir un número de mes hasta que esté entre 1 y 12.
+```
+
+````{solution} ej-p-patrones
+:class: dropdown
+
+1. {ref}`Acumulador <patron-acumulador>`: se suma cada venta.
+2. {ref}`Contador <patron-contador>`: se suma 1 por cada nota aprobada.
+3. {ref}`Mínimo <patron-maximo>`: el patrón del máximo, comparando con `<`.
+4. {ref}`Bandera <patron-bandera>`: alcanza con saber si pasó, no cuántas veces.
+5. {ref}`Validación de entrada <patron-validacion>`.
+````
 
 ---
 
