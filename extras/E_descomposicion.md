@@ -117,6 +117,7 @@ def validar_password(password):
 
 ### Solución Descompuesta (Modular)
 
+% hijitus: no
 ```python
 # ✓ Descompuesto en funciones especializadas
 
@@ -261,12 +262,14 @@ if __name__ == "__main__":
 **Ventajas de esta descomposición:**
 
 1. **Testeable:** Cada función se puede testear individualmente
+   % hijitus: no
    ```python
    assert tiene_mayuscula("Hola123!") == True
    assert tiene_numero("Hola!") == False
    ```
 
 2. **Reutilizable:** Podés usar `tiene_numero()` en otros contextos
+   % hijitus: no
    ```python
    if tiene_numero(codigo_postal):
        print("El código postal contiene números")
@@ -280,6 +283,7 @@ if __name__ == "__main__":
    ```
 
 4. **Legible:** El código se lee como una historia
+   % hijitus: no
    ```python
    # Se lee naturalmente:
    if not tiene_mayuscula(password):
@@ -300,6 +304,7 @@ Vamos a construir una calculadora de Índice de Masa Corporal (IMC) profesional.
 
 ### Análisis y Descomposición
 
+% hijitus: entrada 70 1.75 n
 ```python
 # PASO 1: Identificar responsabilidades
 # - Obtener datos (input)

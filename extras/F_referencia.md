@@ -438,6 +438,7 @@ print(path)  # "home/usuario/documentos/archivo.txt"
 :::{important} join() es un método de str
 Aunque parece al revés, `join()` es un método del **separador**, no de la lista.
 
+% hijitus: no
 ```python
 # ✓ Correcto
 "-".join(["a", "b", "c"])  # "a-b-c"
@@ -519,6 +520,7 @@ print(mensaje)
 ```
 
 :::{tip} f-strings son la forma recomendada
+% hijitus: no
 ```python
 # ✓ Moderno y legible
 f"Hola {nombre}"
@@ -778,6 +780,7 @@ print(numeros)  # [1, 3, 4, 5]
 ```
 
 :::{tip} Eliminar sin error
+% hijitus: no
 ```python
 if "pera" in frutas:
     frutas.remove("pera")
@@ -832,6 +835,7 @@ while tareas:
 ```
 
 :::{warning} Error en lista vacía
+% hijitus: no
 ```python
 lista = []
 lista.pop()  # IndexError: pop from empty list
@@ -1037,6 +1041,7 @@ print(original[0] is copia[0])  # True (mismo objeto)
 ```
 
 Para copias profundas, usá `copy.deepcopy()`:
+% hijitus: no
 ```python
 import copy
 copia_profunda = copy.deepcopy(original)
@@ -1078,6 +1083,7 @@ print(f"Copia: {copia}")        # [999, 2, [3, 4, 5]]
 Los métodos que **modifican** la lista retornan `None`.
 Los métodos que **no modifican** retornan un nuevo valor.
 
+% hijitus: no
 ```python
 # ✗ Error común
 lista = lista.append(4)  # lista es None ahora!
@@ -1172,6 +1178,7 @@ print(nota)  # 0
 :::{tip} Usar `get()` en lugar de `[]`
 Es preferible usar `get()` cuando no estás seguro si la {term}`clave <Key>` existe:
 
+% hijitus: no
 ```python
 # ✗ Puede dar error
 # valor = diccionario[clave]  # KeyError si no existe
@@ -1423,6 +1430,7 @@ print(frutas)  # {'manzana', 'naranja'}
 
 Elimina `elem` si existe. **No lanza error** si no existe.
 
+% hijitus: no
 ```{code-cell} ipython3
 frutas.discard("banana")   # Elimina
 frutas.discard("pera")     # No hace nada (no hay error)
@@ -1448,6 +1456,7 @@ print(f"Restantes: {s}")
 
 Elimina todos los elementos.
 
+% hijitus: no
 ```{code-cell} ipython3
 s.clear()
 print(s)  # set()
@@ -1521,6 +1530,7 @@ print(a <= b)         # True
 
 Verifica si `set` es superconjunto de `other`.
 
+% hijitus: no
 ```{code-cell} ipython3
 print(b.issuperset(a))  # True
 print(b >= a)           # True
@@ -1583,6 +1593,7 @@ Una **tupla** es esencialmente una lista que no puede ser modificada. Una vez cr
 - NO podés cambiar nada.
 - **Inmutable** → No cambia.
 
+% hijitus: no
 ```python
 # Lista - puedo cambiar
 playlist = ["Canción 1", "Canción 2"]
@@ -2425,6 +2436,7 @@ for i, valor in enumerate(["a", "b", "c"]):
 ### Cheat Sheet de Métodos Más Usados
 
 #### `str`
+% hijitus: no
 ```python
 texto.lower() / .upper()        # Cambiar capitalización
 texto.strip()                   # Eliminar espacios
@@ -2436,6 +2448,7 @@ f"Hola {nombre}"                # f-strings (formato)
 ```
 
 #### `list`
+% hijitus: no
 ```python
 lista.append(x)                 # Agregar al final
 lista.extend(otra)              # Agregar múltiples
@@ -2447,6 +2460,7 @@ lista.reverse()                 # Invertir in-place
 ```
 
 #### `dict`
+% hijitus: no
 ```python
 d.get(key, default)             # Obtener valor seguro
 d.keys() / .values() / .items() # Vistas
@@ -2456,6 +2470,7 @@ d.setdefault(key, default)      # Obtener o crear
 ```
 
 #### `set`
+% hijitus: no
 ```python
 s.add(x)                        # Agregar elemento
 s.remove(x) / .discard(x)       # Eliminar
@@ -2466,6 +2481,7 @@ s1 ^ s2                         # Diferencia simétrica
 ```
 
 #### `tuple`
+% hijitus: no
 ```python
 t.count(x)                      # Contar apariciones
 t.index(x)                      # Buscar índice

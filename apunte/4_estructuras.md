@@ -62,7 +62,7 @@ mindmap
       Métodos principales
       Listas anidadas
       Iteración
-    **Sets (Conjuntos)**
+    **Sets - Conjuntos**
       Unicidad de elementos
       Operaciones de conjuntos
       Métodos de sets
@@ -368,6 +368,7 @@ print(letras[-1]) # 'D' ✓
 ::::
 
 ::::{grid-item-card} ✗ Índice Fuera de Rango
+% hijitus: no
 ```python
 letras = ['A', 'B', 'C', 'D']
 print(letras[4])   # ✗ Error
@@ -384,6 +385,7 @@ print(letras[-5])  # ✗ Error
 
 Intentar acceder a un índice que no existe (por ejemplo, índice 5 en una lista de 2 elementos) causará un error `IndexError`. Siempre verificá el tamaño de la lista si no estás seguro.
 
+% hijitus: no
 ```python
 frutas = ["manzana", "banana"]
 print(len(frutas))  # 2: los índices válidos son 0 y 1
@@ -399,6 +401,7 @@ El mensaje `list index out of range` dice exactamente eso: el índice está fuer
 :label: ej-e-indices
 Con `numeros = [10, 20, 30, 40, 50]`, ¿qué muestra cada línea? Una de ellas termina con un error: ¿cuál, y qué dice?
 
+% hijitus: no
 ```python
 print(numeros[0])
 print(numeros[-1])
@@ -482,6 +485,7 @@ print("Invertido [::-1]:", numeros[::-1])  # [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
 :::{tip} Regla del Fin No Incluido
 El {term}`índice` final **NO se incluye** en el slice. Esto es deliberado y matemático: `fin - inicio` te da exactamente la cantidad de elementos.
 
+% hijitus: no
 ```python
 lista[2:5]  # Tamaño = 5 - 2 = 3 elementos ✓ (índices 2, 3, 4)
 ```
@@ -631,6 +635,7 @@ slice: {start: 5, stop: 2, step: -1}
 :label: ej-e-slicing
 Con `numeros = [10, 20, 30, 40, 50]`, predecí:
 
+% hijitus: no
 ```python
 print(numeros[1:3])
 print(numeros[:2])
@@ -671,6 +676,7 @@ La **mutabilidad** es la capacidad de un objeto de cambiar su estado o contenido
 - Es **{term}`inmutable`**. Las tuplas no son parte de este capítulo; si te interesan, están en el {ref}`Apéndice F <referencia-tuple>`.
 
 % chequeo: omitir
+% hijitus: no
 ```python
 # Mutable (lista) - ✓ Podés cambiar
 compras = ["pan", "leche"]
@@ -913,6 +919,7 @@ print("Después de remove:", frutas)  # Solo elimina la primera banana
 
 Si intentás remover algo que no está, Python lanza un error.
 
+% hijitus: no
 ```python
 frutas = ["manzana", "naranja"]
 frutas.remove("banana") # ✗ ValueError: list.remove(x): x not in list
@@ -1073,6 +1080,7 @@ print(f"Segunda banana está en posición: {segunda_banana}")  # 4
 
 Si el elemento no está en la lista, `index()` falla con un error.
 
+% hijitus: no
 ```python
 frutas = ["manzana", "banana"]
 pos = frutas.index("uva") # ✗ ValueError: 'uva' is not in list
@@ -1109,6 +1117,7 @@ print("30 entre [5:7]:", numeros.index(30, 5, 7))  # 6
 ```
 
 :::{tip} Sintaxis de `index()`
+% hijitus: no
 ```python
 lista.index(valor)              # Busca en toda la lista
 lista.index(valor, inicio)      # Busca desde inicio hasta el final
@@ -1531,6 +1540,7 @@ for i in range(len(frutas)):
 :::::{grid} 1 1 3 3
 
 ::::{grid-item-card} Solo Elementos
+% hijitus: no
 ```python
 for item in lista:
     print(item)
@@ -1542,6 +1552,7 @@ for item in lista:
 ::::
 
 ::::{grid-item-card} Con Índice
+% hijitus: no
 ```python
 for i, item in enumerate(lista):
     print(i, item)
@@ -1553,6 +1564,7 @@ for i, item in enumerate(lista):
 ::::
 
 ::::{grid-item-card} Solo Índices
+% hijitus: no
 ```python
 for i in range(len(lista)):
     print(i, lista[i])
@@ -1924,6 +1936,7 @@ Hay una diferencia con `in`: en una lista pregunta si hay un **elemento** igual,
 
 Las listas son **mutables**: podés cambiar un elemento en su lugar. Las cadenas son **inmutables**: una vez creadas, no cambian.
 
+% hijitus: no
 ```python
 palabra = "programa"
 palabra[0] = "P"
@@ -2019,6 +2032,7 @@ Escribí un programa que pida una frase y diga si es un **palíndromo**: si se l
 ````{solution} ej-e-palindromo
 :class: dropdown
 
+% hijitus: entrada "Hola mundo Python"
 ```python
 frase = input("Frase: ")
 limpia = frase.lower().replace(" ", "")
@@ -2040,6 +2054,7 @@ Escribí un programa que pida, en una sola línea, varias notas separadas por es
 ````{solution} ej-e-split
 :class: dropdown
 
+% hijitus: entrada "7 8 9 10"
 ```python
 linea = input("Notas separadas por espacios: ")
 partes = linea.split()
@@ -2343,6 +2358,7 @@ tareas = ["estudiar", "practicar", "descansar"]
 
 El operador `in` es la forma idiomática en Python de verificar si un elemento está en una colección. Es mucho más legible que escribir un loop manual. Además, para sets y diccionarios, `in` es extremadamente eficiente (O(1) en promedio).
 
+% hijitus: no
 ```{code-cell} ipython3
 # ✓ Pythonic
 if "Python" in lenguajes:
@@ -2359,6 +2375,7 @@ for lenguaje in lenguajes:
 
 Elegir el método correcto no solo hace tu código más eficiente, sino también más expresivo. Por ejemplo, `append()` comunica claramente que estás agregando un elemento, mientras que `extend()` indica que estás agregando múltiples. Usar el método correcto hace que tu intención sea obvia para otros programadores (y para vos mismo en el futuro).
 
+% hijitus: no
 ```{code-cell} ipython3
 # Para agregar un elemento → append()
 lista.append(5)

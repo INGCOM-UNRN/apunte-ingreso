@@ -159,6 +159,7 @@ graph LR
 :::{note} Nota sobre las comillas
 El texto **siempre** va entre comillas (`"..."` o `'...'`). Sin comillas, Python pensaría que es el nombre de una {term}`variable`.
 
+% hijitus: no
 ```python
 print("Hola")  # ✓ Correcto: muestra "Hola"
 print(Hola)    # ✗ Error: busca una variable llamada "Hola"
@@ -193,6 +194,7 @@ Tarde o temprano, Python no va a entender algo de lo que escribiste. En lugar de
 
 Probá este programa, que tiene un error en la tercera línea:
 
+% hijitus: no
 ```python
 print("Uno")
 print("Dos")
@@ -226,6 +228,7 @@ Estos son tres errores que casi todos cometen en la primera hora:
 
 **1. Olvidar las comillas.**
 
+% hijitus: no
 ```python
 print(Hola)
 ```
@@ -238,6 +241,7 @@ Sin comillas, `Hola` no es un texto sino un **nombre**, y Python busca algo llam
 
 **2. Escribir mal el nombre de la función.**
 
+% hijitus: no
 ```python
 Print("Hola")
 ```
@@ -251,6 +255,7 @@ Python distingue **mayúsculas de minúsculas**: `Print` y `print` son nombres d
 **3. No cerrar un paréntesis o una comilla.**
 
 % chequeo: omitir
+% hijitus: no
 ```python
 print("Hola"
 ```
@@ -278,6 +283,7 @@ Sin ejecutarlos, decidí qué muestra cada programa. Después comprobalo en hiji
 
 **Programa A**
 
+% hijitus: no
 ```python
 print("A")
 print(B)
@@ -287,6 +293,7 @@ print("C")
 **Programa B**
 
 % chequeo: omitir
+% hijitus: no
 ```python
 print("A")
 print("B"
@@ -309,6 +316,7 @@ La diferencia está explicada en {ref}`leer-errores`.
 Este programa tiene tres errores, uno por línea. Encontralos, corregilos y anotá qué mensaje da Python para cada uno.
 
 % chequeo: omitir
+% hijitus: no
 ```python
 Print("Bienvenida")
 print("Hola, mundo)
@@ -455,6 +463,7 @@ print("Después de duplicar:", contador)
 :::{important} Inicialización de Variables
 Según la regla {ref}`0x0003h`, siempre debés inicializar las {term}`variables <Variable>` antes de usarlas. Python te dará un error si intentás usar una {term}`variable` que no existe:
 
+% hijitus: no
 ```python
 # Incorrecto
 print(resultado)  # NameError: name 'resultado' is not defined
@@ -770,6 +779,7 @@ En el {ref}`próximo capítulo <condicionales>` vas a ver cómo un programa hace
 :::{caution} Primera letra en mayúscula
 En Python, los valores booleanos se escriben con la **primera letra en MAYÚSCULA**:
 
+% hijitus: no
 ```python
 # ✓ Correcto
 activo = True
@@ -979,6 +989,7 @@ print(resultado)  # Salida: 20 (primero 2+3, luego *4)
 :::{tip} Usar paréntesis para claridad
 Aunque conozcas la precedencia de operadores, usar paréntesis hace el código explícitamente claro:
 
+% hijitus: no
 ```{code-cell} ipython3
 # Menos claro
 total = precio * cantidad + descuento * 0.1
@@ -1224,6 +1235,7 @@ Son solo tres, pero muy poderosos:
 ::::{grid-item-card} `and` (Y)
 **Ambas** condiciones deben ser verdaderas
 
+% hijitus: no
 ```python
 edad >= 18 and tiene_licencia
 ```
@@ -1234,6 +1246,7 @@ Solo es `True` si **las dos** son `True`.
 ::::{grid-item-card} `or` (O)
 **Al menos una** debe ser verdadera
 
+% hijitus: no
 ```python
 es_finde or es_feriado
 ```
@@ -1244,6 +1257,7 @@ Es `True` si **alguna** (o ambas) es `True`.
 ::::{grid-item-card} `not` (NO)
 Invierte el valor
 
+% hijitus: no
 ```python
 not esta_lloviendo
 ```
@@ -1354,6 +1368,7 @@ print(puede_aplicar)  # Salida: True
 :::{tip} Claridad en Condiciones Complejas
 Según la regla {ref}`0x000Dh`, las condiciones complejas deben simplificarse:
 
+% hijitus: no
 ```python
 # Menos claro: todo en una sola expresión
 puede_votar = edad >= 18 and tiene_dni and (es_argentino or tiene_residencia) and not esta_inhabilitado
@@ -1380,6 +1395,7 @@ print("¿Puede votar?", puede_votar)
 :label: ej-f-logicos
 Con `x = -5`, ¿qué muestra cada línea?
 
+% hijitus: no
 ```python
 print(True and not False)
 print(x > 0 or x < -10)
@@ -1394,6 +1410,7 @@ Después escribí una expresión que sea `True` cuando `edad` está entre 18 y 6
 
 `True`, `False` y `True`. En la segunda, `-5` no es mayor que 0 ni menor que -10: las dos partes del `or` son falsas.
 
+% hijitus: no
 ```python
 edad >= 18 and edad <= 65
 ```
@@ -1494,6 +1511,7 @@ Los f-strings, disponibles a partir de Python 3.6, son la forma más simple y le
 
 La función {term}`input()` lee texto desde el teclado. **Siempre retorna un string**.
 
+% hijitus: entrada Ana
 ```{code-cell} ipython3
 # Leer texto
 nombre = input("Ingrese su nombre: ")
@@ -1504,6 +1522,7 @@ print(f"Hola, {nombre}!")
 
 Como `input()` siempre retorna un string, debés convertir explícitamente a otros tipos. Esta operación se llama **conversión de tipos** (o {term}`cast`).
 
+% hijitus: entrada 20 20 1.70
 ```{code-cell} ipython3
 # Leer un número entero
 edad_str = input("Ingrese su edad: ")
@@ -1521,6 +1540,7 @@ print(f"Tiene {edad} años y mide {altura}m")
 :::{warning} Validación de Entrada
 En este capítulo asumimos que el usuario ingresa datos válidos. En capítulos posteriores aprenderás a validar y manejar errores de entrada.
 
+% hijitus: entrada 20
 ```python
 # Esto dará error si el usuario no ingresa un número
 edad = int(input("Edad: "))  # Si escribe "veinte" → ValueError
@@ -1566,6 +1586,7 @@ Todo programa sigue tres pasos simples:
 2. **Procesamiento**: Hacer cálculos/operaciones.
 3. **Salida**: Mostrar resultados.
 
+% hijitus: entrada 4 3
 ```{code-cell} ipython3
 # Programa que calcula el área de un rectángulo
 
@@ -1601,6 +1622,7 @@ altura = float(input("Altura: "))
 ````{solution} ej-f-ordenar
 :class: dropdown
 
+% hijitus: entrada 4 3
 ```python
 base = float(input("Base: "))
 altura = float(input("Altura: "))
@@ -1619,6 +1641,7 @@ Escribí un programa que pida una temperatura en grados Celsius y muestre su equ
 ````{solution} ej-f-celsius
 :class: dropdown
 
+% hijitus: entrada 25
 ```python
 celsius = float(input("Temperatura en °C: "))
 fahrenheit = celsius * 9 / 5 + 32
@@ -1640,6 +1663,7 @@ A veces tenés información en un tipo, pero necesitás usarla como otro. Por ej
 :::{important} ¿Cuándo necesitás convertir?
 El caso más común es con `input()`:
 
+% hijitus: entrada 18 18
 ```python
 # input() SIEMPRE devuelve un string
 edad = input("Tu edad: ")  # Si ingresás "18", edad = "18" (string)
@@ -1756,6 +1780,7 @@ print("Tengo " + str(edad) + " años")  # ✓ Correcto
 :label: ej-f-conversion-error
 Este programa termina con un error. ¿Cuál? ¿Por qué? Corregilo.
 
+% hijitus: no
 ```python
 edad = input("¿Cuántos años tenés? ")
 print("El año que viene vas a tener", edad + 1)
@@ -1771,6 +1796,7 @@ TypeError: can only concatenate str (not "int") to str
 
 `input()` siempre devuelve un texto, aunque se escriban números. `edad + 1` intenta sumar un texto y un número, y Python no sabe hacerlo. Hay que convertir:
 
+% hijitus: entrada 20
 ```python
 edad = int(input("¿Cuántos años tenés? "))
 print("El año que viene vas a tener", edad + 1)
@@ -1822,6 +1848,7 @@ Incluso los programadores con años de experiencia cometen errores TODO el tiemp
 :::::{grid} 1 1 2 2
 
 ::::{grid-item-card} ✗ Error común
+% hijitus: no
 ```python
 print(total)  # NameError: name 'total' is not defined
 ```
@@ -1889,6 +1916,7 @@ print(edad)        # edad sigue valiendo 20
 :::::{grid} 1 1 2 2
 
 ::::{grid-item-card} ✗ Error común
+% hijitus: entrada 5
 ```python
 numero = input("Ingrese un número: ")
 # Usuario ingresa: 5
@@ -1905,6 +1933,7 @@ print(resultado)  # Muestra: 55 (WTF)
 
 ::::{grid-item-card} ✓ Solución
 Hacer la {ref}`conversion-tipos`
+% hijitus: entrada 5
 ```python
 numero = input("Ingrese un número: ")
 numero = int(numero)  # Convertir a int
@@ -1915,6 +1944,7 @@ print(resultado)  # Muestra: 10 ✓
 ```
 
 **O todo junto:**
+% hijitus: entrada 5
 ```python
 numero = int(input("Ingrese un número: "))
 ```
@@ -1926,6 +1956,7 @@ numero = int(input("Ingrese un número: "))
 
 Matemáticamente, dividir por cero es indefinido. En programación, intentar hacerlo provoca un error inmediato que detiene el programa (`ZeroDivisionError`). Siempre debés asegurarte de que el divisor no sea cero antes de dividir.
 
+% hijitus: no
 ```python
 divisor = 0
 resultado = 10 / divisor  # ✗ ZeroDivisionError: division by zero
@@ -1937,6 +1968,7 @@ En el {ref}`capítulo 2 <condicionales>` vas a ver cómo hacer que el programa c
 
 Python usa los espacios al comienzo de una línea (la {term}`indentación`) para saber qué instrucciones van juntas. En este capítulo todas las instrucciones van una debajo de la otra, **sin espacios delante**. Un espacio de más alcanza para que el programa no se ejecute:
 
+% hijitus: no
 ```python
 nombre = "Ana"
     print(nombre)  # ✗ IndentationError: unexpected indent
@@ -1993,6 +2025,7 @@ Esto en parte porque las variables se crean al ser inicializada y porque en algu
 
 Según la regla {ref}`0x0004h`, usá espacios alrededor de operadores:
 
+% hijitus: no
 ```{code-cell} ipython3
 # ✗ Difícil de leer
 resultado=base*altura+10
@@ -2093,6 +2126,7 @@ bool:  True
 
 ::::{grid-item-card} Operadores
 Herramientas para hacer cálculos y comparaciones.
+% hijitus: no
 ```python
 5 + 3       # → 8
 edad >= 18  # → True
@@ -2102,6 +2136,7 @@ a and b     # → combina
 
 ::::{grid-item-card} E/S
 Interactuamos con el usuario.
+% hijitus: entrada Ana
 ```python
 nombre = input("Nombre: ")
 print(f"Hola {nombre}")

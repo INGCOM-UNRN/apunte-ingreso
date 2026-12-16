@@ -103,6 +103,7 @@ La anatomía de una f-string es simple:
 Anatomía de una f-string: prefijo f, comillas, expresiones entre llaves
 ```
 
+% hijitus: no
 ```python
 f"Texto literal {expresion_python} más texto"
 │  └─────────────┘ └──────────────┘ └────────┘
@@ -641,12 +642,14 @@ calcular_area(5, 10)
 :::{tip} Debugging con = 
 El operador `=` es **extremadamente útil** para {term}`debugging` rápido. En lugar de escribir:
 
+% hijitus: no
 ```python
 print(f"variable: {variable}")
 ```
 
 Simplemente escribís:
 
+% hijitus: no
 ```python
 print(f"{variable=}")
 ```
@@ -755,6 +758,7 @@ print(f"Hola {nombre}")         # Imprime: Hola Ana
 
 ### Error 2: Llaves No Balanceadas
 
+% hijitus: no
 ```python
 # ✗ Error: llave de cierre extra
 print(f"Valor: {x}}")           # SyntaxError
@@ -768,6 +772,7 @@ print(f"Valor: {x}")
 
 ### Error 3: Expresiones Inválidas
 
+% hijitus: no
 ```python
 # ✗ Error: no podés usar asignaciones
 print(f"{x = 5}")               # SyntaxError (Python < 3.8)
@@ -782,6 +787,7 @@ print(f"{nombre}
 
 ### Error 4: Comillas No Escapadas
 
+% hijitus: no
 ```python
 # ✗ Error: comillas conflictivas (nota: ejemplo corregido)
 # print(f"Dijo: "{nombre}"")      # SyntaxError
@@ -850,6 +856,7 @@ msg = f"Me llamo {nombre}, tengo {edad} años y vivo en {ciudad}"
 
 ### 1. Siempre Usar F-Strings (Python 3.6+)
 
+% hijitus: no
 ```python
 # ✓ Preferir siempre
 mensaje = f"Hola, {nombre}"
@@ -862,6 +869,7 @@ mensaje = "Hola, %s" % nombre
 
 ### 2. Mantener Expresiones Simples
 
+% hijitus: no
 ```python
 # ✓ Simple y claro
 edad = 25
@@ -924,6 +932,7 @@ Saludos cordiales.
 
 Creá un programa que pida nombre, edad y ciudad, y muestre un mensaje formateado.
 
+% hijitus: entrada Ana 21 1.65
 ```python
 # Tu código aquí
 nombre = input("Tu nombre: ")
@@ -943,6 +952,7 @@ print(f"""
 
 ### Ejercicio 2: Calculadora de Propinas
 
+% hijitus: entrada 5000 10
 ```python
 monto_cuenta = float(input("Monto de la cuenta: $"))
 porcentaje_propina = float(input("Porcentaje de propina (ej: 10): "))

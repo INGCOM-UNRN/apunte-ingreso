@@ -114,6 +114,7 @@ print(precios["yerba"])  # 3400
 
 Si la clave no existe, el programa se detiene con un error:
 
+% hijitus: no
 ```python
 print(precios["café"])  # ✗ KeyError: 'café'
 ```
@@ -122,6 +123,7 @@ El mensaje `KeyError` dice cuál es la clave que no se encontró. Hay dos formas
 
 **1. Preguntar antes con `in`.** Con un diccionario, `in` pregunta si existe una **clave**:
 
+% hijitus: no
 ```python
 producto = input("¿Qué producto buscás? ")
 
@@ -133,6 +135,7 @@ else:
 
 **2. Usar `get()`.** El método `get()` devuelve el valor si la clave existe y, si no, el valor que se le indica como segundo dato:
 
+% hijitus: no
 ```python
 print(precios.get("pan", 0))   # 1200
 print(precios.get("café", 0))  # 0: no existe, devuelve el valor indicado
@@ -160,6 +163,7 @@ Como las claves son únicas, asignar a una clave existente **reemplaza** el valo
 
 Para borrar un par se usa `del`:
 
+% hijitus: no
 ```python
 del precios["leche"]
 print(precios)  # {'pan': 1300, 'yerba': 3400}
@@ -181,6 +185,7 @@ for nombre in notas:
 
 Cuando se necesitan la clave y el valor a la vez, el método `items()` entrega los dos juntos, en dos variables, como `enumerate()` en el {ref}`capítulo 3 <for-lazos>`:
 
+% hijitus: no
 ```python
 for nombre, nota in notas.items():
     print(nombre, "sacó", nota)
@@ -188,6 +193,7 @@ for nombre, nota in notas.items():
 
 `len()` dice cuántos pares tiene el diccionario:
 
+% hijitus: no
 ```python
 print(len(notas))  # 3
 ```
@@ -216,6 +222,7 @@ print(cuenta)  # {'l': 3, 'a': 6, 'c': 1, 's': 1, 'm': 1, 'r': 1, 'i': 1}
 
 El `if` es necesario porque la primera vez que aparece una letra todavía no hay un contador para ella. Con `get()` se escribe más corto, porque devuelve `0` si la letra todavía no está:
 
+% hijitus: no
 ```python
 for letra in frase:
     if letra != " ":
@@ -226,6 +233,7 @@ for letra in frase:
 
 Un acumulador por clave suma los gastos de cada categoría, leyendo hasta que se ingrese `fin`:
 
+% hijitus: entrada comida 1500 fin
 ```python
 gastos = {}
 
@@ -310,6 +318,7 @@ print(notas)  # {'Ana': 4}: la nota 9 se perdió
 
 **4. Agregar o borrar claves mientras se recorre el diccionario.** Python lo impide:
 
+% hijitus: no
 ```python
 for nombre in notas:
     del notas[nombre]  # ✗ RuntimeError: dictionary changed size during iteration
@@ -319,6 +328,7 @@ Cambiar el **valor** de una clave durante el recorrido sí se puede; lo que no s
 
 **5. Usar una lista como clave.** Las claves tienen que ser valores que no cambian, como textos o números:
 
+% hijitus: no
 ```python
 datos = {[1, 2]: "a"}  # ✗ TypeError
 ```
@@ -346,6 +356,7 @@ Partí de `stock = {"lapiz": 10, "goma": 3, "regla": 0}`. Escribí un programa q
 ````{solution} ej-dict-stock
 :class: dropdown
 
+% hijitus: entrada pan
 ```python
 stock = {"lapiz": 10, "goma": 3, "regla": 0}
 
@@ -365,6 +376,7 @@ Con el mismo diccionario, mostrá los nombres de los artículos que tienen `0` u
 ````{solution} ej-dict-sin-stock
 :class: dropdown
 
+% hijitus: no
 ```python
 for articulo, cantidad in stock.items():
     if cantidad == 0:

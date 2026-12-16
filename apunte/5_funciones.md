@@ -312,6 +312,7 @@ def saludar(nombre):  # ← "nombre" es el PARÁMETRO
 ```
 
 **Argumento** = El dato real que le pasás (en la llamada).
+% hijitus: no
 ```python
 saludar("Ana")  # ← "Ana" es el ARGUMENTO
 ```
@@ -397,6 +398,7 @@ Son especialmente útiles cuando:
 - ✓ Algunos tienen valores por defecto.
 - ✓ Querés que el código sea más legible.
 
+% hijitus: no
 ```python
 # Difícil de entender
 conectar("localhost", 8080, True, False, 30, "utf-8")
@@ -437,6 +439,7 @@ registrar_usuario(nombre="Carlos", email="carlos@mail.com", edad=21, premium=Tru
 ```
 
 :::{error} ✗ Error Común
+% hijitus: no
 ```python
 # ✗ MAL: keyword antes de posicionales
 registrar_usuario(nombre="Ana", "ana@mail.com", 20, False, True)
@@ -474,6 +477,7 @@ calcular_rectangulo(base=10, altura=7)
 :label: ej-fn-argumentos
 ¿Qué muestra cada llamada? Una de ellas termina con un error: ¿cuál, y qué dice?
 
+% hijitus: no
 ```python
 def describir(nombre, edad):
     print(nombre, "tiene", edad, "años")
@@ -1664,6 +1668,7 @@ def main():
 
 #### Paso 3: Implementar Cada Función
 
+% hijitus: entrada 8 9 7
 ```python
 def pedir_notas():
     """Solicita las 3 notas al usuario.
@@ -1790,6 +1795,7 @@ def sistema_notas():
 :::
 
 :::{grid-item-card} ✓ Con Descomposición
+% hijitus: no
 ```python
 # Funciones separadas
 pedir_notas()
@@ -1914,6 +1920,7 @@ Tu función probablemente necesita descomponerse si:
 2. **Usa la palabra “y” al describir qué hace**
    - “Valida datos *y* calcula resultado *y* muestra output”
 3. **Tiene más de 3 niveles de indentación**
+   % hijitus: no
    ```python
    def funcion():
        if condicion1:
@@ -1925,6 +1932,7 @@ Tu función probablemente necesita descomponerse si:
 5. **Necesitás scrollear para ver toda**
 6. **Tiene muchas variables locales** (>7)
 7. **Tiene secciones separadas por comentarios**
+   % hijitus: no
    ```python
    def funcion():
        # Validar entrada
@@ -1988,6 +1996,7 @@ print(total)  # 8
 
 Los parámetros son las variables que defines en la función, mientras que los argumentos son los valores concretos que pasás cuando la llamás. Un error común es pasar una cantidad incorrecta de argumentos o en el orden equivocado. Python te avisará con un `TypeError` si la cantidad no coincide, pero el orden incorrecto puede causar resultados erróneos sin error explícito.
 
+% hijitus: no
 ```python
 # ✗ Cantidad incorrecta de argumentos
 def saludar(nombre, edad):

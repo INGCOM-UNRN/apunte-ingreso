@@ -188,6 +188,7 @@ steps:
 
 Con un buen plan, escribir el programa es **traducir**, renglón por renglón. Las únicas decisiones nuevas son de Python: `LEER` se vuelve `int(input(...))`, `O` se vuelve `or`, `=` en una comparación se vuelve `==` y el `FIN_...` de cada bloque se vuelve el fin de la {term}`indentación`.
 
+% hijitus: entrada 8 6 9 -1
 ```python
 cantidad = 0
 aprobados = 0
@@ -241,6 +242,7 @@ def promedio(suma, cantidad):
 
 Y el lazo queda más fácil de leer, porque dice **qué** pregunta en lugar de **cómo**:
 
+% hijitus: no
 ```python
     if not es_nota_valida(nota):
         print("Nota inválida")
@@ -291,6 +293,7 @@ Ahora sí, a ejecutar. Cada fila de la tabla de ejemplos de la etapa 1 es un **c
 
 Supongamos que, en el apuro, la versión en Python se hubiera escrito sin el `if cantidad == 0` del final:
 
+% hijitus: no
 ```python
 print(f"Promedio: {suma / cantidad}")
 ```
@@ -404,6 +407,7 @@ Los tres `if` son independientes, y no un `if`/`elif`, porque cada carácter se 
 
 Como es una función que **devuelve** un valor, los casos de prueba se pueden escribir como código y ejecutar todos juntos:
 
+% hijitus: no
 ```python
 print(es_contraseña_segura("Clave2024"))    # True
 print(es_contraseña_segura("Cl4ve"))        # False
@@ -551,6 +555,7 @@ Escribí un programa que pida un entero `n` mayor o igual a 0, volviendo a pedir
 
 **Ejecutar.**
 
+% hijitus: entrada 5
 ```python
 n = int(input("Ingresá un entero mayor o igual a 0: "))
 while n < 0:

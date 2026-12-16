@@ -232,6 +232,7 @@ print("Este mensaje se muestra siempre")
 :::::{grid} 1 1 2 2
 
 ::::{grid-item}
+% hijitus: no
 ```python
 if edad >= 18:
     print("Mayor")
@@ -268,6 +269,7 @@ Esto significa que:
 - ✗ NO mezcles espacios con tabuladores.
 - ✗ NO olvidar los dos puntos `: `.
 
+% hijitus: no
 ```python
 # ✓ CORRECTO
 if edad >= 18:
@@ -394,6 +396,7 @@ Usá `if-else` cuando:
 :::::{grid} 1 1 2 2
 
 ::::{grid-item-card} Solo `if`
+% hijitus: no
 ```python
 if soleado:
     print("¡Vamos al parque!")
@@ -403,6 +406,7 @@ if soleado:
 ::::
 
 ::::{grid-item-card} Con `if-else`
+% hijitus: no
 ```python
 if soleado:
     print("¡Vamos al parque!")
@@ -711,6 +715,7 @@ Es común que podamos **simplificar** usando `and` en lugar de anidar cuando la 
 :::::{grid} 1 1 2 2
 
 ::::{grid-item-card} Anidado (más detallado)
+% hijitus: no
 ```python
 if edad >= 18:
     if tiene_licencia:
@@ -723,6 +728,7 @@ Cuando solo necesitamos dos salidas, no es necesario utilizar un segundo `if`.
 ::::
 
 ::::{grid-item-card} Con `and` (más simple)
+% hijitus: no
 ```python
 if edad >= 18 and tiene_licencia:
     print("Podés manejar")
@@ -778,6 +784,7 @@ else:
 No lo hemos explorado en los ejemplos, pero los condicionales lógicos, ¡pueden ser realmente complicados!
 
 Por ejemplo:
+% hijitus: no
 ```python
 puede_acceder = (es_mayor or tiene_permiso) and tiene_dinero and en_bariloche
 # Puede entrar si: 
@@ -854,6 +861,7 @@ Sólo se ejecuta **una** rama: la primera cuya condición es verdadera. `Fin` se
 :label: ej-c-orden-elif
 Con la nota `9`, este programa muestra `Aprobado` en lugar de `Promocionado`. Encontrá el error y corregilo.
 
+% hijitus: entrada 8
 ```python
 nota = int(input("Nota: "))
 if nota >= 4:
@@ -870,6 +878,7 @@ else:
 
 Con `9`, la primera condición (`9 >= 4`) ya es verdadera, así que nunca se llega a preguntar `nota >= 7`. Las condiciones más exigentes tienen que ir primero:
 
+% hijitus: entrada 8
 ```python
 nota = int(input("Nota: "))
 if nota >= 7:
@@ -906,6 +915,7 @@ steps:
 
 Cada símbolo se traduce a una instrucción. El rombo es el `if`, sus dos salidas son las dos ramas y el punto donde se vuelven a juntar es el fin de la sangría (ver {ref}`flujo-bloques`).
 
+% hijitus: entrada 7
 ```python
 n = int(input("Número: "))
 if n % 2 == 0:
@@ -942,6 +952,7 @@ En este ejemplo, mostramos cómo aplicar diferentes niveles de descuento basánd
 
 
 
+% hijitus: entrada 15000
 ```python
 
 """Programa que calcula descuento según el monto de compra."""
@@ -975,6 +986,7 @@ print(f"Total a pagar: ${total}")
 
 Este es un ejemplo de clasificación tradicional en el que se muestra un mensaje diferente por rango de temperatura.
 
+% hijitus: entrada 22
 ```python
 """Clasifica la temperatura y da recomendaciones."""
 
@@ -996,6 +1008,7 @@ else:
 
 En este ejemplo, también usamos condicionales compuestos con operadores lógicos, que nos ayudan a descartar los valores que sabemos que son imposibles primero.
 
+% hijitus: entrada 20 s
 ```python
 """Valida si una persona puede acceder a cierto contenido."""
 
@@ -1022,6 +1035,7 @@ Cuando un error tiene mensaje, empezá por su última línea: dice qué tipo de 
 
 El error más frecuente al empezar con Python es olvidar los espacios al inicio de las líneas dentro de un bloque. Recordá que Python usa la indentación para saber qué código pertenece al `if` o al lazo.
 
+% hijitus: no
 ```python
 # ✗ Error de sintaxis
 if edad >= 18:
@@ -1036,6 +1050,7 @@ if edad >= 18:
 
 Es fácil confundir el operador de asignación (`=`) con el de comparación (`==`). Si usás un solo igual en una condición `if` o `while`, Python te dará un error de sintaxis porque estás intentando guardar un valor en lugar de comparar.
 
+% hijitus: no
 ```python
 # ✗ Asignación en lugar de comparación
 if edad = 18:  # SyntaxError
@@ -1076,6 +1091,7 @@ elif nota >= 60:
 
 Si tenés un `if` con muchas condiciones unidas por `and` u `or`, es difícil de leer y entender. Es mejor asignar esas condiciones a variables booleanas con nombres explicativos antes del `if`.
 
+% hijitus: no
 ```{code-cell} ipython3
 # ✗ Difícil de leer
 if a > 18 and b == True and c != 0 and (d == "admin" or d == "superuser"):
@@ -1095,6 +1111,7 @@ if es_mayor_edad and esta_activo and tiene_saldo and es_administrador:
 
 Tener muchos `if` dentro de otros `if` (código “flecha”) hace que el programa sea difícil de seguir. A menudo podés simplificar combinando condiciones con `and`.
 
+% hijitus: no
 ```{code-cell} ipython3
 # ✗ Muy anidado (Spaghetti code)
 if condicion1:
@@ -1112,6 +1129,7 @@ if condicion1 and condicion2 and condicion3 and condicion4:
 
 Evitá usar números sueltos en tus condiciones (como `18` o `65`) porque nadie sabrá qué significan si leen tu código después. Definí constantes con nombres claros en mayúsculas al principio de tu programa.
 
+% hijitus: no
 ```{code-cell} ipython3
 # ✗ "Números mágicos" (18 y 65 aparecen de la nada)
 if edad >= 18 and edad <= 65:

@@ -41,6 +41,7 @@ Las **excepciones** son la forma de Python de decir: ”¡¡Che!, algo salió ma
 ::::{grid} 1 1 2 2
 
 :::{grid-item-card} Sin manejo de excepciones
+% hijitus: entrada 20
 ```python
 edad = int(input("Edad: "))
 # Usuario escribe "abc"
@@ -50,6 +51,7 @@ edad = int(input("Edad: "))
 :::
 
 :::{grid-item-card} ✓ Con manejo de excepciones
+% hijitus: entrada 20
 ```python
 try:
     edad = int(input("Edad: "))
@@ -105,6 +107,7 @@ ZeroDivisionError: division by zero
 ::::{tab-set}
 
 :::{tab-item} Error de Sintaxis
+% hijitus: no
 ```python
 # ✗ Python ni siquiera puede leer esto
 if x = 5:  # SyntaxError
@@ -194,6 +197,7 @@ Jerarquía de excepciones en Python
 :::{tab-item} `ValueError` 
 **Problema:** El valor es del tipo correcto, pero no tiene sentido.
 
+% hijitus: no
 ```python
 # Ejemplos de ValueError
 numero = int("abc")  # ✗ "abc" no es un número
@@ -206,6 +210,7 @@ edad = int("25.5")   # ✗ tiene punto decimal
 :::{tab-item} `TypeError`
 **Problema:** Usaste el {term}`tipo de dato` equivocado.
 
+% hijitus: no
 ```python
 # Ejemplos de TypeError
 resultado = "5" + 3        # ✗ texto + número
@@ -219,6 +224,7 @@ lista[1.5]                 # ✗ índice debe ser entero
 :::{tab-item} `KeyError` 
 **Problema:** Buscaste una clave que no existe en un diccionario.
 
+% hijitus: no
 ```python
 persona = {"nombre": "Ana", "edad": 20}
 ciudad = persona["ciudad"]  # ✗ no existe "ciudad"
@@ -230,6 +236,7 @@ ciudad = persona["ciudad"]  # ✗ no existe "ciudad"
 :::{tab-item} `IndexError`
 **Problema:** Intentaste acceder a una posición que no existe en una lista.
 
+% hijitus: no
 ```python
 frutas = ["manzana", "banana", "naranja"]
 fruta = frutas[10]  # ✗ solo hay 3 elementos (0, 1, 2)
@@ -241,6 +248,7 @@ fruta = frutas[10]  # ✗ solo hay 3 elementos (0, 1, 2)
 :::{tab-item} `FileNotFoundError`
 **Problema:** El archivo que buscás no existe.
 
+% hijitus: no
 ```python
 archivo = open("datos_secretos.txt")  # ✗ archivo no existe
 ```
@@ -251,6 +259,7 @@ archivo = open("datos_secretos.txt")  # ✗ archivo no existe
 :::{tab-item} `ZeroDivisionError`
 **Problema:** Intentaste dividir por cero (¡matemáticamente imposible!).
 
+% hijitus: no
 ```python
 resultado = 10 / 0   # ✗ división por cero
 resto = 10 % 0       # ✗ módulo por cero
@@ -262,6 +271,7 @@ resto = 10 % 0       # ✗ módulo por cero
 :::{tab-item} `AttributeError`
 **Problema:** El objeto no tiene ese atributo o método.
 
+% hijitus: no
 ```python
 texto = "hola"
 texto.append("!")  # ✗ strings no tienen .append()
@@ -276,6 +286,7 @@ numero.upper()     # ✗ números no tienen .upper()
 :::{tab-item} `ImportError` 
 **Problema:** No se puede importar el módulo.
 
+% hijitus: no
 ```python
 import modulo_magico  # ✗ ese módulo no existe
 from math import funcion_secreta  # ✗ no está en math
@@ -340,6 +351,7 @@ except:
 ````{warning} ¡No captures TODO!
 Usar `except` sin especificar el tipo es como poner una red para capturar cualquier cosa:
 
+% hijitus: no
 ```python
 # ✗ MAL: Oculta todos los errores
 try:
@@ -1237,6 +1249,7 @@ Los métodos marcados con `@staticmethod` no necesitan una instancia de la clase
 ::::{grid} 1 1 2 2
 
 :::{grid-item-card} 1. Específico, no genérico
+% hijitus: no
 ```python
 # ✗ MAL
 try:
@@ -1253,6 +1266,7 @@ except ValueError:
 :::
 
 :::{grid-item-card} 2. No silencies errores
+% hijitus: no
 ```python
 # ✗ MAL
 except Exception:
@@ -1280,6 +1294,7 @@ except Exception:
 :::
 
 :::{grid-item-card} 4. Usá context managers
+% hijitus: no
 ```python
 # ✓ BIEN
 with open("archivo.txt") as f:
@@ -1323,6 +1338,7 @@ En Python existen dos filosofías principales para manejar errores:
 ### 1. LBYL (Look Before You Leap)
 **“Mira antes de saltar”**. Verificás las condiciones antes de realizar la acción.
 
+% hijitus: no
 ```python
 if "clave" in diccionario:
     valor = diccionario["clave"]
@@ -1333,6 +1349,7 @@ else:
 ### 2. EAFP (Easier to Ask Forgiveness than Permission)
 **“Es más fácil pedir perdón que permiso”**. Intentás la acción y manejás el error si ocurre. Es el **estilo Pythonic**.
 
+% hijitus: no
 ```python
 try:
     valor = diccionario["clave"]

@@ -1343,6 +1343,7 @@ FIN
 Así queda este algoritmo escrito en Python. Las instrucciones se ven en el {ref}`capítulo 1 <fundamentos>` (`input`, `print`) y en los capítulos {ref}`2 <control-flujo>` (`if`) y {ref}`3 <lazos-capitulo>` (`while`, `for`). Cuando llegues ahí, volvé a este ejemplo y compará cada línea con el pseudocódigo.
 
 % chequeo: omitir
+% hijitus: entrada 10 + 5
 ```python
 # Calculadora simple
 num1 = float(input("Ingrese el primer número: "))
@@ -1430,6 +1431,7 @@ FIN
 Así queda este algoritmo escrito en Python. Las instrucciones se ven en el {ref}`capítulo 1 <fundamentos>` (`input`, `print`) y en los capítulos {ref}`2 <control-flujo>` (`if`) y {ref}`3 <lazos-capitulo>` (`while`, `for`). Cuando llegues ahí, volvé a este ejemplo y compará cada línea con el pseudocódigo.
 
 % chequeo: omitir
+% hijitus: entrada 5 10 0
 ```python
 suma = 0
 

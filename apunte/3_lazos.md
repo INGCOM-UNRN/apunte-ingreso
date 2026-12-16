@@ -66,6 +66,7 @@ El lazo `while` continúa ejecutándose mientras una condición sea verdadera.
 
 ### Sintaxis Básica
 
+% hijitus: no
 ```{code-cell} ipython3
 while condicion:
     # Bloque de código que se repite
@@ -132,6 +133,7 @@ Si la condición **nunca** se vuelve `False`, el lazo se ejecutará **para siemp
 
 ::::{grid-item-card} Lazo Infinito (¡Ooops!)
 
+% hijitus: no
 ```python
 contador = 1
 while contador <= 5:
@@ -284,6 +286,7 @@ En pseudocódigo: {ref}`patron-maximo`.
 
 Para encontrar el valor más grande, se guarda el mejor visto hasta ahora y se lo compara con cada valor nuevo. El primer valor leído es el candidato inicial. En este ejemplo los números se leen hasta un `0`, que funciona como centinela:
 
+% hijitus: entrada 5 12 3 0
 ```python
 numero = int(input("Número (0 para terminar): "))
 
@@ -318,6 +321,7 @@ A diferencia de un `if` que solo chequea una vez, el `while` chequea **mientras*
 
 **Lógica:** “Mientras el dato sea inválido, volvé a pedirlo”.
 
+% hijitus: entrada python123
 ```{code-cell} ipython3
 # Pedir contraseña hasta que sea correcta
 PASSWORD_CORRECTA = "python123"
@@ -335,6 +339,7 @@ print("✓ ¡Acceso concedido!")
 
 Para evitar quedarnos atrapados en un lazo infinito si el usuario no sabe la contraseña, podemos combinar condiciones lógicas (usando `and`). Así, el lazo continúa solo si la contraseña es incorrecta **Y** todavía quedan intentos disponibles.
 
+% hijitus: entrada python123
 ```{code-cell} ipython3
 # Pedir contraseña hasta que sea correcta O se acaben los intentos
 PASSWORD_CORRECTA = "python123"
@@ -421,6 +426,7 @@ Muestra `4`: la cantidad de veces que se puede dividir 20 por 2, sin decimales, 
 :label: ej-c-infinito
 Este programa debería mostrar los números del 1 al 5, pero no termina nunca. ¿Por qué? Corregilo.
 
+% hijitus: no
 ```python
 contador = 1
 while contador <= 5:
@@ -493,6 +499,7 @@ Escribí un programa que lea números hasta que se ingrese un 0 y muestre cuánt
 
 Es el patrón {ref}`contador <patron-contador>`: empieza en 0 y suma 1 sólo cuando se cumple la condición.
 
+% hijitus: entrada -2 5 -1 0
 ```python
 negativos = 0
 numero = int(input("Número (0 para terminar): "))
@@ -599,6 +606,7 @@ Las banderas brillan cuando tenés múltiples razones para detenerte. En lugar d
 
 Aquí el lazo continúa solo si: la entrada NO es válida **Y** los intentos son menores al máximo.
 
+% hijitus: entrada 25
 ```python
 """Validación de entrada con múltiples condiciones."""
 
@@ -726,6 +734,7 @@ La elección entre `while` y `for` depende de si conocés de antemano cuántas v
 :::::{grid} 1 1 2 2
 
 ::::{grid-item-card} {term}`while` (Mientras…)
+% hijitus: no
 ```python
 # Usar cuando NO sabés
 # cuántas veces repetir
@@ -855,6 +864,7 @@ for indice, letra in enumerate(palabra, 1):
 
 Este programa toma un número ingresado por el usuario y utiliza un lazo `for` junto con `range()` para generar su tabla de multiplicar del 1 al 10. Es un ejemplo clásico de cómo iterar una cantidad definida de veces para realizar cálculos repetitivos.
 
+% hijitus: entrada 7
 ```python
 """Genera la tabla de multiplicar de un número."""
 
@@ -1043,6 +1053,7 @@ for i in range(len(texto)):
 
 Un lazo `for` o `while` puede tener un `else`, que se ejecuta sólo si el lazo **termina normalmente**, es decir, sin pasar por un `break`. Sirve, por ejemplo, para avisar que una búsqueda no encontró nada:
 
+% hijitus: no
 ```python
 for i in range(len(texto)):
     if texto[i] == objetivo:
@@ -1266,6 +1277,7 @@ for fila in range(1, altura + 1):
 
 Este ejemplo combina lazos anidados con banderas para un control de flujo robusto.
 
+% hijitus: no
 ```{code-cell} ipython3
 """Verificar usuario y contraseña con múltiples intentos permitidos."""
 
@@ -1366,6 +1378,7 @@ Cuando un error tiene mensaje, empezá por su última línea: dice qué tipo de 
 
 En los lazos `while`, es crucial asegurarse de que la condición eventualmente se vuelva falsa. Si olvidás actualizar la variable que controla el lazo (como un contador), el programa se quedará “colgado” ejecutando el mismo código eternamente.
 
+% hijitus: no
 ```python
 # ✗ Lazo infinito
 contador = 0
@@ -1384,6 +1397,7 @@ while contador < 10:
 
 Intentar cambiar manualmente el valor de la variable iteradora (la `i` en `for i in...`) dentro del lazo suele ser mala idea en Python. El lazo `for` reasigna la variable automáticamente en cada vuelta, por lo que tus cambios manuales se perderán o crearán confusión.
 
+% hijitus: no
 ```{code-cell} ipython3
 # ✗ Confuso y propenso a errores
 for i in range(5):
@@ -1403,6 +1417,7 @@ while i < 5:
 
 La indentación decide qué instrucciones se repiten. Una línea sin sangría ya no es parte del lazo: se ejecuta una sola vez, cuando el lazo termina. Si esa línea era la que actualizaba la condición, el lazo no termina nunca.
 
+% hijitus: no
 ```python
 # ✗ El incremento quedó afuera del lazo: lazo infinito
 contador = 1
@@ -1488,6 +1503,7 @@ mindmap
 
 ::::{grid-item-card} Lazo `while`
 Repite mientras una condición sea verdadera. Ideal cuando no sabés cuántas veces repetir.
+% hijitus: no
 ```python
 while contador < 10:
     contador += 1
@@ -1504,6 +1520,7 @@ for i in range(5):
 
 ::::{grid-item-card} Control
 Herramientas para modificar el flujo normal.
+% hijitus: no
 ```python
 break     # Salir
 continue  # Saltar

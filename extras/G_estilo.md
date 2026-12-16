@@ -97,6 +97,7 @@ En Python, la indentación forzada ya promueve la claridad. Aprovechá esto escr
 - Clases: `PascalCase` (también llamado CapWords)
 - Módulos: `snake_case` (nombres cortos, todo en minúsculas)
 
+% hijitus: no
 ```python
 # ✗ Incorrecto: identificadores poco descriptivos
 a, b = get_price(), None
@@ -130,6 +131,7 @@ Bajo ciertas condiciones, los nombres cortos son aceptables y hasta preferibles:
 3. Contadores simples en ámbitos muy reducidos: `n`, `count`
 4. Variables temporales en list comprehensions (cuando el contexto es claro)
 
+% hijitus: no
 ```python
 # ✓ Aceptable: contexto matemático claro
 for i in range(10):
@@ -168,6 +170,7 @@ Tanto para decisiones
 
 Como para lazos
 > Mientras puede_editar…
+% hijitus: no
 ```python
 # ✓ Prefijos claros para booleanos
 es_valido = True
@@ -196,6 +199,7 @@ ha_sido_procesado = False
 ```
 
 # Excepciones pythónicas válidas:
+% hijitus: no
 ```python
 # 1. Desempaquetado de una tupla relacionada
 coordenadas = (10, 20, 30)
@@ -213,6 +217,7 @@ primero, *medio, ultimo = lista
 
 **Excepciones idiomáticas en Python:**
 
+% hijitus: no
 ```python
 # ✓ Aceptable: desempaquetado de funciones que retornan múltiples valores
 ancho, alto = obtener_dimensiones()
@@ -228,6 +233,7 @@ a, b, c = x, y, z = calcular(), procesar(), validar()
 
 **Principio:** En Python, las variables no existen hasta que se les asigna un valor. Es importante inicializar contadores, acumuladores y variables de control con valores explícitos antes de usarlos.
 
+% hijitus: no
 ```python
 # ✗ Incorrecto: variable no inicializada
 for i in range(10):
@@ -291,6 +297,7 @@ Al usar una terminal interactiva (como la de hijitus) o cuadernos de Jupyter, la
 
 **Operadores que requieren espacios:**
 
+% hijitus: no
 ```python
 # Asignación
 x = 5
@@ -314,6 +321,7 @@ if nombre in lista_estudiantes:
 
 **Excepciones ({ref}`pep-8-ref`):**
 
+% hijitus: no
 ```python
 # ✓ Sin espacios en argumentos por keyword
 funcion(arg1=valor1, arg2=valor2)
@@ -350,6 +358,7 @@ def calcular_promedio(numeros):
 2. **Consistencia total** en todo el archivo
 3. **Líneas continuadas:** Alinear con el delimitador de apertura o usar indentación colgante
 
+% hijitus: no
 ```python
 # ✓ Opción 1: Alinear con delimitador
 resultado = funcion_con_nombre_largo(argumento1, argumento2,
@@ -383,6 +392,7 @@ Python no permite esta mezcla y esto provocará errores de sintaxis cuando suced
 
 **Principio:** Aunque Python permite `break` y `continue`, en este curso preferimos usar **banderas de control**(variables booleanas) para gestionar la terminación de loops. Esto produce código más predecible y estructurado.
 
+% hijitus: no
 ```python
 # ✗ Evitar (aunque Python lo permite)
 for numero in numeros:
@@ -431,6 +441,7 @@ Esta regla es específica de este curso para enseñar control de flujo estructur
 - La condición de parada es compleja
 - Estás esperando una condición externa (input del usuario, etc.)
 
+% hijitus: no
 ```python
 # ✓ Correcto: while para condición
 numero = int(input("Ingrese un número (0 para terminar): "))
@@ -444,6 +455,7 @@ while numero != 0:
 - Iterás sobre una secuencia conocida (lista, `range`, `string`, etc.)
 - Sabés exactamente cuántas iteraciones necesitás
 
+% hijitus: no
 ```python
 # ✓ Correcto: for para iterar colecciones
 for estudiante in lista_estudiantes:
@@ -460,6 +472,7 @@ for caracter in "Python":
 
 :::{tip} Estilo Pythonic
 En Python, el `for` es más idiomático que en otros lenguajes. Aprovechá las características de iteración de Python:
+% hijitus: no
 ```python
 # ✓ Pythonic
 for i, valor in enumerate(lista):
@@ -644,6 +657,7 @@ def sumar(a, b):
 
 Y teniendo en cuenta que el código debe ser autoexplicativo (el “qué”). Los comentarios deben explicar el razonamiento (el “por qué”).
 
+% hijitus: no
 ```python
 # ✗ Incorrecto: comentarios obvios
 i += 1  # Incrementa i en 1
@@ -845,12 +859,14 @@ def procesar_estudiante(nombre, notas):
 
 **Principio:** Las expresiones booleanas complejas deben descomponerse en variables con nombres descriptivos para mejorar la legibilidad.
 
+% hijitus: no
 ```python
 # ✗ Difícil de leer
 if (edad >= 18 and tiene_dni and not esta_inhabilitado) or (es_emancipado and tiene_autorizacion):
     permitir_acceso()
 ```
 
+% hijitus: no
 ```python
 # ✓ Más claro con variables booleanas
 es_mayor_de_edad = edad >= 18
@@ -867,6 +883,7 @@ if puede_acceder:
 
 **O extraer a funciones:**
 
+% hijitus: no
 ```python
 # ✓ Aún mejor: extraer a funciones
 def puede_acceder_como_adulto(edad, tiene_dni, esta_inhabilitado):
@@ -951,6 +968,7 @@ mensaje_muy_largo = (
 
 **Técnicas para líneas largas:**
 
+% hijitus: no
 ```python
 # Strings largos: concatenación implícita
 mensaje = (
@@ -1007,6 +1025,7 @@ PEP 8 permite hasta 99 caracteres para comentarios y docstrings, pero recomienda
 
 A este principio, le podemos sumar una sugerencia sobre los nombres de variables lógicas booleanas, utilizar para pertenencia el prefijo `es_`, que hace de la lectura del condicional aún más fácil.
 
+% hijitus: no
 ```python
 # ✗ Incorrecto
 if valido == True:
@@ -1031,6 +1050,7 @@ if not bandera:  # Negar con 'not'
 
 **Razón:** `is` compara identidad (mismo objeto en memoria), mientras `==` compara valor. Para singletons como `None`, `True`, `False`, siempre usar `is`.
 
+% hijitus: no
 ```python
 # Comparaciones correctas
 if valor is None:
@@ -1051,6 +1071,7 @@ if not es_valido:  # No: if es_valido == False
 Python considera “falsy”: `False`, `None`, `0`, `0.0`, `""`, `[]`, `{}`, `set()`
 
 Todos los demás valores son “truthy”. Aprovechá esto:
+% hijitus: no
 ```python
 if lista:  # True si lista tiene elementos
     procesar(lista)
@@ -1168,6 +1189,7 @@ else:
 
 **Principio:** Nunca confiar en que el usuario ingresará datos válidos. Siempre validar tipo, rango y formato.
 
+% hijitus: entrada 20 20
 ```python
 # ✗ Incorrecto: sin validación (propenso a errores)
 edad = int(input("Ingrese su edad: "))  # ValueError si no es número
@@ -1295,6 +1317,7 @@ if __name__ == "__main__":
 
 **Principio:** Python tiene operadores poderosos para verificar pertenencia. Usarlos en lugar de lazos manuales hace el código más facil de leer.
 
+% hijitus: no
 ```python
 # ✗ Incorrecto: búsqueda manual
 encontrado = False
@@ -1342,6 +1365,7 @@ if objetivo not in lista_prohibidos:
 
 **Principio:** Cuando necesitás el índice y el elemento, `enumerate()` es más Pythonic y menos propenso a errores que usar `range(len())`.
 
+% hijitus: no
 ```python
 nombres = ['Ana', 'Luis', 'Carlos']
 
@@ -1434,6 +1458,7 @@ print(f"{numero_grande:,}") # 1,000,000
 
 **Principio:** Usar `dict.get()` en lugar de acceso directo previene errores `KeyError` y hace el código más robusto.
 
+% hijitus: no
 ```python
 usuario = {'nombre': 'Ana', 'edad': 25}
 
