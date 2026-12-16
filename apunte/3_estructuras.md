@@ -150,7 +150,7 @@ Al finalizar este capítulo, podrás usar:
 1. **Listas** → Guardar cosas que cambian (lista de compras).
 2. **Sets** → Guardar elementos únicos ({term}`unicidad`) (sin repetidos).
 
-Las tuplas, los diccionarios y los métodos de cadenas quedan como material de consulta en el {ref}`Apéndice C <referencia-tipos>`.
+Los diccionarios tienen su propio {ref}`Apéndice H <diccionarios>`. Las tuplas y los métodos de cadenas quedan como material de consulta en el {ref}`Apéndice C <referencia-tipos>`.
 :::
 
 ---
@@ -1781,6 +1781,7 @@ steps:
 
 ---
 
+(referencias-memoria)=
 ### Referencias y Memoria: Entendiendo Cómo Python Guarda Datos
 
 Cuando trabajás con listas (y otros objetos mutables), es fundamental entender cómo Python maneja la memoria para evitar errores sutiles pero importantes. En Python, las variables son como etiquetas que se pegan a los objetos, no cajas donde se guarda el objeto.
@@ -1982,7 +1983,7 @@ print(letras)  # {'a', 'b', 'r', 'c', 'd'} - sin duplicados
 
 # Set vacío (DEBE usar set(), no {})
 vacio = set()   # Set vacío
-no_set = {}     # ¡Esto NO es un set! Es un diccionario vacío (ver Apéndice C)
+no_set = {}     # ¡Esto NO es un set! Es un diccionario vacío (ver Apéndice H)
 ```
 
 :::{warning} Sets no tienen orden
@@ -2357,7 +2358,7 @@ unicos = {1, 2, 3, 3}
 | **Duplicados** | ✅ | ❌ |
 | **Acceso** | Índice | No |
 
-Las tuplas y los diccionarios tienen su tabla en el {ref}`Apéndice C <referencia-tipos>`.
+Las tuplas están en el {ref}`Apéndice C <referencia-tipos>` y los diccionarios en el {ref}`Apéndice H <diccionarios>`.
 
 :::{tip} Checklist de lo aprendido
 

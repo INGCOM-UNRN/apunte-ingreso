@@ -33,7 +33,7 @@ Bienvenidos a este apunte creado para el Curso de Ingreso a la carrera de Ingeni
 - Recorrer listas y entender referencias y copias.
 - Sets (elementos únicos, álgebra de conjuntos).
 
-Las tuplas, los diccionarios y los métodos de cadenas están en el Apéndice C.
+Los diccionarios están en el Apéndice H; las tuplas y los métodos de cadenas, en el Apéndice C.
 
 ### [Capítulo 4: Funciones](apunte/4_funciones.md)
 
@@ -85,6 +85,10 @@ Sistema detallado de evaluación por niveles (0 a 10) para entregas de código p
 ### [Apéndice G: Markdown](extras/G_markdown.md)
 
 Introducción a Markdown, el formato de texto con estructura (títulos, listas, código) que usan los cuadernos de Jupyter y muchos documentos técnicos.
+
+### [Apéndice H: Diccionarios](extras/H_diccionarios.md)
+
+Introducción paso a paso a los diccionarios, para guardar datos que se buscan por un nombre en lugar de por posición: crearlos, consultar, modificar y recorrer, los patrones de contador y acumulador por clave, y los errores más comunes. Incluye ejercicios con solución. Conviene leerlo después del Capítulo 3.
 
 ### [Apéndice Z: IA en Programación](extras/Z_ia.md)
 

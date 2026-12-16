@@ -1100,6 +1100,10 @@ lista.append(4)  # lista se modifica
 
 ## Diccionarios
 
+:::{tip} ¿Primera vez con diccionarios?
+Esta sección es una referencia. La introducción paso a paso, con ejemplos y ejercicios, está en el {ref}`Apéndice H <diccionarios>`.
+:::
+
 Un **diccionario** es una {term}`colección` de {term}`pares clave-valor<Par key-value>`. Cada clave es única y se usa para acceder a su valor asociado. Es como un diccionario real: buscás una palabra ({term}`key`) y encontrás su definición ({term}`value`).
 
 ### Crear Diccionarios
