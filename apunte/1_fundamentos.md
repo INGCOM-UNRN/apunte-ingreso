@@ -72,6 +72,7 @@ public class HelloWorld {
 ::::
 
 ::::{grid-item-card} Python (¡simple!)
+% chequeo: omitir
 ```python
 print("¡Hola Mundo!")
 ```
@@ -222,10 +223,10 @@ altura = 1.65
 es_estudiante = True
 
 # Mostramos los valores
-print(f"Nombre: {nombre}")
-print(f"Edad: {edad}")
-print(f"Altura: {altura}m")
-print(f"¿Es estudiante?: {es_estudiante}")
+print("Nombre:", nombre)
+print("Edad:", edad)
+print("Altura:", altura, "m")
+print("¿Es estudiante?:", es_estudiante)
 ```
 
 :::{note} Nomenclatura de variables 
@@ -283,19 +284,19 @@ print(contador)  # Salida: 6
 ```{code-cell} ipython3
 # Inicializa el contador
 contador = 0
-print(f"Valor inicial: {contador}")
+print("Valor inicial:", contador)
 
 # Cambio el valor
 contador = 5
-print(f"Después de asignar 5: {contador}")
+print("Después de asignar 5:", contador)
 
 # Incremento en 1
 contador = contador + 1
-print(f"Después de incrementar: {contador}")
+print("Después de incrementar:", contador)
 
 # Experimento: duplicamos el valor
 contador = contador * 2
-print(f"Después de duplicar: {contador}")
+print("Después de duplicar:", contador)
 ```
 
 :::{important} Inicialización de Variables
@@ -365,10 +366,10 @@ temperatura = -5
 año = 2023
 poblacion = 1000000
 
-print(f"Edad: {edad}")
-print(f"Temperatura: {temperatura}°C")
-print(f"Año: {año}")
-print(f"Población: {poblacion:,} habitantes")
+print("Edad:", edad)
+print("Temperatura:", temperatura, "°C")
+print("Año:", año)
+print("Población:", poblacion, "habitantes")
 ```
 
 ### Números de Punto Flotante (`float`) 
@@ -399,12 +400,13 @@ precio = 99.99
 :::{attention} Los decimales en Python
 En Python (y en casi todos los lenguajes de programación), los decimales se escriben con **punto** (`.`), no con coma (`,`). Esta distinción es muy importante, porque utilizar la coma dará código válido pero con un significado completamente diferente.
 
+% chequeo: omitir
 ```python
 # ✓ Correcto
 precio = 99.99
 
 # ✗ Incorrecto
-precio = 99,99  # ¡Esto crea algo diferente (una tupla)!
+precio = 99,99  # ¡No es un número! Python lo toma como dos valores separados
 ```
 :::
 
@@ -414,10 +416,10 @@ pi = 3.14159
 temperatura = 36.5
 precio = 99.99
 
-print(f"Altura: {altura} m")
-print(f"Pi: {pi}")
-print(f"Temperatura: {temperatura}°C")
-print(f"Precio: ${precio}")
+print("Altura:", altura, "m")
+print("Pi:", pi)
+print("Temperatura:", temperatura, "°C")
+print("Precio:", precio, "pesos")
 ```
 
 :::{warning} Precisión de flotantes
@@ -539,16 +541,14 @@ usuario_activo = True
 ::::
 
 :::{important} ¿Para qué sirven?
-Los booleanos son **fundamentales** para que tu programa tome decisiones. Por ejemplo:
+Los booleanos son **fundamentales** para que tu programa tome decisiones. Por ahora alcanza con guardarlos y mostrarlos:
 
 ```python
-if es_mayor_edad:
-    print("Puede votar")
-else:
-    print("No puede votar todavía")
+es_mayor_edad = True
+print("¿Puede votar?", es_mayor_edad)  # Salida: ¿Puede votar? True
 ```
 
-Vas a ver esto en detalle en el próximo capítulo, pero la idea es: los booleanos permiten que tu programa haga cosas diferentes según si algo es verdadero o falso.
+En el {ref}`próximo capítulo <condicionales>` vas a ver cómo un programa hace cosas diferentes según si un valor es `True` o `False`.
 :::
 
 :::{caution} Primera letra en mayúscula
@@ -570,9 +570,9 @@ es_mayor_edad = True
 tiene_descuento = False
 esta_lloviendo = False
 
-print(f"¿Es mayor de edad? {es_mayor_edad}")
-print(f"¿Tiene descuento? {tiene_descuento}")
-print(f"¿Está lloviendo? {esta_lloviendo}")
+print("¿Es mayor de edad?", es_mayor_edad)
+print("¿Tiene descuento?", tiene_descuento)
+print("¿Está lloviendo?", esta_lloviendo)
 ```
 
 ### Verificar el Tipo de una Variable
@@ -603,16 +603,16 @@ nombre = "Ana"
 activo = True
 
 # Verificamos los tipos
-print(f"edad es de tipo: {type(edad)}")
-print(f"altura es de tipo: {type(altura)}")
-print(f"nombre es de tipo: {type(nombre)}")
-print(f"activo es de tipo: {type(activo)}")
+print("edad es de tipo:", type(edad))
+print("altura es de tipo:", type(altura))
+print("nombre es de tipo:", type(nombre))
+print("activo es de tipo:", type(activo))
 
 # Ejemplo: tipo de operaciones
 resultado_suma = 5 + 3
 resultado_division = 10 / 2
-print(f"\n5 + 3 = {resultado_suma}, tipo: {type(resultado_suma)}")
-print(f"10 / 2 = {resultado_division}, tipo: {type(resultado_division)}")
+print("\n5 + 3 =", resultado_suma, "tipo:", type(resultado_suma))
+print("10 / 2 =", resultado_division, "tipo:", type(resultado_division))
 ```
 
 ### Tabla resumen de tipos básicos
@@ -676,19 +676,19 @@ print(resultado)  # Salida: 8
 ```{code-cell} ipython3
 # Operadores aritméticos básicos
 print("=== OPERADORES ARITMÉTICOS ===")
-print(f"5 + 3 = {5 + 3}")
-print(f"10 - 4 = {10 - 4}")
-print(f"7 * 6 = {7 * 6}")
-print(f"15 / 3 = {15 / 3}")
-print(f"17 // 5 = {17 // 5} (división entera)")
-print(f"17 % 5 = {17 % 5} (módulo/resto)")
-print(f"2 ** 3 = {2 ** 3} (potencia)")
+print("5 + 3 =", 5 + 3)
+print("10 - 4 =", 10 - 4)
+print("7 * 6 =", 7 * 6)
+print("15 / 3 =", 15 / 3)
+print("17 // 5 =", 17 // 5, "(división entera)")
+print("17 % 5 =", 17 % 5, "(módulo/resto)")
+print("2 ** 3 =", 2 ** 3, "(potencia)")
 
 # Ejemplo práctico: cálculo de área
 base = 5
 altura = 10
 area = (base * altura) / 2
-print(f"\nÁrea de triángulo (base={base}, altura={altura}): {area}")
+print("\nÁrea de triángulo con base", base, "y altura", altura, ":", area)
 ```
 
 :::{note} Espaciado en Operadores
@@ -775,7 +775,7 @@ print(11 % 2)   # 1 (es impar, resto 1)
 # Potenciación: para áreas y volúmenes
 radio = 5
 area = 3.14159 * radio ** 2  # π × r²
-print(f"Área del círculo: {area}")
+print("Área del círculo:", area)
 ```
 :::
 
@@ -836,19 +836,19 @@ print(8 <= 5)   # Salida: False
 print("=== OPERADORES DE COMPARACIÓN ===")
 
 edad = 18
-print(f"edad = {edad}")
-print(f"edad == 18: {edad == 18}")
-print(f"edad != 16: {edad != 16}")
-print(f"edad > 16: {edad > 16}")
-print(f"edad >= 18: {edad >= 18}")
-print(f"edad < 21: {edad < 21}")
-print(f"edad <= 18: {edad <= 18}")
+print("edad =", edad)
+print("edad == 18:", edad == 18)
+print("edad != 16:", edad != 16)
+print("edad > 16:", edad > 16)
+print("edad >= 18:", edad >= 18)
+print("edad < 21:", edad < 21)
+print("edad <= 18:", edad <= 18)
 
 # Ejemplo práctico
 precio = 100
 descuento_disponible = precio > 50
-print(f"\nPrecio: ${precio}")
-print(f"¿Descuento disponible? (precio > 50): {descuento_disponible}")
+print("\nPrecio:", precio, "pesos")
+print("¿Descuento disponible? (precio > 50):", descuento_disponible)
 ```
 
 :::{important} Comparación vs Asignación
@@ -993,26 +993,26 @@ tiene_seguro = False
 
 # AND: ambas deben ser verdaderas
 puede_conducir = edad >= 18 and tiene_licencia
-print(f"Edad: {edad}, Tiene licencia: {tiene_licencia}")
-print(f"¿Puede conducir? (edad >= 18 AND tiene_licencia): {puede_conducir}")
+print("Edad:", edad, "Tiene licencia:", tiene_licencia)
+print("¿Puede conducir? (edad >= 18 AND tiene_licencia):", puede_conducir)
 
 # OR: al menos una debe ser verdadera
 es_fin_semana = True
 es_feriado = False
 puede_descansar = es_fin_semana or es_feriado
-print(f"\n¿Fin de semana?: {es_fin_semana}, ¿Feriado?: {es_feriado}")
-print(f"¿Puede descansar? (fin_semana OR feriado): {puede_descansar}")
+print("\n¿Fin de semana?:", es_fin_semana, "¿Feriado?:", es_feriado)
+print("¿Puede descansar? (fin_semana OR feriado):", puede_descansar)
 
 # NOT: invierte el valor
 esta_lloviendo = False
 buen_tiempo = not esta_lloviendo
-print(f"\n¿Está lloviendo?: {esta_lloviendo}")
-print(f"¿Hace buen tiempo? (NOT lloviendo): {buen_tiempo}")
+print("\n¿Está lloviendo?:", esta_lloviendo)
+print("¿Hace buen tiempo? (NOT lloviendo):", buen_tiempo)
 
 # Combinación compleja
-print(f"\n¿Puede conducir legalmente?")
+print("\n¿Puede conducir legalmente?")
 puede_conducir_legal = edad >= 18 and tiene_licencia and tiene_seguro
-print(f"(edad >= 18 AND licencia AND seguro): {puede_conducir_legal}")
+print("(edad >= 18 AND licencia AND seguro):", puede_conducir_legal)
 ```
 
 ### Combinando Operadores Lógicos
@@ -1032,19 +1032,15 @@ print(puede_aplicar)  # Salida: True
 :::{tip} Claridad en Condiciones Complejas
 Según la regla {ref}`0x000Dh`, las condiciones complejas deben simplificarse:
 
-```{code-cell} ipython3
-# Menos claro
-if edad >= 18 and tiene_dni and (es_argentino or tiene_residencia) and not esta_inhabilitado:
-    print("Puede votar")
+```python
+# Menos claro: todo en una sola expresión
+puede_votar = edad >= 18 and tiene_dni and (es_argentino or tiene_residencia) and not esta_inhabilitado
 
-# Más claro
+# Más claro: cada parte con un nombre que dice qué significa
 cumple_edad = edad >= 18
-tiene_documentacion = tiene_dni
 es_residente = es_argentino or tiene_residencia
-puede_votar = cumple_edad and tiene_documentacion and es_residente and not esta_inhabilitado
-
-if puede_votar:
-    print("Puede votar")
+puede_votar = cumple_edad and tiene_dni and es_residente and not esta_inhabilitado
+print("¿Puede votar?", puede_votar)
 ```
 :::
 
@@ -1098,7 +1094,7 @@ print("Nombre:", nombre, "Edad:", edad)
 
 #### Construyendo cadenas con F-strings
 
-Los f-strings son la forma recomendada para construir mensajes y cadenas de texto. Son simples y poderosos. Tanto que tienen su propio apunte: [Guía f-strings](./A_fstrings.md).
+Los f-strings son la forma recomendada para construir mensajes y cadenas de texto. Son simples y poderosos. Tanto que tienen su propio apunte: el {ref}`Apéndice A <fstrings>`.
 
 ```{code-cell} ipython3
 nombre = "Carlos"
@@ -1107,12 +1103,11 @@ edad = 25
 # F-string: coloca f antes de las comillas
 print(f"Mi nombre es {nombre} y tengo {edad} años")
 # Salida: Mi nombre es Carlos y tengo 25 años
-
-# Formateo de números
-precio = 19.99
-print(f"El precio es ${precio:.2f}")
-# Salida: El precio es $19.99
 ```
+
+Hasta ahora mostrábamos varios valores separándolos con comas, como en `print("Edad:", edad)`. Con un f-string, el mensaje se escribe de corrido y cada valor va entre llaves `{}` en el lugar donde tiene que aparecer. Desde acá, el apunte usa f-strings para los mensajes.
+
+Los f-strings también permiten elegir cuántos decimales mostrar o alinear columnas. No lo necesitás por ahora; está en el {ref}`Apéndice A <fstrings>`.
 
 **Experimentá con `print()` y f-strings:**
 
@@ -1135,19 +1130,11 @@ print(f"\n=== F-STRINGS ===")
 print(f"Mi nombre es {nombre} y tengo {edad} años")
 print(f"Mido {altura}m de altura")
 
-# Formateo numérico
-print(f"\nPrecio sin formato: ${precio}")
-print(f"Precio con 2 decimales: ${precio:.2f}")
-print(f"Precio con 0 decimales: ${precio:.0f}")
+print(f"El precio es {precio} pesos")
 
 # Expresiones dentro de f-strings
 print(f"\nEl próximo año tendré {edad + 1} años")
 print(f"Mi nombre tiene {len(nombre)} letras")
-
-# Alineación y formato
-for i in range(1, 6):
-    cuadrado = i ** 2
-    print(f"{i:2d} al cuadrado es {cuadrado:3d}")
 ```
 
 :::{tip} Usá f-strings antes que las alternativas
@@ -1244,8 +1231,8 @@ perimetro = 2 * (base + altura)
 
 # 3. SALIDA: Mostramos los resultados
 print(f"\nResultados:")
-print(f"   Área: {area:.2f} m²")
-print(f"   Perímetro: {perimetro:.2f} m")
+print(f"   Área: {area} m²")
+print(f"   Perímetro: {perimetro} m")
 ```
 
 :::{exercise} Desafío: Mejorá este programa
@@ -1436,8 +1423,9 @@ Primero le decimos a Python "existe una variable llamada `total` y vale 0", **de
 
 ::::{grid-item-card} ❌ Error común
 ```python
-if edad = 18:  # SyntaxError
-    print("Mayor de edad")
+edad = 20
+edad = 18    # Quería preguntar si edad es 18...
+print(edad)  # Muestra: 18 (¡la cambiamos!)
 ```
 
 **¿Por qué falla?** ¡Nos faltó uno!
@@ -1448,8 +1436,9 @@ if edad = 18:  # SyntaxError
 
 ::::{grid-item-card} ✅ Solución
 ```python
-if edad == 18:  # Comparación ✓
-    print("Tiene 18 años")
+edad = 20
+print(edad == 18)  # Pregunta: muestra False
+print(edad)        # edad sigue valiendo 20
 ```
 
 **Memotécnica:**
@@ -1501,35 +1490,28 @@ numero = int(input("Ingrese un número: "))
 
 Matemáticamente, dividir por cero es indefinido. En programación, intentar hacerlo provoca un error inmediato que detiene el programa (`ZeroDivisionError`). Siempre debés asegurarte de que el divisor no sea cero antes de dividir.
 
-```{code-cell} ipython3
-# ❌ Error en ejecución
-resultado = 10 / 0  # ZeroDivisionError
-
-# ✓ Validar antes
-divisor = int(input("Divisor: "))
-if divisor != 0:
-    resultado = 10 / divisor
-    print(resultado)
-else:
-    print("No se puede dividir por cero")
+```python
+divisor = 0
+resultado = 10 / divisor  # ❌ ZeroDivisionError: division by zero
 ```
 
-### 5. Errores de indentación
+En el {ref}`capítulo 2 <condicionales>` vas a ver cómo hacer que el programa compruebe el divisor antes de dividir.
 
-Python utiliza la indentación (espacios al inicio de la línea) para definir bloques de código. Si la indentación es inconsistente o falta donde es necesaria, el programa no funcionará.
+### 5. Espacios de más al comienzo de la línea
 
-Afortunadamente, un editor de texto especializado para programación se encargará de resolver la mayoría de los casos.
+Python usa los espacios al comienzo de una línea (la {term}`indentación`) para saber qué instrucciones van juntas. En este capítulo todas las instrucciones van una debajo de la otra, **sin espacios delante**. Un espacio de más alcanza para que el programa no se ejecute:
 
-```{code-cell} ipython3
-# ❌ Incorrecto (mezcla de espacios y tabs, o indentación inconsistente)
-# Python es muy estricto con la indentación, nos dará un IndentationError
-
-# ✓ Correcto: siempre 4 espacios por nivel
-def saludar():
-    nombre = "Ana"
-    print(f"Hola {nombre}")
+```python
+nombre = "Ana"
+    print(nombre)  # ❌ IndentationError: unexpected indent
 ```
-Siempre se puede escapar algún espacio.
+
+```python
+nombre = "Ana"
+print(nombre)  # ✓ Correcto
+```
+
+En el {ref}`capítulo 2 <condicionales>` vas a ver cuándo sí hay que indentar: para indicar qué instrucciones dependen de una decisión o se repiten en un {term}`lazo`.
 
 ---
 
@@ -1538,7 +1520,7 @@ Siempre se puede escapar algún espacio.
 
 Las buenas prácticas son años de experiencia condensados. Aunque no las evaluaremos explícitamente en el examen, seguirlas te ayudará mucho.
 
-Están detalladas en [Cuestiones de estilo](./D_estilo.md), pero acá están las más importantes:
+Están detalladas en [Cuestiones de estilo](../extras/D_estilo.md), pero acá están las más importantes:
 
 ### 1. Nombres Descriptivos
 
@@ -1566,7 +1548,7 @@ Según la regla {ref}`0x0003h`, inicializá siempre las variables, no solo porqu
 # ✓ Correcto
 contador = 0
 suma_total = 0
-lista_nombres = []
+nombre = ""
 ```
 
 Esto en parte porque las variables se crean al ser inicializada y porque en algunos casos, nos podemos encontrar con que las mismas contienen algo que no esperamos.

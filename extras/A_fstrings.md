@@ -4,6 +4,7 @@ short_title: A - F-Strings
 subtitle: Dominando la creación moderna de cadenas en Python
 ---
 
+(fstrings)=
 ## Introducción
 
 Las **f-strings** (formatted string literals) son la forma moderna, elegante y poderosa de trabajar con texto en Python. Introducidas en Python 3.6, simplifican la manera en que creamos cadenas de texto, haciéndolo más legible, intuitivo y eficiente.
