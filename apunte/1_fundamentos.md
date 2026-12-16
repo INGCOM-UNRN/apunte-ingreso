@@ -105,7 +105,19 @@ graph LR
 (primer-programa)=
 ## Tu Primer Programa
 
-### El legendario "Hola Mundo" 👋
+(donde-escribir)=
+### Dónde se escribe y se ejecuta el código
+
+Un programa en Python es un texto. Para que haga algo, hacen falta dos cosas: un lugar donde escribirlo y un **intérprete**, el programa que lee ese texto y ejecuta las instrucciones. En el curso, las dos cosas las da [hijitus](https://ingcom-unrn.github.io/hijitus/), un entorno que funciona en el navegador y no necesita instalar nada.
+
+Al abrirlo vas a ver dos zonas:
+
+- **El editor**, donde escribís el programa. Lo que escribís ahí no se ejecuta hasta que lo pedís.
+- **La terminal**, donde aparece lo que el programa muestra y donde escribís lo que el programa te pide.
+
+Para ejecutar, usá el botón **Ejecutar** o la tecla `F5`. La guía completa, con la vista de bloques, la ejecución paso a paso y los atajos de teclado, está en el {ref}`Apéndice E <hijitus>`.
+
+### El legendario "Hola Mundo"
 
 Desde 1972, **todos** los programadores del mundo empiezan con el mismo programa: mostrar "Hola Mundo" en la pantalla. Es una tradición que conecta a millones de personas que aprenden a programar. ¡Ahora te toca a vos!
 
@@ -159,21 +171,108 @@ print(Hola)    # ✗ Error: busca una variable llamada "Hola"
 
 La función {term}`print()` muestra texto en la pantalla. El texto entre comillas se llama **cadena de texto** o **string**.
 
-:::{tip} Ejecutando código Python
-Para ejecutar código Python:
-1. Abrí [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso.
-2. Escribí el código del saludo en el panel de código y ejecutalo con el botón **Ejecutar** o con la tecla `F5`.
-3. Mirá el resultado en la terminal.
+**¡Probalo vos mismo!** Escribí el saludo en el editor de hijitus, ejecutalo con `F5` y mirá el resultado en la terminal. Después cambiá el mensaje y volvé a ejecutarlo.
 
-La guía completa de hijitus está en el {ref}`Apéndice E <hijitus>`.
-:::
+(ejecucion-secuencial)=
+### Qué pasa al ejecutar: una línea por vez
 
-**¡Probalo vos mismo!** Modificá el mensaje y volvé a ejecutarlo:
+Un programa puede tener muchas líneas. Python las ejecuta **en orden, de arriba hacia abajo, una por vez**: no empieza una instrucción hasta terminar la anterior.
 
 ```{code-cell} ipython3
-print("¡Hola Mundo!")
-print("Esta es mi primera línea de código en Python")
+print("Uno")
+print("Dos")
+print("Tres")
 ```
+
+Si cambiás el orden de las líneas, cambia el orden de lo que aparece en la terminal. Parece obvio, pero es la idea que sostiene todo lo demás: para saber qué hace un programa, hay que recorrerlo línea por línea, igual que en la {ref}`prueba de escritorio <pruebas-escritorio>` del capítulo 0.
+
+:::{tip} Verlo en cámara lenta
+hijitus puede ejecutar un programa **paso a paso**: con `F10` avanza una línea por vez y resalta la que está por ejecutar. Es la misma prueba de escritorio, pero hecha por la computadora. Probalo con el programa de arriba.
+:::
+
+(leer-errores)=
+### Cuando algo sale mal: leer un mensaje de error
+
+Tarde o temprano, Python no va a entender algo de lo que escribiste. En lugar de adivinar, se detiene y muestra un **mensaje de error**. Asusta un poco al principio, pero es la mejor ayuda que vas a tener: dice **qué** salió mal y **dónde**.
+
+Probá este programa, que tiene un error en la tercera línea:
+
+```python
+print("Uno")
+print("Dos")
+print(Tres)
+print("Cuatro")
+```
+
+```text
+Uno
+Dos
+Traceback (most recent call last):
+  File "main.py", line 3, in <module>
+    print(Tres)
+          ^^^^
+NameError: name 'Tres' is not defined
+```
+
+Un mensaje de error se lee **de abajo hacia arriba**:
+
+1. **La última línea es la más importante.** Tiene el **tipo** de error (`NameError`) y una explicación (`name 'Tres' is not defined`: «el nombre `Tres` no está definido»).
+2. **Arriba está el lugar:** el archivo y el número de línea (`line 3`), la línea en cuestión y, con `^^^^`, la parte exacta que falló. El nombre del archivo depende del entorno; lo que importa es el número de línea.
+3. **`Traceback (most recent call last)`** es sólo el encabezado: avisa que lo que sigue es un error.
+
+Fijate también en lo que **sí** apareció: `Uno` y `Dos`. Python ejecutó las líneas 1 y 2, se detuvo en la 3 y nunca llegó a la 4. El error no borra lo que ya pasó, pero corta todo lo que sigue.
+
+:::{note} En hijitus
+hijitus muestra primero una explicación en castellano y, debajo, el mensaje original de Python. Conviene leer los dos: el original es el que vas a encontrar en cualquier otro entorno y en las búsquedas en internet.
+:::
+
+Estos son tres errores que casi todos cometen en la primera hora:
+
+**1. Olvidar las comillas.**
+
+```python
+print(Hola)
+```
+
+```text
+NameError: name 'Hola' is not defined
+```
+
+Sin comillas, `Hola` no es un texto sino un **nombre**, y Python busca algo llamado así. Como no existe, se queja. Solución: `print("Hola")`.
+
+**2. Escribir mal el nombre de la función.**
+
+```python
+Print("Hola")
+```
+
+```text
+NameError: name 'Print' is not defined. Did you mean: 'print'?
+```
+
+Python distingue **mayúsculas de minúsculas**: `Print` y `print` son nombres distintos. Muchas veces el mismo mensaje sugiere la corrección (`Did you mean: 'print'?`, «¿quisiste decir `print`?»).
+
+**3. No cerrar un paréntesis o una comilla.**
+
+% chequeo: omitir
+```python
+print("Hola"
+```
+
+```text
+SyntaxError: '(' was never closed
+```
+
+Un `SyntaxError` es distinto de los anteriores: el texto ni siquiera es Python válido, así que **no se ejecuta ninguna línea**, ni siquiera las que estaban bien. Si olvidás la comilla de cierre (`print("Hola)`), el mensaje es `SyntaxError: unterminated string literal`: «texto sin terminar».
+
+:::{important} Para corregir un error
+1. Leé la **última línea**: qué tipo de error es.
+2. Buscá el **número de línea** y andá a esa línea.
+3. Mirá la parte marcada con `^`. Si no ves nada raro, revisá también la línea anterior: un paréntesis sin cerrar suele delatarse una línea más abajo.
+4. Corregí **un error por vez** y volvé a ejecutar.
+:::
+
+Más adelante, en {ref}`Errores Comunes <errores-comunes>`, hay otros errores típicos, ya con variables y operaciones.
 
 ---
 
@@ -1377,7 +1476,7 @@ print("Tengo " + str(edad) + " años")  # ✓ Correcto
 
 Los errores son **normales** y **buenos** (sí, leíste bien). Son la forma que tiene Python de decirte: "Hey, acá hay algo que no entendí". 
 
-Incluso los programadores con años de experiencia cometen errores TODO el tiempo. La diferencia es que saben leerlos y corregirlos rápido. ¡Vos también vas a aprender!
+Incluso los programadores con años de experiencia cometen errores TODO el tiempo. La diferencia es que saben leerlos y corregirlos rápido. ¡Vos también vas a aprender! Si no recordás cómo se lee un mensaje de error, volvé a {ref}`leer-errores`.
 
 :::
 
