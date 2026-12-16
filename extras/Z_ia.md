@@ -134,7 +134,7 @@ Esta sección te enseña a formular prompts que maximicen tu aprendizaje, no que
 
 Un prompt efectivo para aprendizaje tiene cuatro componentes fundamentales:
 
-```
+```text
 [CONTEXTO] + [OBJETIVO] + [RESTRICCIONES] + [FORMATO DESEADO]
 ```
 
@@ -222,7 +222,7 @@ El formato le indica a la IA *cómo* estructurar su respuesta. Esto es especialm
 
 **Ejemplo de formato específico:**
 
-```
+```text
 Explicame qué es una lista en Python. Organizá tu respuesta así:
 1. Analogía: algo del mundo real que funcione parecido
 2. Definición técnica: en una o dos oraciones
@@ -237,7 +237,7 @@ Veamos cómo se combinan los cuatro componentes en un prompt real:
 ````{admonition} Ejemplo: Prompt Completo Anotado
 :class: note
 
-```
+```text
 [CONTEXTO]
 Estoy aprendiendo Python en el curso de ingreso. Ya vi variables, 
 input/print, y condicionales. Ahora estoy empezando con lazos.
@@ -260,7 +260,7 @@ de cada caso donde se note claramente por qué uno es mejor que el otro.
 Veamos la diferencia en la práctica:
 
 ❌ **Prompt Pobre:**
-```
+```text
 dame codigo para sumar numeros
 ```
 
@@ -273,7 +273,7 @@ dame codigo para sumar numeros
 **Resultado probable:** Un código que funciona pero que no entendés, posiblemente usando técnicas que no conocés.
 
 ✅ **Prompt Efectivo:**
-```
+```text
 Estoy aprendiendo sobre lazos en Python. Necesito escribir un programa que:
 - Pida números al usuario hasta que ingrese 0
 - Sume todos los números ingresados
@@ -342,7 +342,7 @@ El método socrático consiste en aprender a través de preguntas que desafían 
 ````{admonition} Plantilla: Prompting Socrático
 :class: tip
 
-```
+```text
 Tengo que resolver este problema: [descripción]
 
 En lugar de darme la solución, haceme preguntas que me ayuden a pensar en cómo resolverlo. Después de cada respuesta mía, evaluá si voy por buen camino y haceme la siguiente pregunta.
@@ -366,7 +366,7 @@ Esta técnica aprovecha que los conceptos técnicos pueden entenderse en múltip
 ````{admonition} Plantilla: Explicación por Capas
 :class: tip
 
-```
+```text
 Explicame qué es [concepto] en tres niveles:
 1. Nivel 1: Como para alguien sin conocimientos de programación
 2. Nivel 2: Con más detalle técnico para un estudiante de primer año
@@ -393,7 +393,7 @@ El debugging es una habilidad fundamental que solo se desarrolla practicándola.
 ````{admonition} Plantilla: Debugging Guiado
 :class: tip
 
-```
+```text
 Tengo este código que debería hacer [descripción] pero obtiene [resultado incorrecto]:
 
 [código con error]
@@ -410,7 +410,7 @@ No me corrijas el código directamente. En su lugar:
 ````{admonition} Plantilla: Debugging con Mensaje de Error
 :class: tip
 
-```
+```text
 Estoy debuggeando este código:
 
 [código con error]
@@ -437,7 +437,7 @@ Antes de escribir código, es valioso validar el enfoque conceptual. Esta técni
 ````{admonition} Plantilla: Revisión de Plan
 :class: tip
 
-```
+```text
 Quiero resolver: [problema]
 
 Mi plan es:
@@ -466,7 +466,7 @@ Cuando un concepto no termina de "hacer clic", esta técnica estructura la conve
 ````{admonition} Plantilla: Comprensión de Conceptos
 :class: tip
 
-```
+```text
 Estoy estudiando [tema] y no entiendo [concepto específico].
 
 Lo que sí entiendo hasta ahora:
@@ -494,7 +494,7 @@ Una vez que tu código funciona, hay una oportunidad de aprendizaje adicional: e
 ````{admonition} Plantilla: Revisión de Código
 :class: tip
 
-```
+```text
 Escribí este código para [objetivo]:
 
 [tu código]
@@ -520,7 +520,7 @@ La práctica deliberada requiere ejercicios que desafíen exactamente lo que nec
 ````{admonition} Plantilla: Generación de Ejercicios
 :class: tip
 
-```
+```text
 Generame 5 ejercicios sobre [tema] con estas características:
 - Dificultad: principiante/intermedio/avanzado
 - Que practiquen específicamente: [concepto]
@@ -534,7 +534,7 @@ Generame 5 ejercicios sobre [tema] con estas características:
 ````{admonition} Plantilla: Práctica Adicional
 :class: tip
 
-```
+```text
 Resolví este ejercicio:
 
 [descripción y tu solución]
@@ -557,7 +557,7 @@ El método de Feynman tradicional consiste en explicar un concepto con palabras 
 ````{admonition} Plantilla: Feynman Inverso
 :class: tip
 
-```
+```text
 Quiero explicarte [concepto] como si fueras un estudiante que no sabe nada del tema.
 
 Tu rol es:
@@ -584,7 +584,7 @@ La IA podría preguntar: *"¿Qué tipo de cosas puedo guardar? ¿Puedo guardar m
 ````{admonition} Plantilla: Feynman para Exámenes
 :class: tip
 
-```
+```text
 Estoy preparándome para un examen sobre [tema]. Voy a explicarte los conceptos principales y vos actuás como un profesor que evalúa si mi comprensión es correcta y completa.
 
 Después de cada explicación mía:
@@ -657,7 +657,7 @@ flowchart TD
 **Situación**: No entendés cómo funcionan las funciones con parámetros
 
 **🤔 Tu Prompt:**
-```
+```text
 Estoy aprendiendo sobre funciones en Python. Entiendo que son bloques de código reutilizables, pero me confunde cómo funcionan los parámetros.
 
 Específicamente:
@@ -699,7 +699,7 @@ No me des la corrección directa. Ayudame a razonar:
 1. ¿Qué está haciendo mi código paso a paso?
 2. ¿Qué variable(s) podría estar calculando mal?
 3. ¿Qué podría agregar para ver qué está pasando?
-```
+```text
 
 **💡 Por qué es efectivo:**
 - Muestra el código y el error específico
@@ -815,7 +815,7 @@ Muchos estudiantes se lanzan directamente a resolver ejercicios sin preparación
 ````{admonition} Plantilla: Preparación para Ejercicios
 :class: tip
 
-```
+```text
 Voy a practicar ejercicios sobre [tema]. Antes de empezar:
 
 1. Resumime los conceptos clave que necesito dominar
@@ -872,7 +872,7 @@ Cuando cometés el mismo tipo de error una y otra vez, no es casualidad: hay un 
 ````{admonition} Plantilla: Análisis de Errores Recurrentes
 :class: tip
 
-```
+```text
 Noto que cometo repetidamente este tipo de error: [descripción]
 
 Por ejemplo, en estos casos:
@@ -929,7 +929,7 @@ Una vez que resolvés un problema, es tentador pasar al siguiente. Pero quedarte
 ````{admonition} Plantilla: Exploración de Alternativas
 :class: tip
 
-```
+```text
 Resolví este problema así:
 
 [tu solución]
@@ -1008,7 +1008,7 @@ El conocimiento aislado es frágil. Cuando entendés cómo los conceptos se rela
 ````{admonition} Plantilla: Conexión de Conceptos
 :class: tip
 
-```
+```text
 Estoy estudiando [concepto nuevo] y antes aprendí [concepto anterior].
 
 ¿Podrías ayudarme a conectar ambos conceptos?:
@@ -1077,7 +1077,7 @@ Antes de buscar ayuda con un error, es valioso preparar una descripción clara d
 ````{admonition} Plantilla: Preparación para Debugging
 :class: tip
 
-```
+```text
 Estoy trabado con un problema. Antes de pedirte ayuda directa, quiero organizar mi comprensión:
 
 **Qué debería hacer el código:**
@@ -1206,7 +1206,7 @@ En caso de duda, **preguntá antes**. No asumas que está permitido solo porque 
 
 Cuando entregues código asistido por IA (donde esté permitido), incluí una declaración detallada:
 
-```python
+```text
 """
 DECLARACIÓN DE USO DE IA EN ESTE TRABAJO
 
