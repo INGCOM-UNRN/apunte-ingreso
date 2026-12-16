@@ -65,6 +65,7 @@ ENSENANZA: dict[str, tuple[str, str] | None] = {
     "sorted": ("apunte/4_estructuras.md", r"^##### `sorted\(\)`"),
     "sum/max/min": ("apunte/4_estructuras.md", r"^### Longitud y Operaciones Básicas"),
     "sets": ("apunte/4_estructuras.md", r"^## Sets"),
+    "métodos de cadenas": ("apunte/4_estructuras.md", r"^## Cadenas: Otra Secuencia"),
     "def": ("apunte/5_funciones.md", r"^## Definir y Llamar Funciones"),
     "return": ("apunte/5_funciones.md", r"^## Definir y Llamar Funciones"),
     "parámetros por defecto": ("apunte/5_funciones.md", r"^## Parámetros por Defecto"),
@@ -76,7 +77,6 @@ ENSENANZA: dict[str, tuple[str, str] | None] = {
     "tuplas": ("apunte/5_funciones.md", r"^### Retornar Múltiples Valores"),
     # Fuera de los capítulos
     "formato en f-string (:.2f)": None,
-    "métodos de cadenas": None,
     "diccionarios": None,
     "try/except": None,
     "import": None,

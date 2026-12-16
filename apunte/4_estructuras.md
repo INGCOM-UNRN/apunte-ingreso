@@ -1,24 +1,25 @@
 --- 
-title: Estructuras de Datos - Listas y Sets
-short_title: 4 - Listas y Sets
-subtitle: Colecciones fundamentales en Python - Listas ordenadas y conjuntos únicos
+title: Estructuras de Datos - Listas, Cadenas y Sets
+short_title: 4 - Listas, Cadenas y Sets
+subtitle: Colecciones fundamentales en Python - Listas, cadenas como secuencias y conjuntos únicos
 ---
 
 (estructuras-datos)=
-# Estructuras de Datos: Listas y Sets
+# Estructuras de Datos: Listas, Cadenas y Sets
 
 :::{note} En este capítulo
 **Vas a poder:**
 - Guardar muchos datos en una lista, consultarlos por posición y modificarlos.
 - Recorrer listas con `for` y aplicarles los patrones del capítulo 3.
 - Entender qué pasa en la memoria al asignar o copiar una lista.
+- Usar lo que sabés de listas con cadenas, y sus métodos más comunes.
 - Usar sets para quedarte con elementos únicos.
 
 **Antes de empezar:** el {ref}`capítulo 3 <lazos-capitulo>`, sobre todo los lazos `for`.
 
 **Tiempo estimado:** 5 a 7 horas.
 
-Los diccionarios tienen su propio {ref}`Apéndice C <diccionarios>`; las tuplas y los métodos de cadenas están en el {ref}`Apéndice F <referencia-tipos>`.
+Los diccionarios tienen su propio {ref}`Apéndice C <diccionarios>`; las tuplas y la lista completa de métodos de cadenas están en el {ref}`Apéndice F <referencia-tipos>`.
 :::
 
 ## Introducción: Del Dato Individual a las Colecciones 
@@ -2092,6 +2093,168 @@ Muestra `[1, 2, 3, 4] [1, 2, 3, 4] [1, 2, 3]`. `b = a` no copia: pega otro nombr
 
 ---
 
+(cadenas-secuencias)=
+## Cadenas: Otra Secuencia
+
+En el {ref}`capítulo 3 <lazos-capitulo>` viste que una cadena es una **secuencia de caracteres**: cada caracter tiene un índice y se puede recorrer con `for`. Con lo que aprendiste de listas, ahora podés ver todo lo que las dos secuencias tienen en común, y la diferencia que las separa.
+
+### Lo que Funciona Igual que en las Listas
+
+Índices positivos y negativos, slicing, `len()`, `in` y el recorrido con `for` se escriben igual en una cadena que en una lista:
+
+```{code-cell} ipython3
+palabra = "programa"
+
+print(palabra[0])      # p
+print(palabra[-1])     # a
+print(palabra[0:3])    # pro
+print(palabra[::-1])   # amargorp
+print(len(palabra))    # 8
+print("gra" in palabra)  # True
+
+for letra in palabra[:3]:
+    print(letra)
+```
+
+Hay una diferencia con `in`: en una lista pregunta si hay un **elemento** igual, y en una cadena pregunta si hay un **trozo** igual. Por eso `"gra" in palabra` da `True`, aunque `"gra"` no es un solo caracter.
+
+### Lo que Cambia: las Cadenas no se Modifican
+
+Las listas son **mutables**: podés cambiar un elemento en su lugar. Las cadenas son **inmutables**: una vez creadas, no cambian.
+
+```python
+palabra = "programa"
+palabra[0] = "P"
+```
+
+```text
+TypeError: 'str' object does not support item assignment
+```
+
+Para “cambiar” una cadena se arma una **nueva** con las partes que sirven, y se guarda en la variable:
+
+```{code-cell} ipython3
+palabra = "programa"
+palabra = "P" + palabra[1:]
+print(palabra)  # Programa
+```
+
+:::{important} Una consecuencia práctica
+Como una cadena no puede cambiar, **ningún método de cadenas la modifica**: todos devuelven una cadena nueva. Si no guardás el resultado, se pierde.
+
+```python
+nombre = "  ada  "
+nombre.strip()          # ✗ el resultado se pierde: nombre sigue con espacios
+nombre = nombre.strip() # ✓ ahora nombre vale "ada"
+```
+
+Es lo opuesto a `sort()` de las listas, que modifica la lista y no devuelve nada.
+:::
+
+### Métodos de Cadenas Más Usados
+
+Las cadenas tienen muchos métodos. Estos son los que más vas a usar en el curso; el resto está en la {ref}`referencia de str <referencia-str>` del Apéndice F.
+
+| Método | Qué devuelve | Ejemplo | Resultado |
+|:--|:--|:--|:--|
+| `upper()` | La cadena en mayúsculas | `"Hola".upper()` | `"HOLA"` |
+| `lower()` | La cadena en minúsculas | `"Hola".lower()` | `"hola"` |
+| `strip()` | Sin los espacios de los extremos | `"  hola  ".strip()` | `"hola"` |
+| `replace(viejo, nuevo)` | Con cada `viejo` cambiado por `nuevo` | `"banana".replace("a", "o")` | `"bonono"` |
+| `count(trozo)` | Cuántas veces aparece `trozo` | `"banana".count("a")` | `3` |
+| `isdigit()` | `True` si son todos dígitos | `"2026".isdigit()` | `True` |
+| `split(sep)` | Una lista con los trozos separados por `sep` | `"a,b,c".split(",")` | `["a", "b", "c"]` |
+| `sep.join(lista)` | Los textos de la lista unidos con `sep` | `"-".join(["a", "b"])` | `"a-b"` |
+
+Dos usos frecuentes con lo que ya sabés:
+
+```{code-cell} ipython3
+# Comparar sin que importen las mayúsculas
+respuesta = "SI"
+if respuesta.lower() == "si":
+    print("Confirmado")
+
+# Validar antes de convertir: isdigit() evita el ValueError de int()
+dato = "12a"
+if dato.isdigit():
+    print(int(dato) * 2)
+else:
+    print("No es un número entero positivo")
+```
+
+:::{note} `isdigit()` y los negativos
+`"-3".isdigit()` da `False`, porque el signo no es un dígito. Para el curso alcanza con números enteros sin signo; si necesitás negativos, comprobá aparte el primer caracter.
+:::
+
+### De Cadena a Lista y de Vuelta
+
+`split()` y `join()` conectan las dos secuencias. `split()` sin argumentos corta por los espacios, y es la forma habitual de leer varios datos en una sola línea:
+
+```{code-cell} ipython3
+linea = "4 8 15"          # como si viniera de input()
+partes = linea.split()    # ["4", "8", "15"]: siguen siendo cadenas
+
+total = 0
+for parte in partes:
+    total = total + int(parte)
+print(total)              # 27
+```
+
+`join()` hace el camino inverso: une una lista de cadenas en una sola.
+
+```{code-cell} ipython3
+nombres = ["Ana", "Beto", "Carla"]
+print(", ".join(nombres))  # Ana, Beto, Carla
+```
+
+#### Para practicar
+
+````{exercise}
+:label: ej-e-palindromo
+Escribí un programa que pida una frase y diga si es un **palíndromo**: si se lee igual al derecho y al revés, sin contar los espacios ni las mayúsculas. «Anita lava la tina» lo es.
+````
+
+````{solution} ej-e-palindromo
+:class: dropdown
+
+```python
+frase = input("Frase: ")
+limpia = frase.lower().replace(" ", "")
+
+if limpia == limpia[::-1]:
+    print("Es un palíndromo")
+else:
+    print("No es un palíndromo")
+```
+
+`lower()` y `replace()` devuelven cadenas nuevas, por eso el resultado se guarda en `limpia`. `[::-1]` es el slicing que recorre la cadena al revés, igual que en una lista.
+````
+
+````{exercise}
+:label: ej-e-split
+Escribí un programa que pida, en una sola línea, varias notas separadas por espacios (por ejemplo `7 9 4 10`) y muestre cuántas son y su promedio.
+````
+
+````{solution} ej-e-split
+:class: dropdown
+
+```python
+linea = input("Notas separadas por espacios: ")
+partes = linea.split()
+
+suma = 0
+for parte in partes:
+    suma = suma + int(parte)
+
+print("Cantidad:", len(partes))
+print("Promedio:", suma / len(partes))
+```
+
+`split()` devuelve una lista de **cadenas**, por eso cada parte pasa por `int()` antes de sumarse. Si la línea viene vacía, `len(partes)` vale 0 y la división falla: es un caso especial para tener en cuenta, como en la {ref}`etapa de revisión <polya-revisar>` del capítulo 6.
+````
+
+---
+
 ## Sets (Conjuntos)
 
 Un **set** es una {term}`colección` **no ordenada** de elementos **únicos**. Es útil para eliminar duplicados y realizar operaciones matemáticas de conjuntos.
@@ -2490,6 +2653,7 @@ Las tuplas están en el {ref}`Apéndice F <referencia-tipos>` y los diccionarios
 Marcá lo que ya dominás:
 
 - [ ] Crear y manipular **listas** (append, remove, slice).
+- [ ] Aplicar índices, slicing y métodos a **cadenas**, y guardar el resultado porque no se modifican.
 - [ ] Usar **sets** para eliminar duplicados y operaciones de conjuntos.
 - [ ] Elegir la estructura de datos adecuada para un problema.
 - [ ] Iterar correctamente sobre cada estructura.

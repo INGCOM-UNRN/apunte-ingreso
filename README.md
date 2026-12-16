@@ -30,13 +30,14 @@ Pensar antes de programar, todavía sin Python.
 - Lazos `while` y `for`, con los patrones del capítulo 0 escritos en Python.
 - Banderas, `break`, `continue` y lazos anidados.
 
-### [Capítulo 4: Listas y Sets](apunte/4_estructuras.md)
+### [Capítulo 4: Listas, Cadenas y Sets](apunte/4_estructuras.md)
 
 - Listas: crear, acceder por índice, cortar, modificar, métodos y recorridos.
 - Referencias y copias, con diagramas de memoria.
+- Cadenas como secuencias: lo que comparten con las listas, por qué no se modifican y sus métodos más usados.
 - Sets: elementos únicos y operaciones de conjuntos.
 
-Los diccionarios están en el Apéndice C; las tuplas y los métodos de cadenas, en el Apéndice F.
+Los diccionarios están en el Apéndice C; las tuplas y la referencia completa de métodos, en el Apéndice F.
 
 ### [Capítulo 5: Funciones](apunte/5_funciones.md)
 
