@@ -821,7 +821,9 @@ Y tan complicado como sea necesario, pero la clave acá está en que **el result
 
 :::
 
-### Valores “Truthy” y “Falsy”
+:::{note} Para profundizar: valores «truthy» y «falsy»
+:class: dropdown
+
 
 En Python, ciertos valores se consideran “falsos” en un contexto booleano:
 - `False`, `None`, `0`, `0.0`.
@@ -845,6 +847,8 @@ if nombre != "":
     print("Tiene nombre")
 # Pero documentalo si no es obvio
 ```
+
+:::
 
 ### Para practicar
 
@@ -1801,7 +1805,9 @@ for letra in palabra:
 ```
 :::
 
-### Usando `enumerate()` cuando necesitás índices
+:::{note} Para profundizar: `enumerate()`, cuando necesitás los índices
+:class: dropdown
+
 
 A veces necesitamos tanto el elemento como su posición. `enumerate()` nos da ambos, evitando contadores manuales.
 
@@ -1826,6 +1832,8 @@ palabra = "Python"
 for indice, letra in enumerate(palabra, 1):
     print(f"Letra {indice}: {letra}")
 ```
+
+:::
 
 ### Ejemplo: Tabla de Multiplicar
 
@@ -2012,14 +2020,25 @@ for i in range(len(texto)):
         print(f"Encontrado en posición {i}")
         break  # Termina el lazo inmediatamente
     print(f"Revisando posición {i}: {texto[i]}")
+```
+
+::::{note} Para profundizar: el `else` de los lazos
+:class: dropdown
+
+Un lazo `for` o `while` puede tener un `else`, que se ejecuta sólo si el lazo **termina normalmente**, es decir, sin pasar por un `break`. Sirve, por ejemplo, para avisar que una búsqueda no encontró nada:
+
+```python
+for i in range(len(texto)):
+    if texto[i] == objetivo:
+        print(f"Encontrado en posición {i}")
+        break
 else:
     # Este bloque se ejecuta solo si NO se usó break
     print("No se encontró el caracter")
 ```
 
-:::{note}
-El `else` de un lazo `for` o `while` se ejecuta solo si el lazo **termina normalmente**, es decir, sin usar `break`.
-:::
+Es poco común y confunde a quien no lo conoce. Lo mismo se puede hacer con una {ref}`bandera <banderas-control>`.
+::::
 
 ### La instrucción `continue`
 

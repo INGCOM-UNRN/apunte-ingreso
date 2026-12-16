@@ -54,7 +54,7 @@ ENSENANZA: dict[str, tuple[str, str] | None] = {
     "índice ([i])": ("apunte/2_control_flujo.md", r"^## Cadenas como secuencias"),
     "for": ("apunte/2_control_flujo.md", r"^## Lazos definidos"),
     "range": ("apunte/2_control_flujo.md", r"^### Iterando sobre un Rango"),
-    "enumerate": ("apunte/2_control_flujo.md", r"^### Usando `enumerate\(\)`"),
+    "enumerate": ("apunte/2_control_flujo.md", r"^:+\{note\} Para profundizar: `enumerate\(\)`"),
     "break/continue": ("apunte/2_control_flujo.md", r"^## Manipulación de lazos"),
     "listas": ("apunte/3_estructuras.md", r"^# Estructuras de Datos"),
     "in (pertenencia)": ("apunte/2_control_flujo.md", r"^### Ejemplo: Contar Vocales"),
@@ -70,7 +70,7 @@ ENSENANZA: dict[str, tuple[str, str] | None] = {
     "argumentos con nombre": ("apunte/4_funciones.md", r"^### Tipo 2:"),
     "docstrings": ("apunte/4_funciones.md", r"^## Definir y Llamar Funciones"),
     "global": ("apunte/4_funciones.md", r"^### Variables Globales"),
-    "recursión": ("apunte/4_funciones.md", r"^## Recursión"),
+    "recursión": ("apunte/4_funciones.md", r"^:+\{note\} Para profundizar: recursión"),
     # Una nota presenta la tupla al devolver varios valores; el resto, en el Apéndice C.
     "tuplas": ("apunte/4_funciones.md", r"^### Retornar Múltiples Valores"),
     # Fuera de los capítulos

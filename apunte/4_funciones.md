@@ -1106,7 +1106,9 @@ total = calcular_precio_final(100, True)
 # print(precio_final)  # ✗ Error: NameError
 ```
 
-### Shadowing: Cuando se Ocultan Variables
+::::{note} Para profundizar: shadowing, cuando se ocultan variables
+:class: dropdown
+
 
 Si una variable local tiene el mismo nombre que una global, la local “oculta” a la global:
 
@@ -1142,6 +1144,8 @@ total = sumar_bien(total, 5)
 print(f"Total: {total}")
 ```
 :::
+
+::::
 
 ### Reglas de Oro del Scope
 
@@ -1248,7 +1252,9 @@ def presentar(nombre, edad, ciudad="Buenos Aires"):
 #     print(f"{nombre}, {edad} años, {ciudad}")
 ```
 
-### Valores por Defecto Mutables (Cuidado)
+::::{note} Para profundizar: valores por defecto mutables
+:class: dropdown
+
 
 :::{danger} No usar listas o diccionarios vacíos como default
 Los valores por defecto mutables se crean una sola vez:
@@ -1275,6 +1281,8 @@ print(agregar_item(1))  # [1]
 print(agregar_item(2))  # [2] ✓ Como esperamos
 ```
 :::
+
+::::
 
 ### Para practicar
 
@@ -1379,11 +1387,13 @@ help(suma)
 ---
 
 (funciones-como-objetos)=
-## Funciones como Objetos de Primera Clase
+:::{note} Para profundizar: funciones como objetos
+:class: dropdown
+
 
 En Python, las funciones son **objetos de primera clase**: pueden asignarse a variables, pasarse como argumentos, y retornarse desde otras funciones.
 
-### Asignar Funciones a Variables
+**Asignar Funciones a Variables**
 
 Una de las características más poderosas de Python es que las funciones son objetos como cualquier otro. Podés asignar una función a una variable, y esa variable se comportará exactamente como la función original. Esto es útil para crear alias de funciones o para almacenar funciones en estructuras de datos.
 
@@ -1399,7 +1409,7 @@ mi_funcion = saludar
 print(mi_funcion("Ana"))  # ¡Hola, Ana!
 ```
 
-### Pasar Funciones como Argumentos
+**Pasar Funciones como Argumentos**
 
 Una función puede recibir otra función como parámetro, lo que permite crear código muy flexible y reutilizable. Este patrón es común en programación funcional y permite que una función modifique su comportamiento basándose en la función que recibe. Es la base de muchas características avanzadas de Python como `map()`, `filter()`, y `sorted()` con funciones personalizadas.
 
@@ -1430,14 +1440,18 @@ print(aplicar_operacion(5, 3, sumar))        # 8
 print(aplicar_operacion(5, 3, multiplicar))  # 15
 ```
 
+:::
+
 ---
 
 (recursion)=
-## Recursión (Tema Opcional)
+::::{note} Para profundizar: recursión
+:class: dropdown
+
 
 Una función **recursiva** es una que se llama a sí misma.
 
-### Ejemplo: Factorial
+**Ejemplo: Factorial**
 
 El factorial es un ejemplo clásico de recursión. Una función recursiva se define en términos de sí misma: el factorial de n es n multiplicado por el factorial de n-1. Toda función recursiva necesita un caso base (que detiene la recursión) y un caso recursivo (que sigue llamándose a sí misma). Sin el caso base, la función entraría en un loop infinito.
 
@@ -1476,7 +1490,7 @@ factorial(5)
 = 120
 ```
 
-### Componentes de Recursión
+**Componentes de Recursión**
 
 Toda función {term}`recursiva <Recursión>` necesita:
 1. **Caso base**: Condición de parada.
@@ -1514,6 +1528,8 @@ def mala_recursion(n):
 # Esto causará: RecursionError: maximum recursion depth exceeded
 ```
 :::
+
+::::
 
 ---
 
@@ -1804,7 +1820,9 @@ def calcular_costo_total(precio_unitario, cantidad, envio):
     return precio_unitario * cantidad + envio
 ```
 
-### 5. Valor por Defecto Mutable
+::::{note} Para profundizar: valor por defecto mutable
+:class: dropdown
+
 
 Este es uno de los errores más sutiles y peligrosos en Python. Los valores por defecto se evalúan una sola vez cuando se define la función, no cada vez que se llama. Si usás un objeto mutable (lista, diccionario) como valor por defecto, ese mismo objeto será compartido entre todas las llamadas a la función, causando comportamiento inesperado y bugs muy difíciles de encontrar.
 
@@ -1838,7 +1856,9 @@ print(agregar_tarea("Descansar"))   # ['Descansar'] ✓
 Los valores por defecto se evalúan **UNA SOLA VEZ** cuando se define la función. Si usás una lista o diccionario como default, ¡será compartido entre todas las llamadas!
 :::
 
-### 6. No Usar Parámetros con Nombre
+::::
+
+### 5. No Usar Parámetros con Nombre
 
 Cuando una función tiene múltiples parámetros booleanos o del mismo tipo, pasar argumentos posicionalmente hace el código difícil de leer. No queda claro qué significa cada valor. Usar argumentos con nombre (keyword arguments) hace el código autoexplicativo y previene errores de orden. Es especialmente importante para parámetros opcionales o booleanos.
 
