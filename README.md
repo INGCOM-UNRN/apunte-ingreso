@@ -81,10 +81,6 @@ Guía de hijitus, el entorno del curso para escribir, ejecutar y depurar Python 
 
 Sistema detallado de evaluación por niveles (0 a 10) para entregas de código práctico. Define criterios transparentes que balancean corrección funcional (40%), legibilidad (30%), diseño (20%) y apropiación de herramientas (10%). Incluye ejemplos concretos de código para cada nivel, penalizaciones por uso de características avanzadas no enseñadas y checklist de autoevaluación. Fundamental para entender qué se espera en cada entrega y cómo mejorar sistemáticamente.
 
-### [Apéndice G: Markdown](extras/G_markdown.md)
-
-Introducción a Markdown, el formato de texto con estructura (títulos, listas, código) que usan los cuadernos de Jupyter y muchos documentos técnicos.
-
 ### [Apéndice H: Diccionarios](extras/H_diccionarios.md)
 
 Introducción paso a paso a los diccionarios, para guardar datos que se buscan por un nombre en lugar de por posición: crearlos, consultar, modificar y recorrer, los patrones de contador y acumulador por clave, y los errores más comunes. Incluye ejercicios con solución. Conviene leerlo después del Capítulo 3.
