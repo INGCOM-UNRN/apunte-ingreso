@@ -25,30 +25,11 @@ subtitle: Guía práctica paso a paso para diseñar soluciones antes de programa
 
 ---
 
-## ¿Por qué esta guía es TAN importante?
+## ¿Por qué Empezar sin Python?
 
-::::{warning} La verdad incómoda
+Un error muy común es abrir el editor y empezar a escribir código directamente. El resultado suele ser un programa que no funciona, horas buscando errores y la sensación de estar perdido en medio del problema.
 
-**Problema común:** Muchos estudiantes abren Python y empiezan a escribir código directamente.
-
-**¿Qué pasa?**
-- El código no funciona.
-- Se pierden en medio del problema.
-- Pasan horas buscando errores.
-- Se frustran y abandonan.
-
-**La solución:** Planificar ANTES de programar.
-::::
-
-**Analogía del Arquitecto:**
-
-Imaginate que querés construir una casa:
-- **Mal enfoque:** Comprás ladrillos y empezás a apilarlos sin pensar.
-- **Buen enfoque:** Primero hacés un plano, después construís.
-
-Programar es igual:
-- **Mal enfoque:** Abrís Python y empezás a escribir.
-- **Buen enfoque:** Diseñás el algoritmo, lo probás en papel, después programás.
+Pasa lo mismo que al construir una casa: nadie compra ladrillos y empieza a apilarlos sin un plano. Primero se diseña, después se construye. En programación, el plano es el **algoritmo**: lo diseñás, lo probás en papel y recién después lo escribís en Python.
 
 ---
 
@@ -1388,115 +1369,7 @@ else:
 ```
 :::
 
-### Ejercicio 2: Número Positivo, Negativo o Cero
-
-**Problema:** Leer un número y decir si es positivo, negativo o cero.
-
-#### Paso 1: Las 5 Preguntas
-
-1. **Entrada:** Un número (puede ser decimal).
-2. **Salida:** "Positivo", "Negativo" o "Cero".
-3. **Pasos:** Leer número, comparar con 0, mostrar mensaje.
-4. **Casos especiales:** El cero es un caso especial (no es ni positivo ni negativo).
-5. **Repeticiones:** No.
-
-#### Paso 2: Pseudocódigo
-
-```
-INICIO PositivoNegativoCero
-    MOSTRAR "Ingrese un número:"
-    LEER numero
-    
-    SI numero > 0 ENTONCES
-        MOSTRAR "El número es positivo"
-    SINO SI numero < 0 ENTONCES
-        MOSTRAR "El número es negativo"
-    SINO
-        MOSTRAR "El número es cero"
-    FIN_SI
-FIN
-```
-
-#### Paso 3: Un vistazo a Python
-
-:::{note} Todavía no hace falta entenderlo
-:class: dropdown
-
-Así queda este algoritmo escrito en Python. Las instrucciones se ven en el {ref}`capítulo 1 <fundamentos>` (`input`, `print`) y en los capítulos {ref}`2 <control-flujo>` (`if`) y {ref}`3 <lazos-capitulo>` (`while`, `for`). Cuando llegues ahí, volvé a este ejemplo y compará cada línea con el pseudocódigo.
-
-% chequeo: omitir
-```python
-numero = float(input("Ingrese un número: "))
-
-if numero > 0:
-    print("El número es positivo")
-elif numero < 0:
-    print("El número es negativo")
-else:
-    print("El número es cero")
-```
-:::
-
-### Ejercicio 3: Tabla de Multiplicar
-
-**Problema:** Mostrar la tabla de multiplicar de un número del 1 al 10.
-
-#### Paso 1: Las 5 Preguntas
-
-1. **Entrada:** Un número.
-2. **Salida:** 10 líneas con las multiplicaciones.
-3. **Pasos:** Leer número, repetir del 1 al 10, en cada repetición multiplicar y mostrar.
-4. **Casos especiales:** Funciona con cualquier número.
-5. **Repeticiones:** Sí, 10 veces.
-
-#### Paso 2: Pseudocódigo
-
-```
-INICIO TablaMultiplicar
-    MOSTRAR "Ingrese un número:"
-    LEER numero
-    
-    MOSTRAR "Tabla del", numero, ":"
-    
-    PARA i DESDE 1 HASTA 10 HACER
-        resultado ⟸ numero * i
-        MOSTRAR numero, "x", i, "=", resultado
-    FIN_PARA
-FIN
-```
-
-#### Paso 3: Prueba de Escritorio (parcial)
-
-**Caso:** `numero = 5`
-
-| i | resultado | Salida |
-|:--|:----------|:-------|
-| 1 | 5 | "5 x 1 = 5" |
-| 2 | 10 | "5 x 2 = 10" |
-| 3 | 15 | "5 x 3 = 15" |
-| ... | ... | ... |
-| 10 | 50 | "5 x 10 = 50" |
-
-#### Paso 4: Un vistazo a Python
-
-:::{note} Todavía no hace falta entenderlo
-:class: dropdown
-
-Así queda este algoritmo escrito en Python. Las instrucciones se ven en el {ref}`capítulo 1 <fundamentos>` (`input`, `print`) y en los capítulos {ref}`2 <control-flujo>` (`if`) y {ref}`3 <lazos-capitulo>` (`while`, `for`). Cuando llegues ahí, volvé a este ejemplo y compará cada línea con el pseudocódigo.
-
-% chequeo: omitir
-```python
-numero = int(input("Ingrese un número: "))
-
-print(f"Tabla del {numero}:")
-
-for i in range(1, 11):
-    resultado = numero * i
-    print(f"{numero} x {i} = {resultado}")
-```
-:::
-
-### Ejercicio 4: Suma de Números Hasta que el Usuario Diga "Basta"
+### Ejercicio 2: Suma de Números Hasta que el Usuario Diga "Basta"
 
 **Problema:** Pedir números al usuario, sumarlos, y parar cuando ingrese 0.
 
@@ -1569,6 +1442,78 @@ while numero != 0:
 print(f"La suma total es: {suma}")
 ```
 :::
+
+### Para practicar
+
+Resolvé estos dos con los mismos pasos: las 5 preguntas, el pseudocódigo y la prueba de escritorio.
+
+````{exercise}
+:label: ej-p-signo
+Leer un número y decir si es positivo, negativo o cero.
+````
+
+````{solution} ej-p-signo
+:class: dropdown
+
+1. **Entrada:** un número (puede ser decimal).
+2. **Salida:** «Positivo», «Negativo» o «Cero».
+3. **Pasos:** leer el número, compararlo con 0 y mostrar el mensaje.
+4. **Casos especiales:** el cero no es ni positivo ni negativo: necesita su propia rama.
+5. **Repeticiones:** no.
+
+```text
+INICIO PositivoNegativoCero
+    MOSTRAR "Ingrese un número:"
+    LEER numero
+
+    SI numero > 0 ENTONCES
+        MOSTRAR "El número es positivo"
+    SINO SI numero < 0 ENTONCES
+        MOSTRAR "El número es negativo"
+    SINO
+        MOSTRAR "El número es cero"
+    FIN_SI
+FIN
+```
+
+Para la prueba de escritorio alcanzan tres casos, uno por rama: `5`, `-3` y `0`.
+````
+
+````{exercise}
+:label: ej-p-tabla
+Mostrar la tabla de multiplicar de un número, del 1 al 10.
+````
+
+````{solution} ej-p-tabla
+:class: dropdown
+
+1. **Entrada:** un número.
+2. **Salida:** 10 líneas con las multiplicaciones.
+3. **Pasos:** leer el número y, del 1 al 10, multiplicar y mostrar.
+4. **Casos especiales:** ninguno: funciona con cualquier número.
+5. **Repeticiones:** sí, 10 veces, una cantidad conocida: es un `PARA`.
+
+```text
+INICIO TablaMultiplicar
+    MOSTRAR "Ingrese un número:"
+    LEER numero
+
+    PARA i DESDE 1 HASTA 10 HACER
+        resultado ⟸ numero * i
+        MOSTRAR numero, "x", i, "=", resultado
+    FIN_PARA
+FIN
+```
+
+Prueba de escritorio con `numero = 5` (parcial):
+
+| i | resultado | Salida |
+|:--|:--|:--|
+| 1 | 5 | `5 x 1 = 5` |
+| 2 | 10 | `5 x 2 = 10` |
+| … | … | … |
+| 10 | 50 | `5 x 10 = 50` |
+````
 
 ---
 
@@ -1779,25 +1724,6 @@ El proceso completo es el {ref}`método de Pólya <metodo-polya>`:
 3. **Ejecutar** → Diagrama de flujo o pseudocódigo, y después Python.
 4. **Examinar** → Prueba de escritorio, y después ejecutar con los mismos casos.
 
-### Consejos de Oro
-
-1. **Empezá simple:** Resolvé primero el caso más básico, después agregá complejidad.
-2. **Comentá tu código:** Explicá el "por qué", no solo el "qué".
-3. **Usá nombres claros:** `suma_total` es mejor que `x`.
-4. **Probá casos extremos:** Números muy grandes, muy chicos, cero, negativos.
-5. **Pedí ayuda:** Si estás trabado más de 30 minutos, consultá.
-
-::::{important} Lo Más Importante
-
-**Pensar ANTES de programar** es la habilidad más valiosa que podés desarrollar.
-
-- Los diagramas de flujo y el pseudocódigo **no son una pérdida de tiempo**.
-- Las pruebas de escritorio **te ahorran HORAS de depuración**.
-- Un algoritmo bien diseñado se programa **10 veces más rápido**.
-
-**La programación no es tipear rápido, es PENSAR bien.**
-::::
-
 ### Mapa del capítulo
 
 Repasemos los pasos fundamentales para plantear algoritmos:
@@ -1833,7 +1759,7 @@ Marcá lo que ya dominás:
 - [ ] Escribir pseudocódigo claro y estructurado.
 - [ ] Realizar una prueba de escritorio paso a paso.
 - [ ] Detectar errores lógicos antes de programar.
-- [ ] Traducir un algoritmo diseñado a código Python.
+- [ ] Reconocer los patrones acumulador, contador, máximo, bandera y validación.
 
 Si marcaste todo, ¡estás listo para el próximo capítulo!
 
