@@ -668,7 +668,11 @@ def dividir_anidado(a, b):
 
 ### Retornar Múltiples Valores
 
-Python te permite retornar varios valores a la vez usando tuplas:
+Python te permite retornar varios valores a la vez: se escriben separados por comas después de `return`, y quien llama a la función los recibe en el mismo orden, en varias variables separadas por comas.
+
+:::{note} ¿Qué es lo que se retorna?
+Python agrupa esos valores en una **tupla**, una secuencia parecida a una lista pero que no se puede modificar. Para este capítulo alcanza con saber que se puede recorrer y acceder por índice, como una lista. El detalle está en el {ref}`Apéndice C <referencia-tuple>`.
+:::
 
 ```python
 def analizar_texto(texto):
@@ -1438,14 +1442,14 @@ def crear_usuario(nombre, apellido, edad, email, telefono,
                   direccion, ciudad, codigo_postal, pais):
     pass
 
-# ✓ Usar diccionario o clase
+# ✓ Agrupar los datos relacionados en una sola estructura
 def crear_usuario(nombre, apellido, datos_contacto):
     """Crea un usuario.
     
     Args:
         nombre: Nombre del usuario.
         apellido: Apellido del usuario.
-        datos_contacto: Dict con email, telefono, direccion, etc.
+        datos_contacto: Lista con email, teléfono y dirección.
     """
     pass
 ```

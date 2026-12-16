@@ -148,10 +148,9 @@ mochila = ["lapiz", "cuaderno", "goma", ...]
 Al finalizar este capítulo, podrás usar:
 
 1. **Listas** → Guardar cosas que cambian (lista de compras).
-2. **Tuplas** → Guardar cosas fijas (coordenadas GPS).
-3. **Diccionarios** → Guardar info con etiquetas (perfil de usuario).
-4. **Sets** → Guardar elementos únicos ({term}`unicidad`) (sin repetidos).
-5. **Strings avanzados** → Manipular texto como un profesional.
+2. **Sets** → Guardar elementos únicos ({term}`unicidad`) (sin repetidos).
+
+Las tuplas, los diccionarios y los métodos de cadenas quedan como material de consulta en el {ref}`Apéndice C <referencia-tipos>`.
 :::
 
 ---
@@ -627,7 +626,7 @@ La **mutabilidad** es la capacidad de un objeto de cambiar su estado o contenido
 
 **Tupla Python = Texto en piedra:**
 - Una vez escrito, **NO podés cambiar**.
-- Es **{term}`inmutable`** (lo veremos más adelante).
+- Es **{term}`inmutable`**. Las tuplas no son parte de este capítulo; si te interesan, están en el {ref}`Apéndice C <referencia-tuple>`.
 
 ```python
 # Mutable (lista) - ✓ Podés cambiar
@@ -1360,9 +1359,6 @@ print("Descendente (nueva):", desc)
 lista = [3, 1, 2]
 lista.sort()
 print(lista)  # [1, 2, 3]
-
-# ❌ No funciona con otros tipos
-# tupla.sort()  # ERROR
 ```
 
 **Modifica** la lista original.
@@ -1968,10 +1964,6 @@ lista_b[0] = 999   # lista_a también cambió a [999, 2, 3]
 
 ---
 
-(tuplas)= 
-
----
-
 ## Sets (Conjuntos)
 
 Un **set** es una {term}`colección` **no ordenada** de elementos **únicos**. Es útil para eliminar duplicados y realizar operaciones matemáticas de conjuntos.
@@ -2122,24 +2114,14 @@ Python facilita la conversión entre diferentes estructuras de datos, permitién
 
 ### Conversiones
 
-Es común necesitar convertir entre diferentes tipos de estructuras de datos. Python hace esto simple con funciones constructoras como `list()`, `tuple()`, `set()`, y `dict()`. Cada conversión tiene sus propias reglas y efectos sobre los datos (por ejemplo, convertir a set elimina duplicados).
+Es común necesitar convertir entre listas y sets. Python lo hace con las funciones `list()` y `set()`. Cada conversión tiene sus efectos sobre los datos: convertir a set elimina los duplicados y pierde el orden.
 
 ```{code-cell} ipython3
-# Lista ⟷ Tupla
-lista = [1, 2, 3]
-tupla = tuple(lista)
-lista_nueva = list(tupla)
-
 # Lista ⟷ Set
 lista = [1, 2, 2, 3, 3]
 conjunto = set(lista)  # {1, 2, 3}
 lista_sin_dup = list(conjunto)
-
-# Diccionario → Listas
-d = {"a": 1, "b": 2, "c": 3}
-claves = list(d.keys())     # ['a', 'b', 'c']
-valores = list(d.values())  # [1, 2, 3]
-pares = list(d.items())     # [('a', 1), ('b', 2), ('c', 3)]
+print(lista_sin_dup)
 ```
 
 ### Funciones Built-in Útiles
@@ -2233,19 +2215,7 @@ lista = list(conjunto)
 primero = lista[0]
 ```
 
-### 4. Usar lista como clave de diccionario
-
-Solo los tipos inmutables (hashable) pueden ser claves de diccionario. Las listas son mutables y no se pueden usar como claves. Si necesitás usar una secuencia como clave, convertila a tupla primero. Esto es porque las claves de diccionario deben tener un hash consistente, y los objetos mutables pueden cambiar y alterar su hash.
-
-```python
-# ❌ Incorrecto
-# d = {[1, 2]: "valor"}  # TypeError: unhashable type
-
-# ✓ Correcto - usar tupla
-d = {(1, 2): "valor"}
-```
-
-### 5. Copia superficial vs profunda
+### 4. Copia superficial vs profunda
 
 Cuando copiás una lista que contiene otras listas (u otros objetos mutables), una copia superficial (`copy()` o `[:]`) solo copia la lista externa. Las listas internas siguen siendo las mismas en memoria, por lo que modificarlas afecta tanto a la copia como al original. Para listas anidadas, necesitás una copia profunda con `copy.deepcopy()`.
 
@@ -2271,17 +2241,11 @@ print(original)  # [[1, 2], [3, 4]] - no afectó al original
 
 ### 1. Elegir la Estructura Apropiada
 
-La elección de la estructura de datos correcta es fundamental para código eficiente y legible. Sets para elementos únicos, listas para colecciones ordenadas modificables, tuplas para datos constantes, y diccionarios para datos con etiquetas. Esta decisión afecta tanto el rendimiento como la claridad del código.
+La elección de la estructura de datos correcta es fundamental para código eficiente y legible: sets para elementos únicos y listas para colecciones ordenadas y modificables. Esta decisión afecta tanto el rendimiento como la claridad del código.
 
 ```{code-cell} ipython3
 # Para datos únicos sin orden → Set
 colores_unicos = {"rojo", "verde", "azul"}
-
-# Para datos que no cambian → Tupla
-coordenadas = (10, 20)
-
-# Para pares clave-valor → Diccionario
-estudiante = {"nombre": "Ana", "edad": 20}
 
 # Para colección ordenada y modificable → Lista
 tareas = ["estudiar", "practicar", "descansar"]
@@ -2354,16 +2318,6 @@ mindmap
       Mutables
       Indexables
       Duplicados OK
-    Tuplas
-      Ordenadas
-      Inmutables
-      Indexables
-      Más rápidas
-    Diccionarios
-      Pares Clave-Valor
-      Claves únicas
-      Acceso por clave
-      Mutables
     Sets
       Elementos únicos
       Sin orden
@@ -2381,22 +2335,6 @@ frutas.append("pera")
 ```
 ::::
 
-::::{grid-item-card} Tuplas `()`
-Colecciones ordenadas e inmutables.
-```python
-punto = (10, 20)
-# punto[0] = 5  # Error
-```
-::::
-
-::::{grid-item-card} Diccionarios `{k:v}`
-Pares clave-valor. Búsqueda rápida.
-```python
-usuario = {"nombre": "Ana", "edad": 25}
-print(usuario["nombre"])
-```
-::::
-
 ::::{grid-item-card} Sets `{}`
 Elementos únicos y sin orden.
 ```python
@@ -2409,25 +2347,22 @@ unicos = {1, 2, 3, 3}
 
 ### Tabla Comparativa Final
 
-| Característica | Lista | Tupla | Set | Diccionario |
-| :--- | :---: | :---: | :---: | :---: |
-| **Sintaxis** | `[]` | `()` | `{}` | `{k:v}` |
-| **Ordenado** | ✅ | ✅ | ❌ | ✅* |
-| **Mutable** | ✅ | ❌ | ✅ | ✅ |
-| **Duplicados** | ✅ | ✅ | ❌ | Claves ❌ |
-| **Acceso** | Índice | Índice | No | Clave |
+| Característica | Lista | Set |
+| :--- | :---: | :---: |
+| **Sintaxis** | `[]` | `{}` (vacío: `set()`) |
+| **Ordenado** | ✅ | ❌ |
+| **Mutable** | ✅ | ✅ |
+| **Duplicados** | ✅ | ❌ |
+| **Acceso** | Índice | No |
 
-<small>* Desde Python 3.7+ los diccionarios mantienen orden de inserción.</small>
+Las tuplas y los diccionarios tienen su tabla en el {ref}`Apéndice C <referencia-tipos>`.
 
 :::{tip} Checklist de lo aprendido
 
 Marcá lo que ya dominás:
 
 - [ ] Crear y manipular **listas** (append, remove, slice).
-- [ ] Entender cuándo usar **tuplas** (inmutabilidad).
-- [ ] Usar **diccionarios** para datos estructurados (clave-valor).
 - [ ] Usar **sets** para eliminar duplicados y operaciones de conjuntos.
-- [ ] Aplicar métodos avanzados de **strings** (split, join, strip).
 - [ ] Elegir la estructura de datos adecuada para un problema.
 - [ ] Iterar correctamente sobre cada estructura.
 
@@ -2458,9 +2393,9 @@ graph LR
 **La programación NO se aprende leyendo, se aprende HACIENDO.**
 
 No pases al siguiente capítulo hasta que puedas:
-1. Resolver **todos** los ejercicios del cuaderno de práctica.
-2. Explicar la diferencia entre lista, tupla y set.
-3. Crear un programa que use un diccionario para contar palabras o elementos.
+1. Resolver **todos** los ejercicios de la guía del capítulo.
+2. Explicar la diferencia entre una lista y un set.
+3. Crear un programa que use un set para quitar los elementos repetidos de una lista.
 
 **Recordá:** Los mejores programadores del mundo no llegaron ahí por ser genios, sino por **practicar constantemente**. Cada error que cometas hoy es una lección que no olvidarás mañana.
 
