@@ -268,6 +268,162 @@ Al guardar un valor, o resultado de expresión, utilizaremos `⟸` para distingu
 5. **Escribir claro dentro de cada símbolo.**
 6. **No cruzar flechas.**
 
+(flujo-bloques)=
+### Del Diagrama de Flujo a los Bloques
+
+El mismo algoritmo se puede dibujar de otra forma: como una pila de bloques que encastran, al estilo de [Blockly](https://developers.google.com/blockly) y de [Hijitus](https://ingcom-unrn.github.io/hijitus). No reemplaza al diagrama de flujo, lo complementa: el diagrama de flujo muestra **por dónde pasa la ejecución**, mientras que los bloques muestran **qué instrucción contiene a cuál**, que es lo que después se escribe en Python con la {term}`indentación`.
+
+Por eso, en los ejemplos del apunte vas a encontrar dos pestañas, "Diagrama de flujo" y "Bloques", con el mismo algoritmo.
+
+| Diagrama de flujo | Bloques | Pseudocódigo | Python |
+|:--|:--|:--|:--|
+| Óvalo | Bloque gris de inicio o fin | `INICIO` / `FIN` | (no se escribe) |
+| Paralelogramo | Bloque marrón | `LEER` / `MOSTRAR` | `input()` / `print()` |
+| Rectángulo | Bloque de instrucción (violeta si es una {term}`asignación`) | `suma ⟸ a + b` | `suma = a + b` |
+| Flecha hacia el paso siguiente | Encastre con el bloque de abajo | Renglón siguiente | Línea siguiente |
+| Rombo con una o dos ramas | Bloque azul `if` / `else` que abraza a sus instrucciones | `SI` ... `SINO` ... `FIN_SI` | `if` / `else` |
+| Rombo con una flecha que vuelve | Bloque azul `while` que abraza al cuerpo | `MIENTRAS` ... `FIN_MIENTRAS` | `while` |
+
+Los bloques usan las palabras de Python (`if`, `else`, `while`) aunque las instrucciones de adentro sigan en pseudocódigo. Los colores ayudan a leer, pero lo que define a la estructura es la forma.
+
+#### Secuencia
+
+Cada flecha se convierte en un encastre: los bloques se ejecutan de arriba hacia abajo.
+
+::::{grid} 1 1 2 2
+
+:::{dibu}
+type: flowchart
+start: false
+end: false
+steps:
+  - {io: "LEER a"}
+  - "doble = a * 2"
+  - {io: "MOSTRAR doble"}
+:::
+
+:::{dibu}
+type: flowchart
+start: false
+end: false
+style: blockly
+steps:
+  - {io: "LEER a"}
+  - "doble = a * 2"
+  - {io: "MOSTRAR doble"}
+:::
+
+::::
+
+#### Decisión simple
+
+La rama "Sí" queda dentro del bloque `if`. Lo que viene después de la unión de las flechas va debajo, fuera del bloque.
+
+::::{grid} 1 1 2 2
+
+:::{dibu}
+type: flowchart
+start: false
+end: false
+steps:
+  - if: "nota >= 4"
+    then:
+      - {io: "MOSTRAR Aprobado"}
+  - {io: "MOSTRAR Fin del examen"}
+:::
+
+:::{dibu}
+type: flowchart
+start: false
+end: false
+style: blockly
+steps:
+  - if: "nota >= 4"
+    then:
+      - {io: "MOSTRAR Aprobado"}
+  - {io: "MOSTRAR Fin del examen"}
+:::
+
+::::
+
+#### Decisión con dos ramas
+
+La rama "Sí" va en el hueco del `if` y la rama "No" en el del `else`.
+
+::::{grid} 1 1 2 2
+
+:::{dibu}
+type: flowchart
+start: false
+end: false
+steps:
+  - if: "n > 0"
+    then:
+      - {io: "MOSTRAR Positivo"}
+    else:
+      - {io: "MOSTRAR No positivo"}
+:::
+
+:::{dibu}
+type: flowchart
+start: false
+end: false
+style: blockly
+steps:
+  - if: "n > 0"
+    then:
+      - {io: "MOSTRAR Positivo"}
+    else:
+      - {io: "MOSTRAR No positivo"}
+:::
+
+::::
+
+#### Lazo
+
+La flecha que vuelve al rombo no se dibuja: el bloque `while` ya indica que su contenido se repite.
+
+::::{grid} 1 1 2 2
+
+:::{dibu}
+type: flowchart
+start: false
+end: false
+steps:
+  - while: "n > 0"
+    do:
+      - {io: "MOSTRAR n"}
+      - "n = n - 1"
+:::
+
+:::{dibu}
+type: flowchart
+start: false
+end: false
+style: blockly
+steps:
+  - while: "n > 0"
+    do:
+      - {io: "MOSTRAR n"}
+      - "n = n - 1"
+:::
+
+::::
+
+#### Cómo traducir en cada sentido
+
+**De diagrama de flujo a bloques:**
+
+1. Apilá los símbolos que están en secuencia, en el mismo orden.
+2. En cada rombo, fijate si alguna flecha vuelve a él. Si vuelve, es un `while`; si no, es un `if`.
+3. Meté dentro del bloque todo lo que está entre el rombo y el punto donde las flechas se unen o regresan.
+
+**De bloques a diagrama de flujo:**
+
+1. Cada bloque de instrucción es un rectángulo o un paralelogramo.
+2. Cada bloque `if` o `while` es un rombo, y lo que abraza va por la salida "Sí".
+3. En un `if`, las ramas se vuelven a unir al terminar; en un `while`, el final del cuerpo vuelve con una flecha al rombo.
+
 ### Ejemplo 1: Sumar Dos Números
 
 **Problema:** Pedir dos números, sumarlos y mostrar el resultado.
