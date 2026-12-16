@@ -1362,7 +1362,10 @@ frutas.sort(reverse=True)
 print("Inverso:", frutas)
 ```
 
-**Ordenamiento con clave personalizada:**
+:::{note} Para profundizar: ordenar con un criterio propio
+:class: dropdown
+
+Con `key=` se indica una función que calcula, para cada elemento, el valor por el que se ordena.
 
 ```{code-cell} ipython3
 # Ordenar por longitud (cantidad de caracteres)
@@ -1377,6 +1380,7 @@ nombres = ["ana", "Bruno", "carlos", "Diana"]
 nombres.sort(key=str.lower)  # Convierte a minúsculas para comparar
 print("Orden alfabético (case-insensitive):", nombres)
 ```
+:::
 
 :::{note} `sort()` modifica la lista
 **sort():**
@@ -1547,34 +1551,8 @@ print("Lista3:", lista3)  # [1, 2, 3] ← No cambió ✓
 print("Lista4:", lista4)  # [555, 2, 3]
 ```
 
-:::{danger} Copia Superficial vs Profunda
-
-`copy()` hace una copia “superficial”. Si la lista contiene otras listas dentro, esas sub-listas seguirán siendo compartidas. Para una copia total, se usa `deepcopy`.
-
-```{code-cell} ipython3
-# Problema con listas anidadas
-original = [[1, 2], [3, 4]]
-copia = original.copy()  # Copia superficial
-
-# Modificar la sub-lista
-copia[0][0] = 999
-
-print("Original:", original)  # [[999, 2], [3, 4]] ← ¡Se modificó!
-print("Copia:", copia)        # [[999, 2], [3, 4]]
-
-# Para listas anidadas, usar deepcopy
-import copy
-original2 = [[1, 2], [3, 4]]
-copia_profunda = copy.deepcopy(original2)
-
-copia_profunda[0][0] = 777
-print("\nOriginal2:", original2)           # [[1, 2], [3, 4]] ← No cambió ✓
-print("Copia profunda:", copia_profunda)   # [[777, 2], [3, 4]]
-```
-
-**Resumen:**
-- `copy()` o `[:]` → Copia superficial (OK para listas simples).
-- `copy.deepcopy()` → Copia profunda (necesaria para listas anidadas).
+:::{warning} Copia superficial
+`copy()` y `[:]` hacen una copia **superficial**: copian la lista de afuera, pero si adentro hay otras listas, esas se siguen compartiendo. El caso, con un diagrama de memoria, está en {ref}`referencias-memoria`.
 :::
 
 ---
@@ -1812,66 +1790,10 @@ for i, tarea in enumerate(tareas, 1):
 ---
 
 
-### Tabla Resumen Completa: Métodos de Listas
+### Cuándo Usar Cada Método
 
-Esta tabla consolida todos los métodos esenciales de las listas en Python, organizados por su comportamiento. Los métodos que modifican la lista cambian la estructura original (mutación in-place), mientras que los métodos de consulta solo leen información sin alterarla. Esta distinción es crucial para evitar errores: si necesitás preservar la lista original, recordá hacer una copia antes de usar métodos modificadores.
+La tabla completa de métodos de listas, con lo que devuelve cada uno y si modifica la lista, está en el {ref}`Apéndice C <referencia-list>`. Para elegir, alcanza con dos preguntas: ¿querés cambiar la lista o sólo consultarla? Y si la cambiás, ¿agregás, sacás o reordenás?
 
-#### Métodos que Modifican la Lista
-
-| Método | Descripción | Modifica | Retorna | Ejemplo |
-|--------|-------------|----------|---------|---------|
-| `append(x)` | Agrega `x` al final | ✓ | `None` | `lista.append(5)` |
-| `insert(i, x)` | Inserta `x` en posición i | ✓ | `None` | `lista.insert(0, 5)` |
-| `extend(iterable)` | Agrega elementos de iterable | ✓ | `None` | `lista.extend([1,2,3])` |
-| `remove(x)` | Elimina primera ocurrencia de `x` | ✓ | `None` | `lista.remove(5)` |
-| `pop([i])` | Elimina y retorna elemento en i (último si no se especifica) | ✓ | Elemento | `x = lista.pop()` |
-| `clear()` | Vacía la lista completamente | ✓ | `None` | `lista.clear()` |
-| `sort(key, reverse)` | Ordena la lista in-place | ✓ | `None` | `lista.sort()` |
-| `reverse()` | Invierte el orden de la lista | ✓ | `None` | `lista.reverse()` |
-
----
-
-#### Métodos que NO Modifican la Lista
-
-| Método | Descripción | Retorna | Complejidad | Ejemplo |
-|--------|-------------|---------|-------------|---------|
-| `index(x, [start, end])` | Índice de primera ocurrencia de `x` | `int` | O(n) | `i = lista.index(5)` |
-| `count(x)` | Número de veces que aparece `x` | `int` | O(n) | `n = lista.count(5)` |
-| `copy()` | Copia superficial de la lista | `list` | O(n) | `copia = lista.copy()` |
-
----
-
-#### Funciones Built-in para Listas
-
-| Función | Descripción | Modifica | Retorna | Ejemplo |
-|---------|-------------|----------|---------|---------|
-| `len(lista)` | Cantidad de elementos | ✗ | `int` | `n = len(lista)` |
-| `sorted(lista)` | Nueva lista ordenada | ✗ | `list` | `nueva = sorted(lista)` |
-| `min(lista)` | Elemento mínimo | ✗ | Elemento | `m = min(lista)` |
-| `max(lista)` | Elemento máximo | ✗ | Elemento | `m = max(lista)` |
-| `sum(lista)` | Suma de elementos (numéricos) | ✗ | Número | `s = sum(lista)` |
-| `any(lista)` | ¿Alguno es `True`? | ✗ | `bool` | `b = any(lista)` |
-| `all(lista)` | ¿Todos son `True`? | ✗ | `bool` | `b = all(lista)` |
-| `reversed(lista)` | Iterador invertido | ✗ | iterator | `for x in reversed(lista)` |
-| `enumerate(lista)` | Iterador (índice, valor) | ✗ | iterator | `for i, v in enumerate(lista)` |
-
----
-
-#### Operadores
-
-| Operador | Descripción | Ejemplo | Resultado |
-|----------|-------------|---------|-----------|
-| `+` | Concatenación | `[1,2] + [3,4]` | `[1, 2, 3, 4]` |
-| `*` | Repetición | `[1,2] * 3` | `[1, 2, 1, 2, 1, 2]` |
-| `in` | Pertenencia | `5 in [1,2,5]` | `True` |
-| `not in` | No pertenencia | `5 not in [1,2]` | `True` |
-| `[i]` | Acceso por índice | `lista[0]` | Primer elemento |
-| `[i:j]` | Slicing | `lista[1:3]` | Sublista |
-| `[i:j:k]` | Slicing con paso | `lista[::2]` | Elementos alternos |
-
----
-
-#### Cuándo Usar Cada Método: Guía Rápida
 
 :::{dibu}
 type: flowchart
@@ -2053,8 +1975,14 @@ objects:
   - {id: D, type: list, elements: [3, 4]}
 ```
 
-Para copiar listas anidadas completamente, necesitás **copia profunda**:
+:::
 
+:::{note} Para profundizar: copia profunda
+:class: dropdown
+
+Para copiar también las listas de adentro hace falta una **copia profunda**, con la función `deepcopy()` del módulo `copy`. Un módulo es un conjunto de funciones que se incorpora al programa con `import`.
+
+% chequeo: omitir
 ```{code-cell} ipython3
 import copy
 
@@ -2421,21 +2349,14 @@ primero = lista[0]
 
 ### 4. Copia superficial vs profunda
 
-Cuando copiás una lista que contiene otras listas (u otros objetos mutables), una copia superficial (`copy()` o `[:]`) solo copia la lista externa. Las listas internas siguen siendo las mismas en memoria, por lo que modificarlas afecta tanto a la copia como al original. Para listas anidadas, necesitás una copia profunda con `copy.deepcopy()`.
+Cuando copiás una lista que contiene otras listas (u otros objetos mutables), una copia superficial (`copy()` o `[:]`) solo copia la lista externa. Las listas internas siguen siendo las mismas en memoria, por lo que modificarlas afecta tanto a la copia como al original. La solución, la copia profunda, está en {ref}`referencias-memoria`.
 
 ```{code-cell} ipython3
 # Copia superficial - problemas con listas anidadas
 original = [[1, 2], [3, 4]]
 copia = original.copy()
 copia[0][0] = 999
-print(original)  # [[999, 2], [3, 4]] - modificó el original!
-
-# ✓ Copia profunda
-import copy
-original = [[1, 2], [3, 4]]
-copia = copy.deepcopy(original)
-copia[0][0] = 999
-print(original)  # [[1, 2], [3, 4]] - no afectó al original
+print(original)  # [[999, 2], [3, 4]] - ¡modificó el original!
 ```
 
 ---
