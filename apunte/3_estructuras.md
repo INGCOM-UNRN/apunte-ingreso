@@ -2425,7 +2425,13 @@ datos2 = [7, 9, 4]
 
 ## Ejercicios
 
-Los ejercicios de este capítulo están en la guía [Capítulo 3](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-3.html) del banco de enunciados, para resolver en [hijitus](https://ingcom-unrn.github.io/hijitus/).
+Del [banco de enunciados](https://ingcom-unrn.github.io/enunciados-python/):
+
+1. [Los ejercicios del capítulo 3](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-3.html), para resolver en [hijitus](https://ingcom-unrn.github.io/hijitus/).
+2. Las guías que acompañan todo el curso. Están ordenadas de menor a mayor: hacé las que usan lo visto hasta este capítulo.
+   - [Pruebas de escritorio en Python](https://ingcom-unrn.github.io/enunciados-python/guias/escritorio-python.html): seguir un programa con una tabla, sin la computadora.
+   - [Parsons en Python](https://ingcom-unrn.github.io/enunciados-python/guias/parsons-python.html): ordenar e indentar líneas mezcladas.
+   - [Depuración](https://ingcom-unrn.github.io/enunciados-python/guias/depuracion.html): encontrar errores con el depurador de hijitus.
 
 
 ---

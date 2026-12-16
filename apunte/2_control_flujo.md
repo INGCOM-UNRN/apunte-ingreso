@@ -2507,57 +2507,19 @@ if edad >= EDAD_MINIMA and edad <= EDAD_MAXIMA:
 
 ## Ejercicios
 
-Estos ejercicios son similares a los de la parte de algoritmos y también están pensados para ser resueltos en papel, o por lo menos, sin que el compilador nos ayude de entrada.
+Del [banco de enunciados](https://ingcom-unrn.github.io/enunciados-python/):
 
-1. [Parsons en Python](https://ingcom-unrn.github.io/enunciados-python/guias/parsons-python.html)
-2. [Depuración](https://ingcom-unrn.github.io/enunciados-python/guias/depuracion.html)
-3. [Pruebas de escritorio en Python](https://ingcom-unrn.github.io/enunciados-python/guias/escritorio-python.html)
-4. [Los ejercicios del capítulo 2](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-2.html), para resolver en [hijitus](https://ingcom-unrn.github.io/hijitus/)
+1. [Los ejercicios del capítulo 2](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-2.html), para resolver en [hijitus](https://ingcom-unrn.github.io/hijitus/).
+2. Las guías que acompañan todo el curso. Están ordenadas de menor a mayor: hacé las que usan lo visto hasta este capítulo.
+   - [Pruebas de escritorio en Python](https://ingcom-unrn.github.io/enunciados-python/guias/escritorio-python.html): seguir un programa con una tabla, sin la computadora.
+   - [Parsons en Python](https://ingcom-unrn.github.io/enunciados-python/guias/parsons-python.html): ordenar e indentar líneas mezcladas.
+   - [Depuración](https://ingcom-unrn.github.io/enunciados-python/guias/depuracion.html): encontrar errores con el depurador de hijitus.
 
----
-(uso-ia-control-flujo)= 
-## Uso Ético y Efectivo de la IA en Control de Flujo
-
-:::{important} La IA: Tu Asistente de Aprendizaje, No Tu Reemplazo
-Aprender {term}`control de flujo` es aprender a **pensar algorítmicamente**. La IA puede ayudarte a refinar tu lógica, pero no puede desarrollar esta habilidad por vos. **Vos debés ser quien diseñe la solución.**
+:::{tip} Con IA
+Si usás IA para practicar, diseñá vos el algoritmo: las condiciones, cuándo repetir y cuándo terminar son justamente lo que estás aprendiendo. En el {ref}`Apéndice Z <uso-ia-control-flujo>` hay ejemplos de pedidos útiles para este capítulo, y la guía [Uso responsable de la IA](https://ingcom-unrn.github.io/enunciados-python/guias/uso-ia.html) tiene ejercicios para practicarlo.
 :::
 
-### Buenas Prácticas para Control de Flujo
-
-#### Generar Ejercicios Adicionales
-
-- “Genera cinco ejercicios sobre condicionales `if-elif-else` que involucren validación de rangos de números”.
-- “Crea ejercicios de lazos `while` que requieran el uso de banderas de control”.
-
-#### Obtener Pistas sobre Lógica
-
-- “Tengo un programa que debe verificar si un número está entre 10 y 20. Mi condición es `if numero > 10 and numero < 20:` pero falla con 10 y 20. ¿Por qué?”
-- “Estoy escribiendo un lazo para pedir números hasta que el usuario ingrese 0, pero no sé cómo estructurarlo. ¿Cuál sería el esqueleto básico?”
-
-#### Refactorizar Condiciones Complejas
-
-- “Esta condición es muy larga y difícil de leer: `if (edad >= 18 and tiene_dni and (es_estudiante or es_empleado)) or es_admin:`. ¿Cómo puedo mejorarla?”
-
-### Errores Comunes en este Módulo
-
-:::{warning} No pidas que la IA diseñe tu algoritmo
-El diseño del algoritmo (decidir qué condiciones usar, cómo estructurar el lazo, cuándo terminar) es **la habilidad que estás aprendiendo**. Si la IA lo hace por vos, no estás aprendiendo nada.
-
-**Desarrollá tu algoritmo primero**, luego pedí ayuda para refinarlo.
-:::
-
-### Ejercicio de Reflexión
-
-Antes de pedir ayuda a la IA sobre un ejercicio de {term}`control de flujo`, preguntate:
-
-1. ¿Cuál es la condición que quiero verificar?
-2. ¿Qué debe pasar si es verdadera? ¿Y si es falsa?
-3. ¿Necesito repetir algo? ¿Cuántas veces? ¿Hasta cuándo?
-
-Si podés responder estas preguntas, **ya sabés cómo resolver el ejercicio**. La IA solo debería ayudarte con detalles de sintaxis o refinamiento.
-
 ---
-
 ## Resumen Visual
 
 Antes de terminar, repasemos todo lo que aprendiste en este capítulo con un mapa visual:

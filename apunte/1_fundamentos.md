@@ -2037,7 +2037,14 @@ precio_con_iva = precio_sin_iva * (1 + TASA_IVA)
 
 ## Ejercicios
 
-Ya estás listo para encarar los ejercicios de la guía [Capítulo 1: Fundamentos](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-1.html) y empezar a visitar el [Gimnasio](https://ingcom-unrn.github.io/enunciados-python/), el banco de ejercicios del curso.
+Del [banco de enunciados](https://ingcom-unrn.github.io/enunciados-python/):
+
+1. [Los ejercicios del capítulo 1](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-1.html), para resolver en [hijitus](https://ingcom-unrn.github.io/hijitus/).
+2. Las guías que acompañan todo el curso. Están ordenadas de menor a mayor: hacé las que usan lo visto hasta este capítulo.
+   - [Pruebas de escritorio en Python](https://ingcom-unrn.github.io/enunciados-python/guias/escritorio-python.html): seguir un programa con una tabla, sin la computadora.
+   - [Parsons en Python](https://ingcom-unrn.github.io/enunciados-python/guias/parsons-python.html): ordenar e indentar líneas mezcladas.
+   - [Depuración](https://ingcom-unrn.github.io/enunciados-python/guias/depuracion.html): encontrar errores con el depurador de hijitus.
+
 
 ## Resumen Visual 
 

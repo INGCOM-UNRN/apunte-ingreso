@@ -1,11 +1,13 @@
 ---
-title: Z - La guIA de la IA
+title: Uso Responsable de la IA
+short_title: Z - Uso de IA
 description: Guía para aprovechar la IA como herramienta de aprendizaje efectiva
 ---
 
+(uso-ia)=
 # Uso Responsable de Inteligencia Artificial
 
-La Inteligencia Artificial (IA) puede ser una herramienta poderosa para potenciar tu aprendizaje en programación, pero solo si se usa de manera estratégica y responsable. Este capítulo te guiará sobre cómo sacar el máximo provecho de asistentes de IA sin comprometer tu desarrollo como programador.
+La Inteligencia Artificial (IA) puede ser una herramienta poderosa para potenciar tu aprendizaje en programación, pero solo si se usa de manera estratégica y responsable. Este apéndice te guía sobre cómo sacar el máximo provecho de asistentes de IA sin comprometer tu desarrollo como programador.
 
 ## La Metáfora del Gimnasio
 
@@ -1121,6 +1123,47 @@ Estoy trabado con un problema. Antes de pedirte ayuda directa, quiero organizar 
 > 
 > Si `suma` permanece en 0 durante todo el lazo, el problema está en la actualización. Si cambia pero al final es 0, el problema está en dónde lo inicializás o devolvés.
 
+(uso-ia-control-flujo)= 
+### Caso 6: Condicionales y Lazos
+
+:::{important} La IA: Tu Asistente de Aprendizaje, No Tu Reemplazo
+Aprender {term}`control de flujo` es aprender a **pensar algorítmicamente**. La IA puede ayudarte a refinar tu lógica, pero no puede desarrollar esta habilidad por vos. **Vos debés ser quien diseñe la solución.**
+:::
+
+#### Buenas Prácticas para Control de Flujo
+
+##### Generar Ejercicios Adicionales
+
+- “Genera cinco ejercicios sobre condicionales `if-elif-else` que involucren validación de rangos de números”.
+- “Crea ejercicios de lazos `while` que requieran el uso de banderas de control”.
+
+##### Obtener Pistas sobre Lógica
+
+- “Tengo un programa que debe verificar si un número está entre 10 y 20. Mi condición es `if numero > 10 and numero < 20:` pero falla con 10 y 20. ¿Por qué?”
+- “Estoy escribiendo un lazo para pedir números hasta que el usuario ingrese 0, pero no sé cómo estructurarlo. ¿Cuál sería el esqueleto básico?”
+
+##### Refactorizar Condiciones Complejas
+
+- “Esta condición es muy larga y difícil de leer: `if (edad >= 18 and tiene_dni and (es_estudiante or es_empleado)) or es_admin:`. ¿Cómo puedo mejorarla?”
+
+#### Errores Comunes en este Módulo
+
+:::{warning} No pidas que la IA diseñe tu algoritmo
+El diseño del algoritmo (decidir qué condiciones usar, cómo estructurar el lazo, cuándo terminar) es **la habilidad que estás aprendiendo**. Si la IA lo hace por vos, no estás aprendiendo nada.
+
+**Desarrollá tu algoritmo primero**, luego pedí ayuda para refinarlo.
+:::
+
+#### Ejercicio de Reflexión
+
+Antes de pedir ayuda a la IA sobre un ejercicio de {term}`control de flujo`, preguntate:
+
+1. ¿Cuál es la condición que quiero verificar?
+2. ¿Qué debe pasar si es verdadera? ¿Y si es falsa?
+3. ¿Necesito repetir algo? ¿Cuántas veces? ¿Hasta cuándo?
+
+Si podés responder estas preguntas, **ya sabés cómo resolver el ejercicio**. La IA solo debería ayudarte con detalles de sintaxis o refinamiento.
+
 ## Ética y Responsabilidad Académica
 
 El uso de IA en contextos educativos plantea cuestiones éticas importantes que van más allá de simplemente "está permitido" o "está prohibido". Esta sección explora las dimensiones éticas del uso de IA en tu formación como programador.
@@ -1308,6 +1351,10 @@ La ética no es algo que se "activa" solo para evaluaciones. Es un hábito que s
 - **Pedí ayuda humana**: Docentes, compañeros, tutores, están para ayudarte a aprender de forma legítima
 
 ## Recursos Complementarios
+
+### Para Practicar
+
+- [Uso responsable de la IA](https://ingcom-unrn.github.io/enunciados-python/guias/uso-ia.html), la guía del banco de enunciados: prompts deficientes para mejorar, prompting socrático, explicación por capas y casos éticos.
 
 ### Para Profundizar
 
