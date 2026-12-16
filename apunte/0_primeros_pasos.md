@@ -228,15 +228,79 @@ Esta guía es una aplicación directa del {ref}`método de Pólya <polya-compren
 
 ### Los Símbolos Básicos
 
-Estos son los símbolos fundamentales:
+Estos son los símbolos fundamentales. Cada uno tiene una forma distinta, así que, de un vistazo, se sabe qué clase de paso es:
 
-```{figure} 0_primeros_pasos/simbolos_flujo.svg
-:label: fig-simbolos-flujo
-:align: center
-:width: 95%
+(fig-simbolos-flujo)=
+:::::{grid} 1 2 2 3
 
-Símbolos estándar de diagramas de flujo
-```
+::::{grid-item-card} Óvalo: inicio y fin
+Marcan dónde empieza y dónde termina el algoritmo. Hay un solo inicio y un solo fin.
+
+:::{dibu}
+type: flowchart
+start: INICIO
+end: FIN
+steps:
+  - "..."
+:::
+::::
+
+::::{grid-item-card} Rectángulo: proceso
+Un cálculo o una asignación: guarda un valor en una variable.
+
+:::{dibu}
+type: flowchart
+start: false
+end: false
+steps:
+  - "suma ⟸ a + b"
+:::
+::::
+
+::::{grid-item-card} Paralelogramo: entrada y salida
+Lee un dato del usuario (`LEER`) o le muestra un resultado (`MOSTRAR`).
+
+:::{dibu}
+type: flowchart
+start: false
+end: false
+steps:
+  - {io: "LEER numero"}
+  - {io: "MOSTRAR numero"}
+:::
+::::
+
+::::{grid-item-card} Rombo: decisión
+Una pregunta por sí o por no. El camino se divide en dos y las ramas se vuelven a juntar.
+
+:::{dibu}
+type: flowchart
+start: false
+end: false
+steps:
+  - if: "¿edad >= 18?"
+    then:
+      - {io: "MOSTRAR \"Mayor\""}
+    else:
+      - {io: "MOSTRAR \"Menor\""}
+:::
+::::
+
+::::{grid-item-card} Rombo: lazo
+La misma pregunta, pero con una flecha que vuelve: mientras la respuesta sea sí, los pasos del lazo se repiten.
+
+:::{dibu}
+type: flowchart
+start: false
+end: false
+steps:
+  - while: "¿contador <= 5?"
+    do:
+      - "..."
+:::
+::::
+
+:::::
 
 **Resumen de símbolos:**
 
