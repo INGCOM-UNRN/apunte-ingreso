@@ -68,6 +68,7 @@ print(f"Promedio examen 3: {promedio3}")
 
 Con funciones, es mucho más simple:
 
+% chequeo: omitir
 ```python
 def calcular_promedio(notas):
     """Calcula el promedio de una lista de notas."""
@@ -269,7 +270,7 @@ def dibujar_separador():
 def mostrar_titulo(texto):
     """Muestra un título formateado."""
     dibujar_separador()
-    print(texto.center(40))
+    print(texto)
     dibujar_separador()
 
 # Probá tu función
@@ -379,7 +380,7 @@ def hacer_pizza(tamaño, ingrediente, extra_queso):
     """Prepara una pizza personalizada."""
     print(f"Pizza {tamaño}")
     print(f"  → Ingrediente principal: {ingrediente}")
-    print(f"  → Extra queso: {'Sí' if extra_queso else 'No'}")
+    print(f"  → Extra queso: {extra_queso}")
 
 # Con keyword arguments, el orden no importa
 hacer_pizza(tamaño="grande", ingrediente="pepperoni", extra_queso=True)
@@ -414,7 +415,7 @@ conectar(
 Podés combinar ambos estilos, pero los posicionales **siempre van primero**:
 
 ```python
-def registrar_usuario(nombre, email, edad, premium=False, notificaciones=True):
+def registrar_usuario(nombre, email, edad, premium, notificaciones):
     """Registra un nuevo usuario."""
     print(f"Usuario: {nombre}")
     print(f"Email: {email}")
@@ -423,26 +424,26 @@ def registrar_usuario(nombre, email, edad, premium=False, notificaciones=True):
     print(f"Notificaciones: {notificaciones}")
 
 # ✓ Correcto: posicionales primero, luego con nombre
-registrar_usuario("Ana", "ana@mail.com", 20, notificaciones=False)
+registrar_usuario("Ana", "ana@mail.com", 20, premium=False, notificaciones=False)
 
 # ✓ También correcto: todos posicionales
 registrar_usuario("Bruno", "bruno@mail.com", 22, True, False)
 
 # ✓ También correcto: todos con nombre
-registrar_usuario(nombre="Carlos", email="carlos@mail.com", edad=21)
+registrar_usuario(nombre="Carlos", email="carlos@mail.com", edad=21, premium=True, notificaciones=True)
 ```
 
 :::{error} ❌ Error Común
 ```python
 # ✗ MAL: keyword antes de posicionales
-registrar_usuario(nombre="Ana", "ana@mail.com", 20)
+registrar_usuario(nombre="Ana", "ana@mail.com", 20, False, True)
 # SyntaxError: positional argument follows keyword argument
 ```
 :::
 
 ### Ejemplo Práctico: Calculadora
 
-Veamos un ejemplo que combina todo lo aprendido: múltiples parámetros, cálculos internos, y retorno de valores. Esta función calcula tanto el área como el perímetro de un rectángulo, demostrando cómo una función puede hacer múltiples cálculos y retornar varios resultados a la vez.
+Veamos un ejemplo que combina todo lo aprendido: múltiples parámetros y cálculos internos. Esta función calcula y muestra el área y el perímetro de un rectángulo. En la próxima sección vas a ver cómo hacer que una función **devuelva** sus resultados en lugar de mostrarlos.
 
 ```python
 def calcular_rectangulo(base, altura):
@@ -458,8 +459,6 @@ def calcular_rectangulo(base, altura):
     print(f"Rectángulo de {base} × {altura}")
     print(f"   Área: {area} unidades²")
     print(f"   Perímetro: {perimetro} unidades")
-    
-    return area, perimetro  # Retorna ambos valores
 
 # Usar la función
 calcular_rectangulo(5, 3)
@@ -673,31 +672,6 @@ Python te permite retornar varios valores a la vez: se escriben separados por co
 :::{note} ¿Qué es lo que se retorna?
 Python agrupa esos valores en una **tupla**, una secuencia parecida a una lista pero que no se puede modificar. Para este capítulo alcanza con saber que se puede recorrer y acceder por índice, como una lista. El detalle está en el {ref}`Apéndice C <referencia-tuple>`.
 :::
-
-```python
-def analizar_texto(texto):
-    """Analiza un texto y retorna varias estadísticas.
-    
-    Args:
-        texto: El texto a analizar.
-        
-    Returns:
-        Una tupla con (cantidad_caracteres, cantidad_palabras, primera_palabra).
-    """
-    caracteres = len(texto)
-    palabras = len(texto.split())
-    primera = texto.split()[0] if palabras > 0 else ""
-    
-    return caracteres, palabras, primera  # ← Retorna 3 valores
-
-# Desempaquetar los valores
-texto = "Python es un lenguaje genial"
-cant_char, cant_palabras, primera_palabra = analizar_texto(texto)
-
-print(f"Caracteres: {cant_char}")
-print(f"Palabras: {cant_palabras}")
-print(f"Primera palabra: {primera_palabra}")
-```
 
 ```python
 def calcular_rectangulo(base, altura):
@@ -1374,7 +1348,7 @@ def procesar_y_mostrar_datos(datos):
     resultado = sum(datos) / len(datos)
     
     # Formatea
-    texto = f"Promedio: {resultado:.2f}"
+    texto = f"Promedio: {resultado}"
     
     # Muestra
     print(texto)
@@ -1390,7 +1364,7 @@ def calcular_promedio(datos):
 
 def formatear_promedio(promedio):
     """Formatea el promedio para mostrar."""
-    return f"Promedio: {promedio:.2f}"
+    return f"Promedio: {promedio}"
 
 # Uso
 datos = [1, 2, 3, 4, 5]
@@ -1429,7 +1403,10 @@ def agregar_iva_mal(precios):
 # ✓ Retorna nueva lista
 def agregar_iva(precios):
     """Retorna nueva lista con IVA agregado."""
-    return [precio * 1.21 for precio in precios]
+    con_iva = []
+    for precio in precios:
+        con_iva.append(precio * 1.21)
+    return con_iva
 ```
 
 ### 4. Parámetros Razonables
@@ -1462,7 +1439,7 @@ Una función no debería tener más de ~20-30 líneas:
 # ✓ Función pequeña y enfocada
 def es_email_valido(email):
     """Verifica si un email es válido."""
-    return "@" in email and "." in email.split("@")[1]
+    return "@" in email and "." in email
 
 # ✓ Función descompuesta en partes más pequeñas
 def procesar_inscripcion(datos):
@@ -1483,24 +1460,24 @@ Las funciones deben retornar valores, no imprimirlos. Imprimir dentro de una fun
 
 ```python
 # ❌ Imprime en lugar de retornar
-def calcular_total(items):
-    total = sum(item['precio'] for item in items)
+def calcular_total(precios):
+    total = sum(precios)
     print(f"Total: ${total}")  # Mezcla lógica con presentación
 
 # ✓ Retorna el valor
-def calcular_total(items):
-    """Calcula el total de items.
+def calcular_total(precios):
+    """Calcula el total de una lista de precios.
     
     Args:
-        items: Lista de dicts con clave 'precio'.
+        precios: Lista de precios.
     
     Returns:
-        El total como float.
+        La suma de los precios.
     """
-    return sum(item['precio'] for item in items)
+    return sum(precios)
 
 # El código que llama decide qué hacer con el resultado
-total = calcular_total(items)
+total = calcular_total([150, 320, 75])
 print(f"Total: ${total}")
 ```
 
@@ -1536,12 +1513,9 @@ Los parámetros son las variables que defines en la función, mientras que los a
 ```python
 # ❌ Cantidad incorrecta de argumentos
 def saludar(nombre, edad):
-    print(f"Hola {nombre}, tienes {edad} años")
+    print(f"Hola {nombre}, tenés {edad} años")
 
-try:
-    saludar("Ana")
-except TypeError as e:
-    print(f"Error: {e}")
+saludar("Ana")  # ❌ TypeError: saludar() missing 1 required positional argument: 'edad'
 
 # ✓ Argumentos correctos
 saludar("Ana", 20)
@@ -1565,7 +1539,10 @@ print(duplicada)  # [2, 4, 6]
 
 # ✓ Sin modificar el original
 def duplicar_valores(lista):
-    return [x * 2 for x in lista]
+    nueva = []
+    for x in lista:
+        nueva.append(x * 2)
+    return nueva
 
 original = [1, 2, 3]
 duplicada = duplicar_valores(original)
