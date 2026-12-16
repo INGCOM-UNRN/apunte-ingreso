@@ -186,6 +186,7 @@ canciones = [
 
 ::::{grid-item-card} Set
 **Etiquetas únicas de un blog**
+% chequeo: omitir
 ```python
 tags = {"python", "tutorial", "datos"}
 # No puede haber "python" dos veces
@@ -382,18 +383,13 @@ print(letras[-5])  # ❌ Error
 
 Intentar acceder a un índice que no existe (por ejemplo, índice 5 en una lista de 2 elementos) causará un error `IndexError`. Siempre verificá el tamaño de la lista si no estás seguro.
 
-```{code-cell} ipython3
-# Ejemplo de error
+```python
 frutas = ["🍎", "🍌"]
-
-# ❌ Esto da error (solo hay 2 elementos: índices 0 y 1)
-try:
-    print(frutas[5])
-except IndexError as e:
-    print(f"ERROR: {e}")
-    print(f"La lista solo tiene {len(frutas)} elementos")
-    print(f"   Índices válidos: 0 a {len(frutas)-1}")
+print(len(frutas))  # 2: los índices válidos son 0 y 1
+print(frutas[5])    # ❌ IndexError: list index out of range
 ```
+
+El mensaje `list index out of range` dice exactamente eso: el índice está fuera del rango de la lista.
 :::
 
 ### Slicing: Cortar Rebanadas de la Lista 🍰
@@ -628,6 +624,7 @@ La **mutabilidad** es la capacidad de un objeto de cambiar su estado o contenido
 - Una vez escrito, **NO podés cambiar**.
 - Es **{term}`inmutable`**. Las tuplas no son parte de este capítulo; si te interesan, están en el {ref}`Apéndice C <referencia-tuple>`.
 
+% chequeo: omitir
 ```python
 # Mutable (lista) - ✓ Podés cambiar
 compras = ["pan", "leche"]
@@ -930,14 +927,15 @@ print("Después de remove:", frutas)  # Solo elimina la primera banana
 
 Si intentás remover algo que no está, Python lanza un error.
 
-```{code-cell} ipython3
-# ❌ Si el valor no existe, da error
+```python
 frutas = ["🍎 manzana", "🍊 naranja"]
+frutas.remove("🍌 banana")  # ❌ ValueError: list.remove(x): x not in list
+```
 
-try:
-    frutas.remove("🍌 banana")  # No existe
-except ValueError as e:
-    print(f"❌ ERROR: {e}")
+Para evitarlo, se verifica antes con `in`, que con una lista pregunta si el valor es uno de sus elementos:
+
+```{code-cell} ipython3
+frutas = ["🍎 manzana", "🍊 naranja"]
 
 # ✓ Verificar antes de eliminar
 if "🍌 banana" in frutas:
@@ -1152,14 +1150,15 @@ print(f"Segunda banana está en posición: {segunda_banana}")  # 4
 
 Si el elemento no está en la lista, `index()` falla con un error.
 
-```{code-cell} ipython3
-# ❌ Si el elemento no existe, da error
+```python
 frutas = ["🍎 manzana", "🍌 banana"]
+pos = frutas.index("🍇 uva")  # ❌ ValueError: '🍇 uva' is not in list
+```
 
-try:
-    pos = frutas.index("🍇 uva")
-except ValueError as e:
-    print(f"❌ ERROR: {e}")
+Igual que con `remove()`, se verifica antes con `in`:
+
+```{code-cell} ipython3
+frutas = ["🍎 manzana", "🍌 banana"]
 
 # ✓ Verificar antes de buscar
 if "🍇 uva" in frutas:
@@ -1375,8 +1374,7 @@ nueva = sorted(lista)
 print(nueva)  # [1, 2, 3]
 print(lista)  # [3, 1, 2]
 
-# ✓ Funciona con cualquier iterable
-sorted((3,1,2))  # [1, 2, 3]
+# ✓ También funciona con una cadena: devuelve una lista de letras ordenadas
 sorted("cab")    # ['a', 'b', 'c']
 ```
 
@@ -1591,8 +1589,8 @@ frutas = ["🍎 manzana", "🍌 banana", "🍊 naranja"]
 for i, fruta in enumerate(frutas):
     print(f"{i+1}. {fruta}")  # Numeración desde 1
 
-# enumerate() con inicio personalizado
-for i, fruta in enumerate(frutas, start=1):
+# enumerate() con inicio personalizado: el segundo valor indica desde qué número contar
+for i, fruta in enumerate(frutas, 1):
     print(f"{i}. {fruta}")  # Más directo
 ```
 
@@ -1685,7 +1683,7 @@ for num in numeros:
 # Ejemplo 3: Enumerar con formato
 tareas = ["Estudiar", "💻 Programar", "🏃 Ejercicio"]
 print("MI LISTA DE TAREAS:")
-for i, tarea in enumerate(tareas, start=1):
+for i, tarea in enumerate(tareas, 1):
     print(f"  {i}. {tarea}")
 ```
 
@@ -1972,6 +1970,7 @@ Un **set** es una {term}`colección` **no ordenada** de elementos **únicos**. E
 
 Los sets se crean usando llaves `{}` con elementos separados por comas, o con la función `set()` pasando cualquier iterable. Es importante recordar que para crear un set vacío debés usar `set()`, ya que `{}` crea un diccionario vacío. Los sets automáticamente eliminan duplicados al crearlos.
 
+% chequeo: omitir
 ```{code-cell} ipython3
 # Con llaves
 numeros = {1, 2, 3, 4, 5}
@@ -1983,7 +1982,7 @@ print(letras)  # {'a', 'b', 'r', 'c', 'd'} - sin duplicados
 
 # Set vacío (DEBE usar set(), no {})
 vacio = set()   # Set vacío
-no_set = {}     # Esto es un diccionario vacío
+no_set = {}     # ¡Esto NO es un set! Es un diccionario vacío (ver Apéndice C)
 ```
 
 :::{warning} Sets no tienen orden
@@ -2180,7 +2179,10 @@ for n in numeros:
 
 # ✓ Correcto - crear nueva lista
 numeros = [1, 2, 3, 4, 5]
-impares = [n for n in numeros if n % 2 != 0]
+impares = []
+for n in numeros:
+    if n % 2 != 0:
+        impares.append(n)
 ```
 
 ### 2. Confundir métodos que modifican vs que retornan
@@ -2284,16 +2286,16 @@ lista.extend([6, 7, 8])
 
 ### 4. Nombrar Estructuras Descriptivamente
 
-Los nombres de variables deben describir qué contienen, no su tipo. Nombres como `lista1` o `dict2` no comunican nada útil. En cambio, nombres como `estudiantes_aprobados` o `precio_por_producto` hacen que el código sea autoexplicativo. Esto es especialmente importante en Python donde no hay declaraciones de tipo explícitas.
+Los nombres de variables deben describir qué contienen, no su tipo. Nombres como `lista1` o `datos2` no comunican nada útil. En cambio, nombres como `estudiantes_aprobados` o `notas_del_parcial` hacen que el código sea autoexplicativo. Esto es especialmente importante en Python donde no hay declaraciones de tipo explícitas.
 
 ```{code-cell} ipython3
 # ✓ Descriptivo
 estudiantes_aprobados = ["Ana", "Bruno"]
-precio_por_producto = {"manzana": 2.5, "banana": 1.8}
+notas_del_parcial = [7, 9, 4]
 
 # ❌ Poco claro
 lista1 = ["Ana", "Bruno"]
-dict2 = {"manzana": 2.5, "banana": 1.8}
+datos2 = [7, 9, 4]
 ```
 
 ---
