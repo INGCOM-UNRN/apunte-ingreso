@@ -1,6 +1,6 @@
 ---
 title: Guía Completa de F-Strings en Python
-short_title: A - F-Strings
+short_title: B - F-Strings
 subtitle: Dominando la creación moderna de cadenas en Python
 ---
 
@@ -95,7 +95,7 @@ mensaje = f"Me llamo {nombre} y tengo {edad} años"
 
 La anatomía de una f-string es simple:
 
-```{figure} ./A_fstrings/fstring_anatomia.svg
+```{figure} ./B_fstrings/fstring_anatomia.svg
 :label: fig-fstring-anatomia
 :align: center
 :width: 90%

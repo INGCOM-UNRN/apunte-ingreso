@@ -39,16 +39,22 @@ project:
         - file: apunte/3_estructuras.md
         - file: apunte/4_funciones.md
         - file: apunte/5_como_pensar.md
-    - title: Extras
+    - title: Herramientas
       children:
-        - file: extras/A_fstrings.md
-        - file: extras/B_excepciones.md
-        - file: extras/C_modulos.md
-        - file: extras/D_estilo.md
-        - file: extras/E_hijitus.md
-        - file: extras/F_rubrica.md
-        - file: extras/H_diccionarios.md
-        - file: extras/I_descomposicion.md
+        - file: extras/A_hijitus.md
+    - title: Para profundizar
+      children:
+        - file: extras/B_fstrings.md
+        - file: extras/C_diccionarios.md
+        - file: extras/D_excepciones.md
+        - file: extras/E_descomposicion.md
+    - title: Referencia
+      children:
+        - file: extras/F_referencia.md
+        - file: extras/G_estilo.md
+    - title: El curso
+      children:
+        - file: extras/H_rubrica.md
         - file: extras/Z_ia.md
     - title: Gimnasio de ejercicios
       url: https://ingcom-unrn.github.io/enunciados-python/

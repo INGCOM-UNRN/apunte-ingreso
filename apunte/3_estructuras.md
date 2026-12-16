@@ -150,7 +150,7 @@ Al finalizar este capítulo, podrás usar:
 1. **Listas** → Guardar cosas que cambian (lista de compras).
 2. **Sets** → Guardar elementos únicos ({term}`unicidad`) (sin repetidos).
 
-Los diccionarios tienen su propio {ref}`Apéndice H <diccionarios>`. Las tuplas y los métodos de cadenas quedan como material de consulta en el {ref}`Apéndice C <referencia-tipos>`.
+Los diccionarios tienen su propio {ref}`Apéndice C <diccionarios>`. Las tuplas y los métodos de cadenas quedan como material de consulta en el {ref}`Apéndice F <referencia-tipos>`.
 :::
 
 ---
@@ -667,7 +667,7 @@ La **mutabilidad** es la capacidad de un objeto de cambiar su estado o contenido
 
 **Tupla Python = Texto en piedra:**
 - Una vez escrito, **NO podés cambiar**.
-- Es **{term}`inmutable`**. Las tuplas no son parte de este capítulo; si te interesan, están en el {ref}`Apéndice C <referencia-tuple>`.
+- Es **{term}`inmutable`**. Las tuplas no son parte de este capítulo; si te interesan, están en el {ref}`Apéndice F <referencia-tuple>`.
 
 % chequeo: omitir
 ```python
@@ -1792,7 +1792,7 @@ for i, tarea in enumerate(tareas, 1):
 
 ### Cuándo Usar Cada Método
 
-La tabla completa de métodos de listas, con lo que devuelve cada uno y si modifica la lista, está en el {ref}`Apéndice C <referencia-list>`. Para elegir, alcanza con dos preguntas: ¿querés cambiar la lista o sólo consultarla? Y si la cambiás, ¿agregás, sacás o reordenás?
+La tabla completa de métodos de listas, con lo que devuelve cada uno y si modifica la lista, está en el {ref}`Apéndice F <referencia-list>`. Para elegir, alcanza con dos preguntas: ¿querés cambiar la lista o sólo consultarla? Y si la cambiás, ¿agregás, sacás o reordenás?
 
 
 :::{dibu}
@@ -2112,7 +2112,7 @@ print(letras)  # {'a', 'b', 'r', 'c', 'd'} - sin duplicados
 
 # Set vacío (DEBE usar set(), no {})
 vacio = set()   # Set vacío
-no_set = {}     # ¡Esto NO es un set! Es un diccionario vacío (ver Apéndice H)
+no_set = {}     # ¡Esto NO es un set! Es un diccionario vacío (ver Apéndice C)
 ```
 
 :::{warning} Sets no tienen orden
@@ -2482,7 +2482,7 @@ unicos = {1, 2, 3, 3}
 | **Duplicados** | ✓ | ✗ |
 | **Acceso** | Índice | No |
 
-Las tuplas están en el {ref}`Apéndice C <referencia-tipos>` y los diccionarios en el {ref}`Apéndice H <diccionarios>`.
+Las tuplas están en el {ref}`Apéndice F <referencia-tipos>` y los diccionarios en el {ref}`Apéndice C <diccionarios>`.
 
 :::{tip} Checklist de lo aprendido
 

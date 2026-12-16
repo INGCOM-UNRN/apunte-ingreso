@@ -731,7 +731,7 @@ def dividir_anidado(a, b):
 Python te permite retornar varios valores a la vez: se escriben separados por comas después de `return`, y quien llama a la función los recibe en el mismo orden, en varias variables separadas por comas.
 
 :::{note} ¿Qué es lo que se retorna?
-Python agrupa esos valores en una **tupla**, una secuencia parecida a una lista pero que no se puede modificar. Para este capítulo alcanza con saber que se puede recorrer y acceder por índice, como una lista. El detalle está en el {ref}`Apéndice C <referencia-tuple>`.
+Python agrupa esos valores en una **tupla**, una secuencia parecida a una lista pero que no se puede modificar. Para este capítulo alcanza con saber que se puede recorrer y acceder por índice, como una lista. El detalle está en el {ref}`Apéndice F <referencia-tuple>`.
 :::
 
 ```python
@@ -2331,7 +2331,7 @@ Antes de considerar que tu descomposición está completa, verificá:
 
 
 :::{seealso} Para profundizar
-En el {ref}`Apéndice I <descomposicion-profundidad>` hay dos casos de estudio completos (un validador de contraseñas y una calculadora de IMC), los niveles de descomposición y más ejercicios. Usan algunas herramientas de los apéndices, como las excepciones y los diccionarios.
+En el {ref}`Apéndice E <descomposicion-profundidad>` hay dos casos de estudio completos (un validador de contraseñas y una calculadora de IMC), los niveles de descomposición y más ejercicios. Usan algunas herramientas de los apéndices, como las excepciones y los diccionarios.
 :::
 
 ## Ejercicios

@@ -1,6 +1,6 @@
 ---
 title: Manejo de Excepciones
-short_title: B - Excepciones
+short_title: D - Excepciones
 subtitle: Aprende a manejar errores como un profesional
 ---
 
@@ -67,7 +67,7 @@ except ValueError:
 (que-son-excepciones)=
 ## ¿Qué es una Excepción?
 
-```{figure} ./B_excepciones/try_except_flujo.svg
+```{figure} ./D_excepciones/try_except_flujo.svg
 :name: fig-flujo-excepciones
 :align: center
 :width: 90%
@@ -179,7 +179,7 @@ ZeroDivisionError: division by zero         ← Tipo de error + mensaje
 
 Python tiene una familia de excepciones. Conocerlas es como conocer las señales de tránsito.
 
-```{figure} ./B_excepciones/jerarquia_excepciones.svg
+```{figure} ./D_excepciones/jerarquia_excepciones.svg
 :name: fig-jerarquia-excepciones
 :align: center
 :width: 95%
@@ -739,7 +739,7 @@ style: blockly
 
 A veces VOS querés lanzar una excepción. Es como decir: ”¡Alto! Esto no debería pasar”.
 
-```{figure} ./B_excepciones/raise_excepcion.svg
+```{figure} ./D_excepciones/raise_excepcion.svg
 :name: fig-raise-excepcion
 :align: center
 :width: 90%

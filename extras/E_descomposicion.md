@@ -1,6 +1,6 @@
 ---
 title: Descomposición en Profundidad
-short_title: I - Descomposición
+short_title: E - Descomposición
 subtitle: Casos de estudio para dividir programas grandes en funciones.
 ---
 
@@ -11,10 +11,10 @@ Este apéndice continúa la sección de {ref}`descomposición funcional <descomp
 
 :::{note} Antes de empezar
 Los ejemplos usan herramientas que no están en los capítulos, sino en los apéndices:
-- excepciones (`try`/`except`), en el {ref}`Apéndice B <excepciones-capitulo>`;
-- métodos de cadenas, como `isupper()`, en el {ref}`Apéndice C <referencia-str>`;
-- diccionarios, en el {ref}`Apéndice H <diccionarios>`;
-- formato de números en f-strings, como `:.2f`, en el {ref}`Apéndice A <fstrings>`.
+- formato de números en f-strings, como `:.2f`, en el {ref}`Apéndice B <fstrings>`;
+- diccionarios, en el {ref}`Apéndice C <diccionarios>`;
+- excepciones (`try`/`except`), en el {ref}`Apéndice D <excepciones-capitulo>`;
+- métodos de cadenas, como `isupper()`, en el {ref}`Apéndice F <referencia-str>`.
 
 Si todavía no los leíste, podés seguir la idea de cada caso igual: lo importante es **cómo** se divide el programa, no cada línea.
 :::

@@ -1,6 +1,6 @@
 ---
 title: Hijitus IDE
-short_title: E - Hijitus IDE
+short_title: A - Hijitus
 subtitle: El entorno de trabajo.
 ---
 

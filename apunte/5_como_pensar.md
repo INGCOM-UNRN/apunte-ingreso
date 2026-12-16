@@ -402,7 +402,7 @@ print(es_contraseña_segura(""))             # False
 Si una línea no muestra lo que dice su comentario, ya sabés qué caso mirar. Un caso borde que conviene agregar: una contraseña de **exactamente** 8 caracteres, como `"Clave202"`. Así se comprueba que la comparación es `< 8` y no `<= 8`.
 
 :::{note} Más adelante
-Python tiene formas más cortas de preguntar si un carácter es mayúscula (los métodos de cadenas, en el {ref}`Apéndice C <referencia-str>`). La lógica es la misma: el plan no cambia, sólo la traducción.
+Python tiene formas más cortas de preguntar si un carácter es mayúscula (los métodos de cadenas, en el {ref}`Apéndice F <referencia-str>`). La lógica es la misma: el plan no cambia, sólo la traducción.
 :::
 
 ---

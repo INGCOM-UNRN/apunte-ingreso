@@ -32,7 +32,7 @@ Pensar antes de programar, todavía sin Python.
 - Referencias y copias, con diagramas de memoria.
 - Sets: elementos únicos y operaciones de conjuntos.
 
-Los diccionarios están en el Apéndice H; las tuplas y los métodos de cadenas, en el Apéndice C.
+Los diccionarios están en el Apéndice C; las tuplas y los métodos de cadenas, en el Apéndice F.
 
 ### [Capítulo 4: Funciones](apunte/4_funciones.md)
 
@@ -41,7 +41,7 @@ Los diccionarios están en el Apéndice H; las tuplas y los métodos de cadenas,
 - Variables locales y constantes, parámetros por defecto y docstrings.
 - Descomposición funcional: dividir un problema en funciones.
 
-Los temas avanzados (recursión, funciones como objetos) quedan en desplegables «Para profundizar», y los casos de estudio de descomposición, en el Apéndice I.
+Los temas avanzados (recursión, funciones como objetos) quedan en desplegables «Para profundizar», y los casos de estudio de descomposición, en el Apéndice E.
 
 ### [Capítulo 5: Resolver Problemas](apunte/5_como_pensar.md)
 
@@ -57,45 +57,53 @@ Siendo que la programación se aprende y desarrolla practicando, hemos creado un
 
 Estos apéndices complementan el material principal del curso con profundizaciones y herramientas prácticas. Aunque no son estrictamente necesarios para aprobar, proporcionan conocimientos valiosos que mejorarán significativamente la calidad del código y la comprensión de buenas prácticas profesionales.
 
-### [Apéndice A: F-Strings](extras/A_fstrings.md)
+### Herramientas
 
-Guía completa sobre f-strings (formatted string literals), la forma moderna y elegante de trabajar con texto en Python desde la versión 3.6. Cubre desde sintaxis básica hasta formateo avanzado de números, alineación de texto y expresiones complejas dentro de cadenas. Este apéndice enseña a crear mensajes claros y bien formateados, reemplazando técnicas antiguas de concatenación y `.format()` con una sintaxis más legible y eficiente.
-
-### [Apéndice B: Excepciones](extras/B_excepciones.md)
-
-Introducción al manejo profesional de errores en Python mediante excepciones. Explica cómo anticipar, capturar y gestionar errores de forma controlada usando bloques `try-except-finally`, mejorando la robustez y confiabilidad de los programas. Aunque no es fundamental para aprobar el curso de ingreso, dominar excepciones permite crear código más resiliente que maneja situaciones inesperadas sin fallar abruptamente.
-
-### [Apéndice C: Referencia de Tipos de Datos](extras/C_modulos.md)
-
-Referencia completa de los métodos más importantes para los cinco tipos de datos fundamentales en Python: strings (`str`), listas (`list`), diccionarios (`dict`), conjuntos (`set`) y tuplas (`tuple`). Funciona como manual de consulta rápida para operaciones comunes, explicando características como mutabilidad, métodos disponibles y casos de uso típicos. Esencial para escribir código idiomático aprovechando las herramientas integradas del lenguaje.
-
-### [Apéndice D: Cuestiones de Estilo](extras/D_estilo.md)
-
-Recopilación exhaustiva de reglas de estilo basadas en PEP 8 y buenas prácticas de la comunidad Python. Establece convenciones para nomenclatura, espaciado, estructura de código y documentación que hacen el código más legible y mantenible. Cada regla está numerada (con un número como 0x0000h) para facilitar el feedback y las preguntas. Aunque no se evalúan explícitamente en el exámen, aplicar estas reglas mejora significativamente la calidad profesional del código.
-
-### [Apéndice E: Hijitus](extras/E_hijitus.md)
+#### [Apéndice A: Hijitus](extras/A_hijitus.md)
 
 Guía de hijitus, el entorno del curso para escribir, ejecutar y depurar Python en el navegador, sin instalar nada. Explica cómo ejecutar el primer programa, cómo se relacionan el código y los bloques, cómo leer los errores, cómo ejecutar paso a paso y cómo abrir los ejercicios del banco. Conviene leerlo antes del Capítulo 1.
 
-### [Apéndice F: Rúbrica de Evaluación](extras/F_rubrica.md)
+### Para profundizar
 
-Sistema detallado de evaluación por niveles (0 a 10) para entregas de código práctico. Define criterios transparentes que balancean corrección funcional (40%), legibilidad (30%), diseño (20%) y apropiación de herramientas (10%). Incluye ejemplos concretos de código para cada nivel, penalizaciones por uso de características avanzadas no enseñadas y checklist de autoevaluación. Fundamental para entender qué se espera en cada entrega y cómo mejorar sistemáticamente.
+#### [Apéndice B: F-Strings](extras/B_fstrings.md)
 
-### [Apéndice H: Diccionarios](extras/H_diccionarios.md)
+Guía completa sobre f-strings (formatted string literals), la forma moderna y elegante de trabajar con texto en Python desde la versión 3.6. Cubre desde sintaxis básica hasta formateo avanzado de números, alineación de texto y expresiones complejas dentro de cadenas. Este apéndice enseña a crear mensajes claros y bien formateados, reemplazando técnicas antiguas de concatenación y `.format()` con una sintaxis más legible y eficiente.
+
+#### [Apéndice C: Diccionarios](extras/C_diccionarios.md)
 
 Introducción paso a paso a los diccionarios, para guardar datos que se buscan por un nombre en lugar de por posición: crearlos, consultar, modificar y recorrer, los patrones de contador y acumulador por clave, y los errores más comunes. Incluye ejercicios con solución. Conviene leerlo después del Capítulo 3.
 
-### [Apéndice I: Descomposición en Profundidad](extras/I_descomposicion.md)
+#### [Apéndice D: Excepciones](extras/D_excepciones.md)
 
-Continuación de la descomposición funcional del Capítulo 4 con programas más grandes: los niveles de descomposición, dos casos de estudio completos (un validador de contraseñas y una calculadora de IMC) y ejercicios. Usa herramientas de los apéndices A, B, C y H.
+Introducción al manejo profesional de errores en Python mediante excepciones. Explica cómo anticipar, capturar y gestionar errores de forma controlada usando bloques `try-except-finally`, mejorando la robustez y confiabilidad de los programas. Aunque no es fundamental para aprobar el curso de ingreso, dominar excepciones permite crear código más resiliente que maneja situaciones inesperadas sin fallar abruptamente.
 
-### [Apéndice Z: Uso Responsable de la IA](extras/Z_ia.md)
+#### [Apéndice E: Descomposición en Profundidad](extras/E_descomposicion.md)
+
+Continuación de la descomposición funcional del Capítulo 4 con programas más grandes: los niveles de descomposición, dos casos de estudio completos (un validador de contraseñas y una calculadora de IMC) y ejercicios. Usa herramientas de los apéndices B, C, D y F.
+
+### Referencia
+
+#### [Apéndice F: Referencia de Tipos de Datos](extras/F_referencia.md)
+
+Referencia completa de los métodos más importantes para los cinco tipos de datos fundamentales en Python: strings (`str`), listas (`list`), diccionarios (`dict`), conjuntos (`set`) y tuplas (`tuple`). Funciona como manual de consulta rápida para operaciones comunes, explicando características como mutabilidad, métodos disponibles y casos de uso típicos. Esencial para escribir código idiomático aprovechando las herramientas integradas del lenguaje.
+
+#### [Apéndice G: Cuestiones de Estilo](extras/G_estilo.md)
+
+Recopilación exhaustiva de reglas de estilo basadas en PEP 8 y buenas prácticas de la comunidad Python. Establece convenciones para nomenclatura, espaciado, estructura de código y documentación que hacen el código más legible y mantenible. Cada regla está numerada (con un número como 0x0000h) para facilitar el feedback y las preguntas. Aunque no se evalúan explícitamente en el exámen, aplicar estas reglas mejora significativamente la calidad profesional del código.
+
+### El curso
+
+#### [Apéndice H: Rúbrica de Evaluación](extras/H_rubrica.md)
+
+Sistema detallado de evaluación por niveles (0 a 10) para entregas de código práctico. Define criterios transparentes que balancean corrección funcional (40%), legibilidad (30%), diseño (20%) y apropiación de herramientas (10%). Incluye ejemplos concretos de código para cada nivel, penalizaciones por uso de características avanzadas no enseñadas y checklist de autoevaluación. Fundamental para entender qué se espera en cada entrega y cómo mejorar sistemáticamente.
+
+#### [Apéndice Z: Uso Responsable de la IA](extras/Z_ia.md)
 
 Guía sobre el uso ético y efectivo de la Inteligencia Artificial en el aprendizaje de la programación. Explica cómo utilizar asistentes de código como herramientas de potenciación y no como reemplazos del pensamiento crítico. Incluye estrategias de prompting, advertencias sobre alucinaciones y consejos para mantener la integridad académica.
 
 ## ¿Cómo instalo Python?
 
-Para el curso de ingreso no es necesario instalar nada: [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso, tiene todo listo para programar desde el navegador. La guía de uso está en el [Apéndice E: Hijitus](extras/E_hijitus.md).
+Para el curso de ingreso no es necesario instalar nada: [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso, tiene todo listo para programar desde el navegador. La guía de uso está en el [Apéndice A: Hijitus](extras/A_hijitus.md).
 
 Funciona en cualquier dispositivo con un navegador moderno, incluyendo teléfonos y tablets, aunque es muy recomendable contar con un teclado físico, ya que es necesario escribir mucho código.
 

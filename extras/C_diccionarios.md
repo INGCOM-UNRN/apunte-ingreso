@@ -1,6 +1,6 @@
 ---
 title: Diccionarios
-short_title: H - Diccionarios
+short_title: C - Diccionarios
 subtitle: Guardar datos con nombre propio.
 ---
 
@@ -12,7 +12,7 @@ Las listas guardan datos **en orden** y se consultan por posición: el primero, 
 :::{note} Antes de empezar
 Este apéndice supone que ya leíste el {ref}`capítulo 2 <control-flujo>` (`if`, `for`, `in`) y el {ref}`capítulo 3 <estructuras-datos>` (listas). Las funciones del {ref}`capítulo 4 <funciones>` aparecen recién en la sección {ref}`dict-funciones`.
 
-La lista completa de métodos de los diccionarios, para consultar, está en el {ref}`Apéndice C <referencia-dict>`.
+La lista completa de métodos de los diccionarios, para consultar, está en el {ref}`Apéndice F <referencia-dict>`.
 :::
 
 ## ¿Por qué otra estructura?

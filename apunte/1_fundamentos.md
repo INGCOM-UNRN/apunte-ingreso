@@ -115,7 +115,7 @@ Al abrirlo vas a ver dos zonas:
 - **El editor**, donde escribís el programa. Lo que escribís ahí no se ejecuta hasta que lo pedís.
 - **La terminal**, donde aparece lo que el programa muestra y donde escribís lo que el programa te pide.
 
-Para ejecutar, usá el botón **Ejecutar** o la tecla `F5`. La guía completa, con la vista de bloques, la ejecución paso a paso y los atajos de teclado, está en el {ref}`Apéndice E <hijitus>`.
+Para ejecutar, usá el botón **Ejecutar** o la tecla `F5`. La guía completa, con la vista de bloques, la ejecución paso a paso y los atajos de teclado, está en el {ref}`Apéndice A <hijitus>`.
 
 ### El legendario "Hola Mundo"
 
@@ -1447,7 +1447,7 @@ print("Nombre:", nombre, "Edad:", edad)
 
 #### Construyendo cadenas con F-strings
 
-Los f-strings son la forma recomendada para construir mensajes y cadenas de texto. Son simples y poderosos. Tanto que tienen su propio apunte: el {ref}`Apéndice A <fstrings>`.
+Los f-strings son la forma recomendada para construir mensajes y cadenas de texto. Son simples y poderosos. Tanto que tienen su propio apunte: el {ref}`Apéndice B <fstrings>`.
 
 ```{code-cell} ipython3
 nombre = "Carlos"
@@ -1460,7 +1460,7 @@ print(f"Mi nombre es {nombre} y tengo {edad} años")
 
 Hasta ahora mostrábamos varios valores separándolos con comas, como en `print("Edad:", edad)`. Con un f-string, el mensaje se escribe de corrido y cada valor va entre llaves `{}` en el lugar donde tiene que aparecer. Desde acá, el apunte usa f-strings para los mensajes.
 
-Los f-strings también permiten elegir cuántos decimales mostrar o alinear columnas. No lo necesitás por ahora; está en el {ref}`Apéndice A <fstrings>`.
+Los f-strings también permiten elegir cuántos decimales mostrar o alinear columnas. No lo necesitás por ahora; está en el {ref}`Apéndice B <fstrings>`.
 
 **Experimentá con `print()` y f-strings:**
 
@@ -1960,7 +1960,7 @@ En el {ref}`capítulo 2 <condicionales>` vas a ver cuándo sí hay que indentar:
 
 Las buenas prácticas son años de experiencia condensados. Aunque no las evaluaremos explícitamente en el examen, seguirlas te ayudará mucho.
 
-Están detalladas en [Cuestiones de estilo](../extras/D_estilo.md), pero acá están las más importantes:
+Están detalladas en [Cuestiones de estilo](../extras/G_estilo.md), pero acá están las más importantes:
 
 ### 1. Nombres Descriptivos
 
