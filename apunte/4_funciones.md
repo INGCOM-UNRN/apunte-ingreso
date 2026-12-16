@@ -280,6 +280,36 @@ print("para organizar mejor el código")
 dibujar_separador()
 ```
 
+### Para practicar
+
+````{exercise}
+:label: ej-fn-flujo
+¿Qué muestra este programa? ¿Y si se borran las dos líneas `saludar()`?
+
+```python
+def saludar():
+    print("Hola")
+
+print("Inicio")
+saludar()
+saludar()
+print("Fin")
+```
+````
+
+````{solution} ej-fn-flujo
+:class: dropdown
+
+```text
+Inicio
+Hola
+Hola
+Fin
+```
+
+El `def` sólo **define** la función: no ejecuta su contenido. Por eso, sin las dos llamadas, el programa muestra únicamente `Inicio` y `Fin`. Con `F11` en hijitus podés ver cómo la ejecución entra a la función en cada llamada y vuelve.
+````
+
 ---
 
 (parametros-argumentos)=
@@ -464,6 +494,37 @@ def calcular_rectangulo(base, altura):
 calcular_rectangulo(5, 3)
 calcular_rectangulo(base=10, altura=7)
 ```
+
+### Para practicar
+
+````{exercise}
+:label: ej-fn-argumentos
+¿Qué muestra cada llamada? Una de ellas termina con un error: ¿cuál, y qué dice?
+
+```python
+def describir(nombre, edad):
+    print(nombre, "tiene", edad, "años")
+
+describir("Ana", 20)
+describir(20, "Ana")
+describir(edad=20, nombre="Ana")
+describir("Ana")
+```
+````
+
+````{solution} ej-fn-argumentos
+:class: dropdown
+
+```text
+Ana tiene 20 años
+20 tiene Ana años
+Ana tiene 20 años
+```
+
+- La segunda llamada no da error, pero el resultado no tiene sentido: los argumentos posicionales se asignan **en orden**, sin mirar qué significan.
+- Con nombres, el orden no importa.
+- La última termina con `TypeError: describir() missing 1 required positional argument: 'edad'`: falta un argumento.
+````
 
 ---
 
@@ -776,6 +837,86 @@ else:
     print(f"Resultado: {resultado}")
 ```
 
+### Para practicar
+
+````{exercise}
+:label: ej-fn-print-return
+¿Qué muestra este programa? Pensalo línea por línea.
+
+```python
+def doble_a(x):
+    print(x * 2)
+
+def doble_b(x):
+    return x * 2
+
+r1 = doble_a(5)
+r2 = doble_b(5)
+print(r1, r2)
+```
+````
+
+````{solution} ej-fn-print-return
+:class: dropdown
+
+```text
+10
+None 10
+```
+
+El `10` del primer renglón lo muestra `doble_a` **durante** la llamada. Pero `doble_a` no devuelve nada, así que `r1` vale `None`. `doble_b` no muestra nada y devuelve `10`, que queda guardado en `r2`.
+````
+
+````{exercise}
+:label: ej-fn-falta-return
+`es_par(4)` da `True`, pero `es_par(3)` da `None` en lugar de `False`. Encontrá el error y corregilo.
+
+```python
+def es_par(n):
+    if n % 2 == 0:
+        return True
+
+print(es_par(4))
+print(es_par(3))
+```
+````
+
+````{solution} ej-fn-falta-return
+:class: dropdown
+
+Con un número impar, el `if` no se cumple y la función llega al final sin pasar por ningún `return`, así que devuelve `None`. Todos los caminos tienen que devolver algo:
+
+```python
+def es_par(n):
+    if n % 2 == 0:
+        return True
+    return False
+```
+
+Más corto, devolviendo directamente la comparación: `return n % 2 == 0`.
+````
+
+```{exercise}
+:label: ej-fn-area
+Escribí una función `area_rectangulo(base, altura)` que **devuelva** el área. Usala para mostrar la suma de las áreas de un rectángulo de 3 × 4 y otro de 5 × 2.
+```
+
+````{solution} ej-fn-area
+:class: dropdown
+
+```python
+def area_rectangulo(base, altura):
+    """Devuelve el área de un rectángulo de base por altura."""
+    return base * altura
+
+
+total = area_rectangulo(3, 4) + area_rectangulo(5, 2)
+print("Área total:", total)  # 22
+```
+
+Como la función devuelve el valor en lugar de mostrarlo, el resultado se puede sumar, comparar o guardar. Con un `print` adentro no se podría.
+````
+
 ---
 
 (scope-variables)=
@@ -1040,6 +1181,31 @@ funcion_externa()
 # print(y)  # ❌ Error: y no existe aquí
 ```
 
+### Para practicar
+
+````{exercise}
+:label: ej-fn-local
+¿Qué muestra este programa? ¿Qué pasa si se agrega `print(n)` al final?
+
+```python
+def sumar_uno(n):
+    n = n + 1
+    return n
+
+x = 5
+y = sumar_uno(x)
+print(x, y)
+```
+````
+
+````{solution} ej-fn-local
+:class: dropdown
+
+Muestra `5 6`. Al llamar a la función, `n` empieza con el mismo valor que `x`. Pero `n = n + 1` calcula un valor nuevo y se lo asigna **sólo a `n`**: `x` sigue valiendo 5.
+
+`print(n)` al final termina con `NameError: name 'n' is not defined`: `n` es una variable **local**, que existe sólo mientras se ejecuta la función.
+````
+
 ---
 
 (parametros-defecto)=
@@ -1109,6 +1275,28 @@ print(agregar_item(1))  # [1]
 print(agregar_item(2))  # [2] ✓ Como esperamos
 ```
 :::
+
+### Para practicar
+
+````{exercise}
+:label: ej-fn-defecto
+¿Qué muestra cada línea?
+
+```python
+def potencia(base, exponente=2):
+    return base ** exponente
+
+print(potencia(3))
+print(potencia(2, 3))
+print(potencia(exponente=3, base=2))
+```
+````
+
+````{solution} ej-fn-defecto
+:class: dropdown
+
+`9`, `8` y `8`. Si no se pasa el exponente, vale 2. Si se pasa, por posición o por nombre, reemplaza al valor por defecto.
+````
 
 ---
 
