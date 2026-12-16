@@ -841,86 +841,22 @@ print("Después de extend:", frutas)
 
 ---
 
-##### `append()` vs `extend()` vs `+` : ¿Cuál usar?
+##### `append()` vs `extend()`
 
-Es común confundirse entre estas opciones. La diferencia clave está en si agregan el elemento como un todo (`append`) o si agregan sus partes (`extend`), y si modifican la lista original o crean una nueva (`+`).
-
-:::::{grid} 1 1 3 3
-
-::::{grid-item-card} `append()`
-**Agrega 1 elemento**
-
-```python
-lista = [1, 2, 3]
-lista.append(4)
-# [1, 2, 3, 4]
-
-lista.append([5, 6])
-# [1, 2, 3, 4, [5, 6]]
-#              ↑ lista dentro
-```
-
-**Usa cuando:** Agregás 1 cosa.
-::::
-
-::::{grid-item-card} `extend()`
-**Agrega varios elementos**
-
-```python
-lista = [1, 2, 3]
-lista.extend([4, 5, 6])
-# [1, 2, 3, 4, 5, 6]
-
-lista.extend("abc")
-# [1, 2, 3, 4, 5, 6, 'a', 'b', 'c']
-```
-
-**Usa cuando:** Agregás varios.
-::::
-
-::::{grid-item-card} Operador `+`
-**Crea lista nueva**
-
-```python
-lista1 = [1, 2, 3]
-lista2 = [4, 5, 6]
-lista3 = lista1 + lista2
-# [1, 2, 3, 4, 5, 6]
-
-# lista1 NO cambia
-print(lista1)
-# [1, 2, 3]
-```
-
-**Usa cuando:** No querés modificar original.
-::::
-
-:::::
+`append(x)` agrega `x` como **un** elemento, aunque `x` sea una lista. `extend()` agrega **cada uno** de los elementos que recibe. Para unir dos listas sin modificar ninguna está el operador `+`, que crea una lista nueva.
 
 ```{code-cell} ipython3
-# Comparación práctica
 a = [1, 2, 3]
-b = [1, 2, 3]
-c = [1, 2, 3]
-
-# append - agrega el objeto completo
 a.append([4, 5])
-print("append([4,5]):", a)  # [1, 2, 3, [4, 5]]
+print(a)  # [1, 2, 3, [4, 5]]  ← una lista adentro de otra
 
-# extend - agrega cada elemento
+b = [1, 2, 3]
 b.extend([4, 5])
-print("extend([4,5]):", b)  # [1, 2, 3, 4, 5]
+print(b)  # [1, 2, 3, 4, 5]
 
-# + - crea nueva lista
-c = c + [4, 5]
-print("c + [4,5]:", c)      # [1, 2, 3, 4, 5]
+c = [1, 2, 3] + [4, 5]
+print(c)  # [1, 2, 3, 4, 5]
 ```
-
-:::{tip} Regla Rápida
-- `append(x)` → Agrega `x` **como está** (1 elemento, puede ser lista).
-- `extend(iterable)` → Agrega **cada elemento** del iterable.
-- `lista + otra` → Crea **nueva lista** (no modifica original).
-:::
 
 ---
 
@@ -939,38 +875,23 @@ print("insert(2, 30):", numeros)  # [10, 20, 30, 40, 50]
 # Insertar al principio
 numeros.insert(0, 5)
 print("insert(0, 5):", numeros)   # [5, 10, 20, 30, 40, 50]
-
-# Insertar al final (equivalente a append)
-numeros.insert(len(numeros), 60)
-print("insert(len, 60):", numeros)  # [5, 10, 20, 30, 40, 50, 60]
-
-# Índice mayor al tamaño - inserta al final
-numeros.insert(1000, 70)
-print("insert(1000, 70):", numeros)  # Se agrega al final
 ```
 
-:::{note} Comportamiento de insert()
-- **insert(0, x)** → Inserta al **principio**.
-- **insert(n, x)** → Inserta **antes** de la posición `n`.
-- **insert(len(lista), x)** → Inserta al **final** (= append).
-- **insert(999, x)** → Si {term}`índice` > tamaño, inserta al final.
-:::
+`insert(i, x)` deja a `x` en la posición `i` y corre a la derecha los que estaban desde ahí. Con `insert(0, x)` se agrega al principio.
 
 ---
 
 #### Eliminar Elementos
 
-Al igual que para agregar, existen múltiples formas de eliminar elementos según si conocés el valor, la posición, o si querés vaciar todo.
+Al igual que para agregar, existen múltiples formas de eliminar elementos según si conocés el valor o la posición.
 
 ::::{tip} Analogía: Sacar de la Fila
 
-Hay 4 formas de sacar a alguien de la fila:
+Hay tres formas de sacar a alguien de la fila:
 
 1. **`remove("nombre")`** → Buscás por nombre y lo sacás (primera coincidencia).
 2. **`pop()`** → Sacás el último de la fila.
 3. **`pop(n)`** → Sacás al que está en posición `n`.
-4. **`del lista[n]`** → Eliminás sin recibir el {term}`elemento`.
-5. **`clear()`** → Echás a TODOS (vacías la fila).
 ::::
 
 ---
@@ -1050,82 +971,26 @@ print(f"Quedan: {pila_libros}")
 
 ---
 
-##### del: Eliminar sin Retornar
+::::{note} Para profundizar: `del` y `clear()`
+:class: dropdown
 
-La sentencia `del` es una instrucción de Python (no un método de lista) que elimina objetos o partes de ellos. Es útil para eliminar rangos completos.
+`del` es una instrucción (no un método) que borra por posición, igual que `pop()`, pero sin devolver el elemento. También acepta un slicing, para borrar un rango entero. `clear()` vacía la lista, conservando la misma lista.
 
 ```{code-cell} ipython3
 numeros = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-print("Original:", numeros)
+del numeros[5]       # borra el 5
+del numeros[2:5]     # borra las posiciones 2, 3 y 4
+print(numeros)       # [0, 1, 6, 7, 8, 9]
 
-# 1. del lista[índice] - elimina un elemento
-del numeros[5]
-print("Después de del [5]:", numeros)
-
-# 2. del lista[inicio:fin] - elimina un rango
-del numeros[2:5]
-print("Después de del [2:5]:", numeros)
-
-# 3. del lista[::paso] - elimina con patrón
-numeros = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-del numeros[::2]  # Elimina elementos en posiciones pares
-print("Después de del [::2]:", numeros)  # [1, 3, 5, 7, 9]
+numeros.clear()
+print(numeros)       # []
 ```
 
-:::{note} `del` vs `pop()`
-**`del`:**
-- No retorna el {term}`elemento`.
-- Puede eliminar slices completos.
-- Es una **declaración** (statement), no un método.
-
-**`pop()`:**
-- Retorna el {term}`elemento` eliminado.
-- Solo elimina un {term}`elemento` a la vez.
-- Es un **método** de lista.
-:::
+Con `pop()` y `remove()` alcanza para todos los ejercicios del curso.
+::::
 
 ---
 
-##### `clear()`: Vaciar Completamente
-
-Cuando querés dejar la lista en blanco (como nueva) pero manteniendo la misma variable.
-
-```{code-cell} ipython3
-tareas = ["tarea1", "tarea2", "tarea3"]
-print("Antes de clear:", tareas)
-
-# clear() - elimina TODOS los elementos
-tareas.clear()
-print("Después de clear:", tareas)  # []
-print(f"¿Está vacía? {len(tareas) == 0}")
-```
-
-:::::{grid} 1 1 2 2
-
-::::{grid-item-card} `clear()`
-```python
-lista = [1, 2, 3]
-lista.clear()
-print(lista)  # []
-```
-**Ventaja:** Claro y legible.
-**Efecto:** Vacía la lista.
-::::
-
-::::{grid-item-card} Alternativas
-```python
-# Opción 2: Asignar slice vacío
-lista[:] = []
-
-# Opción 3: Crear nueva (NO es lo mismo)
-lista = []  # Crea nueva referencia
-```
-**Diferencia:** `clear()` modifica la lista existente.
-::::
-
-:::::
-
----
 
 #### Comparación Visual: Métodos de Eliminación
 
@@ -1140,14 +1005,7 @@ steps:
         then:
           - "pop()"
         else:
-          - if: "¿Es una posición específica?"
-            then:
-              - "pop(índice)"
-            else:
-              - "del lista[inicio:fin]"
-  - if: "¿Vaciar todo?"
-    then:
-      - "clear()"
+          - "pop(índice)"
 :::
 
 ---
@@ -1475,39 +1333,6 @@ print("Con [::-1]:", invertida)
 print("Original sin cambios:", letras)
 ```
 
-:::::{grid} 1 1 2 2
-
-::::{grid-item-card} `reverse()`
-**Método**
-
-```python
-lista = [1, 2, 3]
-lista.reverse()
-print(lista)  # [3, 2, 1]
-```
-
-**Modifica** la lista.
-**Retorna** `None`.
-**Más rápido**.
-::::
-
-::::{grid-item-card} `[::-1]`
-**Slicing**
-
-```python
-lista = [1, 2, 3]
-nueva = lista[::-1]
-print(nueva)  # [3, 2, 1]
-print(lista)  # [1, 2, 3]
-```
-
-**Crea** nueva lista.
-**No modifica** original.
-**Más flexible**.
-::::
-
-:::::
-
 :::{tip} ¿Cuándo usar cada uno?
 
 **`sort()`** → Cuando querés modificar la lista existente.
@@ -1520,41 +1345,18 @@ print(lista)  # [1, 2, 3]
 
 ##### `copy()`: Copiar una Lista
 
-Crear una copia de una lista no es tan simple como `lista2 = lista1`. Eso solo crea una referencia. Para duplicar los datos, necesitamos copiar explícitamente.
+`lista2 = lista1` **no copia**: las dos variables nombran la misma lista, y lo que cambies desde una se ve desde la otra. Para tener una lista independiente se usa `copy()`, o el slicing `[:]`, que devuelve una lista nueva con los mismos elementos.
 
 ```{code-cell} ipython3
-# Problema: asignación simple NO copia
-original = [1, 2, 3]
-referencia = original  # ¡NO es una copia!
-
-referencia[0] = 999
-print("Original:", original)      # [999, 2, 3] ← ¡Cambió!
-print("Referencia:", referencia)  # [999, 2, 3]
-
-print("\n" + "="*50 + "\n")
-
-# Solución 1: método copy()
 lista1 = [1, 2, 3]
-lista2 = lista1.copy()  # Copia superficial
+lista2 = lista1.copy()
 
 lista2[0] = 777
-print("Lista1:", lista1)  # [1, 2, 3] ← No cambió ✓
+print("Lista1:", lista1)  # [1, 2, 3] ← no cambió
 print("Lista2:", lista2)  # [777, 2, 3]
-
-print("\n" + "="*50 + "\n")
-
-# Solución 2: slicing [:]
-lista3 = [1, 2, 3]
-lista4 = lista3[:]
-
-lista4[0] = 555
-print("Lista3:", lista3)  # [1, 2, 3] ← No cambió ✓
-print("Lista4:", lista4)  # [555, 2, 3]
 ```
 
-:::{warning} Copia superficial
-`copy()` y `[:]` hacen una copia **superficial**: copian la lista de afuera, pero si adentro hay otras listas, esas se siguen compartiendo. El caso, con un diagrama de memoria, está en {ref}`referencias-memoria`.
-:::
+Por qué pasa esto, con diagramas de memoria, está en {ref}`referencias-memoria`, más adelante en este capítulo.
 
 ---
 
