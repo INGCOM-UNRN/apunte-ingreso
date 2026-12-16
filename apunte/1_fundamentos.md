@@ -274,6 +274,64 @@ Un `SyntaxError` es distinto de los anteriores: el texto ni siquiera es Python v
 
 Más adelante, en {ref}`Errores Comunes <errores-comunes>`, hay otros errores típicos, ya con variables y operaciones.
 
+### Para practicar
+
+````{exercise}
+:label: ej-f-dos-errores
+Sin ejecutarlos, decidí qué muestra cada programa. Después comprobalo en hijitus.
+
+**Programa A**
+
+```python
+print("A")
+print(B)
+print("C")
+```
+
+**Programa B**
+
+% chequeo: omitir
+```python
+print("A")
+print("B"
+print("C")
+```
+````
+
+````{solution} ej-f-dos-errores
+:class: dropdown
+
+**Programa A:** muestra `A` y después el error `NameError: name 'B' is not defined` en la línea 2. La línea 1 se ejecutó; la 3, nunca.
+
+**Programa B:** no muestra nada más que el error, `SyntaxError: '(' was never closed`, en la línea 2. Con un `SyntaxError`, Python no ejecuta **ninguna** línea, ni siquiera la primera, que estaba bien.
+
+La diferencia está explicada en {ref}`leer-errores`.
+````
+
+````{exercise}
+:label: ej-f-tres-errores
+Este programa tiene tres errores, uno por línea. Encontralos, corregilos y anotá qué mensaje da Python para cada uno.
+
+% chequeo: omitir
+```python
+Print("Bienvenida")
+print("Hola, mundo)
+print(Chau)
+```
+````
+
+````{solution} ej-f-tres-errores
+:class: dropdown
+
+```python
+print("Bienvenida")   # NameError: name 'Print' is not defined. Did you mean: 'print'?
+print("Hola, mundo")  # SyntaxError: unterminated string literal
+print("Chau")         # NameError: name 'Chau' is not defined
+```
+
+Python muestra un solo error por vez. Además, el `SyntaxError` de la línea 2 aparece **antes** que el de la línea 1, porque Python revisa que todo el texto sea Python válido antes de ejecutar la primera línea. Corregí uno, ejecutá de nuevo y seguí con el siguiente.
+````
+
 ---
 
 (variables)=
@@ -410,6 +468,69 @@ resultado = 0
 print(resultado)  # Salida: 0
 ```
 :::
+
+### Para practicar
+
+````{exercise}
+:label: ej-f-traza-variables
+Completá la prueba de escritorio: después de cada línea, ¿cuánto valen `a` y `b`? ¿Qué muestra el `print`?
+
+```python
+a = 3
+b = a
+a = 10
+b = b + a
+print(a, b)
+```
+
+:::{dibu}
+type: trace_table
+variant: program
+columns: [a, b]
+rows:
+  - {step: 'a = 3', values: [null, null]}
+  - {step: 'b = a', values: [null, null]}
+  - {step: 'a = 10', values: [null, null]}
+  - {step: 'b = b + a', values: [null, null]}
+  - {step: 'print(a, b)', values: [null, null], output: null}
+:::
+````
+
+````{solution} ej-f-traza-variables
+:class: dropdown
+
+:::{dibu}
+type: trace_table
+variant: program
+columns: [a, b]
+rows:
+  - {step: 'a = 3', values: [3, '—']}
+  - {step: 'b = a', values: [3, 3]}
+  - {step: 'a = 10', values: [10, 3]}
+  - {step: 'b = b + a', values: [10, 13]}
+  - {step: 'print(a, b)', values: [10, 13], output: '10 13'}
+:::
+
+La trampa está en la tercera línea: `b = a` copia el **valor** que tenía `a` en ese momento (3). Cambiar `a` después no cambia `b`.
+````
+
+```{exercise}
+:label: ej-f-nombres
+¿Cuáles de estos nombres de variable son válidos en Python? Para los inválidos, decí qué regla rompen.
+
+`nota_final`, `2do_parcial`, `nota-final`, `notaFinal`, `nota final`, `_nota`, `while`
+```
+
+````{solution} ej-f-nombres
+:class: dropdown
+
+- **Válidos:** `nota_final`, `notaFinal` y `_nota`. Aunque `notaFinal` es válido, en Python se prefiere `nota_final` (ver {ref}`0x0001h`).
+- **Inválidos:**
+  - `2do_parcial` empieza con un número.
+  - `nota-final` tiene un guion: Python lo lee como la resta `nota - final`.
+  - `nota final` tiene un espacio.
+  - `while` es una {term}`palabra reservada <Palabra reservada>`.
+````
 
 ---
 
@@ -723,6 +844,37 @@ print("10 / 2 =", resultado_division, "tipo:", type(resultado_division))
 | `str` | Cadena | `"Hola"`, `'Python'` | Texto entre comillas |
 | `bool` | Booleano | `True`, `False` | Valores de verdad |
 
+### Para practicar
+
+````{exercise}
+:label: ej-f-tipos
+¿Qué muestra cada línea? Respondé antes de ejecutar.
+
+```python
+print(type("5"))
+print(type(5))
+print(type(5.0))
+print(type("True"))
+print(type(True))
+print(type(-3))
+```
+````
+
+````{solution} ej-f-tipos
+:class: dropdown
+
+```text
+<class 'str'>
+<class 'int'>
+<class 'float'>
+<class 'str'>
+<class 'bool'>
+<class 'int'>
+```
+
+Las comillas mandan: `"5"` y `"True"` son textos aunque parezcan un número y un booleano. Un número con punto decimal es `float` aunque la parte decimal sea `0`.
+````
+
 ---
 
 (operadores-aritmeticos)=
@@ -880,6 +1032,60 @@ print("Área del círculo:", area)
 
 ::::
 
+### Para practicar
+
+````{exercise}
+:label: ej-f-aritmetica
+Predecí el resultado de cada expresión. Cuidado con el tipo: `3` y `3.0` no son lo mismo.
+
+```python
+print(7 / 2)
+print(7 // 2)
+print(7 % 2)
+print(2 ** 3)
+print(2 + 3 * 4)
+print((2 + 3) * 4)
+```
+````
+
+````{solution} ej-f-aritmetica
+:class: dropdown
+
+```text
+3.5
+3
+1
+8
+14
+20
+```
+
+`/` siempre da un `float`; `//` descarta la parte decimal y `%` da el resto. En `2 + 3 * 4` la multiplicación va primero, como en matemática; los paréntesis cambian ese orden.
+````
+
+````{exercise}
+:label: ej-f-promedio
+Este programa debería mostrar el promedio de tres notas, que es `8.0`, pero muestra `18.0`. ¿Por qué? Corregilo.
+
+```python
+promedio = 7 + 8 + 9 / 3
+print(promedio)
+```
+````
+
+````{solution} ej-f-promedio
+:class: dropdown
+
+La división tiene precedencia sobre la suma, así que Python calcula `7 + 8 + (9 / 3)`, que es `7 + 8 + 3.0 = 18.0`. Hay que agrupar la suma:
+
+```python
+promedio = (7 + 8 + 9) / 3
+print(promedio)  # 8.0
+```
+
+No hay mensaje de error: el programa es Python válido, sólo que no hace lo que queríamos. Este tipo de error, de **lógica**, sólo se encuentra probando con un caso cuyo resultado conocés.
+````
+
 ---
 
 (operadores-comparacion)=
@@ -982,6 +1188,27 @@ print("Ana" == "ana")   # Salida: False (sensible a mayúsculas)
 | `<` | Menor que | `3 < 10` | `True` |
 | `>=` | Mayor o igual que | `5 >= 5` | `True` |
 | `<=` | Menor o igual que | `3 <= 5` | `True` |
+
+### Para practicar
+
+````{exercise}
+:label: ej-f-comparaciones
+¿`True` o `False`?
+
+```python
+print(5 > 3)
+print(5 == 5.0)
+print("a" < "b")
+print(10 != 10)
+print("Hola" == "hola")
+```
+````
+
+````{solution} ej-f-comparaciones
+:class: dropdown
+
+`True`, `True`, `True`, `False` y `False`. Un `int` y un `float` con el mismo valor son iguales. Las cadenas se comparan letra por letra, y una mayúscula es distinta de su minúscula.
+````
 
 ---
 
@@ -1150,6 +1377,33 @@ print("¿Puede votar?", puede_votar)
 | `and` | Y lógico | `True and False` | `False` |
 | `or` | O lógico | `True or False` | `True` |
 | `not` | Negación | `not True` | `False` |
+
+### Para practicar
+
+````{exercise}
+:label: ej-f-logicos
+Con `x = -5`, ¿qué muestra cada línea?
+
+```python
+print(True and not False)
+print(x > 0 or x < -10)
+print(not (x > 0))
+```
+
+Después escribí una expresión que sea `True` cuando `edad` está entre 18 y 65, ambos incluidos.
+````
+
+````{solution} ej-f-logicos
+:class: dropdown
+
+`True`, `False` y `True`. En la segunda, `-5` no es mayor que 0 ni menor que -10: las dos partes del `or` son falsas.
+
+```python
+edad >= 18 and edad <= 65
+```
+
+Las dos condiciones tienen que cumplirse a la vez, por eso es un `and`.
+````
 
 ---
 
@@ -1334,14 +1588,47 @@ print(f"   Área: {area} m²")
 print(f"   Perímetro: {perimetro} m")
 ```
 
-:::{exercise} Desafío: Mejorá este programa
+### Para practicar
+
+````{exercise}
+:label: ej-f-ordenar
+Estas líneas calculan el área de un rectángulo, pero están desordenadas. Ordenalas para que el programa funcione. Probalo en hijitus.
+
+```text
+area = base * altura
+print("Área:", area)
+base = float(input("Base: "))
+altura = float(input("Altura: "))
+```
+````
+
+````{solution} ej-f-ordenar
 :class: dropdown
 
-¿Podés agregar una validación para que no acepte números negativos? 
-(Pista: usá un `if` para verificar que `base > 0` y `altura > 0`)
+```python
+base = float(input("Base: "))
+altura = float(input("Altura: "))
+area = base * altura
+print("Área:", area)
+```
 
-Vas a aprender sobre `if` en el próximo capítulo, pero ¡intentalo si te animás!
-:::
+Una variable tiene que existir antes de usarse: primero se leen los datos, después se calcula y al final se muestra. Es el orden entrada, proceso y salida del capítulo 0. Las dos primeras líneas pueden ir en cualquier orden entre sí.
+````
+
+```{exercise}
+:label: ej-f-celsius
+Escribí un programa que pida una temperatura en grados Celsius y muestre su equivalente en Fahrenheit, con la fórmula $F = C \times 9 / 5 + 32$. Probalo con 0 (debería dar 32.0) y con 100 (212.0).
+```
+
+````{solution} ej-f-celsius
+:class: dropdown
+
+```python
+celsius = float(input("Temperatura en °C: "))
+fahrenheit = celsius * 9 / 5 + 32
+print(celsius, "°C son", fahrenheit, "°F")
+```
+````
 
 ---
 
@@ -1466,6 +1753,60 @@ print("Tengo " + str(edad) + " años")  # ✓ Correcto
 | `float()` | Flotante | `float("3.14")` → `3.14` |
 | `str()` | String | `str(42)` → `"42"` |
 | `bool()` | Booleano | `bool(1)` → `True` |
+
+### Para practicar
+
+````{exercise}
+:label: ej-f-conversion-error
+Este programa termina con un error. ¿Cuál? ¿Por qué? Corregilo.
+
+```python
+edad = input("¿Cuántos años tenés? ")
+print("El año que viene vas a tener", edad + 1)
+```
+````
+
+````{solution} ej-f-conversion-error
+:class: dropdown
+
+```text
+TypeError: can only concatenate str (not "int") to str
+```
+
+`input()` siempre devuelve un texto, aunque se escriban números. `edad + 1` intenta sumar un texto y un número, y Python no sabe hacerlo. Hay que convertir:
+
+```python
+edad = int(input("¿Cuántos años tenés? "))
+print("El año que viene vas a tener", edad + 1)
+```
+````
+
+````{exercise}
+:label: ej-f-conversiones
+Predecí el resultado:
+
+```python
+print(int("42") + 1)
+print("42" + "1")
+print(int(3.9))
+print(float("2.5") * 2)
+print(str(10) + "0")
+```
+````
+
+````{solution} ej-f-conversiones
+:class: dropdown
+
+```text
+43
+421
+3
+5.0
+100
+```
+
+Con dos textos, `+` los **pega**. `int(3.9)` da `3`: corta la parte decimal, no redondea.
+````
 
 ---
 
