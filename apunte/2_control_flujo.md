@@ -61,6 +61,7 @@ print("Buenas noches")
 ::::
 
 ::::{grid-item-card} Con Control de Flujo
+% chequeo: omitir
 ```python
 # Programa "inteligente"
 hora = 14
@@ -884,9 +885,9 @@ else:
     print("No hay descuento para este monto")
 
 total = monto - descuento
-print(f"Monto original: ${monto:.2f}")
-print(f"Descuento: ${descuento:.2f}")
-print(f"Total a pagar: ${total:.2f}")
+print(f"Monto original: ${monto}")
+print(f"Descuento: ${descuento}")
+print(f"Total a pagar: ${total}")
 ```
 
 ### Ejemplo 2: Clasificación de Temperatura
@@ -1471,6 +1472,8 @@ for letra in mensaje:
 # P-y-t-h-o-n- -e-s- -g-e-n-i-a-l-
 ```
 
+Por omisión, cada `print()` termina con un salto de línea. Con `end="-"` se le indica que termine con un guion, así las letras quedan en el mismo renglón. Lo mismo vale para cualquier otro texto: `end=""` no agrega nada y `end=" "` agrega un espacio.
+
 :::{important} Estilo Pythonic
 Según la regla {ref}`0x0007h`, en Python es preferible iterar directamente sobre elementos en lugar de usar índices:
 
@@ -1504,12 +1507,12 @@ for indice, letra in enumerate(palabra):
 # Posición 3: a
 ```
 
-**Empezar desde un índice diferente (ej. para mostrar al usuario):**
+**Empezar desde un número diferente (por ejemplo, para mostrarle al usuario una numeración desde 1):** `enumerate()` acepta un segundo valor, que indica desde qué número contar.
 
 ```{code-cell} ipython3
 palabra = "Python"
 
-for indice, letra in enumerate(palabra, start=1):
+for indice, letra in enumerate(palabra, 1):
     print(f"Letra {indice}: {letra}")
 ```
 
@@ -1527,12 +1530,14 @@ print("-" * 30)
 
 for i in range(1, 11):
     resultado = numero * i
-    print(f"{numero} x {i:2d} = {resultado:3d}")
+    print(f"{numero} x {i} = {resultado}")
 ```
 
 ### Ejemplo: Contar Vocales
 
 Aquí vemos cómo recorrer una cadena de texto caracter por caracter. Usamos un lazo `for` para examinar cada letra y un condicional `if` para verificar si es una vocal, incrementando un contador si la condición se cumple.
+
+Para saber si una letra es vocal usamos el operador `in`, que pregunta si un texto aparece dentro de otro: `"e" in "aeiou"` vale `True` y `"x" in "aeiou"` vale `False`.
 
 ```{code-cell} ipython3
 """Cuenta las vocales en una frase."""
@@ -1781,7 +1786,7 @@ for numero in range(1, 6):
     print(f"\nTabla del {numero}:")
     for multiplicador in range(1, 11):
         resultado = numero * multiplicador
-        print(f"{numero} x {multiplicador:2d} = {resultado:3d}")
+        print(f"{numero} x {multiplicador} = {resultado}")
 ```
 
 ### Ejemplo: Patrón de Asteriscos
