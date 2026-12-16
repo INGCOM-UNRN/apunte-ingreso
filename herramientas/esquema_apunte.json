@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ingcom-unrn.github.io/hijitus/schemas/apunte-v1.json",
+  "title": "Contrato Apunte en Hijitus v1",
+  "description": "Esquema versionado para indice.json y paginas/<slug>.json consumidos por el panel Apunte de hijitus.",
+  "$defs": {
+    "version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    },
+    "seccion": {
+      "type": "object",
+      "required": ["id", "titulo", "profundidad"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "titulo": { "type": "string" },
+        "profundidad": { "type": "integer", "minimum": 1, "maximum": 6 }
+      }
+    },
+    "nodoInline": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["tipo", "valor"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "texto" },
+            "valor": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "hijos"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "enum": ["negrita", "cursiva"] },
+            "hijos": { "type": "array", "items": { "$ref": "#/$defs/nodoInline" } }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "valor"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "enum": ["codigoInline", "mateInline"] },
+            "valor": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "salto" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "id"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "notaRef" },
+            "id": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "href", "hijos"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "enlace" },
+            "href": { "type": "string", "minLength": 1 },
+            "hijos": { "type": "array", "items": { "$ref": "#/$defs/nodoInline" } },
+            "banco": {
+              "type": "object",
+              "required": ["clase", "raiz", "id"],
+              "additionalProperties": false,
+              "properties": {
+                "clase": { "enum": ["ejercicio", "guia"] },
+                "raiz": { "type": "string", "minLength": 1 },
+                "id": { "type": "string", "minLength": 1 },
+                "ruta": { "type": "string" }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "pagina", "ancla", "hijos"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "referencia" },
+            "pagina": { "type": "string" },
+            "ancla": { "type": "string" },
+            "termino": { "type": "string" },
+            "hijos": { "type": "array", "items": { "$ref": "#/$defs/nodoInline" } }
+          }
+        }
+      ]
+    },
+    "nodoBloque": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["tipo", "profundidad", "hijos"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "encabezado" },
+            "profundidad": { "type": "integer", "minimum": 1, "maximum": 6 },
+            "id": { "type": "string" },
+            "hijos": { "type": "array", "items": { "$ref": "#/$defs/nodoInline" } }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "hijos"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "parrafo" },
+            "hijos": { "type": "array", "items": { "$ref": "#/$defs/nodoInline" } }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "lang", "valor", "modo"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "codigo" },
+            "lang": { "type": "string" },
+            "valor": { "type": "string" },
+            "modo": { "enum": ["ejecutable", "fragmento"] },
+            "id": { "type": "string" },
+            "entrada": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "src", "alt"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "imagen" },
+            "src": { "type": "string", "minLength": 1 },
+            "alt": { "type": "string" },
+            "id": { "type": "string" },
+            "pie": { "type": "array", "items": { "$ref": "#/$defs/nodoBloque" } }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "ordenada", "items"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "lista" },
+            "ordenada": { "type": "boolean" },
+            "inicio": { "type": "integer", "minimum": 0 },
+            "id": { "type": "string" },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/nodoBloque" }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "hijos"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "cita" },
+            "hijos": { "type": "array", "items": { "$ref": "#/$defs/nodoBloque" } }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "separador" },
+            "id": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "filas"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "tabla" },
+            "id": { "type": "string" },
+            "filas": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["hijos"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "cabecera": { "type": "boolean" },
+                    "alineacion": { "enum": ["left", "center", "right"] },
+                    "hijos": { "type": "array", "items": { "$ref": "#/$defs/nodoInline" } }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "clase", "hijos"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "aviso" },
+            "clase": { "type": "string" },
+            "titulo": { "type": "array", "items": { "$ref": "#/$defs/nodoInline" } },
+            "desplegable": { "type": "boolean" },
+            "hijos": { "type": "array", "items": { "$ref": "#/$defs/nodoBloque" } }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "resumen", "hijos"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "desplegable" },
+            "resumen": { "type": "array", "items": { "$ref": "#/$defs/nodoInline" } },
+            "hijos": { "type": "array", "items": { "$ref": "#/$defs/nodoBloque" } }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "id", "hijos"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "ejercicio" },
+            "id": { "type": "string", "minLength": 1 },
+            "numero": { "type": "string" },
+            "titulo": { "type": "array", "items": { "$ref": "#/$defs/nodoInline" } },
+            "enunciadoTexto": { "type": "string" },
+            "hijos": { "type": "array", "items": { "$ref": "#/$defs/nodoBloque" } }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "ejercicioId", "hijos"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "solucion" },
+            "ejercicioId": { "type": "string", "minLength": 1 },
+            "titulo": { "type": "array", "items": { "$ref": "#/$defs/nodoInline" } },
+            "codigoPrincipal": { "type": "string" },
+            "hijos": { "type": "array", "items": { "$ref": "#/$defs/nodoBloque" } }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "pestanas"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "pestanas" },
+            "pestanas": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["titulo", "hijos"],
+                "additionalProperties": false,
+                "properties": {
+                  "titulo": { "type": "string" },
+                  "hijos": { "type": "array", "items": { "$ref": "#/$defs/nodoBloque" } }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "tarjetas"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "grilla" },
+            "tarjetas": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["hijos"],
+                "additionalProperties": false,
+                "properties": {
+                  "titulo": { "type": "array", "items": { "$ref": "#/$defs/nodoInline" } },
+                  "hijos": { "type": "array", "items": { "$ref": "#/$defs/nodoBloque" } }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "entradas"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "definiciones" },
+            "entradas": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["termino", "descripcion"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string" },
+                  "termino": { "type": "array", "items": { "$ref": "#/$defs/nodoInline" } },
+                  "descripcion": { "type": "array", "items": { "$ref": "#/$defs/nodoBloque" } }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["tipo", "id", "hijos"],
+          "additionalProperties": false,
+          "properties": {
+            "tipo": { "const": "notaDef" },
+            "id": { "type": "string", "minLength": 1 },
+            "hijos": { "type": "array", "items": { "$ref": "#/$defs/nodoBloque" } }
+          }
+        }
+      ]
+    },
+    "indice": {
+      "type": "object",
+      "required": ["version", "paginas", "glosario", "busqueda"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "$ref": "#/$defs/version" },
+        "generado": { "type": "string" },
+        "paginas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["slug", "titulo", "grupo", "archivo", "secciones"],
+            "additionalProperties": false,
+            "properties": {
+              "slug": { "type": "string", "minLength": 1 },
+              "titulo": { "type": "string", "minLength": 1 },
+              "grupo": { "type": "string", "minLength": 1 },
+              "archivo": { "type": "string", "minLength": 1 },
+              "secciones": { "type": "array", "items": { "$ref": "#/$defs/seccion" } }
+            }
+          }
+        },
+        "glosario": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["termino", "definicion", "pagina", "ancla"],
+            "additionalProperties": false,
+            "properties": {
+              "termino": { "type": "string" },
+              "definicion": { "type": "string" },
+              "pagina": { "type": "string" },
+              "ancla": { "type": "string" }
+            }
+          }
+        },
+        "busqueda": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["pagina", "ancla", "titulo", "texto"],
+            "additionalProperties": false,
+            "properties": {
+              "pagina": { "type": "string" },
+              "ancla": { "type": "string" },
+              "titulo": { "type": "string" },
+              "texto": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "pagina": {
+      "type": "object",
+      "required": ["version", "slug", "titulo", "grupo", "secciones", "cuerpo"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "$ref": "#/$defs/version" },
+        "slug": { "type": "string", "minLength": 1 },
+        "titulo": { "type": "string", "minLength": 1 },
+        "grupo": { "type": "string", "minLength": 1 },
+        "secciones": { "type": "array", "items": { "$ref": "#/$defs/seccion" } },
+        "cuerpo": { "type": "array", "items": { "$ref": "#/$defs/nodoBloque" } }
+      }
+    }
+  }
+}
