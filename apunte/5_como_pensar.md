@@ -1,879 +1,572 @@
 ---
-title: Método de Resolución de Problemas de Pólya
-short_title: 5 - El método Pólya
-subtitle: Estrategia sistemática para resolver problemas computacionales y algorítmicos.
+title: Resolver un Problema de Punta a Punta
+short_title: 5 - Resolver problemas
+subtitle: El método de Pólya aplicado, con todo lo que ya sabés de Python.
 ---
 
+(como-pensar)=
 ## Introducción
 
-El matemático George Pólya (1887-1985) desarrolló un método sistemático para abordar problemas que se ha convertido en un pilar fundamental de la resolución de problemas en computación. Este enfoque estructurado, publicado originalmente en su obra *“Cómo resolverlo”* (1945), proporciona un marco de trabajo aplicable tanto a problemas matemáticos como a desafíos de programación.
+En el {ref}`capítulo 0 <metodo-polya>` viste el método de Pólya: cuatro etapas para encarar un problema sin saltar directo a escribir. En ese momento sólo tenías papel, diagramas de flujo y pseudocódigo. Ahora sabés Python: variables, condicionales, lazos, listas y funciones.
 
-:::{note} Relevancia en Programación
-El método de Pólya es especialmente valioso en programación porque:
-- Estructura el pensamiento antes de escribir código.
-- Reduce errores conceptuales tempranos.
-- Facilita la comunicación de soluciones.
-- Promueve el refinamiento iterativo de algoritmos.
-:::
+Este capítulo no agrega herramientas nuevas. Muestra cómo se **usan juntas**, recorriendo dos problemas completos, etapa por etapa, con el mismo cuidado que vas a necesitar en los trabajos prácticos y en los parciales.
 
-En este apunte exploramos las cuatro etapas fundamentales del método y su aplicación práctica en el desarrollo de soluciones algorítmicas.
+| Etapa | Qué hacés | Con qué |
+|:--|:--|:--|
+| **1. Comprender** | Entender qué te piden, sin pensar todavía en el código | {ref}`Las 5 preguntas <las-cinco-preguntas>` y ejemplos concretos |
+| **2. Planificar** | Decidir los pasos y reconocer los patrones | Pseudocódigo o diagrama de flujo |
+| **3. Ejecutar** | Traducir el plan a Python | El plan, renglón por renglón |
+| **4. Examinar** | Comprobar que funciona y buscar dónde falla | Prueba de escritorio y casos de prueba en hijitus |
 
 ---
 
-## Las Cuatro Etapas del Método de Pólya
+## Problema 1: La planilla de notas
 
-El método se estructura en cuatro fases secuenciales que guían el proceso desde la comprensión inicial del problema hasta la validación de la solución implementada.
+```{note} Problema
+Un docente quiere cargar las notas de un parcial, una por una, y terminar ingresando `-1`. Al final, el programa tiene que mostrar el promedio, la nota más alta y cuántos estudiantes aprobaron (nota mayor o igual a 4). Las notas válidas van de 0 a 10.
+```
 
 (polya-comprender)=
-### 1. Comprender el Problema
+### 1. Comprender el problema
 
-**Objetivo:** Establecer una comprensión clara y completa del problema antes de intentar resolverlo.
+La tentación es empezar a escribir `input(...)`. Todavía no: primero las {ref}`5 preguntas <las-cinco-preguntas>`.
 
-Esta primera etapa es crucial y frecuentemente subestimada. Un problema mal comprendido conduce inevitablemente a una solución incorrecta o incompleta, sin importar cuán elegante sea la implementación.
+1. **¿Qué datos entran?** Una serie de notas, de a una. No se sabe cuántas: la carga termina cuando aparece `-1`.
+2. **¿Qué resultado sale?** Tres cosas: el promedio, la nota más alta y la cantidad de aprobados.
+3. **¿Qué pasos hay en el medio?** Por cada nota: contarla, sumarla, ver si es la más alta hasta ahora y ver si aprueba.
+4. **¿Qué casos especiales hay?**
+   - Que el docente ingrese `-1` de entrada, sin ninguna nota. No hay promedio posible.
+   - Que ingrese una nota fuera de rango, como `11` o `-5`. No hay que contarla.
+5. **¿Hay algo que se repite?** Sí: leer una nota y procesarla, hasta el `-1`.
 
-#### Preguntas Clave
+Las respuestas se vuelven concretas con **ejemplos de entrada y salida**, calculados a mano antes de escribir una sola línea:
 
-Para lograr una comprensión profunda del problema, es necesario responder sistemáticamente estas preguntas:
+| Entrada | Salida esperada |
+|:--|:--|
+| `7`, `2`, `9`, `-1` | promedio 6.0, máxima 9, 2 aprobados |
+| `4`, `-1` | promedio 4.0, máxima 4, 1 aprobado |
+| `-1` | «No se cargaron notas» |
+| `8`, `15`, `6`, `-1` | «Nota inválida» para el 15; promedio 7.0, máxima 8, 2 aprobados |
 
-**Identificación de datos:**
-- ¿Cuáles son los datos de entrada (*input*)? ¿Qué {term}`tipo de dato` son?
-- ¿Cuáles son las restricciones o limitaciones de los datos?
-- ¿Existen casos especiales o valores límite a considerar?
-
-**Definición de objetivos:**
-- ¿Cuál es el resultado esperado (*output*)?
-- ¿En qué formato debe presentarse la salida?
-- ¿Qué relación existe entre entrada y salida?
-
-**Condiciones del problema:**
-- ¿Hay restricciones de tiempo o espacio?
-- ¿Existen casos excepcionales que deben manejarse?
-
-#### Ejemplo Práctico: Cálculo de Promedio
-
-```{note} Problema
-Escribir un programa que calcule el promedio de calificaciones de un estudiante.
-```
-
-**Aplicando la fase de comprensión:**
-
-**Datos de entrada:**
-- Lista de calificaciones numéricas (tipo: `float`).
-- Cantidad: variable (mínimo 1).
-- Rango válido: 0.0 a 10.0.
-
-**Resultado esperado:**
-- Un número (tipo: `float`) representando el promedio.
-- Formato: dos decimales.
-
-**Casos especiales:**
-- ¿Qué hacer si la lista está vacía?
-- ¿Cómo validar que las calificaciones estén en rango?
-
-```python
-# Ejemplo de comprensión traducida a especificación
-"""
-Función: calcular_promedio
-Entrada: lista de números flotantes [0.0, 10.0]
-Salida: número flotante (promedio)
-Precondiciones: lista no vacía, valores en rango válido
-Poscondiciones: retorna suma(calificaciones) / cantidad
-"""
-```
-
-:::{tip} Técnicas de Comprensión
-- **Reformular el problema con tus propias palabras.**
-- **Crear ejemplos concretos** con entradas y salidas esperadas.
-- **Identificar similitudes** con problemas resueltos anteriormente.
-- **Dibujar diagramas** cuando sea apropiado.
+:::{tip} Esta tabla vale oro
+Estos ejemplos se vuelven a usar en la etapa 4, para comprobar el programa. Si no podés completar la tabla a mano, todavía no entendiste el problema, y el código no lo va a arreglar.
 :::
-
----
 
 (polya-planificar)=
-### 2. Concebir un Plan
+### 2. Concebir un plan
 
-**Objetivo:** Diseñar una estrategia de solución antes de implementar código.
+Antes de inventar algo, conviene preguntarse: **¿ya resolví algo parecido?** Este problema es una combinación de los patrones del {ref}`capítulo 0 <patron-acumulador>`:
 
-Una vez comprendido el problema, la siguiente etapa consiste en elaborar un plan de ataque. Esta fase involucra descomponer el problema en subproblemas más simples y seleccionar las herramientas algorítmicas apropiadas.
+- **Lazo con centinela:** leer hasta que aparezca `-1` (el centinela).
+- **Contador:** `cantidad` de notas válidas y `aprobados`.
+- **Acumulador:** `suma` de las notas, para el promedio.
+- **Máximo:** la nota más alta hasta ahora.
 
-#### Estrategias de Planificación
+Con los patrones identificados, el plan en pseudocódigo se arma casi solo:
 
-**Descomposición del problema:**
-- Dividir el problema en partes más pequeñas y manejables.
-- Identificar subproblemas que puedan resolverse independientemente.
-- Establecer el orden en que deben abordarse los subproblemas.
-
-**Identificación de patrones:**
-- ¿El problema se parece a alguno que ya hayas resuelto?
-- ¿Podés aplicar una técnica algorítmica conocida? (búsqueda, ordenamiento, etc.).
-- ¿Existe una estructura de datos apropiada?
-
-**Herramientas de diseño:**
-- **Pseudocódigo:** Descripción de alto nivel del algoritmo.
-- **Diagramas de flujo:** Representación visual del flujo de control.
-- **Casos de prueba:** Ejemplos concretos para validar la lógica.
-
-#### Ejemplo: Búsqueda del Máximo
-
-```{note} Problema
-Encontrar el mayor elemento en una lista de números.
-```
-
-**Plan de solución:**
-
-1. **Inicialización:** Asumir que el primer elemento es el máximo provisional.
-2. **Iteración:** Recorrer los elementos restantes.
-3. **Comparación:** Si encontramos un elemento mayor, actualizarlo como nuevo máximo.
-4. **Retorno:** Devolver el máximo encontrado.
-
-**Pseudocódigo:**
 ```text
-función encontrar_maximo(lista):
-    si lista está vacía:
-        retornar Nada
-    
-    maximo_actual = lista[0]
-    
-    para cada elemento en lista[1:]:
-        si elemento > maximo_actual:
-            maximo_actual = elemento
-    
-    retornar maximo_actual
+INICIO PlanillaDeNotas
+    cantidad ⟸ 0
+    aprobados ⟸ 0
+    suma ⟸ 0
+    maxima ⟸ -1
+    LEER nota
+    MIENTRAS nota != -1 HACER
+        SI nota < 0 O nota > 10 ENTONCES
+            MOSTRAR "Nota inválida"
+        SINO
+            cantidad ⟸ cantidad + 1
+            suma ⟸ suma + nota
+            SI nota >= 4 ENTONCES
+                aprobados ⟸ aprobados + 1
+            FIN_SI
+            SI nota > maxima ENTONCES
+                maxima ⟸ nota
+            FIN_SI
+        FIN_SI
+        LEER nota
+    FIN_MIENTRAS
+    SI cantidad = 0 ENTONCES
+        MOSTRAR "No se cargaron notas"
+    SINO
+        MOSTRAR suma / cantidad, maxima, aprobados
+    FIN_SI
+FIN
 ```
 
-**Casos de prueba del plan:**
-```python
-# Caso normal
-[3, 7, 2, 9, 1] → 9
+Dos decisiones del plan merecen una explicación:
 
-# Caso con un solo elemento
-[5] → 5
+- **`maxima` empieza en `-1`.** El patrón del máximo dice «empezar con el primer valor», pero acá hay un atajo: como toda nota válida es mayor o igual a 0, cualquier valor menor que 0 sirve de punto de partida, porque la primera nota válida lo va a reemplazar.
+- **Se lee dos veces.** Una lectura antes del lazo, para tener algo que comparar con `-1`, y otra al final de cada vuelta. Es la forma del lazo con centinela del {ref}`capítulo 2 <while-contador>`.
 
-# Caso con negativos
-[-3, -7, -2, -9] → -2
+El mismo plan, como diagrama de flujo y como bloques:
 
-# Caso con duplicados del máximo
-[5, 9, 3, 9, 1] → 9
-```
-
-:::{important} Validación del Plan
-Antes de programar, asegurate de:
-1. **Verificar el plan con ejemplos** simples manualmente.
-2. **Identificar casos límite** que puedan fallar.
-3. **Estimar la complejidad** del algoritmo (tiempo y memoria).
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
+:::{dibu}
+type: flowchart
+start: INICIO
+end: FIN
+steps:
+  - "cantidad, aprobados, suma ⟸ 0"
+  - "maxima ⟸ -1"
+  - {io: "LEER nota"}
+  - while: "nota != -1"
+    do:
+      - if: "nota < 0 O nota > 10"
+        then:
+          - {io: "MOSTRAR \"Nota inválida\""}
+        else:
+          - "cantidad ⟸ cantidad + 1"
+          - "suma ⟸ suma + nota"
+          - if: "nota >= 4"
+            then:
+              - "aprobados ⟸ aprobados + 1"
+          - if: "nota > maxima"
+            then:
+              - "maxima ⟸ nota"
+      - {io: "LEER nota"}
+  - if: "cantidad = 0"
+    then:
+      - {io: "MOSTRAR \"No se cargaron notas\""}
+    else:
+      - {io: "MOSTRAR suma / cantidad, maxima, aprobados"}
 :::
-
----
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+style: blockly
+steps:
+  - "cantidad = 0"
+  - "aprobados = 0"
+  - "suma = 0"
+  - "maxima = -1"
+  - "nota = int(input(\"Nota: \"))"
+  - while: "nota != -1"
+    do:
+      - if: "nota < 0 or nota > 10"
+        then:
+          - {io: "print(\"Nota inválida\")"}
+        else:
+          - "cantidad = cantidad + 1"
+          - "suma = suma + nota"
+          - if: "nota >= 4"
+            then:
+              - "aprobados = aprobados + 1"
+          - if: "nota > maxima"
+            then:
+              - "maxima = nota"
+      - "nota = int(input(\"Nota: \"))"
+  - if: "cantidad == 0"
+    then:
+      - {io: "print(\"No se cargaron notas\")"}
+    else:
+      - {io: "print(suma / cantidad, maxima, aprobados)"}
+:::
+::::
+:::::
 
 (polya-ejecutar)=
-### 3. Ejecutar el Plan
+### 3. Ejecutar el plan
 
-**Objetivo:** Implementar el plan diseñado, traduciendo la lógica a código ejecutable.
-
-Esta etapa consiste en la implementación cuidadosa del algoritmo planificado, prestando atención a los detalles de {term}`sintaxis` y {term}`semántica` del lenguaje de programación.
-
-#### Principios de Implementación
-
-**Traducción sistemática:**
-- Convertir cada paso del pseudocódigo a código Python.
-- Mantener la estructura lógica del plan.
-- Documentar el código con comentarios cuando sea necesario.
-
-**Buenas prácticas:**
-- Seguir las reglas de estilo establecidas (ver {ref}`0x0000h` y siguientes).
-- Usar nombres descriptivos para variables y funciones.
-- Implementar validaciones de entrada.
-- Manejar casos excepcionales.
-
-#### Ejemplo: Implementación del Máximo
+Con un buen plan, escribir el programa es **traducir**, renglón por renglón. Las únicas decisiones nuevas son de Python: `LEER` se vuelve `int(input(...))`, `O` se vuelve `or`, `=` en una comparación se vuelve `==` y el `FIN_...` de cada bloque se vuelve el fin de la {term}`indentación`.
 
 ```python
-def encontrar_maximo(lista):
-    """Encuentra el elemento máximo en una lista de números.
-    
-    Implementa una búsqueda lineal comparando cada elemento
-    con el máximo conocido hasta el momento.
-    
-    Args:
-        lista (list): Lista de números (int o float)
-        
-    Returns:
-        int o float: El elemento máximo de la lista
-        None: Si la lista está vacía
-        
-    Examples:
-        >>> encontrar_maximo([3, 7, 2, 9, 1])
-        9
-        >>> encontrar_maximo([5])
-        5
-        >>> encontrar_maximo([])
-        None
-    """
-    # Validación: lista vacía
-    if not lista:
-        return None
-    
-    # Inicialización: primer elemento como máximo provisional
-    maximo_actual = lista[0]
-    
-    # Iteración: buscar un máximo mayor
-    for elemento in lista[1:]:
-        if elemento > maximo_actual:
-            maximo_actual = elemento
-    
-    return maximo_actual
-```
+cantidad = 0
+aprobados = 0
+suma = 0
+maxima = -1
 
-**Aplicación de reglas de estilo:**
+nota = int(input("Nota (-1 para terminar): "))
+while nota != -1:
+    if nota < 0 or nota > 10:
+        print("Nota inválida")
+    else:
+        cantidad = cantidad + 1
+        suma = suma + nota
+        if nota >= 4:
+            aprobados = aprobados + 1
+        if nota > maxima:
+            maxima = nota
+    nota = int(input("Nota (-1 para terminar): "))
+
+if cantidad == 0:
+    print("No se cargaron notas")
+else:
+    print(f"Promedio: {suma / cantidad}")
+    print(f"Nota más alta: {maxima}")
+    print(f"Aprobados: {aprobados}")
+```
 
 :::{tip} Estilo
-Esta implementación aplica varias reglas de estilo importantes:
-- **Nombres descriptivos** ({ref}`0x0001h`): `maximo_actual`, `encontrar_maximo`.
-- **Docstring completo** ({ref}`0x000Ah`): documenta propósito, parámetros y retorno.
-- **Validación de entrada** ({ref}`0x0013h`): maneja el caso de lista vacía.
-- **Función pura** ({ref}`0x0009h`): no usa `print()`, solo retorna el resultado.
-- **Punto único de retorno** ({ref}`0x0008h`): aunque hay dos `return`, esto es aceptable para validación temprana.
+El código usa nombres que dicen qué guardan (`cantidad`, `aprobados`, `maxima`), como pide la regla {ref}`0x0001h`. Compará con una versión con `c`, `a` y `m`: el algoritmo sería el mismo, pero para entenderlo habría que volver al plan.
 :::
 
-#### Verificación Durante la Implementación
+#### Ordenar con funciones
+
+Con lo del {ref}`capítulo 4 <funciones>`, una parte del programa puede tener su propio nombre. La validación de la nota es una pregunta con respuesta sí o no, así que es un buen candidato:
 
 ```python
-# Tests básicos durante desarrollo
-def test_encontrar_maximo():
-    """Pruebas para validar la implementación."""
-    assert encontrar_maximo([3, 7, 2, 9, 1]) == 9
-    assert encontrar_maximo([5]) == 5
-    assert encontrar_maximo([]) is None
-    assert encontrar_maximo([-3, -7, -2]) == -2
-    print("Todas las pruebas pasaron correctamente")
+NOTA_MINIMA = 0
+NOTA_MAXIMA = 10
+NOTA_APROBACION = 4
 
-# Ejecutar pruebas
-test_encontrar_maximo()
+
+def es_nota_valida(nota):
+    """Devuelve True si nota está entre NOTA_MINIMA y NOTA_MAXIMA."""
+    return nota >= NOTA_MINIMA and nota <= NOTA_MAXIMA
+
+
+def promedio(suma, cantidad):
+    """Devuelve suma / cantidad. cantidad tiene que ser mayor que 0."""
+    return suma / cantidad
 ```
 
----
+Y el lazo queda más fácil de leer, porque dice **qué** pregunta en lugar de **cómo**:
+
+```python
+    if not es_nota_valida(nota):
+        print("Nota inválida")
+    else:
+        ...
+```
+
+Las constantes en mayúsculas evitan los {term}`números mágicos`: si mañana la escala es de 1 a 10, hay que cambiar un solo renglón.
 
 (polya-revisar)=
-### 4. Examinar la Solución
+### 4. Examinar la solución
 
-**Objetivo:** Verificar que la solución es correcta, completa y óptima.
+Que el programa **corra** no quiere decir que esté **bien**. Esta etapa tiene dos herramientas.
 
-La fase final del método de Pólya implica una revisión crítica de la solución implementada. Esta etapa va más allá de la simple verificación funcional, buscando también oportunidades de mejora y generalización.
+#### Prueba de escritorio
 
-#### Dimensiones de la Revisión
+Seguí el programa a mano con la entrada `7`, `2`, `-1`, como en el {ref}`capítulo 0 <pruebas-escritorio>`. Cada fila es un paso y muestra cómo quedan las variables:
 
-**Corrección funcional:**
-- ¿La solución produce los resultados correctos para todos los casos?
-- ¿Se manejan apropiadamente los casos límite y excepcionales?
-- ¿El código es robusto ante entradas inesperadas?
+:::{dibu}
+:label: fig-traza-planilla
+:caption: Prueba de escritorio de la planilla con las notas 7, 2 y el centinela -1.
+:align: center
+type: trace_table
+variant: program
+condition: 'nota != -1'
+columns: [nota, cantidad, suma, aprobados, maxima]
+rows:
+  - {stage: initial, step: 'Valores iniciales y primera lectura', input: 7, values: [7, 0, 0, 0, -1]}
+  - {stage: iteration, step: 'Evaluar la condición', check: true, values: [7, 0, 0, 0, -1]}
+  - {stage: iteration, step: 'Válida: contar y sumar', values: [7, 1, 7, 0, -1]}
+  - {stage: iteration, step: '7 >= 4: aprueba', values: [7, 1, 7, 1, -1]}
+  - {stage: iteration, step: '7 > -1: nueva máxima', values: [7, 1, 7, 1, 7]}
+  - {stage: iteration, step: 'Leer de nuevo', input: 2, values: [2, 1, 7, 1, 7]}
+  - {stage: iteration, step: 'Evaluar la condición', check: true, values: [2, 1, 7, 1, 7]}
+  - {stage: iteration, step: 'Válida: contar y sumar', values: [2, 2, 9, 1, 7]}
+  - {stage: iteration, step: 'Leer de nuevo', input: -1, values: [-1, 2, 9, 1, 7]}
+  - {stage: iteration, step: 'Evaluar la condición', check: false, values: [-1, 2, 9, 1, 7]}
+  - {stage: output, step: 'Mostrar', values: [-1, 2, 9, 1, 7], output: '4.5 / 7 / 1'}
+:::
 
-**Calidad del código:**
-- ¿Se siguen las convenciones de estilo establecidas?
-- ¿El código es legible y mantenible?
-- ¿La documentación es clara y completa?
+El `2` no aprueba ni supera a `7`, así que en esa vuelta sólo cambian `cantidad` y `suma`. El resultado coincide con lo que se espera a mano: promedio 4.5, máxima 7, un aprobado.
 
-**Eficiencia:**
-- ¿El algoritmo es eficiente en tiempo y espacio?
-- ¿Existen optimizaciones posibles sin sacrificar claridad?
+En hijitus podés hacer la misma prueba sin papel: con `F10` el programa avanza una línea por vez y el panel de variables muestra la tabla de arriba, fila por fila.
 
-**Generalización:**
-- ¿La solución puede extenderse a problemas similares?
-- ¿Hay componentes reutilizables?
+#### Probar con los casos de la etapa 1
 
-#### Técnicas de Verificación
+Ahora sí, a ejecutar. Cada fila de la tabla de ejemplos de la etapa 1 es un **caso de prueba**: se ejecuta el programa, se ingresa la entrada y se compara la salida con la esperada. Hay que probar **todos**, no sólo el que «seguro anda».
 
-**Testing exhaustivo:**
-
-```python
-def test_exhaustivo_maximo():
-    """Suite completa de pruebas para encontrar_maximo."""
-    
-    # Caso normal
-    assert encontrar_maximo([3, 7, 2, 9, 1]) == 9, "Falla en caso normal"
-    
-    # Caso con un elemento
-    assert encontrar_maximo([42]) == 42, "Falla con un solo elemento"
-    
-    # Lista vacía
-    assert encontrar_maximo([]) is None, "Falla con lista vacía"
-    
-    # Todos negativos
-    assert encontrar_maximo([-5, -2, -8, -1]) == -1, "Falla con negativos"
-    
-    # Máximo al inicio
-    assert encontrar_maximo([9, 3, 2, 1]) == 9, "Falla con máximo al inicio"
-    
-    # Máximo al final
-    assert encontrar_maximo([1, 2, 3, 9]) == 9, "Falla con máximo al final"
-    
-    # Duplicados del máximo
-    assert encontrar_maximo([5, 9, 3, 9, 1]) == 9, "Falla con duplicados"
-    
-    # Con flotantes
-    assert encontrar_maximo([3.14, 2.71, 1.41, 2.71]) == 3.14, "Falla con flotantes"
-    
-    print("✓ Todos los tests pasaron correctamente")
-
-test_exhaustivo_maximo()
-```
-
-**Análisis de complejidad:**
+Supongamos que, en el apuro, la versión en Python se hubiera escrito sin el `if cantidad == 0` del final:
 
 ```python
-def analizar_complejidad():
-    """
-    Análisis de complejidad de encontrar_maximo:
-    
-    Tiempo: O(n) - recorre la lista una vez
-    Espacio: O(1) - usa espacio constante
-    
-    donde n = len(lista)
-    """
-    pass
+print(f"Promedio: {suma / cantidad}")
 ```
 
-**Revisión de estilo:**
+Con los dos primeros casos funciona perfecto. Con el tercero, que empieza con `-1`:
+
+```text
+Traceback (most recent call last):
+  File "main.py", line 19, in <module>
+    print(f"Promedio: {suma / cantidad}")
+                       ~~~~~^~~~~~~~~~
+ZeroDivisionError: division by zero
+```
+
+Como `cantidad` quedó en `0`, la división falla. El mensaje se lee como en el {ref}`capítulo 1 <leer-errores>`: la última línea dice qué pasó (una división por cero) y la de arriba, dónde. El caso especial que anotamos en la etapa 1 es justo el que encuentra el error. Por eso se anotan.
+
+#### Mirar hacia atrás
+
+Con el programa andando, Pólya propone una última pregunta: **¿qué me llevo de este problema?**
+
+- **¿Se puede reutilizar algo?** `es_nota_valida` sirve para cualquier programa con notas.
+- **¿Hay una forma más simple?** Si las notas estuvieran en una lista, `max()` y `sum()` del {ref}`capítulo 3 <estructuras-datos>` resolverían el máximo y la suma en una línea. Acá no conviene: habría que guardar todas las notas sólo para eso.
+- **¿Qué patrón aparece?** El centinela con contador, acumulador y máximo va a volver una y otra vez: cuentas bancarias, temperaturas, ventas del día.
+
+---
+
+## Problema 2: Validar una contraseña
+
+Este problema es más corto, así que las etapas van más rápido. Fijate que el orden es el mismo.
+
+```{note} Problema
+Escribir una función `es_contraseña_segura(contraseña)` que devuelva `True` si la contraseña tiene al menos 8 caracteres, al menos una mayúscula, al menos una minúscula y al menos un dígito, y `False` si no.
+```
+
+### Comprender
+
+- **Entrada:** una {term}`cadena <Cadena>`. **Salida:** un {term}`booleano <Booleano>`.
+- **Cuatro condiciones**, y tienen que cumplirse **todas**.
+- **Casos de prueba**, uno por cada forma de fallar y uno que pasa:
+
+| Contraseña | Resultado | Por qué |
+|:--|:--|:--|
+| `"Clave2024"` | `True` | Cumple todo |
+| `"Cl4ve"` | `False` | Muy corta |
+| `"clave2024"` | `False` | Sin mayúscula |
+| `"CLAVE2024"` | `False` | Sin minúscula |
+| `"ClaveSegura"` | `False` | Sin dígito |
+| `""` | `False` | Vacía: muy corta |
+
+### Planificar
+
+«Al menos una mayúscula» es una pregunta del tipo **¿apareció algo?**: el patrón {ref}`bandera <patron-bandera>`. Hacen falta tres banderas, una por tipo de carácter, y un recorrido con `for` por la cadena.
+
+¿Cómo se sabe si un carácter es mayúscula? Con lo que ya conocés: con `in`, preguntando si está en una cadena que tiene todas las mayúsculas.
+
+```text
+INICIO EsContraseñaSegura
+    SI longitud(contraseña) < 8 ENTONCES
+        DEVOLVER Falso
+    FIN_SI
+    hay_mayuscula ⟸ Falso
+    hay_minuscula ⟸ Falso
+    hay_digito ⟸ Falso
+    PARA cada caracter de contraseña HACER
+        SI caracter está en MAYUSCULAS ENTONCES
+            hay_mayuscula ⟸ Verdadero
+        FIN_SI
+        SI caracter está en MINUSCULAS ENTONCES
+            hay_minuscula ⟸ Verdadero
+        FIN_SI
+        SI caracter está en DIGITOS ENTONCES
+            hay_digito ⟸ Verdadero
+        FIN_SI
+    FIN_PARA
+    DEVOLVER hay_mayuscula Y hay_minuscula Y hay_digito
+FIN
+```
+
+### Ejecutar
 
 ```python
-# Checklist de estilo aplicado:
-# ✓ Nombres descriptivos (0x0001h)
-# ✓ Docstring completo (0x000Ah)
-# ✓ Validación de entrada (0x0013h)
-# ✓ Sin variables globales (0x000Bh)
-# ✓ Responsabilidad única (0x000Ch)
-# ✓ No usa print() (0x0009h)
+LONGITUD_MINIMA = 8
+MAYUSCULAS = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"
+MINUSCULAS = "abcdefghijklmnñopqrstuvwxyz"
+DIGITOS = "0123456789"
+
+
+def es_contraseña_segura(contraseña):
+    """Devuelve True si contraseña tiene al menos LONGITUD_MINIMA caracteres,
+    una mayúscula, una minúscula y un dígito."""
+    if len(contraseña) < LONGITUD_MINIMA:
+        return False
+
+    hay_mayuscula = False
+    hay_minuscula = False
+    hay_digito = False
+    for caracter in contraseña:
+        if caracter in MAYUSCULAS:
+            hay_mayuscula = True
+        if caracter in MINUSCULAS:
+            hay_minuscula = True
+        if caracter in DIGITOS:
+            hay_digito = True
+
+    return hay_mayuscula and hay_minuscula and hay_digito
 ```
 
-#### Reflexión y Mejora
+Los tres `if` son independientes, y no un `if`/`elif`, porque cada carácter se compara con las tres cadenas. Con `elif` funcionaría igual, porque un carácter no puede ser mayúscula y dígito a la vez, pero hay que pensarlo para estar seguro. Con tres `if` no hay nada que pensar.
 
-Después de verificar la corrección, considerá estas preguntas:
+### Examinar
 
-1. **¿Podría resolverse de forma más simple?**
-   ```python
-   # Alternativa usando función built-in
-   def encontrar_maximo_v2(lista):
-       """Versión simplificada usando max()."""
-       return max(lista) if lista else None
-   ```
+Como es una función que **devuelve** un valor, los casos de prueba se pueden escribir como código y ejecutar todos juntos:
 
-2. **¿Qué aprendiste del proceso?**
-   - Patrones reutilizables.
-   - Errores comunes evitados.
-   - Técnicas aplicables a problemas futuros.
+```python
+print(es_contraseña_segura("Clave2024"))    # True
+print(es_contraseña_segura("Cl4ve"))        # False
+print(es_contraseña_segura("clave2024"))    # False
+print(es_contraseña_segura("CLAVE2024"))    # False
+print(es_contraseña_segura("ClaveSegura"))  # False
+print(es_contraseña_segura(""))             # False
+```
 
-3. **¿Cómo se puede generalizar?**
-   ```python
-   def encontrar_extremo(lista, comparador):
-       """Generalización para encontrar mínimo o máximo.
-       
-       Args:
-           lista: Lista de elementos comparables
-           comparador: Función de comparación (ej: operator.gt, operator.lt)
-       """
-       if not lista:
-           return None
-       
-       extremo = lista[0]
-       for elemento in lista[1:]:
-           if comparador(elemento, extremo):
-               extremo = elemento
-       
-       return extremo
-   ```
+Si una línea no muestra lo que dice su comentario, ya sabés qué caso mirar. Un caso borde que conviene agregar: una contraseña de **exactamente** 8 caracteres, como `"Clave202"`. Así se comprueba que la comparación es `< 8` y no `<= 8`.
 
-:::{important} La Revisión es Aprendizaje
-La fase de revisión no es solo verificación mecánica. Es una oportunidad para:
-- Identificar patrones y técnicas reutilizables.
-- Comprender profundamente por qué la solución funciona.
-- Mejorar tus habilidades de programación.
+:::{note} Más adelante
+Python tiene formas más cortas de preguntar si un carácter es mayúscula (los métodos de cadenas, en el {ref}`Apéndice C <referencia-str>`). La lógica es la misma: el plan no cambia, sólo la traducción.
 :::
 
 ---
 
-## Aplicación Completa: Problema Integrador
+## Cuando no sale: estrategias de rescate
 
-Ahora aplicaremos el método de Pólya completo a un problema más elaborado.
+Las cuatro etapas ordenan el trabajo, pero a veces uno se queda trabado en la segunda: no aparece el plan. Estas estrategias ayudan a destrabarse.
 
-```{note} Problema: Validador de Contraseñas
-Escribir una función que valide si una contraseña cumple los siguientes requisitos:
-- Longitud mínima de 8 caracteres.
-- Al menos una letra mayúscula.
-- Al menos una letra minúscula.
-- Al menos un dígito.
-- Al menos un carácter especial (!@#$%^&*).
-```
+### Buscar un problema parecido
 
-### Fase 1: Comprender
+Casi ningún problema es del todo nuevo. Repasá los {ref}`patrones del capítulo 0 <patron-acumulador>` y preguntate cuál se parece: ¿hay que juntar valores (acumulador), contar (contador), quedarse con el mejor (máximo) o saber si algo pasó (bandera)?
 
-**Análisis del problema:**
-- **Entrada:** Un {term}`Cadena` (la contraseña a validar).
-- **Salida:** Un {term}`booleano` (`True` si es válida, `False` si no).
-- **Restricciones:** Cinco condiciones que deben cumplirse simultáneamente.
+### Resolver una versión más chica
 
-**Casos de prueba conceptuales:**
-```python
-"Abc123!x" → True   # Cumple todos los requisitos
-"abc123!"  → False  # Falta mayúscula
-"Abc!"     → False  # Muy corta y falta dígito
-""         → False  # Vacía
-```
+Si el problema completo es demasiado, sacale partes y resolvé lo que queda. Para la planilla de notas:
 
-### Fase 2: Planificar
+1. Sumar las notas hasta el `-1`, sin validar nada.
+2. Agregar el contador y mostrar el promedio.
+3. Agregar el caso de «ninguna nota».
+4. Agregar la validación del rango.
+5. Agregar el máximo y los aprobados.
 
-**Estrategia:**
-1. Verificar longitud mínima (más rápido, falla temprano).
-2. Inicializar banderas para cada condición.
-3. Recorrer cada carácter y actualizar banderas.
-4. Retornar si todas las condiciones se cumplieron.
+Cada paso se prueba antes de pasar al siguiente. Cuando algo falla, el error está en lo último que agregaste.
 
-**Pseudocódigo:**
-```text
-función validar_contraseña(contraseña):
-    LONGITUD_MINIMA = 8
-    CARACTERES_ESPECIALES = "!@#$%^&*"
-    
-    si longitud(contraseña) < LONGITUD_MINIMA:
-        retornar Falso
-    
-    tiene_mayuscula = Falso
-    tiene_minuscula = Falso
-    tiene_digito = Falso
-    tiene_especial = Falso
-    
-    para cada caracter en contraseña:
-        si caracter es mayúscula:
-            tiene_mayuscula = Verdadero
-        si caracter es minúscula:
-            tiene_minuscula = Verdadero
-        si caracter es dígito:
-            tiene_digito = Verdadero
-        si caracter está en CARACTERES_ESPECIALES:
-            tiene_especial = Verdadero
-    
-    retornar (tiene_mayuscula Y tiene_minuscula Y 
-              tiene_digito Y tiene_especial)
-```
+### Dividir en partes con nombre
 
-### Fase 3: Ejecutar
+Si una parte del problema se puede describir con una frase («validar la nota», «contar las vocales»), probablemente sea una función. Escribila y probala sola, y después usala en el programa grande. Es lo que hicimos con `es_nota_valida` y con `es_contraseña_segura`.
+
+### Trabajar hacia atrás
+
+Empezá por el resultado y preguntate qué necesitás justo antes. Para mostrar una lista de cuadrados `[1, 4, 9, 16, 25]`:
+
+- Necesito una lista con esos números, así que empiezo con una lista vacía y le voy agregando.
+- Cada número es `n * n`, con `n` de 1 a 5.
+- Para recorrer de 1 a 5, `range(1, 6)`.
 
 ```python
-def validar_contraseña(contraseña):
-    """Valida si una contraseña cumple los requisitos de seguridad.
-    
-    Requisitos:
-    - Mínimo 8 caracteres
-    - Al menos una mayúscula
-    - Al menos una minúscula
-    - Al menos un dígito
-    - Al menos un carácter especial (!@#$%^&*)
-    
-    Args:
-        contraseña (str): La contraseña a validar
-        
-    Returns:
-        bool: True si cumple todos los requisitos, False en caso contrario
-        
-    Examples:
-        >>> validar_contraseña("Abc123!x")
-        True
-        >>> validar_contraseña("abc123!")
-        False
-        >>> validar_contraseña("Abc!")
-        False
-    """
-    # Constantes
-    LONGITUD_MINIMA = 8
-    CARACTERES_ESPECIALES = "!@#$%^&*"
-    
-    # Validación temprana: longitud mínima
-    if len(contraseña) < LONGITUD_MINIMA:
-        return False
-    
-    # Banderas para cada requisito
-    tiene_mayuscula = False
-    tiene_minuscula = False
-    tiene_digito = False
-    tiene_especial = False
-    
-    # Verificar cada carácter
-    for caracter in contraseña:
-        if caracter.isupper():
-            tiene_mayuscula = True
-        if caracter.islower():
-            tiene_minuscula = True
-        if caracter.isdigit():
-            tiene_digito = True
-        if caracter in CARACTERES_ESPECIALES:
-            tiene_especial = True
-    
-    # Retornar si se cumplen todas las condiciones
-    return (tiene_mayuscula and tiene_minuscula and 
-            tiene_digito and tiene_especial)
-
-
-def obtener_diagnostico_contraseña(contraseña):
-    """Proporciona feedback detallado sobre una contraseña.
-    
-    Útil para informar al usuario qué requisitos faltan.
-    
-    Args:
-        contraseña (str): La contraseña a analizar
-        
-    Returns:
-        dict: Diccionario con el estado de cada requisito
-    """
-    LONGITUD_MINIMA = 8
-    CARACTERES_ESPECIALES = "!@#$%^&*"
-    
-    diagnostico = {
-        'longitud_suficiente': len(contraseña) >= LONGITUD_MINIMA,
-        'tiene_mayuscula': any(c.isupper() for c in contraseña),
-        'tiene_minuscula': any(c.islower() for c in contraseña),
-        'tiene_digito': any(c.isdigit() for c in contraseña),
-        'tiene_especial': any(c in CARACTERES_ESPECIALES for c in contraseña),
-    }
-    
-    diagnostico['es_valida'] = all(diagnostico.values())
-    
-    return diagnostico
+cuadrados = []
+for n in range(1, 6):
+    cuadrados.append(n * n)
+print(cuadrados)
 ```
 
-### Fase 4: Examinar
+### Hacerlo a mano primero
 
-**Testing:**
-
-```python
-def test_validacion_contraseña():
-    """Suite de tests para validador de contraseñas."""
-    
-    # Caso válido completo
-    assert validar_contraseña("Abc123!x") == True
-    
-    # Fallos individuales
-    assert validar_contraseña("abc123!x") == False  # Sin mayúscula
-    assert validar_contraseña("ABC123!X") == False  # Sin minúscula
-    assert validar_contraseña("Abcdef!x") == False  # Sin dígito
-    assert validar_contraseña("Abc12345") == False  # Sin especial
-    assert validar_contraseña("Abc1!") == False     # Muy corta
-    
-    # Casos límite
-    assert validar_contraseña("") == False          # Vacía
-    assert validar_contraseña("Abc123!@") == True   # Justo 8 caracteres
-    assert validar_contraseña("A!1a" * 10) == True  # Muy larga, válida
-    
-    print("✓ Todos los tests de validación pasaron")
-
-def test_diagnostico():
-    """Tests para función de diagnóstico."""
-    
-    diagnostico = obtener_diagnostico_contraseña("Abc123!x")
-    assert diagnostico['es_valida'] == True
-    assert all(diagnostico[k] for k in diagnostico if k != 'es_valida')
-    
-    diagnostico = obtener_diagnostico_contraseña("abc")
-    assert diagnostico['es_valida'] == False
-    assert diagnostico['longitud_suficiente'] == False
-    
-    print("✓ Tests de diagnóstico pasaron")
-
-# Ejecutar tests
-test_validacion_contraseña()
-test_diagnostico()
-```
-
-**Análisis de mejoras posibles:**
-
-```python
-# Versión alternativa más compacta (pero menos clara para principiantes)
-def validar_contraseña_v2(contraseña):
-    """Versión más Pythonic usando any() y all()."""
-    LONGITUD_MINIMA = 8
-    CARACTERES_ESPECIALES = "!@#$%^&*"
-    
-    return (
-        len(contraseña) >= LONGITUD_MINIMA and
-        any(c.isupper() for c in contraseña) and
-        any(c.islower() for c in contraseña) and
-        any(c.isdigit() for c in contraseña) and
-        any(c in CARACTERES_ESPECIALES for c in contraseña)
-    )
-```
+Si no sabés cómo lo haría la computadora, hacelo vos con lápiz y papel, con un ejemplo chico, y prestá atención a **qué hacés**. «Miro el primer número, me lo acuerdo; miro el segundo, si es más grande me olvido del primero...» Eso ya es el patrón del máximo.
 
 ---
 
-## Estrategias Complementarias
+## Ejercicios
 
-El método de Pólya puede enriquecerse con estrategias adicionales que potencian cada fase.
-
-### Divide y Conquistarás
-
-Descomponer problemas complejos en subproblemas más simples.
-
-```python
-# Problema: Procesar datos de estudiantes
-def procesar_estudiantes(archivo):
-    """Divide el problema en funciones específicas."""
-    estudiantes = leer_datos(archivo)            # Subproblema 1
-    estudiantes = validar_datos(estudiantes)     # Subproblema 2
-    resultados = calcular_promedios(estudiantes) # Subproblema 3
-    generar_reporte(resultados)                  # Subproblema 4
-```
-
-### Buscar Patrones
-
-Identificar similitudes con problemas conocidos.
-
-```python
-# Patrón: Acumulación
-def sumar_lista(numeros):
-    """Patrón de acumulación (suma)."""
-    acumulador = 0
-    for numero in numeros:
-        acumulador += numero
-    return acumulador
-
-def contar_pares(numeros):
-    """Mismo patrón de acumulación (conteo)."""
-    acumulador = 0
-    for numero in numeros:
-        if numero % 2 == 0:
-            acumulador += 1
-    return acumulador
-```
-
-### Simplificar el Problema
-
-Resolver primero una versión simplificada.
-
-```{tip} Ejemplo
-
-**Problema original:** Ordenar una lista de diccionarios por múltiples criterios.
-
-**Simplificación progresiva:**
-1. Ordenar una lista de números.
-2. Ordenar una lista de strings.
-3. Ordenar una lista de tuplas por un campo.
-4. Ordenar una lista de diccionarios por un campo.
-5. Ordenar por múltiples campos (problema original).
-```
-
-### Trabajar Hacia Atrás
-
-Partir del resultado deseado y razonar en reversa.
-
-```python
-# Problema: Generar una lista de cuadrados [1, 4, 9, 16, 25]
-# Trabajar hacia atrás:
-# - Necesito una lista de cuadrados.
-# - Cada elemento es n².
-# - n va de 1 a 5.
-# - Puedo usar list comprehension.
-
-cuadrados = [n**2 for n in range(1, 6)]
-```
-
----
-
-## Ejercicios Propuestos
-
-Aplicá el método de Pólya a estos problemas. Para cada uno, documentá las cuatro fases.
+Resolvé cada uno pasando por las cuatro etapas. Antes de escribir código, escribí la tabla de casos de prueba de la etapa 1.
 
 ```{exercise}
 :label: ejercicio-polya-1
 
-Escribir una función que determine si un número entero es primo.
+Escribí una función `es_primo(n)` que devuelva `True` si el entero `n` es primo y `False` si no. Un número es primo si es mayor que 1 y sólo es divisible por 1 y por sí mismo.
 
-**Entrada:** Un número entero positivo mayor que 1.
-**Salida:** `True` si es primo, `False` en caso contrario.
-
-**Ejemplos:**
-- `es_primo(2)` → `True`
-- `es_primo(17)` → `True`
-- `es_primo(15)` → `False`
-- `es_primo(1)` → `False` (por definición)
+**Ejemplos:** `es_primo(2)` → `True`, `es_primo(17)` → `True`, `es_primo(15)` → `False`, `es_primo(1)` → `False`.
 ```
 
 ````{solution} ejercicio-polya-1
 :class: dropdown
 
-**Fase 1: Comprender**
-- Un número primo solo es divisible por 1 y por sí mismo.
-- Entrada: entero > 1.
-- Necesitamos verificar divisibilidad por números entre 2 y n-1.
+**Comprender.** Hay que buscar un divisor entre 2 y `n - 1`. Si aparece alguno, no es primo. Casos especiales: los números menores que 2 no son primos.
 
-**Fase 2: Planificar**
-- Optimización: solo verificar hasta √n.
-- Si encontramos un divisor, no es primo.
-- Si no encontramos ninguno, es primo.
+**Planificar.** Es una búsqueda con bandera: recorrer los posibles divisores mientras no se haya encontrado ninguno.
 
-**Fase 3: Ejecutar**
+**Ejecutar.**
+
 ```python
 def es_primo(n):
-    """Determina si un número es primo.
-    
-    Args:
-        n (int): Número entero mayor que 1
-        
-    Returns:
-        bool: True si es primo, False en caso contrario
-    """
+    """Devuelve True si n es primo."""
     if n < 2:
         return False
-    
-    if n == 2:
-        return True
-    
-    if n % 2 == 0:
-        return False
-    
-    # Verificar divisores impares hasta √n
-    i = 3
-    while i * i <= n:
-        if n % i == 0:
-            return False
-        i += 2
-    
-    return True
+
+    hay_divisor = False
+    divisor = 2
+    while divisor < n and not hay_divisor:
+        if n % divisor == 0:
+            hay_divisor = True
+        divisor = divisor + 1
+
+    return not hay_divisor
 ```
 
-**Fase 4: Examinar**
-- Tests: 2, 3, 17 (primos) y 1, 4, 15 (no primos).
-- Optimización: evita pares después del 2.
+**Examinar.** Probá 2 (el lazo no da ninguna vuelta), 3, 17, 1, 4 y 15. Para pensar: ¿hace falta probar divisores más grandes que la mitad de `n`?
 ````
 
 ```{exercise}
 :label: ejercicio-polya-2
 
-Escribir una función que encuentre todos los elementos comunes entre dos listas.
+Escribí una función `elementos_comunes(lista1, lista2)` que devuelva una lista nueva con los elementos que aparecen en las dos listas, sin repetidos.
 
-**Entrada:** Dos listas de elementos comparables.
-**Salida:** Lista con elementos que aparecen en ambas listas (sin duplicados).
-
-**Ejemplo:**
-- `elementos_comunes([1, 2, 3, 4], [3, 4, 5, 6])` → `[3, 4]`
+**Ejemplo:** `elementos_comunes([1, 2, 3, 4, 4], [4, 3, 5, 4])` → `[3, 4]`.
 ```
 
 ````{solution} ejercicio-polya-2
 :class: dropdown
 
-**Implementación usando conjuntos (más eficiente):**
+**Comprender.** El orden del resultado sigue al de `lista1`. Casos especiales: alguna lista vacía (el resultado es `[]`) y elementos repetidos.
+
+**Planificar.** Recorrer `lista1` y agregar cada elemento al resultado si está en `lista2` **y** todavía no está en el resultado.
+
+**Ejecutar.**
+
 ```python
 def elementos_comunes(lista1, lista2):
-    """Encuentra elementos presentes en ambas listas.
-    
-    Args:
-        lista1 (list): Primera lista
-        lista2 (list): Segunda lista
-        
-    Returns:
-        list: Elementos comunes sin duplicados
-    """
-    # Convertir a conjuntos y calcular intersección
-    conjunto1 = set(lista1)
-    conjunto2 = set(lista2)
-    comunes = conjunto1 & conjunto2
-    
-    return list(comunes)
+    """Devuelve los elementos que están en lista1 y en lista2, sin repetidos."""
+    comunes = []
+    for elemento in lista1:
+        if elemento in lista2 and elemento not in comunes:
+            comunes.append(elemento)
+    return comunes
 ```
 
-**Análisis:**
-- Tiempo: O(n + m) donde n, m son tamaños de las listas.
-- Espacio: O(n + m) para los conjuntos.
-- Alternativa: dos lazos anidados O(n·m) es menos eficiente.
+**Examinar.** Probá el ejemplo, dos listas sin elementos en común y una lista vacía. Con los conjuntos del {ref}`capítulo 3 <estructuras-datos>` hay otra solución: `set(lista1) & set(lista2)`. ¿Qué se pierde con ella?
 ````
 
 ```{exercise}
 :label: ejercicio-polya-3
 
-Implementar una función que calcule el factorial de un número usando iteración.
-
-**Entrada:** Un entero no negativo `n`.
-**Salida:** `n! = n × (n-1) × (n-2) × ... × 2 × 1`.
-
-**Casos especiales:**
-- `0! = 1` (por definición).
-- `1! = 1`.
+Escribí un programa que pida un entero `n` mayor o igual a 0, volviendo a pedirlo mientras sea negativo, y muestre su factorial: `n! = n × (n - 1) × ... × 2 × 1`, con `0! = 1`.
 ```
 
 ````{solution} ejercicio-polya-3
 :class: dropdown
 
+**Comprender.** Entrada: un entero que puede venir mal (negativo). Salida: un entero. Casos especiales: `0! = 1` y `1! = 1`.
+
+**Planificar.** Dos patrones: {ref}`validación de entrada <patron-validacion>` para el dato, y un acumulador que **multiplica**, así que empieza en 1.
+
+**Ejecutar.**
+
 ```python
-def factorial(n):
-    """Calcula el factorial de n de forma iterativa.
-    
-    Args:
-        n (int): Número entero no negativo
-        
-    Returns:
-        int: El factorial de n
-        
-    Raises:
-        ValueError: Si n es negativo
-    """
-    if n < 0:
-        raise ValueError("El factorial no está definido para negativos")
-    
-    if n == 0 or n == 1:
-        return 1
-    
-    resultado = 1
-    for i in range(2, n + 1):
-        resultado *= i
-    
-    return resultado
+n = int(input("Ingresá un entero mayor o igual a 0: "))
+while n < 0:
+    print("Tiene que ser mayor o igual a 0")
+    n = int(input("Ingresá un entero mayor o igual a 0: "))
+
+factorial = 1
+for i in range(2, n + 1):
+    factorial = factorial * i
+
+print(f"{n}! = {factorial}")
 ```
 
-**Verificación:**
-- `factorial(0)` → 1
-- `factorial(5)` → 120
-- `factorial(-1)` → ValueError
+**Examinar.** Con `n = 0` y `n = 1`, `range(2, 1)` y `range(2, 2)` están vacíos: el lazo no da vueltas y el resultado es 1, que es lo correcto. Probá también 5 (120) y un negativo.
 ````
 
 ---
 
-## Conclusiones
+## Para cerrar
 
-El método de Pólya proporciona un marco sistemático para abordar problemas de programación de manera estructurada y eficiente. Sus cuatro etapas —**comprender**, **planificar**, **ejecutar** y **examinar**— no solo conducen a soluciones correctas, sino que también fomentan el desarrollo de habilidades de pensamiento crítico y resolución de problemas.
+El método de Pólya no es un trámite: es la diferencia entre programar y probar cosas hasta que algo ande.
 
-### Puntos Clave
+1. **Comprender** antes de escribir. Si no podés armar la tabla de ejemplos a mano, el código no te va a salvar.
+2. **Planificar** con patrones conocidos. La mayoría de los problemas son combinaciones de unos pocos.
+3. **Ejecutar** es traducir. Un buen plan se pasa a Python casi renglón por renglón.
+4. **Examinar** con los casos especiales. Son los que encuentran los errores.
 
-1. **La comprensión es fundamental:** No podés resolver lo que no entendés completamente.
-2. **Planificar ahorra tiempo:** Una hora de planificación puede ahorrar días de *debugging*.
-3. **La implementación es traducción:** Código claro refleja pensamiento claro.
-4. **La revisión es aprendizaje:** Cada solución es una oportunidad para mejorar.
-
-### Integración con Buenas Prácticas
-
-El método de Pólya se complementa perfectamente con las reglas de estilo del curso (ver {ref}`0x0000h`). Una solución bien diseñada usando Pólya naturalmente conducirá a código que respeta principios como:
-
-- Claridad y legibilidad ({ref}`0x0000h`).
-- Nombres descriptivos ({ref}`0x0001h`).
-- Validación de entrada ({ref}`0x0013h`).
-- Responsabilidad única ({ref}`0x000Ch`).
-- Documentación apropiada ({ref}`0x000Ah`).
-
-:::{important} Reflexión Final
-
-El método de Pólya no es una receta rígida, sino una guía flexible que debe adaptarse a cada problema y contexto. Con la práctica, estas etapas se internalizan y se vuelven parte natural del proceso de pensamiento del programador.
-
-La maestría en programación no consiste en memorizar sintaxis, sino en desarrollar la capacidad de descomponer problemas complejos en soluciones elegantes y correctas. El método de Pólya es una herramienta poderosa en ese camino.
-:::
-
----
+Las {ref}`reglas de estilo <0x0000h>` acompañan cada etapa: nombres claros ({ref}`0x0001h`), constantes en lugar de números mágicos y funciones que hacen una sola cosa ({ref}`0x000Ch`).
 
 ## Referencias
 
-- Pólya, G. (1945). *How to Solve It: A New Aspect of Mathematical Method*. Princeton University Press.
-- Dijkstra, E. W. (1970). *Notes on Structured Programming*. Structured Programming, Academic Press.
-- Knuth, D. E. (1997). *The Art of Computer Programming, Vol. 1: Fundamental Algorithms*. Addison-Wesley.
-- Cormen, T. H., et al. (2009). *Introduction to Algorithms* (3rd ed.). MIT Press.
-
----
-
-## Recursos Adicionales
-
-- [Problem Solving Strategies - Stanford CS](https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1176/handouts/problem-solving.pdf)
-- [How to Think Like a Computer Scientist](https://runestone.academy/runestone/books/published/thinkcspy/index.html)
-- [Python Problem Solving](https://www.codewars.com/) - Plataforma de práctica
+- Pólya, G. (1945). *How to Solve It: A New Aspect of Mathematical Method*. Princeton University Press. En castellano: *Cómo plantear y resolver problemas*, Trillas.
+- Downey, A., Elkner, J. y Meyers, C. *How to Think Like a Computer Scientist: Learning with Python*. [Versión interactiva en Runestone Academy](https://runestone.academy/ns/books/published/thinkcspy/index.html).
