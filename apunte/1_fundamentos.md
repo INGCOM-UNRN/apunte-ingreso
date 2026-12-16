@@ -2042,8 +2042,7 @@ Del [banco de enunciados](https://ingcom-unrn.github.io/enunciados-python/):
    - [Depuración](https://ingcom-unrn.github.io/enunciados-python/guias/depuracion.html): encontrar errores con el depurador de hijitus.
 
 
-## Resumen Visual 
-
+## Resumen
 Antes de terminar, repasemos todo lo que aprendiste en este capítulo con un mapa visual:
 
 ```{mermaid}

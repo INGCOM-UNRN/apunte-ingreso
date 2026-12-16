@@ -2339,7 +2339,9 @@ for fila in range(3, 0, -1):
 ---
 
 (errores-comunes-control)= 
-## Consejos para errores (y problemas) comunes
+## Errores Comunes
+
+Cuando un error tiene mensaje, empezá por su última línea: dice qué tipo de error es y por qué. Si no recordás cómo se lee, está en {ref}`leer-errores`. Los errores de lógica no dan mensaje: se encuentran probando con casos cuyo resultado conocés.
 
 ### 1. Olvidar la indentación
 
@@ -2517,8 +2519,7 @@ Si usás IA para practicar, diseñá vos el algoritmo: las condiciones, cuándo 
 :::
 
 ---
-## Resumen Visual
-
+## Resumen
 Antes de terminar, repasemos todo lo que aprendiste en este capítulo con un mapa visual:
 
 ```{mermaid}

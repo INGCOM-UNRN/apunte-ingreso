@@ -2290,6 +2290,8 @@ for nombre, edad in zip(nombres, edades):
 (errores-comunes-estructuras)= 
 ## Errores Comunes
 
+Cuando un error tiene mensaje, empezá por su última línea: dice qué tipo de error es y por qué. Si no recordás cómo se lee, está en {ref}`leer-errores`. Los errores de lógica no dan mensaje: se encuentran probando con casos cuyo resultado conocés.
+
 Trabajar con estructuras de datos implica enfrentar trampas comunes que todos los programadores encuentran al comenzar. Estos errores no son señal de falta de habilidad, sino oportunidades de aprendizaje. Entender por qué ocurren y cómo prevenirlos te ahorrará horas de debugging frustrante. Los errores más frecuentes involucran modificar estructuras durante iteración, confundir mutabilidad, y compartir referencias inadvertidamente.
 
 ### 1. Modificar lista mientras se itera
@@ -2433,8 +2435,7 @@ Del [banco de enunciados](https://ingcom-unrn.github.io/enunciados-python/):
 ---
 
 (resumen-estructuras)= 
-## Resumen Visual
-
+## Resumen
 Repasemos las estructuras de datos que aprendiste con un mapa mental:
 
 ```{mermaid}

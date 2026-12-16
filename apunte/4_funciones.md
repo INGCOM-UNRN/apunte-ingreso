@@ -1506,354 +1506,6 @@ def mala_recursion(n):
 
 ---
 
-(buenas-practicas-funciones)=
-## Buenas Prácticas
-
-### 1. Responsabilidad Única
-
-Según la {ref}`0x000Ch`, cada función debe hacer una sola cosa:
-
-```python
-# ✗ Hace demasiado
-def procesar_y_mostrar_datos(datos):
-    """Procesa y muestra datos."""
-    # Valida
-    if not datos:
-        return
-    
-    # Procesa
-    resultado = sum(datos) / len(datos)
-    
-    # Formatea
-    texto = f"Promedio: {resultado}"
-    
-    # Muestra
-    print(texto)
-    
-    return resultado
-
-# ✓ Una responsabilidad por función
-def calcular_promedio(datos):
-    """Calcula el promedio de datos."""
-    if not datos:
-        return 0
-    return sum(datos) / len(datos)
-
-def formatear_promedio(promedio):
-    """Formatea el promedio para mostrar."""
-    return f"Promedio: {promedio}"
-
-# Uso
-datos = [1, 2, 3, 4, 5]
-promedio = calcular_promedio(datos)
-texto = formatear_promedio(promedio)
-print(texto)
-```
-
-### 2. Nombres Descriptivos
-
-Los nombres de funciones y parámetros deben comunicar claramente su propósito. Un nombre descriptivo hace que el código sea autoexplicativo, eliminando la necesidad de comentarios adicionales. Usá verbos para funciones (calculan, obtienen, verifican) y sustantivos descriptivos para parámetros. Evitá abreviaturas crípticas o nombres de una sola letra excepto en contextos muy específicos como índices de loops.
-
-```python
-# ✗ Nombres poco claros
-def calc(x, y):
-    return x / y
-
-# ✓ Nombres descriptivos
-def calcular_promedio(suma_total, cantidad_elementos):
-    """Calcula el promedio de elementos."""
-    return suma_total / cantidad_elementos
-```
-
-### 3. Evitar Efectos Secundarios
-
-Las funciones deben evitar modificar argumentos mutables:
-
-```python
-# ✗ Modifica el argumento
-def agregar_iva_mal(precios):
-    """Agrega IVA a lista de precios."""
-    for i in range(len(precios)):
-        precios[i] *= 1.21  # Modifica lista original
-    return precios
-
-# ✓ Retorna nueva lista
-def agregar_iva(precios):
-    """Retorna nueva lista con IVA agregado."""
-    con_iva = []
-    for precio in precios:
-        con_iva.append(precio * 1.21)
-    return con_iva
-```
-
-### 4. Parámetros Razonables
-
-No uses demasiados parámetros:
-
-```python
-# ✗ Demasiados parámetros
-def crear_usuario(nombre, apellido, edad, email, telefono, 
-                  direccion, ciudad, codigo_postal, pais):
-    pass
-
-# ✓ Agrupar los datos relacionados en una sola estructura
-def crear_usuario(nombre, apellido, datos_contacto):
-    """Crea un usuario.
-    
-    Args:
-        nombre: Nombre del usuario.
-        apellido: Apellido del usuario.
-        datos_contacto: Lista con email, teléfono y dirección.
-    """
-    pass
-```
-
-### 5. Funciones Pequeñas
-
-Una función no debería tener más de ~20-30 líneas:
-
-```python
-# ✓ Función pequeña y enfocada
-def es_email_valido(email):
-    """Verifica si un email es válido."""
-    return "@" in email and "." in email
-
-# ✓ Función descompuesta en partes más pequeñas
-def procesar_inscripcion(datos):
-    """Procesa una inscripción."""
-    if not validar_datos(datos):
-        return False
-    
-    usuario = crear_usuario(datos)
-    enviar_confirmacion(usuario)
-    registrar_log(usuario)
-    
-    return True
-```
-
-### 6. Retornar, No Imprimir
-
-Las funciones deben retornar valores, no imprimirlos. Imprimir dentro de una función mezcla la lógica de cálculo con la presentación, haciendo la función menos reutilizable. Si una función imprime directamente, no podés usar su resultado en cálculos posteriores, guardarlo en un archivo, o mostrarlo de forma diferente. Separar la lógica de la presentación es un principio fundamental del buen diseño de software.
-
-```python
-# ✗ Imprime en lugar de retornar
-def calcular_total(precios):
-    total = sum(precios)
-    print(f"Total: ${total}")  # Mezcla lógica con presentación
-
-# ✓ Retorna el valor
-def calcular_total(precios):
-    """Calcula el total de una lista de precios.
-    
-    Args:
-        precios: Lista de precios.
-    
-    Returns:
-        La suma de los precios.
-    """
-    return sum(precios)
-
-# El código que llama decide qué hacer con el resultado
-total = calcular_total([150, 320, 75])
-print(f"Total: ${total}")
-```
-
----
-
-(errores-comunes-funciones)=
-## Errores Comunes
-
-### 1. Olvidar el Return
-
-Uno de los errores más frecuentes es olvidar la sentencia `return`, especialmente cuando venís de lenguajes donde las funciones pueden “devolver” valores automáticamente. En Python, si una función no tiene `return`, retorna `None` implícitamente. Esto causa que tu función calcule algo pero no lo devuelva, haciendo imposible usar ese resultado.
-
-```python
-# ✗ Olvidó return
-def sumar(a, b):
-    resultado = a + b  # No retorna nada
-
-total = sumar(5, 3)
-print(total)  # None
-
-# ✓ Con return
-def sumar(a, b):
-    return a + b
-
-total = sumar(5, 3)
-print(total)  # 8
-```
-
-### 2. Confundir Parámetros y Argumentos
-
-Los parámetros son las variables que defines en la función, mientras que los argumentos son los valores concretos que pasás cuando la llamás. Un error común es pasar una cantidad incorrecta de argumentos o en el orden equivocado. Python te avisará con un `TypeError` si la cantidad no coincide, pero el orden incorrecto puede causar resultados erróneos sin error explícito.
-
-```python
-# ✗ Cantidad incorrecta de argumentos
-def saludar(nombre, edad):
-    print(f"Hola {nombre}, tenés {edad} años")
-
-saludar("Ana")  # ✗ TypeError: saludar() missing 1 required positional argument: 'edad'
-
-# ✓ Argumentos correctos
-saludar("Ana", 20)
-```
-
-### 3. Modificar Argumentos Mutables
-
-Cuando pasás un objeto mutable (como una lista o diccionario) a una función y lo modificás dentro, estás modificando el objeto original, no una copia. Esto puede causar efectos secundarios inesperados que son difíciles de rastrear. La solución es crear una nueva estructura de datos en lugar de modificar la que recibiste, o documentar explícitamente que la función modifica el argumento.
-
-```python
-# ✗ Efecto secundario inesperado
-def duplicar_valores(lista):
-    for i in range(len(lista)):
-        lista[i] *= 2
-    return lista
-
-original = [1, 2, 3]
-duplicada = duplicar_valores(original)
-print(original)   # [2, 4, 6] ¡Modificó el original!
-print(duplicada)  # [2, 4, 6]
-
-# ✓ Sin modificar el original
-def duplicar_valores(lista):
-    nueva = []
-    for x in lista:
-        nueva.append(x * 2)
-    return nueva
-
-original = [1, 2, 3]
-duplicada = duplicar_valores(original)
-print(original)   # [1, 2, 3] ✓
-print(duplicada)  # [2, 4, 6]
-```
-
-El siguiente ejemplo muestra qué cambia cuando modificás la lista y qué cambia cuando reasignás el parámetro.
-
-```python
-def modificar(valores):
-    """Agrega 9 a la lista y luego reasigna el parámetro local."""
-    valores.append(9)
-    valores = [0]
-
-datos = [1, 2]
-modificar(datos)
-print(datos)  # [1, 2, 9]
-```
-
-:::{dibu}
-:label: fig-parametro-mutable
-:caption: `append(9)` modifica la lista que comparten `valores` y `datos`. Al asignar `[0]`, solo cambia el objeto al que apunta el nombre local `valores`.
-:alt: Tras append, datos y valores apuntan a la lista A con 1, 2 y 9. Tras la reasignación, valores apunta a la nueva lista B con 0 y datos sigue apuntando a A.
-:align: center
-type: object_heap
-variant: python
-zones: {stack: Ámbitos, heap: Objetos}
-snapshots:
-  - label: 'Después de valores.append(9)'
-    frames:
-      - function: '<módulo>'
-        vars: [{name: datos, ref: A}]
-      - function: modificar
-        params: [{name: valores, ref: A}]
-    objects:
-      - {id: A, type: list, elements: [1, 2, 9]}
-  - label: 'Después de valores = [0]'
-    frames:
-      - function: '<módulo>'
-        vars: [{name: datos, ref: A}]
-      - function: modificar
-        params: [{name: valores, ref: B}]
-    objects:
-      - {id: A, type: list, elements: [1, 2, 9]}
-      - {id: B, type: list, elements: [0]}
-:::
-<!-- {dibu} fig-parametro-mutable -->
-
-### 4. No Documentar Funciones
-
-Según las reglas de estilo del curso, toda función debe tener un docstring. Sin documentación, otros programadores (incluido vos en el futuro) tienen que leer todo el código para entender qué hace la función. Un buen docstring explica qué hace la función, qué parámetros recibe, qué retorna, y cualquier comportamiento especial o excepciones que pueda lanzar.
-
-```python
-# ✗ Sin documentación
-def calc(x, y, z):
-    return x * y + z
-
-# ✓ Con documentación
-def calcular_costo_total(precio_unitario, cantidad, envio):
-    """Calcula el costo total de una compra.
-    
-    Args:
-        precio_unitario: Precio de un item.
-        cantidad: Cantidad de items.
-        envio: Costo de envío.
-    
-    Returns:
-        El costo total (items + envío).
-    """
-    return precio_unitario * cantidad + envio
-```
-
-::::{note} Para profundizar: valor por defecto mutable
-:class: dropdown
-
-
-Este es uno de los errores más sutiles y peligrosos en Python. Los valores por defecto se evalúan una sola vez cuando se define la función, no cada vez que se llama. Si usás un objeto mutable (lista, diccionario) como valor por defecto, ese mismo objeto será compartido entre todas las llamadas a la función, causando comportamiento inesperado y bugs muy difíciles de encontrar.
-
-```python
-# ✗ PELIGRO: Lista mutable como default
-def agregar_tarea(tarea, lista=[]):
-    """¡Lista compartida entre llamadas!"""
-    lista.append(tarea)
-    return lista
-
-# Comportamiento inesperado
-print(agregar_tarea("Estudiar"))     # ['Estudiar']
-print(agregar_tarea("Ejercitar"))   # ['Estudiar', 'Ejercitar'] ¡Acumula!
-print(agregar_tarea("Descansar"))   # ['Estudiar', 'Ejercitar', 'Descansar']
-
-# ✓ CORRECTO: Usar None como default
-def agregar_tarea(tarea, lista=None):
-    """Crea nueva lista si no se proporciona una."""
-    if lista is None:
-        lista = []
-    lista.append(tarea)
-    return lista
-
-# Comportamiento esperado
-print(agregar_tarea("Estudiar"))     # ['Estudiar']
-print(agregar_tarea("Ejercitar"))   # ['Ejercitar'] ✓
-print(agregar_tarea("Descansar"))   # ['Descansar'] ✓
-```
-
-:::{danger} Error Sutil pero Crítico
-Los valores por defecto se evalúan **UNA SOLA VEZ** cuando se define la función. Si usás una lista o diccionario como default, ¡será compartido entre todas las llamadas!
-:::
-
-::::
-
-### 5. No Usar Parámetros con Nombre
-
-Cuando una función tiene múltiples parámetros booleanos o del mismo tipo, pasar argumentos posicionalmente hace el código difícil de leer. No queda claro qué significa cada valor. Usar argumentos con nombre (keyword arguments) hace el código autoexplicativo y previene errores de orden. Es especialmente importante para parámetros opcionales o booleanos.
-
-```python
-# ✗ Difícil de entender
-def crear_cuenta(activa, tipo, creditos, notificaciones):
-    pass
-
-# ✓ Claro y explícito
-def crear_cuenta(activa=True, tipo="premium", creditos=100, notificaciones=False):
-    pass
-
-crear_cuenta(
-    activa=True,
-    tipo="premium",
-    creditos=100,
-    notificaciones=False
-)
-```
-
----
-
 (descomposicion-funcional)=
 ## {term}`Descomposición Funcional`: Dividir para Conquistar
 
@@ -2307,6 +1959,356 @@ Antes de considerar que tu descomposición está completa, verificá:
 En el {ref}`Apéndice E <descomposicion-profundidad>` hay dos casos de estudio completos (un validador de contraseñas y una calculadora de IMC), los niveles de descomposición y más ejercicios. Usan algunas herramientas de los apéndices, como las excepciones y los diccionarios.
 :::
 
+(errores-comunes-funciones)=
+## Errores Comunes
+
+Cuando un error tiene mensaje, empezá por su última línea: dice qué tipo de error es y por qué. Si no recordás cómo se lee, está en {ref}`leer-errores`. Los errores de lógica no dan mensaje: se encuentran probando con casos cuyo resultado conocés.
+
+### 1. Olvidar el Return
+
+Uno de los errores más frecuentes es olvidar la sentencia `return`, especialmente cuando venís de lenguajes donde las funciones pueden “devolver” valores automáticamente. En Python, si una función no tiene `return`, retorna `None` implícitamente. Esto causa que tu función calcule algo pero no lo devuelva, haciendo imposible usar ese resultado.
+
+```python
+# ✗ Olvidó return
+def sumar(a, b):
+    resultado = a + b  # No retorna nada
+
+total = sumar(5, 3)
+print(total)  # None
+
+# ✓ Con return
+def sumar(a, b):
+    return a + b
+
+total = sumar(5, 3)
+print(total)  # 8
+```
+
+### 2. Confundir Parámetros y Argumentos
+
+Los parámetros son las variables que defines en la función, mientras que los argumentos son los valores concretos que pasás cuando la llamás. Un error común es pasar una cantidad incorrecta de argumentos o en el orden equivocado. Python te avisará con un `TypeError` si la cantidad no coincide, pero el orden incorrecto puede causar resultados erróneos sin error explícito.
+
+```python
+# ✗ Cantidad incorrecta de argumentos
+def saludar(nombre, edad):
+    print(f"Hola {nombre}, tenés {edad} años")
+
+saludar("Ana")  # ✗ TypeError: saludar() missing 1 required positional argument: 'edad'
+
+# ✓ Argumentos correctos
+saludar("Ana", 20)
+```
+
+### 3. Modificar Argumentos Mutables
+
+Cuando pasás un objeto mutable (como una lista o diccionario) a una función y lo modificás dentro, estás modificando el objeto original, no una copia. Esto puede causar efectos secundarios inesperados que son difíciles de rastrear. La solución es crear una nueva estructura de datos en lugar de modificar la que recibiste, o documentar explícitamente que la función modifica el argumento.
+
+```python
+# ✗ Efecto secundario inesperado
+def duplicar_valores(lista):
+    for i in range(len(lista)):
+        lista[i] *= 2
+    return lista
+
+original = [1, 2, 3]
+duplicada = duplicar_valores(original)
+print(original)   # [2, 4, 6] ¡Modificó el original!
+print(duplicada)  # [2, 4, 6]
+
+# ✓ Sin modificar el original
+def duplicar_valores(lista):
+    nueva = []
+    for x in lista:
+        nueva.append(x * 2)
+    return nueva
+
+original = [1, 2, 3]
+duplicada = duplicar_valores(original)
+print(original)   # [1, 2, 3] ✓
+print(duplicada)  # [2, 4, 6]
+```
+
+El siguiente ejemplo muestra qué cambia cuando modificás la lista y qué cambia cuando reasignás el parámetro.
+
+```python
+def modificar(valores):
+    """Agrega 9 a la lista y luego reasigna el parámetro local."""
+    valores.append(9)
+    valores = [0]
+
+datos = [1, 2]
+modificar(datos)
+print(datos)  # [1, 2, 9]
+```
+
+:::{dibu}
+:label: fig-parametro-mutable
+:caption: `append(9)` modifica la lista que comparten `valores` y `datos`. Al asignar `[0]`, solo cambia el objeto al que apunta el nombre local `valores`.
+:alt: Tras append, datos y valores apuntan a la lista A con 1, 2 y 9. Tras la reasignación, valores apunta a la nueva lista B con 0 y datos sigue apuntando a A.
+:align: center
+type: object_heap
+variant: python
+zones: {stack: Ámbitos, heap: Objetos}
+snapshots:
+  - label: 'Después de valores.append(9)'
+    frames:
+      - function: '<módulo>'
+        vars: [{name: datos, ref: A}]
+      - function: modificar
+        params: [{name: valores, ref: A}]
+    objects:
+      - {id: A, type: list, elements: [1, 2, 9]}
+  - label: 'Después de valores = [0]'
+    frames:
+      - function: '<módulo>'
+        vars: [{name: datos, ref: A}]
+      - function: modificar
+        params: [{name: valores, ref: B}]
+    objects:
+      - {id: A, type: list, elements: [1, 2, 9]}
+      - {id: B, type: list, elements: [0]}
+:::
+<!-- {dibu} fig-parametro-mutable -->
+
+### 4. No Documentar Funciones
+
+Según las reglas de estilo del curso, toda función debe tener un docstring. Sin documentación, otros programadores (incluido vos en el futuro) tienen que leer todo el código para entender qué hace la función. Un buen docstring explica qué hace la función, qué parámetros recibe, qué retorna, y cualquier comportamiento especial o excepciones que pueda lanzar.
+
+```python
+# ✗ Sin documentación
+def calc(x, y, z):
+    return x * y + z
+
+# ✓ Con documentación
+def calcular_costo_total(precio_unitario, cantidad, envio):
+    """Calcula el costo total de una compra.
+    
+    Args:
+        precio_unitario: Precio de un item.
+        cantidad: Cantidad de items.
+        envio: Costo de envío.
+    
+    Returns:
+        El costo total (items + envío).
+    """
+    return precio_unitario * cantidad + envio
+```
+
+::::{note} Para profundizar: valor por defecto mutable
+:class: dropdown
+
+
+Este es uno de los errores más sutiles y peligrosos en Python. Los valores por defecto se evalúan una sola vez cuando se define la función, no cada vez que se llama. Si usás un objeto mutable (lista, diccionario) como valor por defecto, ese mismo objeto será compartido entre todas las llamadas a la función, causando comportamiento inesperado y bugs muy difíciles de encontrar.
+
+```python
+# ✗ PELIGRO: Lista mutable como default
+def agregar_tarea(tarea, lista=[]):
+    """¡Lista compartida entre llamadas!"""
+    lista.append(tarea)
+    return lista
+
+# Comportamiento inesperado
+print(agregar_tarea("Estudiar"))     # ['Estudiar']
+print(agregar_tarea("Ejercitar"))   # ['Estudiar', 'Ejercitar'] ¡Acumula!
+print(agregar_tarea("Descansar"))   # ['Estudiar', 'Ejercitar', 'Descansar']
+
+# ✓ CORRECTO: Usar None como default
+def agregar_tarea(tarea, lista=None):
+    """Crea nueva lista si no se proporciona una."""
+    if lista is None:
+        lista = []
+    lista.append(tarea)
+    return lista
+
+# Comportamiento esperado
+print(agregar_tarea("Estudiar"))     # ['Estudiar']
+print(agregar_tarea("Ejercitar"))   # ['Ejercitar'] ✓
+print(agregar_tarea("Descansar"))   # ['Descansar'] ✓
+```
+
+:::{danger} Error Sutil pero Crítico
+Los valores por defecto se evalúan **UNA SOLA VEZ** cuando se define la función. Si usás una lista o diccionario como default, ¡será compartido entre todas las llamadas!
+:::
+
+::::
+
+### 5. No Usar Parámetros con Nombre
+
+Cuando una función tiene múltiples parámetros booleanos o del mismo tipo, pasar argumentos posicionalmente hace el código difícil de leer. No queda claro qué significa cada valor. Usar argumentos con nombre (keyword arguments) hace el código autoexplicativo y previene errores de orden. Es especialmente importante para parámetros opcionales o booleanos.
+
+```python
+# ✗ Difícil de entender
+def crear_cuenta(activa, tipo, creditos, notificaciones):
+    pass
+
+# ✓ Claro y explícito
+def crear_cuenta(activa=True, tipo="premium", creditos=100, notificaciones=False):
+    pass
+
+crear_cuenta(
+    activa=True,
+    tipo="premium",
+    creditos=100,
+    notificaciones=False
+)
+```
+
+---
+
+(buenas-practicas-funciones)=
+## Buenas Prácticas
+
+### 1. Responsabilidad Única
+
+Según la {ref}`0x000Ch`, cada función debe hacer una sola cosa:
+
+```python
+# ✗ Hace demasiado
+def procesar_y_mostrar_datos(datos):
+    """Procesa y muestra datos."""
+    # Valida
+    if not datos:
+        return
+    
+    # Procesa
+    resultado = sum(datos) / len(datos)
+    
+    # Formatea
+    texto = f"Promedio: {resultado}"
+    
+    # Muestra
+    print(texto)
+    
+    return resultado
+
+# ✓ Una responsabilidad por función
+def calcular_promedio(datos):
+    """Calcula el promedio de datos."""
+    if not datos:
+        return 0
+    return sum(datos) / len(datos)
+
+def formatear_promedio(promedio):
+    """Formatea el promedio para mostrar."""
+    return f"Promedio: {promedio}"
+
+# Uso
+datos = [1, 2, 3, 4, 5]
+promedio = calcular_promedio(datos)
+texto = formatear_promedio(promedio)
+print(texto)
+```
+
+### 2. Nombres Descriptivos
+
+Los nombres de funciones y parámetros deben comunicar claramente su propósito. Un nombre descriptivo hace que el código sea autoexplicativo, eliminando la necesidad de comentarios adicionales. Usá verbos para funciones (calculan, obtienen, verifican) y sustantivos descriptivos para parámetros. Evitá abreviaturas crípticas o nombres de una sola letra excepto en contextos muy específicos como índices de loops.
+
+```python
+# ✗ Nombres poco claros
+def calc(x, y):
+    return x / y
+
+# ✓ Nombres descriptivos
+def calcular_promedio(suma_total, cantidad_elementos):
+    """Calcula el promedio de elementos."""
+    return suma_total / cantidad_elementos
+```
+
+### 3. Evitar Efectos Secundarios
+
+Las funciones deben evitar modificar argumentos mutables:
+
+```python
+# ✗ Modifica el argumento
+def agregar_iva_mal(precios):
+    """Agrega IVA a lista de precios."""
+    for i in range(len(precios)):
+        precios[i] *= 1.21  # Modifica lista original
+    return precios
+
+# ✓ Retorna nueva lista
+def agregar_iva(precios):
+    """Retorna nueva lista con IVA agregado."""
+    con_iva = []
+    for precio in precios:
+        con_iva.append(precio * 1.21)
+    return con_iva
+```
+
+### 4. Parámetros Razonables
+
+No uses demasiados parámetros:
+
+```python
+# ✗ Demasiados parámetros
+def crear_usuario(nombre, apellido, edad, email, telefono, 
+                  direccion, ciudad, codigo_postal, pais):
+    pass
+
+# ✓ Agrupar los datos relacionados en una sola estructura
+def crear_usuario(nombre, apellido, datos_contacto):
+    """Crea un usuario.
+    
+    Args:
+        nombre: Nombre del usuario.
+        apellido: Apellido del usuario.
+        datos_contacto: Lista con email, teléfono y dirección.
+    """
+    pass
+```
+
+### 5. Funciones Pequeñas
+
+Una función no debería tener más de ~20-30 líneas:
+
+```python
+# ✓ Función pequeña y enfocada
+def es_email_valido(email):
+    """Verifica si un email es válido."""
+    return "@" in email and "." in email
+
+# ✓ Función descompuesta en partes más pequeñas
+def procesar_inscripcion(datos):
+    """Procesa una inscripción."""
+    if not validar_datos(datos):
+        return False
+    
+    usuario = crear_usuario(datos)
+    enviar_confirmacion(usuario)
+    registrar_log(usuario)
+    
+    return True
+```
+
+### 6. Retornar, No Imprimir
+
+Las funciones deben retornar valores, no imprimirlos. Imprimir dentro de una función mezcla la lógica de cálculo con la presentación, haciendo la función menos reutilizable. Si una función imprime directamente, no podés usar su resultado en cálculos posteriores, guardarlo en un archivo, o mostrarlo de forma diferente. Separar la lógica de la presentación es un principio fundamental del buen diseño de software.
+
+```python
+# ✗ Imprime en lugar de retornar
+def calcular_total(precios):
+    total = sum(precios)
+    print(f"Total: ${total}")  # Mezcla lógica con presentación
+
+# ✓ Retorna el valor
+def calcular_total(precios):
+    """Calcula el total de una lista de precios.
+    
+    Args:
+        precios: Lista de precios.
+    
+    Returns:
+        La suma de los precios.
+    """
+    return sum(precios)
+
+# El código que llama decide qué hacer con el resultado
+total = calcular_total([150, 320, 75])
+print(f"Total: ${total}")
+```
+
+---
+
 ## Ejercicios
 
 Del [banco de enunciados](https://ingcom-unrn.github.io/enunciados-python/):
@@ -2323,8 +2325,7 @@ También vale volver a los ejercicios de los capítulos anteriores y reescribirl
 ---
 
 (resumen-funciones)=
-## Resumen Visual
-
+## Resumen
 Repasemos todo lo aprendido sobre funciones con un mapa mental:
 
 ```{mermaid}

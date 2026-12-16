@@ -569,7 +569,7 @@ print(f"{n}! = {factorial}")
 
 ---
 
-## Para cerrar
+## Resumen
 
 El método de Pólya no es un trámite: es la diferencia entre programar y probar cosas hasta que algo ande.
 
@@ -579,6 +579,13 @@ El método de Pólya no es un trámite: es la diferencia entre programar y proba
 4. **Examinar** con los casos especiales. Son los que encuentran los errores.
 
 Las {ref}`reglas de estilo <0x0000h>` acompañan cada etapa: nombres claros ({ref}`0x0001h`), constantes en lugar de números mágicos y funciones que hacen una sola cosa ({ref}`0x000Ch`).
+
+### ¿Qué sigue?
+
+Con esto terminás el recorrido principal del curso. Para seguir:
+
+- Practicá con el [banco de enunciados](https://ingcom-unrn.github.io/enunciados-python/): cada ejercicio es una oportunidad de recorrer las cuatro etapas.
+- Los apéndices de la parte «Para profundizar» agregan herramientas: f-strings ({ref}`Apéndice B <fstrings>`), diccionarios ({ref}`Apéndice C <diccionarios>`), excepciones ({ref}`Apéndice D <excepciones-capitulo>`) y descomposición de programas grandes ({ref}`Apéndice E <descomposicion-profundidad>`).
 
 ## Referencias
 
