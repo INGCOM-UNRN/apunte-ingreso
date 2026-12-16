@@ -160,9 +160,11 @@ La función {term}`print()` muestra texto en la pantalla. El texto entre comilla
 
 :::{tip} Ejecutando código Python
 Para ejecutar código Python:
-1. Visitá nuestro Jupyterlite en el cuaderno [bienvenida.ipynb](https://ingcom-unrn.github.io/jupyterlite/lab/index.html?path=hola.ipynb).
-2. Hacé clic en la celda con el código del saludo y ejecutalo con ▶️ o con el atajo de teclado CTRL + Enter.
-3. Mirá el resultado.
+1. Abrí [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso.
+2. Escribí el código del saludo en el panel de código y ejecutalo con el botón **Ejecutar** o con la tecla `F5`.
+3. Mirá el resultado en la terminal.
+
+La guía completa de hijitus está en el {ref}`Apéndice E <hijitus>`.
 :::
 
 **¡Probalo vos mismo!** Modificá el mensaje y volvé a ejecutarlo:
@@ -1611,7 +1613,7 @@ precio_con_iva = precio_sin_iva * (1 + TASA_IVA)
 
 ## Ejercicios
 
-Ya estás listo para encarar los ejercicios del cuaderno [Fundamentos](https://ingcom-unrn.github.io/jupyterlite/lab/index.html?path=1_fundamentos.ipynb) y empezar a visitar el [Gimnasio](https://ingcom-unrn.github.io/enunciados-python/), el banco de ejercicios del curso.
+Ya estás listo para encarar los ejercicios de la guía [Capítulo 1: Fundamentos](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-1.html) y empezar a visitar el [Gimnasio](https://ingcom-unrn.github.io/enunciados-python/), el banco de ejercicios del curso.
 
 ## Resumen Visual 
 

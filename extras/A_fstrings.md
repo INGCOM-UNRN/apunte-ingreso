@@ -610,7 +610,7 @@ print(f"|{texto:^{ancho}}|")               # |       Python       |
 
 ### Depuración
 
-_Está disponible a partir de Python 3.8+ (Nuestro JupyterLab usa Python 3.11 :-) )._
+_Está disponible a partir de Python 3.8, así que funciona en hijitus._
 
 El operador `=` dentro de f-strings es excelente para *debugging*:
 

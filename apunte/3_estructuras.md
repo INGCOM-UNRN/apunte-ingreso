@@ -2336,7 +2336,7 @@ dict2 = {"manzana": 2.5, "banana": 1.8}
 
 ## Ejercicios
 
-[Programación Python - Estructuras de datos](https://ingcom-unrn.github.io/jupyterlite/lab/index.html?path=3_estructuras.ipynb)
+Los ejercicios de este capítulo están en la guía [Capítulo 3](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-3.html) del banco de enunciados, para resolver en [hijitus](https://ingcom-unrn.github.io/hijitus/).
 
 
 ---

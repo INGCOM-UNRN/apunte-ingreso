@@ -294,7 +294,7 @@ Esto significa que:
 - ✅ Usá **4 espacios** por nivel.
 - ✅ Sé **consistente** (siempre 4).
 - ✅ Revisá que las instrucciones que deben ir juntas en el bloque, _lo están_.
-- ❌ NO mezcles espacios con tabuladores (esto no es un problema en el JupyterLab).
+- ❌ NO mezcles espacios con tabuladores.
 - ❌ NO olvidar los dos puntos `: `.
 
 ```python
@@ -1013,7 +1013,7 @@ while contador <= 5:
 
 **Problema:** `contador` siempre vale 1  
 **Resultado:** Imprime "1" infinitamente 😱
-**Solución:** Utilizá el botón para detener la celda en Jupyter.
+**Solución:** Cortá la ejecución con **Terminar** (`Shift+F5`) en hijitus.
 ::::
 
 ::::{grid-item-card} ✅ Lazo Correcto
@@ -2033,7 +2033,6 @@ Estos ejercicios son similares a los de la parte de algoritmos y también están
 2. [Depuración](https://ingcom-unrn.github.io/enunciados-python/guias/depuracion.html)
 3. [Pruebas de escritorio en Python](https://ingcom-unrn.github.io/enunciados-python/guias/escritorio-python.html)
 4. [Los ejercicios del capítulo 2](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-2.html), para resolver en [hijitus](https://ingcom-unrn.github.io/hijitus/)
-5. [Programación Python - Control de flujo](https://ingcom-unrn.github.io/jupyterlite/lab/index.html?path=2_control_flujo.ipynb)
 
 ---
 (uso-ia-control-flujo)= 

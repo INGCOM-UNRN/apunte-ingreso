@@ -2795,7 +2795,7 @@ Para profundizar en descomposición funcional:
 ## Ejercicios
 
 
-En líneas generales, pueden transformar todo lo que han hecho antes en funciones, pero también tienen esta práctica dedicada: [Programación Python - Funciones](https://ingcom-unrn.github.io/jupyterlite/lab/index.html?path=4_funciones.ipynb)
+En líneas generales, pueden transformar todo lo que han hecho antes en funciones, pero también tienen la guía [Capítulo 4](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-4.html) del banco de enunciados, para resolver en [hijitus](https://ingcom-unrn.github.io/hijitus/).
 
 ---
 

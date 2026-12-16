@@ -270,7 +270,7 @@ archivo = None
 
 **Sí**, pero...
 
-Al usar cuadernos de Jupyter, las variables definidas en celdas ejecutadas antes siguen activas y pueden dar lugar a resultados inesperados.
+Al usar una terminal interactiva (como la de hijitus) o cuadernos de Jupyter, las variables definidas en ejecuciones anteriores siguen activas y pueden dar lugar a resultados inesperados.
 :::
 ---
 
