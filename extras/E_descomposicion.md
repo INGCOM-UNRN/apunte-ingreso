@@ -7,7 +7,7 @@ subtitle: Casos de estudio para dividir programas grandes en funciones.
 (descomposicion-profundidad)=
 # Descomposición en Profundidad
 
-Este apéndice continúa la sección de {ref}`descomposición funcional <descomposicion-funcional>` del capítulo 4 con programas más grandes.
+Este apéndice continúa la sección de {ref}`descomposición funcional <descomposicion-funcional>` del capítulo 5 con programas más grandes.
 
 :::{note} Antes de empezar
 Los ejemplos usan herramientas que no están en los capítulos, sino en los apéndices:
@@ -23,7 +23,7 @@ Si todavía no los leíste, podés seguir la idea de cada caso igual: lo importa
 
 La descomposición suele tener varios niveles de abstracción:
 
-```{figure} ../apunte/4_funciones/niveles_descomposicion.svg
+```{figure} ../apunte/5_funciones/niveles_descomposicion.svg
 :label: fig-niveles-descomposicion
 :align: center
 :width: 100%

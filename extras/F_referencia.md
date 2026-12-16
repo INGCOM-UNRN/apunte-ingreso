@@ -16,9 +16,9 @@ subtitle: Guía completa de métodos para str, list, dict, set y tuple en Python
 Esta guía de referencia cubre los 5 tipos de datos fundamentales de Python, profundizando en sus métodos y casos de uso:
 
 1. **`str` (Cadenas)**: Inmutables, para texto.
-2. **`list` (Listas)**: Mutables, secuencias ordenadas. *(Ver el {ref}`Capítulo 3 <estructuras-datos>` para la teoría completa)*
+2. **`list` (Listas)**: Mutables, secuencias ordenadas. *(Ver el {ref}`Capítulo 4 <estructuras-datos>` para la teoría completa)*
 3. **`dict` (Diccionarios)**: Mutables, mapeos clave-valor. *(Teoría incluida en este capítulo)*
-4. **`set` (Conjuntos)**: Mutables, colecciones únicas. *(Ver el {ref}`Capítulo 3 <estructuras-datos>` para la teoría completa)*
+4. **`set` (Conjuntos)**: Mutables, colecciones únicas. *(Ver el {ref}`Capítulo 4 <estructuras-datos>` para la teoría completa)*
 5. **`tuple` (Tuplas)**: Inmutables, secuencias fijas. *(Teoría incluida en este capítulo)*
 
 :::{note} Organización del Material

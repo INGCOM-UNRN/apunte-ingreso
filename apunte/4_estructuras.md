@@ -1,6 +1,6 @@
 --- 
 title: Estructuras de Datos - Listas y Sets
-short_title: 3 - Listas y Sets
+short_title: 4 - Listas y Sets
 subtitle: Colecciones fundamentales en Python - Listas ordenadas y conjuntos únicos
 ---
 
@@ -10,11 +10,11 @@ subtitle: Colecciones fundamentales en Python - Listas ordenadas y conjuntos ún
 :::{note} En este capítulo
 **Vas a poder:**
 - Guardar muchos datos en una lista, consultarlos por posición y modificarlos.
-- Recorrer listas con `for` y aplicarles los patrones del capítulo 2.
+- Recorrer listas con `for` y aplicarles los patrones del capítulo 3.
 - Entender qué pasa en la memoria al asignar o copiar una lista.
 - Usar sets para quedarte con elementos únicos.
 
-**Antes de empezar:** el {ref}`capítulo 2 <control-flujo>`, sobre todo los lazos `for`.
+**Antes de empezar:** el {ref}`capítulo 3 <lazos-capitulo>`, sobre todo los lazos `for`.
 
 **Tiempo estimado:** 5 a 7 horas.
 
@@ -104,7 +104,7 @@ graph TD
     
     B --> B1[Mutables<br/>Ordenadas<br/>Indexables]
     E --> E1[Únicos<br/>No ordenadas<br/>Rápidas]
-    
+
     style A fill:#e3f2fd
     style B fill:#c8e6c9
     style E fill:#ffccbc
@@ -2425,7 +2425,7 @@ datos2 = [7, 9, 4]
 
 Del [banco de enunciados](https://ingcom-unrn.github.io/enunciados-python/):
 
-1. [Los ejercicios del capítulo 3](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-3.html), para resolver en [hijitus](https://ingcom-unrn.github.io/hijitus/).
+1. [Los ejercicios del capítulo 4](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-4.html), para resolver en [hijitus](https://ingcom-unrn.github.io/hijitus/).
 2. Las guías que acompañan todo el curso. Están ordenadas de menor a mayor: hacé las que usan lo visto hasta este capítulo.
    - [Pruebas de escritorio en Python](https://ingcom-unrn.github.io/enunciados-python/guias/escritorio-python.html): seguir un programa con una tabla, sin la computadora.
    - [Parsons en Python](https://ingcom-unrn.github.io/enunciados-python/guias/parsons-python.html): ordenar e indentar líneas mezcladas.
@@ -2506,14 +2506,12 @@ Ahora que sabés cómo guardar y organizar datos, el siguiente paso es aprender 
 
 ```{mermaid}
 graph LR
-    A[Capítulo 3<br/>Estructuras] --> B[Capítulo 4<br/>Funciones]
-    B --> C[Capítulo 5<br/>Módulos]
-    C --> D[Capítulo 6<br/>Manejo de Errores]
-    
+    A[Capítulo 4<br/>Listas] --> B[Capítulo 5<br/>Funciones]
+    B --> C[Capítulo 6<br/>Resolver problemas]
+
     style A fill:#c8e6c9,stroke:#2e7d32,stroke-width:3px
     style B fill:#fff9c4,stroke:#f57f17
     style C fill:#e1f5fe,stroke:#0277bd
-    style D fill:#f3e5f5,stroke:#7b1fa2
 ```
 
 :::{important} Practica, practica, practica

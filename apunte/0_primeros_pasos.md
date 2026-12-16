@@ -163,7 +163,7 @@ El matemático George Pólya (1887-1985) estudió cómo resolvemos problemas y l
 Saltar directo a la etapa 3: empezar a escribir sin haber entendido el problema ni tener un plan. Casi siempre termina en una solución que resuelve otro problema, o en horas buscando un error que en realidad es un malentendido.
 :::
 
-En el {ref}`capítulo 5 <polya-comprender>` vas a aplicar las cuatro etapas a problemas completos, con todo lo que aprendiste de Python.
+En el {ref}`capítulo 6 <polya-comprender>` vas a aplicar las cuatro etapas a problemas completos, con todo lo que aprendiste de Python.
 
 (las-cinco-preguntas)=
 ### Las 5 Preguntas Mágicas
@@ -1359,7 +1359,7 @@ FIN
 :::{note} Todavía no hace falta entenderlo
 :class: dropdown
 
-Así queda este algoritmo escrito en Python. Las instrucciones se ven en el {ref}`capítulo 1 <fundamentos>` (`input`, `print`) y en el {ref}`capítulo 2 <control-flujo>` (`if`, `while`, `for`). Cuando llegues ahí, volvé a este ejemplo y compará cada línea con el pseudocódigo.
+Así queda este algoritmo escrito en Python. Las instrucciones se ven en el {ref}`capítulo 1 <fundamentos>` (`input`, `print`) y en los capítulos {ref}`2 <control-flujo>` (`if`) y {ref}`3 <lazos-capitulo>` (`while`, `for`). Cuando llegues ahí, volvé a este ejemplo y compará cada línea con el pseudocódigo.
 
 % chequeo: omitir
 ```python
@@ -1422,7 +1422,7 @@ FIN
 :::{note} Todavía no hace falta entenderlo
 :class: dropdown
 
-Así queda este algoritmo escrito en Python. Las instrucciones se ven en el {ref}`capítulo 1 <fundamentos>` (`input`, `print`) y en el {ref}`capítulo 2 <control-flujo>` (`if`, `while`, `for`). Cuando llegues ahí, volvé a este ejemplo y compará cada línea con el pseudocódigo.
+Así queda este algoritmo escrito en Python. Las instrucciones se ven en el {ref}`capítulo 1 <fundamentos>` (`input`, `print`) y en los capítulos {ref}`2 <control-flujo>` (`if`) y {ref}`3 <lazos-capitulo>` (`while`, `for`). Cuando llegues ahí, volvé a este ejemplo y compará cada línea con el pseudocódigo.
 
 % chequeo: omitir
 ```python
@@ -1482,7 +1482,7 @@ FIN
 :::{note} Todavía no hace falta entenderlo
 :class: dropdown
 
-Así queda este algoritmo escrito en Python. Las instrucciones se ven en el {ref}`capítulo 1 <fundamentos>` (`input`, `print`) y en el {ref}`capítulo 2 <control-flujo>` (`if`, `while`, `for`). Cuando llegues ahí, volvé a este ejemplo y compará cada línea con el pseudocódigo.
+Así queda este algoritmo escrito en Python. Las instrucciones se ven en el {ref}`capítulo 1 <fundamentos>` (`input`, `print`) y en los capítulos {ref}`2 <control-flujo>` (`if`) y {ref}`3 <lazos-capitulo>` (`while`, `for`). Cuando llegues ahí, volvé a este ejemplo y compará cada línea con el pseudocódigo.
 
 % chequeo: omitir
 ```python
@@ -1554,7 +1554,7 @@ FIN
 :::{note} Todavía no hace falta entenderlo
 :class: dropdown
 
-Así queda este algoritmo escrito en Python. Las instrucciones se ven en el {ref}`capítulo 1 <fundamentos>` (`input`, `print`) y en el {ref}`capítulo 2 <control-flujo>` (`if`, `while`, `for`). Cuando llegues ahí, volvé a este ejemplo y compará cada línea con el pseudocódigo.
+Así queda este algoritmo escrito en Python. Las instrucciones se ven en el {ref}`capítulo 1 <fundamentos>` (`input`, `print`) y en los capítulos {ref}`2 <control-flujo>` (`if`) y {ref}`3 <lazos-capitulo>` (`while`, `for`). Cuando llegues ahí, volvé a este ejemplo y compará cada línea con el pseudocódigo.
 
 % chequeo: omitir
 ```python
@@ -1576,7 +1576,7 @@ print(f"La suma total es: {suma}")
 
 Hay ciertos "patrones" que aparecen una y otra vez en programación. Si los reconocés, programar es mucho más fácil: en lugar de inventar una solución desde cero, reconocés qué patrón pide el problema y lo adaptás.
 
-Acá los vas a ver en pseudocódigo. En el {ref}`capítulo 2 <control-flujo>` aparecen los mismos cinco, con los mismos nombres, escritos en Python.
+Acá los vas a ver en pseudocódigo. En el {ref}`capítulo 3 <lazos-capitulo>` aparecen los mismos cinco, con los mismos nombres, escritos en Python.
 
 (patron-acumulador)=
 ### Patrón 1: El Acumulador
@@ -1598,7 +1598,7 @@ FIN_PARA
 - Empezar en 0 (o 1 para multiplicación).
 - En cada vuelta, sumar (o multiplicar) y guardar el resultado.
 
-**En Python:** {ref}`capítulo 2 <while-acumulador>`.
+**En Python:** {ref}`capítulo 3 <while-acumulador>`.
 
 (patron-contador)=
 ### Patrón 2: El Contador
@@ -1622,7 +1622,7 @@ FIN_PARA
 - Empezar en 0.
 - Cuando pasa lo que querés contar, sumar 1.
 
-**En Python:** {ref}`capítulo 2 <py-patron-contador>`.
+**En Python:** {ref}`capítulo 3 <py-patron-contador>`.
 
 (patron-maximo)=
 ### Patrón 3: Buscar el Máximo (o Mínimo)
@@ -1646,7 +1646,7 @@ FIN_PARA
 - Empezar con el primer valor.
 - Si encontrás uno más grande, reemplazarlo.
 
-**En Python:** {ref}`capítulo 2 <py-patron-maximo>`.
+**En Python:** {ref}`capítulo 3 <py-patron-maximo>`.
 
 (patron-bandera)=
 ### Patrón 4: La Bandera (Flag)
@@ -1675,7 +1675,7 @@ FIN_SI
 - Cuando encontrás lo que buscás, cambiar a Verdadero.
 - Al final, chequear el valor.
 
-**En Python:** {ref}`capítulo 2 <banderas-control>`.
+**En Python:** {ref}`capítulo 3 <banderas-control>`.
 
 (patron-validacion)=
 ### Patrón 5: Validación de Entrada
@@ -1702,7 +1702,7 @@ HASTA QUE edad >= 1 Y edad <= 120
 - Usar un {term}`lazo` que repite hasta tener un valor válido.
 - Dar feedback al usuario si se equivoca.
 
-**En Python:** {ref}`capítulo 2 <while-compuesto>`. Python no tiene `REPETIR ... HASTA QUE`: se escribe con un `while` que pregunta lo contrario («mientras sea inválido»).
+**En Python:** {ref}`capítulo 3 <while-compuesto>`. Python no tiene `REPETIR ... HASTA QUE`: se escribe con un `while` que pregunta lo contrario («mientras sea inválido»).
 
 ### Para practicar
 
@@ -1846,9 +1846,9 @@ Ahora que sabés cómo pensar y diseñar soluciones, es hora de aprender las her
 ```{mermaid}
 graph LR
     A[Capítulo 0<br/>Algoritmos] --> B[Capítulo 1<br/>Fundamentos]
-    B --> C[Capítulo 2<br/>Control de Flujo]
-    C --> D[Capítulo 3<br/>Estructuras]
-    
+    B --> C[Capítulo 2<br/>Condicionales]
+    C --> D[Capítulo 3<br/>Lazos]
+
     style A fill:#c8e6c9,stroke:#2e7d32,stroke-width:3px
     style B fill:#fff9c4,stroke:#f57f17
     style C fill:#e1f5fe,stroke:#0277bd

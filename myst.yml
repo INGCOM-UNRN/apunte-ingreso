@@ -35,10 +35,11 @@ project:
       children:
         - file: apunte/0_primeros_pasos.md
         - file: apunte/1_fundamentos.md
-        - file: apunte/2_control_flujo.md
-        - file: apunte/3_estructuras.md
-        - file: apunte/4_funciones.md
-        - file: apunte/5_como_pensar.md
+        - file: apunte/2_condicionales.md
+        - file: apunte/3_lazos.md
+        - file: apunte/4_estructuras.md
+        - file: apunte/5_funciones.md
+        - file: apunte/6_como_pensar.md
     - title: Herramientas
       children:
         - file: extras/A_hijitus.md

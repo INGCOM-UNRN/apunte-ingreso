@@ -1,6 +1,6 @@
 ---
 title: Funciones
-short_title: 4 - Funciones
+short_title: 5 - Funciones
 subtitle: Definición, parámetros, scope, documentación y buenas prácticas.
 ---
 
@@ -15,7 +15,7 @@ subtitle: Definición, parámetros, scope, documentación y buenas prácticas.
 - Documentar funciones con docstrings.
 - Dividir un problema en funciones más simples.
 
-**Antes de empezar:** los {ref}`capítulos 1 a 3 <estructuras-datos>`.
+**Antes de empezar:** los {ref}`capítulos 1 a 4 <estructuras-datos>`.
 
 **Tiempo estimado:** 5 a 7 horas.
 :::
@@ -123,7 +123,7 @@ saludar()  # Esto ejecuta el código dentro de la función
 
 Veamos de qué partes está hecha una {term}`función`:
 
-```{figure} ./4_funciones/funcion_basica.svg
+```{figure} ./5_funciones/funcion_basica.svg
 :name: fig-funcion-basica
 :alt: Anatomía de una función
 :align: center
@@ -198,7 +198,7 @@ aplaudir()
 
 Cuando llamás a una función, el programa “salta” al código de la función, lo ejecuta, y luego vuelve:
 
-```{figure} ./4_funciones/flujo_funcion.svg
+```{figure} ./5_funciones/flujo_funcion.svg
 :name: fig-flujo-funcion
 :alt: Flujo de ejecución de una función
 :align: center
@@ -334,7 +334,7 @@ presentar_persona("Ana", 20, "Buenos Aires")
 presentar_persona("Bruno", 22, "Córdoba")
 ```
 
-```{figure} ./4_funciones/parametros_tipos.svg
+```{figure} ./5_funciones/parametros_tipos.svg
 :name: fig-parametros-tipos
 :alt: Tipos de parámetros y argumentos
 :align: center
@@ -907,7 +907,7 @@ Imaginate que cada función es una casa:
 - Desde adentro de la casa podés ver afuera, pero desde afuera NO podés ver adentro.
 :::
 
-```{figure} ./4_funciones/scope.svg
+```{figure} ./5_funciones/scope.svg
 :name: fig-scope
 :alt: Scope de variables
 :align: center
@@ -2313,7 +2313,7 @@ print(f"Total: ${total}")
 
 Del [banco de enunciados](https://ingcom-unrn.github.io/enunciados-python/):
 
-1. [Los ejercicios del capítulo 4](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-4.html), para resolver en [hijitus](https://ingcom-unrn.github.io/hijitus/).
+1. [Los ejercicios del capítulo 5](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-5.html), para resolver en [hijitus](https://ingcom-unrn.github.io/hijitus/).
 2. Las guías que acompañan todo el curso. Están ordenadas de menor a mayor: hacé las que usan lo visto hasta este capítulo.
    - [Pruebas de escritorio en Python](https://ingcom-unrn.github.io/enunciados-python/guias/escritorio-python.html): seguir un programa con una tabla, sin la computadora.
    - [Parsons en Python](https://ingcom-unrn.github.io/enunciados-python/guias/parsons-python.html): ordenar e indentar líneas mezcladas.
@@ -2410,18 +2410,16 @@ Si marcaste todo, ¡estás escribiendo funciones de calidad profesional!
 
 ### ¿Qué sigue?
 
-Las funciones son el primer paso hacia la modularización. En el próximo capítulo veremos cómo organizar estas funciones en archivos separados y usar librerías externas.
+Con las funciones tenés todas las herramientas del curso. En el {ref}`capítulo 6 <como-pensar>` las vas a usar juntas para resolver problemas completos, de punta a punta.
 
 ```{mermaid}
 graph LR
-    A[Capítulo 4<br/>Funciones] --> B[Capítulo 5<br/>Módulos]
-    B --> C[Capítulo 6<br/>Excepciones]
-    C --> D[Proyecto Final]
-    
+    A[Capítulo 5<br/>Funciones] --> B[Capítulo 6<br/>Resolver problemas]
+    B --> C[Apéndices<br/>Para profundizar]
+
     style A fill:#c8e6c9,stroke:#2e7d32,stroke-width:3px
     style B fill:#fff9c4,stroke:#f57f17
     style C fill:#e1f5fe,stroke:#0277bd
-    style D fill:#f3e5f5,stroke:#7b1fa2
 ```
 
 :::{important} Practica, practica, practica

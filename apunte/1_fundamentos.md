@@ -31,7 +31,7 @@ graph TD
     E --> F[Conversión de Tipos]
     F --> G[Errores Comunes]
     G --> H[Ejercicios]
-    
+
     style A fill:#e3f2fd
     style B fill:#e3f2fd
     style C fill:#e3f2fd
@@ -87,7 +87,7 @@ graph LR
     A --> C[Java]
     A --> D[C++]
     A --> E[Cualquier<br/>lenguaje]
-    
+
     style A fill:#e3f2fd,stroke:#1976d2,stroke-width:3px
     style B fill:#fff3e0,stroke:#f57c00
     style C fill:#fff3e0,stroke:#f57c00
@@ -143,7 +143,7 @@ print("¡Hola Mundo!")
 graph LR
     A["print("] --> B["'¡Hola Mundo!'"]
     B --> C[")"]
-    
+
     style A fill:#e3f2fd
     style B fill:#fff3e0
     style C fill:#c8e6c9
@@ -2136,10 +2136,10 @@ Estos fundamentos son los ladrillos de una casa: **todo** lo que construyas se a
 
 ```{mermaid}
 graph LR
-    A[Capítulo 1<br/>Fundamentos] --> B[Capítulo 2<br/>Control de Flujo]
-    B --> C[Capítulo 3<br/>Estructuras de Datos]
-    C --> D[Capítulo 4<br/>Funciones]
-    
+    A[Capítulo 1<br/>Fundamentos] --> B[Capítulo 2<br/>Condicionales]
+    B --> C[Capítulo 3<br/>Lazos]
+    C --> D[Capítulo 4<br/>Listas]
+
     style A fill:#c8e6c9,stroke:#2e7d32,stroke-width:3px
     style B fill:#fff9c4,stroke:#f57f17
     style C fill:#e1f5fe,stroke:#0277bd

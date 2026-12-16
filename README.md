@@ -20,13 +20,17 @@ Pensar antes de programar, todavía sin Python.
 - Operadores aritméticos, de comparación y lógicos.
 - Entrada y salida con `input()` y `print()`.
 
-### [Capítulo 2: Control de Flujo](apunte/2_control_flujo.md)
+### [Capítulo 2: Condicionales](apunte/2_condicionales.md)
 
-- Condicionales (`if`, `elif`, `else`).
+- Decisiones con `if`, `elif` y `else`.
+- Condiciones compuestas y anidadas.
+
+### [Capítulo 3: Lazos](apunte/3_lazos.md)
+
 - Lazos `while` y `for`, con los patrones del capítulo 0 escritos en Python.
 - Banderas, `break`, `continue` y lazos anidados.
 
-### [Capítulo 3: Listas y Sets](apunte/3_estructuras.md)
+### [Capítulo 4: Listas y Sets](apunte/4_estructuras.md)
 
 - Listas: crear, acceder por índice, cortar, modificar, métodos y recorridos.
 - Referencias y copias, con diagramas de memoria.
@@ -34,7 +38,7 @@ Pensar antes de programar, todavía sin Python.
 
 Los diccionarios están en el Apéndice C; las tuplas y los métodos de cadenas, en el Apéndice F.
 
-### [Capítulo 4: Funciones](apunte/4_funciones.md)
+### [Capítulo 5: Funciones](apunte/5_funciones.md)
 
 - Definir y llamar funciones, parámetros y argumentos.
 - Devolver valores con `return`, y la diferencia con `print()`.
@@ -43,7 +47,7 @@ Los diccionarios están en el Apéndice C; las tuplas y los métodos de cadenas,
 
 Los temas avanzados (recursión, funciones como objetos) quedan en desplegables «Para profundizar», y los casos de estudio de descomposición, en el Apéndice E.
 
-### [Capítulo 5: Resolver Problemas](apunte/5_como_pensar.md)
+### [Capítulo 6: Resolver Problemas](apunte/6_como_pensar.md)
 
 El capítulo de integración: dos problemas completos resueltos con las cuatro etapas de Pólya, usando sólo lo visto en los capítulos anteriores, y estrategias para cuando no sale.
 
@@ -71,7 +75,7 @@ Guía completa sobre f-strings (formatted string literals), la forma moderna y e
 
 #### [Apéndice C: Diccionarios](extras/C_diccionarios.md)
 
-Introducción paso a paso a los diccionarios, para guardar datos que se buscan por un nombre en lugar de por posición: crearlos, consultar, modificar y recorrer, los patrones de contador y acumulador por clave, y los errores más comunes. Incluye ejercicios con solución. Conviene leerlo después del Capítulo 3.
+Introducción paso a paso a los diccionarios, para guardar datos que se buscan por un nombre en lugar de por posición: crearlos, consultar, modificar y recorrer, los patrones de contador y acumulador por clave, y los errores más comunes. Incluye ejercicios con solución. Conviene leerlo después del Capítulo 4.
 
 #### [Apéndice D: Excepciones](extras/D_excepciones.md)
 
@@ -79,7 +83,7 @@ Introducción al manejo profesional de errores en Python mediante excepciones. E
 
 #### [Apéndice E: Descomposición en Profundidad](extras/E_descomposicion.md)
 
-Continuación de la descomposición funcional del Capítulo 4 con programas más grandes: los niveles de descomposición, dos casos de estudio completos (un validador de contraseñas y una calculadora de IMC) y ejercicios. Usa herramientas de los apéndices B, C, D y F.
+Continuación de la descomposición funcional del Capítulo 5 con programas más grandes: los niveles de descomposición, dos casos de estudio completos (un validador de contraseñas y una calculadora de IMC) y ejercicios. Usa herramientas de los apéndices B, C, D y F.
 
 ### Referencia
 

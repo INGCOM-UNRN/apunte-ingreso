@@ -1,6 +1,6 @@
 ---
 title: Resolver un Problema de Punta a Punta
-short_title: 5 - Resolver problemas
+short_title: 6 - Resolver problemas
 subtitle: El método de Pólya aplicado, con todo lo que ya sabés de Python.
 ---
 
@@ -14,7 +14,7 @@ subtitle: El método de Pólya aplicado, con todo lo que ya sabés de Python.
 - Encontrar errores con los casos especiales y la prueba de escritorio.
 - Destrabarte cuando no aparece el plan.
 
-**Antes de empezar:** los {ref}`capítulos 0 a 4 <funciones>`.
+**Antes de empezar:** los {ref}`capítulos 0 a 5 <funciones>`.
 
 **Tiempo estimado:** 3 a 4 horas.
 :::
@@ -111,7 +111,7 @@ FIN
 Dos decisiones del plan merecen una explicación:
 
 - **`maxima` empieza en `-1`.** El patrón del máximo dice «empezar con el primer valor», pero acá hay un atajo: como toda nota válida es mayor o igual a 0, cualquier valor menor que 0 sirve de punto de partida, porque la primera nota válida lo va a reemplazar.
-- **Se lee dos veces.** Una lectura antes del lazo, para tener algo que comparar con `-1`, y otra al final de cada vuelta. Es la forma del lazo con centinela del {ref}`capítulo 2 <while-contador>`.
+- **Se lee dos veces.** Una lectura antes del lazo, para tener algo que comparar con `-1`, y otra al final de cada vuelta. Es la forma del lazo con centinela del {ref}`capítulo 3 <while-contador>`.
 
 El mismo plan, como diagrama de flujo y como bloques:
 
@@ -221,7 +221,7 @@ El código usa nombres que dicen qué guardan (`cantidad`, `aprobados`, `maxima`
 
 #### Ordenar con funciones
 
-Con lo del {ref}`capítulo 4 <funciones>`, una parte del programa puede tener su propio nombre. La validación de la nota es una pregunta con respuesta sí o no, así que es un buen candidato:
+Con lo del {ref}`capítulo 5 <funciones>`, una parte del programa puede tener su propio nombre. La validación de la nota es una pregunta con respuesta sí o no, así que es un buen candidato:
 
 ```python
 NOTA_MINIMA = 0
@@ -312,7 +312,7 @@ Como `cantidad` quedó en `0`, la división falla. El mensaje se lee como en el 
 Con el programa andando, Pólya propone una última pregunta: **¿qué me llevo de este problema?**
 
 - **¿Se puede reutilizar algo?** `es_nota_valida` sirve para cualquier programa con notas.
-- **¿Hay una forma más simple?** Si las notas estuvieran en una lista, `max()` y `sum()` del {ref}`capítulo 3 <estructuras-datos>` resolverían el máximo y la suma en una línea. Acá no conviene: habría que guardar todas las notas sólo para eso.
+- **¿Hay una forma más simple?** Si las notas estuvieran en una lista, `max()` y `sum()` del {ref}`capítulo 4 <estructuras-datos>` resolverían el máximo y la suma en una línea. Acá no conviene: habría que guardar todas las notas sólo para eso.
 - **¿Qué patrón aparece?** El centinela con contador, acumulador y máximo va a volver una y otra vez: cuentas bancarias, temperaturas, ventas del día.
 
 ---
@@ -533,7 +533,7 @@ def elementos_comunes(lista1, lista2):
     return comunes
 ```
 
-**Examinar.** Probá el ejemplo, dos listas sin elementos en común y una lista vacía. Con los conjuntos del {ref}`capítulo 3 <estructuras-datos>` hay otra solución: `set(lista1) & set(lista2)`. ¿Qué se pierde con ella?
+**Examinar.** Probá el ejemplo, dos listas sin elementos en común y una lista vacía. Con los conjuntos del {ref}`capítulo 4 <estructuras-datos>` hay otra solución: `set(lista1) & set(lista2)`. ¿Qué se pierde con ella?
 ````
 
 ```{exercise}

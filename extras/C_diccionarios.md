@@ -10,7 +10,7 @@ subtitle: Guardar datos con nombre propio.
 Las listas guardan datos **en orden** y se consultan por posición: el primero, el segundo, el último. Muchas veces, sin embargo, lo natural es buscar un dato por **un nombre**: la nota de Bruno, el precio del pan, cuántas veces aparece la letra `a`. Para eso Python tiene los **diccionarios**.
 
 :::{note} Antes de empezar
-Este apéndice supone que ya leíste el {ref}`capítulo 2 <control-flujo>` (`if`, `for`, `in`) y el {ref}`capítulo 3 <estructuras-datos>` (listas). Las funciones del {ref}`capítulo 4 <funciones>` aparecen recién en la sección {ref}`dict-funciones`.
+Este apéndice supone que ya leíste los capítulos {ref}`2 <control-flujo>` y {ref}`3 <lazos-capitulo>` (`if`, `for`, `in`) y el {ref}`capítulo 4 <estructuras-datos>` (listas). Las funciones del {ref}`capítulo 5 <funciones>` aparecen recién en la sección {ref}`dict-funciones`.
 
 La lista completa de métodos de los diccionarios, para consultar, está en el {ref}`Apéndice F <referencia-dict>`.
 :::
@@ -97,7 +97,7 @@ print(len(inventario))  # 0
 ```
 
 :::{warning} `{}` es un diccionario, no un set
-Los sets del {ref}`capítulo 3 <estructuras-datos>` también usan llaves, pero `{}` vacío es siempre un diccionario. Un set vacío se crea con `set()`.
+Los sets del {ref}`capítulo 4 <estructuras-datos>` también usan llaves, pero `{}` vacío es siempre un diccionario. Un set vacío se crea con `set()`.
 :::
 
 (dict-consultar)=
@@ -179,7 +179,7 @@ for nombre in notas:
     print(nombre, "sacó", notas[nombre])
 ```
 
-Cuando se necesitan la clave y el valor a la vez, el método `items()` entrega los dos juntos, en dos variables, como `enumerate()` en el {ref}`capítulo 2 <for-lazos>`:
+Cuando se necesitan la clave y el valor a la vez, el método `items()` entrega los dos juntos, en dos variables, como `enumerate()` en el {ref}`capítulo 3 <for-lazos>`:
 
 ```python
 for nombre, nota in notas.items():
@@ -194,7 +194,7 @@ print(len(notas))  # 3
 
 ## Patrones con diccionarios
 
-Los patrones del {ref}`capítulo 2 <while-acumulador>` (acumulador, contador, máximo) se aplican igual, pero ahora con **un acumulador o un contador por clave**.
+Los patrones del {ref}`capítulo 3 <while-acumulador>` (acumulador, contador, máximo) se aplican igual, pero ahora con **un acumulador o un contador por clave**.
 
 ### Contar cuántas veces aparece cada cosa
 
@@ -277,7 +277,7 @@ for nombre, lista in notas.items():
 (dict-funciones)=
 ## Diccionarios y funciones
 
-Un diccionario se pasa a una función como cualquier otro valor. Como es mutable, igual que una lista, si la función lo modifica el cambio se ve afuera (ver {ref}`referencias y memoria <referencias-memoria>` en el capítulo 3).
+Un diccionario se pasa a una función como cualquier otro valor. Como es mutable, igual que una lista, si la función lo modifica el cambio se ve afuera (ver {ref}`referencias y memoria <referencias-memoria>` en el capítulo 4).
 
 ```python
 def promedio_general(notas):
