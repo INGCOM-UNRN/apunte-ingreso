@@ -2233,10 +2233,6 @@ print(sin_duplicados)  # [1, 2, 3, 4, 5]
 
 ---
 
-(strings-avanzados)= 
-
----
-
 ## Operaciones Comunes entre Estructuras
 
 Python facilita la conversión entre diferentes estructuras de datos, permitiéndote elegir la más apropiada para cada tarea y convertir cuando sea necesario. También proporciona funciones integradas que funcionan con cualquier tipo de colección, haciendo el código más versátil.

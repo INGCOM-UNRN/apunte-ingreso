@@ -4,51 +4,50 @@ Bienvenidos a este apunte creado para el Curso de Ingreso a la carrera de Ingeni
 
 ## Contenido del material (y curso)
 
-### [Capítulo 0: Introducción a la Programación](apunte/0_primeros_pasos.md)
+### [Capítulo 0: Primeros Pasos](apunte/0_primeros_pasos.md)
 
-- Concepto de algoritmo (secuencia de pasos precisos).
-- Las 5 preguntas mágicas (método sistemático de análisis).
-- Diagramas de flujo (símbolos estándar, reglas de construcción).
-- Pseudocódigo (sintaxis estructurada con delimitadores explícitos).
-- Pruebas de escritorio (validación manual con casos de prueba).
-- Traducción a Python (del diseño a la implementación).
+Pensar antes de programar, todavía sin Python.
 
-### [Capítulo 1: Fundamentos de Python](apunte/1_fundamentos.md) 
+- Qué es un algoritmo y el método de Pólya para encarar un problema, con las 5 preguntas.
+- Diagramas de flujo y su traducción a bloques, como los de hijitus.
+- Pseudocódigo y pruebas de escritorio.
+- Los patrones que vuelven en todo el curso: acumulador, contador, máximo, bandera y validación de entrada.
 
-- Variables y nombres.
-- Tipos de datos (`int`, `float`, `str`, `bool`) con conversiones.
-- Operadores (aritméticos, comparación, lógicos) con precedencia.
-- Entrada/salida (`input` y `print`).
-- Conversión de tipos (casting explícito e implícito).
+### [Capítulo 1: Fundamentos de Python](apunte/1_fundamentos.md)
+
+- El primer programa en hijitus: dónde se escribe, cómo se ejecuta línea por línea y cómo se lee un mensaje de error.
+- Variables, tipos de datos (`int`, `float`, `str`, `bool`) y conversiones.
+- Operadores aritméticos, de comparación y lógicos.
+- Entrada y salida con `input()` y `print()`.
 
 ### [Capítulo 2: Control de Flujo](apunte/2_control_flujo.md)
 
-- Estructuras condicionales (`if`, `elif`, `else`) con diagramas.
-- Lazos `while` y `for` con visualizaciones.
-- Manipulación de lazos (`break`, `continue`).
+- Condicionales (`if`, `elif`, `else`).
+- Lazos `while` y `for`, con los patrones del capítulo 0 escritos en Python.
+- Banderas, `break`, `continue` y lazos anidados.
 
-### [Capítulo 3: Estructuras de Datos](apunte/3_estructuras.md)
+### [Capítulo 3: Listas y Sets](apunte/3_estructuras.md)
 
-- Listas (crear, acceder por índice, modificar, métodos, slicing).
-- Recorrer listas y entender referencias y copias.
-- Sets (elementos únicos, álgebra de conjuntos).
+- Listas: crear, acceder por índice, cortar, modificar, métodos y recorridos.
+- Referencias y copias, con diagramas de memoria.
+- Sets: elementos únicos y operaciones de conjuntos.
 
 Los diccionarios están en el Apéndice H; las tuplas y los métodos de cadenas, en el Apéndice C.
 
 ### [Capítulo 4: Funciones](apunte/4_funciones.md)
 
-- Definir y llamar funciones.
-- Parámetros y argumentos.
-- Valores de retorno, `return` y `None`.
-- Scope (local y global) con diagramas.
-- Recursión (visualización del stack).
-- Documentación (docstrings completos).
+- Definir y llamar funciones, parámetros y argumentos.
+- Devolver valores con `return`, y la diferencia con `print()`.
+- Variables locales y constantes, parámetros por defecto y docstrings.
+- Descomposición funcional: dividir un problema en funciones.
 
-### [Capítulo 5: Método de Pólya](apunte/5_como_pensar.md)
+Los temas avanzados (recursión, funciones como objetos) quedan en desplegables «Para profundizar», y los casos de estudio de descomposición, en el Apéndice I.
 
-Guía sistemática para abordar problemas de programación basada en el método del matemático George Pólya. Presenta un marco de cuatro etapas (comprender, planificar, ejecutar y examinar) que estructura el pensamiento algorítmico y reduce errores conceptuales. Especialmente recomendado para quienes se inician en programación, ya que proporciona una metodología clara de resolución de problemas aplicable a cualquier desafío computacional.
+### [Capítulo 5: Resolver Problemas](apunte/5_como_pensar.md)
 
-Les recomendamos leer este capítulo para ayudarlos con los problemas algorítmicos, aunque las técnicas aplican también a matemática.
+El capítulo de integración: dos problemas completos resueltos con las cuatro etapas de Pólya, usando sólo lo visto en los capítulos anteriores, y estrategias para cuando no sale.
+
+Cada capítulo tiene ejercicios para practicar al final de cada sección, con la solución en un desplegable.
 
 ## Ejercicios
 
@@ -94,7 +93,7 @@ Introducción paso a paso a los diccionarios, para guardar datos que se buscan p
 
 Continuación de la descomposición funcional del Capítulo 4 con programas más grandes: los niveles de descomposición, dos casos de estudio completos (un validador de contraseñas y una calculadora de IMC) y ejercicios. Usa herramientas de los apéndices A, B, C y H.
 
-### [Apéndice Z: IA en Programación](extras/Z_ia.md)
+### [Apéndice Z: Uso Responsable de la IA](extras/Z_ia.md)
 
 Guía sobre el uso ético y efectivo de la Inteligencia Artificial en el aprendizaje de la programación. Explica cómo utilizar asistentes de código como herramientas de potenciación y no como reemplazos del pensamiento crítico. Incluye estrategias de prompting, advertencias sobre alucinaciones y consejos para mantener la integridad académica.
 
@@ -110,7 +109,7 @@ Estamos ante un cambio de paradigma en el desarrollo de software. No obstante, a
 
 Una advertencia: el “copy-paste” indiscriminado de consignas genera una ilusión de competencia. Si la IA resuelve el problema por ustedes sin su supervisión activa, quien practica es el modelo, mientras que su capacidad de resolución de problemas se atrofia.
 
-Para profundizar en este tema, consulten el [Apéndice Z: IA en Programación](extras/Z_ia.md).
+Para profundizar en este tema, consulten el [Apéndice Z: Uso Responsable de la IA](extras/Z_ia.md).
 
 ## ¿Necesitás Ayuda?
 
