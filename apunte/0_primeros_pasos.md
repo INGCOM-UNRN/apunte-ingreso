@@ -9,18 +9,19 @@ subtitle: Guía práctica paso a paso para diseñar soluciones antes de programa
 
 ¡Bienvenido! Esta es probablemente la guía más importante que vas a leer en todo el curso. ¿Por qué? Porque te va a enseñar a **pensar** antes de programar.
 
-::::{note} Resumen del Capítulo (TL;DR)
+:::{note} En este capítulo
+**Vas a poder:**
+- Explicar qué es un algoritmo y por qué se diseña antes de programar.
+- Encarar un problema con el método de Pólya y las 5 preguntas.
+- Dibujar diagramas de flujo y traducirlos a bloques.
+- Escribir pseudocódigo.
+- Verificar un algoritmo con una prueba de escritorio, **antes** de escribir código.
+- Reconocer los patrones que vuelven en todo el curso.
 
-En este capítulo vas a aprender:
-- **Qué es un algoritmo** y por qué es importante diseñarlo antes de programar.
-- **Cómo encarar un problema** con el método de Pólya y cinco preguntas clave.
-- **Diagramas de flujo:** representar tu solución visualmente.
-- **Pseudocódigo:** escribir la solución en "español estructurado".
-- **Pruebas de escritorio:** verificar que tu algoritmo funciona **antes** de escribir código.
-- **Traducir** tu diseño a código Python.
+**Antes de empezar:** nada. Este capítulo no usa Python.
 
-**Tiempo estimado:** 4-6 horas (¡vale la pena!)
-::::
+**Tiempo estimado:** 4 a 6 horas.
+:::
 
 ---
 

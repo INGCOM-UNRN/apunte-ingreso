@@ -7,6 +7,20 @@ subtitle: Colecciones fundamentales en Python - Listas ordenadas y conjuntos ún
 (estructuras-datos)=
 # Estructuras de Datos: Listas y Sets
 
+:::{note} En este capítulo
+**Vas a poder:**
+- Guardar muchos datos en una lista, consultarlos por posición y modificarlos.
+- Recorrer listas con `for` y aplicarles los patrones del capítulo 2.
+- Entender qué pasa en la memoria al asignar o copiar una lista.
+- Usar sets para quedarte con elementos únicos.
+
+**Antes de empezar:** el {ref}`capítulo 2 <control-flujo>`, sobre todo los lazos `for`.
+
+**Tiempo estimado:** 5 a 7 horas.
+
+Los diccionarios tienen su propio {ref}`Apéndice C <diccionarios>`; las tuplas y los métodos de cadenas están en el {ref}`Apéndice F <referencia-tipos>`.
+:::
+
 ## Introducción: Del Dato Individual a las Colecciones 
 
 ### ¿Por qué Necesitamos Estructuras de Datos?
@@ -138,20 +152,6 @@ mochila = ["lapiz", "cuaderno", "goma", ...]
 ::::
 
 :::::
-
----
-
-### ¿Qué Aprenderás?
-
-:::{important} Objetivos del Capítulo
-
-Al finalizar este capítulo, podrás usar:
-
-1. **Listas** → Guardar cosas que cambian (lista de compras).
-2. **Sets** → Guardar elementos únicos ({term}`unicidad`) (sin repetidos).
-
-Los diccionarios tienen su propio {ref}`Apéndice C <diccionarios>`. Las tuplas y los métodos de cadenas quedan como material de consulta en el {ref}`Apéndice F <referencia-tipos>`.
-:::
 
 ---
 

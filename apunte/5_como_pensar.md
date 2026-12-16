@@ -5,6 +5,20 @@ subtitle: El método de Pólya aplicado, con todo lo que ya sabés de Python.
 ---
 
 (como-pensar)=
+# Resolver un Problema de Punta a Punta
+
+:::{note} En este capítulo
+**Vas a poder:**
+- Recorrer las cuatro etapas de Pólya con un problema completo, del enunciado al programa probado.
+- Reconocer qué patrones combina un problema.
+- Encontrar errores con los casos especiales y la prueba de escritorio.
+- Destrabarte cuando no aparece el plan.
+
+**Antes de empezar:** los {ref}`capítulos 0 a 4 <funciones>`.
+
+**Tiempo estimado:** 3 a 4 horas.
+:::
+
 ## Introducción
 
 En el {ref}`capítulo 0 <metodo-polya>` viste el método de Pólya: cuatro etapas para encarar un problema sin saltar directo a escribir. En ese momento sólo tenías papel, diagramas de flujo y pseudocódigo. Ahora sabés Python: variables, condicionales, lazos, listas y funciones.

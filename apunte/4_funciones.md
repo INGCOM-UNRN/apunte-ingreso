@@ -7,17 +7,17 @@ subtitle: Definición, parámetros, scope, documentación y buenas prácticas.
 (funciones)=
 # Funciones
 
-:::{tip} Objetivos de Aprendizaje
+:::{note} En este capítulo
+**Vas a poder:**
+- Definir funciones y llamarlas con argumentos.
+- Devolver resultados con `return` y distinguirlo de `print()`.
+- Saber dónde existe cada variable (alcance local).
+- Documentar funciones con docstrings.
+- Dividir un problema en funciones más simples.
 
-Al finalizar este capítulo serás capaz de:
-- Definir y llamar funciones para reutilizar código.
-- Trabajar con diferentes tipos de parámetros y argumentos.
-- Retornar valores y usarlos en tu programa.
-- Entender el scope (alcance) de las variables.
-- Documentar funciones profesionalmente.
-- Aplicar buenas prácticas en el diseño de funciones.
-- **Descomponer problemas complejos en funciones más simples.**
-- **Aplicar principios de diseño funcional (SRP, DRY, abstracción).**
+**Antes de empezar:** los {ref}`capítulos 1 a 3 <estructuras-datos>`.
+
+**Tiempo estimado:** 5 a 7 horas.
 :::
 
 ---
@@ -90,33 +90,6 @@ print(f"Promedio examen 3: {calcular_promedio([9, 9, 10])}")
 - **Colaboración**: Varios programadores pueden trabajar en diferentes funciones.
 - **Modularidad**: Dividís problemas grandes en piezas pequeñas.
 :::
-
-### En este Capítulo Aprenderás
-
-::::{grid} 1 1 2 3
-
-:::{grid-item-card} Básico
-- Definir funciones.
-- Llamar funciones.
-- Parámetros y argumentos.
-- Retornar valores.
-:::
-
-:::{grid-item-card} Intermedio
-- {term}`Scope` de variables.
-- {term}`Parámetros por defecto <Parámetro por defecto>`.
-- Documentación (docstrings).
-- Funciones como objetos.
-:::
-
-:::{grid-item-card} Avanzado
-- {term}`Recursión`.
-- Buenas prácticas.
-- Patrones comunes.
-:::
-::::
-
----
 
 (definir-funciones)=
 ## Definir y Llamar Funciones

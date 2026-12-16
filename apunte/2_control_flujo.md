@@ -7,10 +7,20 @@ subtitle: Condicionales y estructuras de repetición en Python.
 (control-flujo)=
 # Control de Flujo
 
-::::{tip} Mapa del Capítulo
-:class: dropdown
+:::{note} En este capítulo
+**Vas a poder:**
+- Hacer que un programa tome decisiones con `if`, `elif` y `else`.
+- Repetir instrucciones con `while` y `for`.
+- Escribir en Python los patrones del capítulo 0: acumulador, contador, máximo, bandera y validación.
+- Controlar lazos con `break` y `continue`, y anidarlos.
 
-Este capítulo te enseña a hacer que tus programas **piensen** y **repitan** acciones tomando decisiones. ¡Es donde tu código cobra vida!
+**Antes de empezar:** el {ref}`capítulo 1 <fundamentos>` y los {ref}`patrones del capítulo 0 <patron-acumulador>`.
+
+**Tiempo estimado:** 5 a 7 horas.
+:::
+
+::::{tip} Mapa del capítulo
+:class: dropdown
 
 ```{mermaid}
 graph TD
@@ -27,19 +37,6 @@ graph TD
     style E fill:#ffccbc
     style F fill:#c8e6c9
 ```
-
-**Tiempo estimado:** 5-7 horas
-
-**Lo que vas a aprender:**
-- Cómo hacer que tu programa tome decisiones (`if`, `elif`, `else`)
-- Repetir acciones con `while` y `for`
-- Controlar lazos con `break` y `continue`
-- Patrones comunes de programación
-
-**Al final podrás:**
-- Crear programas que reaccionan a diferentes situaciones
-- Evitar repetir código usando lazos
-- Construir menús interactivos y validaciones
 ::::
 
 ## Introducción y Motivación

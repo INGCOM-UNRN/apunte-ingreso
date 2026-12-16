@@ -7,10 +7,20 @@ subtitle: Introducción a la programación, variables, tipos de datos y operador
 (fundamentos)=
 # Fundamentos de Programación en Python
 
-::::{tip} Mapa del Capítulo
-:class: dropdown
+:::{note} En este capítulo
+**Vas a poder:**
+- Escribir y ejecutar programas en hijitus, y leer sus mensajes de error.
+- Guardar datos en variables y elegir su tipo: `int`, `float`, `str` o `bool`.
+- Hacer cálculos y comparaciones con operadores.
+- Pedir datos con `input()`, convertirlos y mostrar resultados con `print()`.
 
-Este capítulo es tu introducción al mundo de la programación. Vas a aprender los conceptos básicos que usarás **todos los días** como programador.
+**Antes de empezar:** el {ref}`capítulo 0 <primeros-pasos-algoritmos>` y tener a mano hijitus (ver el {ref}`Apéndice A <hijitus>`).
+
+**Tiempo estimado:** 4 a 6 horas.
+:::
+
+::::{tip} Mapa del capítulo
+:class: dropdown
 
 ```{mermaid}
 graph TD
@@ -31,20 +41,6 @@ graph TD
     style G fill:#fff3e0
     style H fill:#c8e6c9
 ```
-
-** Tiempo estimado:** 4-6 horas (incluye lectura, práctica y ejercicios)
-
-**Lo que vas a aprender:**
-- Cómo crear y usar variables para guardar información.
-- Los 4 {term}`tipos de datos <Tipo de dato>` básicos: números, texto y booleanos.
-- Operadores para hacer cálculos y comparaciones.
-- Cómo interactuar con el usuario.
-- Errores comunes y cómo evitarlos.
-
-**Al final de este capítulo podrás:**
-- Escribir programas simples que pidan datos y muestren resultados.
-- Hacer cálculos matemáticos en Python.
-- Entender mensajes de error y corregirlos.
 ::::
 
 ## Introducción y Motivación
