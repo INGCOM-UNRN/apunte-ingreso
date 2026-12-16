@@ -28,6 +28,8 @@ project:
     - plugins/dibu-myst.mjs
     # Oculta comentarios HTML/MyST que marcan el cierre de fences
     - plugins/comentarios-fence-myst.mjs
+    # Agrega enlace «Estudiar esta sección en Hijitus» en el sitio estático
+    - plugins/hijitus-link-myst.mjs
   toc:
     
     - file: README.md
