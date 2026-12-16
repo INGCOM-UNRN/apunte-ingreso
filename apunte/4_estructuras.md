@@ -2570,8 +2570,6 @@ Desempaquetado
   - [Recorrido de lista](https://ingcom-unrn.github.io/enunciados-python/consignas/listas/escritorio-recorrido-de-lista.html) · B3 · ~10 min
   - [Lista mutada en bucle](https://ingcom-unrn.github.io/enunciados-python/consignas/listas/depurar-lista-mutada-en-bucle.html) · B3 · ~10 min
   - [Búsqueda del mayor](https://ingcom-unrn.github.io/enunciados-python/consignas/listas/escritorio-busqueda-del-mayor.html) · B3 · ~10 min
-- **[Diccionarios](https://ingcom-unrn.github.io/enunciados-python/consignas/diccionarios/tema-diccionarios.html)**: 1 ejercicios en el banco de enunciados.
-  - [Error en diccionario](https://ingcom-unrn.github.io/enunciados-python/consignas/diccionarios/depurar-error-en-diccionario.html) · B3 · ~10 min
 
 Desde la página de cada ejercicio, «▶ Abrir en hijitus» lo abre en [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso:
 ahí lo resolvés en texto o con bloques, y lo ejecutás y depurás paso a paso.

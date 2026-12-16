@@ -398,3 +398,13 @@ def contar_vocales(texto):
 ````
 
 Resolvelos en [hijitus](https://ingcom-unrn.github.io/hijitus/) y probá cada uno con más de un caso, incluido el diccionario vacío.
+
+% deckard export apunte: inicio (generado: no editar a mano)
+:::{seealso} Ejercicios para practicar
+- **[Diccionarios](https://ingcom-unrn.github.io/enunciados-python/consignas/diccionarios/tema-diccionarios.html)**: 1 ejercicios en el banco de enunciados.
+  - [Error en diccionario](https://ingcom-unrn.github.io/enunciados-python/consignas/diccionarios/depurar-error-en-diccionario.html) · B3 · ~10 min
+
+Desde la página de cada ejercicio, «▶ Abrir en hijitus» lo abre en [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso:
+ahí lo resolvés en texto o con bloques, y lo ejecutás y depurás paso a paso.
+:::
+% deckard export apunte: fin
