@@ -1,6 +1,6 @@
 ---
 title: Diccionarios
-short_title: C - Diccionarios
+short_title: Diccionarios
 subtitle: Guardar datos con nombre propio.
 ---
 

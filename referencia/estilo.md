@@ -1,6 +1,6 @@
 ---
 title: Cuestiones de estilo
-short_title: G - Estilo
+short_title: Estilo
 subtitle: Pautas para la organización y prolijidad del código en Python basadas en PEP 8 y buenas prácticas.
 ---
 

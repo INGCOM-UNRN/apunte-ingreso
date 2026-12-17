@@ -1,6 +1,6 @@
 ---
 title: Descomposición en Profundidad
-short_title: E - Descomposición
+short_title: Descomposición
 subtitle: Casos de estudio para dividir programas grandes en funciones.
 ---
 
@@ -23,7 +23,7 @@ Si todavía no los leíste, podés seguir la idea de cada caso igual: lo importa
 
 La descomposición suele tener varios niveles de abstracción:
 
-```{figure} ../apunte/5_funciones/niveles_descomposicion.svg
+```{figure} ./descomposicion/niveles_descomposicion.svg
 :label: fig-niveles-descomposicion
 :align: center
 :width: 100%

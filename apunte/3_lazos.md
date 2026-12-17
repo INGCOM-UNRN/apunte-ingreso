@@ -1,6 +1,6 @@
 ---
 title: Lazos
-short_title: 3 - Lazos
+short_title: Lazos
 subtitle: Repetir instrucciones con while y for.
 ---
 

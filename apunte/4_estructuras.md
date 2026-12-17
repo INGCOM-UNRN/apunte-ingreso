@@ -1,6 +1,6 @@
 --- 
 title: Estructuras de Datos - Listas, Cadenas y Sets
-short_title: 4 - Listas, Cadenas y Sets
+short_title: Listas, Cadenas y Sets
 subtitle: Colecciones fundamentales en Python - Listas, cadenas como secuencias y conjuntos únicos
 ---
 

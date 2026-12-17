@@ -1,6 +1,6 @@
 --- 
 title: Referencia de Tipos de Datos en Python
-short_title: F - Referencia de Tipos
+short_title: Referencia de Tipos
 subtitle: Guía completa de métodos para str, list, dict, set y tuple en Python.
 ---
 

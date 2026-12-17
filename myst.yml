@@ -42,23 +42,21 @@ project:
         - file: apunte/4_estructuras.md
         - file: apunte/5_funciones.md
         - file: apunte/6_como_pensar.md
-    - title: Herramientas
-      children:
-        - file: extras/A_hijitus.md
     - title: Para profundizar
       children:
-        - file: extras/B_fstrings.md
-        - file: extras/C_diccionarios.md
-        - file: extras/D_excepciones.md
-        - file: extras/E_descomposicion.md
+        - file: extras/fstrings.md
+        - file: extras/diccionarios.md
+        - file: extras/excepciones.md
+        - file: extras/descomposicion.md
     - title: Referencia
       children:
-        - file: extras/F_referencia.md
-        - file: extras/G_estilo.md
+        - file: referencia/hijitus.md
+        - file: referencia/referencia.md
+        - file: referencia/estilo.md
     - title: El curso
       children:
-        - file: extras/H_rubrica.md
-        - file: extras/Z_ia.md
+        - file: ingreso/rubrica.md
+        - file: ingreso/ia.md
     - title: Gimnasio de ejercicios
       url: https://ingcom-unrn.github.io/enunciados-python/
     - title: Hijitus

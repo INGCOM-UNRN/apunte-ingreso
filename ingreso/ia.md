@@ -1,6 +1,6 @@
 ---
 title: Uso Responsable de la IA
-short_title: Z - Uso de IA
+short_title: Uso de IA
 description: Guía para aprovechar la IA como herramienta de aprendizaje efectiva
 ---
 
