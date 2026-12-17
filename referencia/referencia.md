@@ -2363,12 +2363,13 @@ individuales de forma concisa.
 Imaginate que recibís una caja con 3 regalos:
 
 ``` python
-caja = (,,)
+caja = ("libro", "taza", "remera")
 ```
 <!-- python -->
 
 **Desempaquetar** es sacar cada regalo y ponerlo en su propio lugar:
 
+% hijitus: no
 ``` python
 regalo1, regalo2, regalo3 = caja
 # Ahora tenés 3 variables separadas
@@ -2518,6 +2519,7 @@ print(f"Después (Pythonic): a={a}, b={b}")
 
 **¿Cómo funciona?**
 
+% hijitus: no
 ``` python
 a, b = b, a
 

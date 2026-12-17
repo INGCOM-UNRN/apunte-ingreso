@@ -464,8 +464,7 @@ intentos = intentos + 1
 # Este lazo se lee:
 # "Mientras la contraseña sea incorrecta Y queden intentos..."
 while contraseña != PASSWORD_CORRECTA and intentos < MAX_INTENTOS:
-    print(f"✗ Contraseña incorrecta. Te quedan {MAX_INTENTOS - intentos}
-    intentos.")
+    print(f"✗ Contraseña incorrecta. Te quedan {MAX_INTENTOS - intentos} intentos.")
     contraseña = input("Ingrese la contraseña: ")
     intentos = intentos + 1
 
