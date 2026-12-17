@@ -4,7 +4,8 @@ short_title: Excepciones
 subtitle: Aprende a manejar errores como un profesional
 ---
 
-Este tema no es fundamental para aprobar el curso de ingreso, está para ayudarlos a lograr el mejor código.
+Este tema no es fundamental para aprobar el curso de ingreso, está para
+ayudarlos a lograr el mejor código.
 
 (excepciones-capitulo)=
 # Manejo de Excepciones
@@ -12,23 +13,41 @@ Este tema no es fundamental para aprobar el curso de ingreso, está para ayudarl
 ::::{grid} 1 1 2 2
 
 :::{grid-item-card} ¿Qué aprenderás?
-Dominarás el arte de manejar errores en Python para crear programas robustos y confiables.
+
+Dominarás el arte de manejar errores en Python para crear programas robustos y
+confiables.
+
 :::
+<!-- {grid-item-card} ¿Qué aprenderás? -->
 
 :::{grid-item-card} Tiempo estimado
+
 60-90 minutos de lectura y práctica.
+
 :::
+<!-- {grid-item-card} Tiempo estimado -->
+
 ::::
+<!-- {grid} 1 1 2 2 -->
 
 ## Introducción: Los errores son parte del juego
 
-````{margin}
-```{tip}
-Los errores no son tus enemigos, ¡son oportunidades para hacer tu código más robusto!
-```
-````
+::::{margin}
 
-Imaginá que estás construyendo un puente. ¿Qué pasa si viene un terremoto? ¿Una inundación? ¿Mucho tráfico? Un buen ingeniero no solo construye el puente, sino que también planifica qué hacer cuando las cosas salen mal.
+:::{tip}
+
+Los errores no son tus enemigos, ¡son oportunidades para hacer tu código más
+robusto!
+
+:::
+<!-- {tip} -->
+
+::::
+<!-- {margin} -->
+
+Imaginá que estás construyendo un puente. ¿Qué pasa si viene un terremoto? ¿Una
+inundación? ¿Mucho tráfico? Un buen ingeniero no solo construye el puente, sino
+que también planifica qué hacer cuando las cosas salen mal.
 
 En programación es igual. Tu código puede enfrentar:
 - Usuarios que ingresan datos incorrectos.
@@ -36,46 +55,61 @@ En programación es igual. Tu código puede enfrentar:
 - Conexiones de red que fallan.
 - Memoria que se agota.
 
-Las **excepciones** son la forma de Python de decir: ”¡¡Che!, algo salió mal!”. Y con `try-except` podemos decir: “No te preocupes, yo me encargo”.
+Las **excepciones** son la forma de Python de decir: ”¡¡Che!, algo salió mal!”.
+Y con `try-except` podemos decir: “No te preocupes, yo me encargo”.
 
 ::::{grid} 1 1 2 2
 
 :::{grid-item-card} Sin manejo de excepciones
+
 % hijitus: entrada 20
-```python
+``` python
 edad = int(input("Edad: "))
 # Usuario escribe "abc"
 # ¡Boom! Programa sale directamente.
 ```
+<!-- python -->
 **Resultado:** Programa terminado abruptamente.
+
 :::
+<!-- {grid-item-card} Sin manejo de excepciones -->
 
 :::{grid-item-card} ✓ Con manejo de excepciones
+
 % hijitus: entrada 20
-```python
+```{code-block} python
+:linenos:
 try:
     edad = int(input("Edad: "))
 except ValueError:
     print("Eso no es un número")
     edad = 0
 #  ¡Programa sigue funcionando!
+
 ```
+<!-- {code-block} python -->
 **Resultado:** Usuario puede reintentar.
+
 :::
+<!-- {grid-item-card} ✓ Con manejo de excepciones -->
+
 ::::
+<!-- {grid} 1 1 2 2 -->
 
 ---
 
 (que-son-excepciones)=
 ## ¿Qué es una Excepción?
 
-```{figure} ./excepciones/try_except_flujo.svg
+:::{figure} ./excepciones/try_except_flujo.svg
 :name: fig-flujo-excepciones
 :align: center
 :width: 90%
 
 Flujo de ejecución cuando usamos try-except
-```
+
+:::
+<!-- {figure} ./excepciones/try_except_flujo.svg -->
 
 ### Analogía: Alarma de Seguridad
 
@@ -86,7 +120,8 @@ Imaginá que tu casa tiene una alarma de seguridad:
 2. **Excepción** = Alarma que se dispara si algo sale mal.
 3. **Except** = Protocolo de qué hacer si suena la alarma.
 
-```python
+```{code-block} python
+:linenos:
 # Veamos una excepción en acción
 def dividir_pizza(porciones, personas):
     """Divide la pizza entre personas"""
@@ -94,54 +129,72 @@ def dividir_pizza(porciones, personas):
 
 # ¡Ups! No hay personas
 # resultado = dividir_pizza(8, 0)  # Esto lanzaría ZeroDivisionError
-```
 
-```{error}
+```
+<!-- {code-block} python -->
+
+:::{error}
+
 ZeroDivisionError: division by zero
 
 ¡Python nos está diciendo que algo imposible pasó!
-```
+
+:::
+<!-- {error} -->
 
 ### Excepciones versus Errores de Sintaxis
 
 ::::{tab-set}
 
 :::{tab-item} Error de Sintaxis
+
 % hijitus: no
-```python
+``` python
 # ✗ Python ni siquiera puede leer esto
 if x = 5:  # SyntaxError
     print(x)
 ```
+<!-- python -->
 Es como escribir una oración con palabras incorrectas.
 Python dice: “No entiendo lo que escribiste”.
+
 :::
+<!-- {tab-item} Error de Sintaxis -->
 
 :::{tab-item} Excepción
-```python
+
+``` python
 # ✓ Python entiende el código...
 x = 5
 y = 0
 # resultado = x / y  # ZeroDivisionError
 # ...pero la operación es imposible
 ```
+<!-- python -->
 Es como pedir una receta válida pero con ingredientes imposibles.
 Python dice: “Entiendo, pero no puedo hacer eso”.
+
 :::
+<!-- {tab-item} Excepción -->
 
 ::::
+<!-- {tab-set} -->
 
-```{note} Diferencia clave
+:::{note} Diferencia clave
 
 - **Error de sintaxis**: Python no puede ni empezar.
 - **Excepción**: Python intenta, pero algo sale mal durante la ejecución.
-```
+
+:::
+<!-- {note} Diferencia clave -->
 
 ### Anatomía de una Excepción (el Traceback)
 
-Cuando ocurre una {term}`excepción`, Python nos da un **traceback** (rastreo). Es como una pista de cómo llegamos al error:
+Cuando ocurre una {term}`excepción`, Python nos da un **traceback** (rastreo).
+Es como una pista de cómo llegamos al error:
 
-```python
+```{code-block} python
+:linenos:
 def hacer_cafe():
     return moler_granos()
 
@@ -153,9 +206,12 @@ def usar_molino(velocidad):
 
 # Intentemos hacer café (descomentar para ver el error)
 # hacer_cafe()
-```
 
-````{dropdown} Ver el Traceback completo
+```
+<!-- {code-block} python -->
+
+::::{dropdown} Ver el Traceback completo
+
 ```
 Traceback (most recent call last):          ← Empieza aquí
   File "cafe.py", line 10, in <module>      
@@ -173,129 +229,168 @@ ZeroDivisionError: division by zero         ← Tipo de error + mensaje
 1. Lee de **abajo hacia arriba** para encontrar el error.
 2. La última línea dice **qué** pasó.
 3. Las líneas superiores dicen **dónde** pasó.
-````
+
+::::
+<!-- {dropdown} Ver el Traceback completo -->
 
 ---
 
 (tipos-excepciones)=
 ## Tipos Comunes de Excepciones
 
-Python tiene una familia de excepciones. Conocerlas es como conocer las señales de tránsito.
+Python tiene una familia de excepciones. Conocerlas es como conocer las señales
+de tránsito.
 
-```{figure} ./excepciones/jerarquia_excepciones.svg
+:::{figure} ./excepciones/jerarquia_excepciones.svg
 :name: fig-jerarquia-excepciones
 :align: center
 :width: 95%
 
 Jerarquía de excepciones en Python
-```
+
+:::
+<!-- {figure} ./excepciones/jerarquia_excepciones.svg -->
 
 ### Las “Top 10” Excepciones
 
 ::::{tab-set}
 
-:::{tab-item} `ValueError` 
+:::{tab-item} `ValueError`
+
 **Problema:** El valor es del tipo correcto, pero no tiene sentido.
 
 % hijitus: no
-```python
+``` python
 # Ejemplos de ValueError
 numero = int("abc")  # ✗ "abc" no es un número
 edad = int("25.5")   # ✗ tiene punto decimal
 ```
+<!-- python -->
 
-**Analogía:** Es como pedirle a alguien un número entre `1` y `10`, y te dicen `"banana"`.
+**Analogía:** Es como pedirle a alguien un número entre `1` y `10`, y te dicen
+`"banana"`.
+
 :::
+<!-- {tab-item} `ValueError` -->
 
 :::{tab-item} `TypeError`
+
 **Problema:** Usaste el {term}`tipo de dato` equivocado.
 
 % hijitus: no
-```python
+``` python
 # Ejemplos de TypeError
 resultado = "5" + 3        # ✗ texto + número
 longitud = len(42)         # ✗ los números no tienen longitud
 lista[1.5]                 # ✗ índice debe ser entero
 ```
+<!-- python -->
 
 **Analogía:** Es como intentar usar un destornillador para clavar un clavo.
-:::
 
-:::{tab-item} `KeyError` 
+:::
+<!-- {tab-item} `TypeError` -->
+
+:::{tab-item} `KeyError`
+
 **Problema:** Buscaste una clave que no existe en un diccionario.
 
 % hijitus: no
-```python
+``` python
 persona = {"nombre": "Ana", "edad": 20}
 ciudad = persona["ciudad"]  # ✗ no existe "ciudad"
 ```
+<!-- python -->
 
 **Analogía:** Buscás la llave de un cuarto que no existe en tu casa.
+
 :::
+<!-- {tab-item} `KeyError` -->
 
 :::{tab-item} `IndexError`
+
 **Problema:** Intentaste acceder a una posición que no existe en una lista.
 
 % hijitus: no
-```python
+``` python
 frutas = ["manzana", "banana", "naranja"]
 fruta = frutas[10]  # ✗ solo hay 3 elementos (0, 1, 2)
 ```
+<!-- python -->
 
 **Analogía:** Intentás ir al piso 20 de un edificio de 5 pisos.
+
 :::
+<!-- {tab-item} `IndexError` -->
 
 :::{tab-item} `FileNotFoundError`
+
 **Problema:** El archivo que buscás no existe.
 
 % hijitus: no
-```python
+``` python
 archivo = open("datos_secretos.txt")  # ✗ archivo no existe
 ```
+<!-- python -->
 
 **Analogía:** Buscás un libro en la biblioteca que nunca fue comprado.
+
 :::
+<!-- {tab-item} `FileNotFoundError` -->
 
 :::{tab-item} `ZeroDivisionError`
+
 **Problema:** Intentaste dividir por cero (¡matemáticamente imposible!).
 
 % hijitus: no
-```python
+``` python
 resultado = 10 / 0   # ✗ división por cero
 resto = 10 % 0       # ✗ módulo por cero
 ```
+<!-- python -->
 
 **Analogía:** Intentás repartir `10` pizzas entre `0` personas.
+
 :::
+<!-- {tab-item} `ZeroDivisionError` -->
 
 :::{tab-item} `AttributeError`
+
 **Problema:** El objeto no tiene ese atributo o método.
 
 % hijitus: no
-```python
+``` python
 texto = "hola"
 texto.append("!")  # ✗ strings no tienen .append()
 
 numero = 42
 numero.upper()     # ✗ números no tienen .upper()
 ```
+<!-- python -->
 
 **Analogía:** Le pedís a un gato que ladre.
-:::
 
-:::{tab-item} `ImportError` 
+:::
+<!-- {tab-item} `AttributeError` -->
+
+:::{tab-item} `ImportError`
+
 **Problema:** No se puede importar el módulo.
 
 % hijitus: no
-```python
+``` python
 import modulo_magico  # ✗ ese módulo no existe
 from math import funcion_secreta  # ✗ no está en math
 ```
+<!-- python -->
 
 **Analogía:** Intentás usar una herramienta que no está en tu caja.
+
 :::
+<!-- {tab-item} `ImportError` -->
 
 ::::
+<!-- {tab-set} -->
 
 ### La Familia de Excepciones
 
@@ -322,24 +417,31 @@ root:
         - value: "ArithmeticError"
           children:
             - value: "ZeroDivisionError"
-:::
 
-```{tip}
+:::
+<!-- {dibu} -->
+
+:::{tip}
+
 ¿Por qué importa la jerarquía? Porque podés capturar "familias" completas:
 - `except LookupError` captura `IndexError` y `KeyError`.
 - `except ArithmeticError` captura `ZeroDivisionError`, `OverflowError`, etc.
-```
+
+:::
+<!-- {tip} -->
 
 ---
 
-(try-except)= 
+(try-except)=
 ## Try-Except: Tu Escudo Protector
 
-`try-except` es como un paracaídas: esperás no necesitarlo, pero te salva cuando las cosas salen mal.
+`try-except` es como un paracaídas: esperás no necesitarlo, pero te salva cuando
+las cosas salen mal.
 
 ### Sintaxis Básica
 
-```python
+```{code-block} python
+:linenos:
 try:
     # Código que PUEDE fallar (zona de riesgo)
     numero = int(input("Número: "))
@@ -347,13 +449,18 @@ try:
 except:
     # Código que se ejecuta SI falla
     print("¡Algo salió mal!")
-```
 
-````{warning} ¡No captures TODO!
-Usar `except` sin especificar el tipo es como poner una red para capturar cualquier cosa:
+```
+<!-- {code-block} python -->
+
+::::{warning} ¡No captures TODO!
+
+Usar `except` sin especificar el tipo es como poner una red para capturar
+cualquier cosa:
 
 % hijitus: no
-```python
+```{code-block} python
+:linenos:
 # ✗ MAL: Oculta todos los errores
 try:
     codigo_peligroso()
@@ -365,15 +472,21 @@ try:
     codigo_peligroso()
 except ValueError:
     print("Error de valor específico")
+
 ```
-````
+<!-- {code-block} python -->
+
+::::
+<!-- {warning} ¡No captures TODO! -->
 
 ### Capturar Excepciones Específicas
 
 :::::{tab-set}
 
 ::::{tab-item} Un tipo de error
-```python
+
+```{code-block} python
+:linenos:
 try:
     # Simulamos input para el ejemplo
     entrada = "veinte" # entrada = input("¿Cuántos años tienes? ")
@@ -382,15 +495,21 @@ try:
 except ValueError:
     print("✗ Eso no parece un número")
     print("Intenta escribir solo dígitos: 25")
+
 ```
+<!-- {code-block} python -->
 
 **¿Cuándo se ejecuta `except`?**
 - ✓ Si el usuario escribe “veinte” → `ValueError`.
 - ✗ Si el usuario escribe “20” → No hay error, salta el except.
+
 ::::
+<!-- {tab-item} Un tipo de error -->
 
 ::::{tab-item} Múltiples errores (separados)
-```python
+
+```{code-block} python
+:linenos:
 try:
     # Simulamos input
     entrada = "0" # entrada = input("Número: ")
@@ -400,51 +519,69 @@ except ValueError:
     print("✗ Número inválido")
 except ZeroDivisionError:
     print("✗ No podés dividir por cero")
+
 ```
+<!-- {code-block} python -->
 
 Python prueba cada `except` en orden hasta encontrar el correcto.
+
 ::::
+<!-- {tab-item} Múltiples errores (separados) -->
 
 ::::{tab-item} Múltiples errores (agrupados)
-```python
+
+```{code-block} python
+:linenos:
 try:
     entrada = "abc"
     numero = int(entrada)
     resultado = 10 / numero
 except (ValueError, ZeroDivisionError) as error:
     print(f"✗ Error en el cálculo: {error}")
+
 ```
+<!-- {code-block} python -->
 
 Útil cuando querés manejar varios errores de la misma forma.
+
 ::::
+<!-- {tab-item} Múltiples errores (agrupados) -->
 
 :::::
+<!-- {tab-set} -->
 
 ### Capturar el Objeto Excepción
 
 Podés “atrapar” la excepción en una variable para obtener más información:
 
-```python
+```{code-block} python
+:linenos:
 try:
     numero = int("abc")
 except ValueError as error:
     print(f" Mensaje del error: {error}")
     print(f" Tipo de error: {type(error)}")
     print(f" Argumentos: {error.args}")
-```
 
-````{dropdown} Ver ejemplo de salida
+```
+<!-- {code-block} python -->
+
+::::{dropdown} Ver ejemplo de salida
+
 Si el usuario escribe "abc":
 ```
  Mensaje del error: invalid literal for int() with base 10: 'abc'
  Tipo de error: <class 'ValueError'>
  Argumentos: ("invalid literal for int() with base 10: 'abc'",)
 ```
-````
+
+::::
+<!-- {dropdown} Ver ejemplo de salida -->
 
 ### Ejemplo Práctico: Calculadora Robusta
 
-```python
+```{code-block} python
+:linenos:
 def calculadora_segura():
     """Una calculadora que no se rompe nunca."""
     print(" Calculadora Super Segura")
@@ -494,11 +631,13 @@ def calculadora_segura():
 
 # Para probarla, descomentá la siguiente línea:
 # calculadora_segura()
+
 ```
+<!-- {code-block} python -->
 
 ---
 
-(try-except-else-finally)= 
+(try-except-else-finally)=
 ## Try-Except-Else-Finally: El Combo Completo
 
 Python ofrece 4 cláusulas para control total. Es como tener un plan A, B, C y D:
@@ -508,34 +647,48 @@ Python ofrece 4 cláusulas para control total. Es como tener un plan A, B, C y D
 ::::{grid} 1 1 2 2
 
 :::{grid-item-card} try
+
 **Siempre se ejecuta primero**
 
 Intenta ejecutar código que puede fallar.
+
 :::
+<!-- {grid-item-card} try -->
 
 :::{grid-item-card} except
+
 **Solo si hay error**
 
 Maneja el error específico.
+
 :::
+<!-- {grid-item-card} except -->
 
 :::{grid-item-card} else
+
 **Solo si NO hay error**
 
 Código para cuando todo salió bien.
+
 :::
+<!-- {grid-item-card} else -->
 
 :::{grid-item-card} finally
+
 **SIEMPRE se ejecuta**
 
 Limpieza, cerrar archivos, etc.
+
 :::
+<!-- {grid-item-card} finally -->
 
 ::::
+<!-- {grid} 1 1 2 2 -->
 
 ### Seguir el recorrido de una conversión
 
-```python
+```{code-block} python
+:linenos:
 texto = "42"
 
 try:
@@ -546,9 +699,12 @@ else:
     print(numero)
 finally:
     print("Intento registrado")
+
 ```
+<!-- {code-block} python -->
 
 :::::{tab-set}
+
 ::::{tab-item} Diagrama de flujo
 :sync: flujo
 :::{dibu}
@@ -569,11 +725,16 @@ steps:
     finally:
       - io: 'print("Intento registrado")'
     propagate: true
+
 :::
+<!-- {dibu} -->
+
 ::::
+<!-- {tab-item} Diagrama de flujo -->
 ::::{tab-item} Bloques
 :sync: bloques
 :::{dibu}
+
 type: flowchart
 steps:
   - try:
@@ -588,14 +749,21 @@ steps:
       - io: 'print("Intento registrado")'
     propagate: true
 style: blockly
+
 :::
+<!-- {dibu} -->
+
 ::::
+<!-- {tab-item} Bloques -->
+
 :::::
+<!-- {tab-set} -->
 <!-- {dibu} fig-try-except-else-finally -->
 
 ### Ejemplo Completo
 
-```python
+```{code-block} python
+:linenos:
 def procesar_archivo(nombre):
     """Procesa un archivo con manejo completo de errores."""
     print(f"Procesando: {nombre}")
@@ -635,9 +803,12 @@ def procesar_archivo(nombre):
 
 # Prueba (fallará si no existe el archivo, pero controladamente)
 resultado = procesar_archivo("datos_inexistentes.txt")
-```
 
-````{dropdown} Ver flujo de ejecución
+```
+<!-- {code-block} python -->
+
+::::{dropdown} Ver flujo de ejecución
+
 **Caso 1: Archivo existe y todo sale bien**
 ```
 1. Intentando abrir archivo...
@@ -656,11 +827,16 @@ Archivo cerrado correctamente
 ```
 
 Nota: `finally` siempre se ejecuta.
-````
 
-Así se recorre `procesar_archivo` en cada caso: si la apertura falla, el control va al `except` correspondiente; si todo sale bien, pasa por `else`; y el `finally` se ejecuta en todos los caminos.
+::::
+<!-- {dropdown} Ver flujo de ejecución -->
+
+Así se recorre `procesar_archivo` en cada caso: si la apertura falla, el control
+va al `except` correspondiente; si todo sale bien, pasa por `else`; y el
+`finally` se ejecuta en todos los caminos.
 
 :::::{tab-set}
+
 ::::{tab-item} Diagrama de flujo
 :sync: flujo
 :::{dibu}
@@ -690,11 +866,16 @@ steps:
       - "si archivo: archivo.close()"
       - {io: 'print("Limpieza completada")'}
     propagate: true
+
 :::
+<!-- {dibu} -->
+
 ::::
+<!-- {tab-item} Diagrama de flujo -->
 ::::{tab-item} Bloques
 :sync: bloques
 :::{dibu}
+
 type: flowchart
 start: "procesar_archivo(nombre)"
 steps:
@@ -719,13 +900,19 @@ steps:
       - {io: 'print("Limpieza completada")'}
     propagate: true
 style: blockly
+
 :::
+<!-- {dibu} -->
+
 ::::
+<!-- {tab-item} Bloques -->
+
 :::::
+<!-- {tab-set} -->
 
 ### ¿Cuándo usar cada uno?
 
-```{list-table}
+:::{list-table}
 :header-rows: 1
 
 * - Cláusula
@@ -743,28 +930,35 @@ style: blockly
 * - `finally`
   - Limpieza que DEBE ocurrir siempre
   - Cerrar archivos, conexiones
-```
+
+:::
+<!-- {list-table} -->
 
 ---
 
-(raise-excepciones)= 
+(raise-excepciones)=
 ## Raise: Lanzar Tus Propias Excepciones
 
-A veces VOS querés lanzar una excepción. Es como decir: ”¡Alto! Esto no debería pasar”.
+A veces VOS querés lanzar una excepción. Es como decir: ”¡Alto! Esto no debería
+pasar”.
 
-```{figure} ./excepciones/raise_excepcion.svg
+:::{figure} ./excepciones/raise_excepcion.svg
 :name: fig-raise-excepcion
 :align: center
 :width: 90%
 
 Cómo funciona raise para validar datos
-```
+
+:::
+<!-- {figure} ./excepciones/raise_excepcion.svg -->
 
 ### ¿Por qué lanzar excepciones?
 
-**Analogía:** Eres un guardia de seguridad. Si alguien intenta entrar sin credenciales, ¡activás la alarma!
+**Analogía:** Eres un guardia de seguridad. Si alguien intenta entrar sin
+credenciales, ¡activás la alarma!
 
-```python
+```{code-block} python
+:linenos:
 def validar_edad(edad):
     """Valida que la edad sea razonable."""
     if edad < 0:
@@ -781,7 +975,9 @@ try:
     edad = validar_edad(-5)
 except ValueError as e:
     print(f"✗ Error de validación: {e}")
+
 ```
+<!-- {code-block} python -->
 
 :::{dibu}
 :label: fig-propagacion-raise
@@ -792,14 +988,18 @@ exception: "ValueError"
 frames:
   - {name: "<módulo>", catches: "ValueError"}
   - {name: "validar_edad(-5)", raises: "ValueError"}
+
 :::
+<!-- {dibu} -->
 
 ### Ejemplos Prácticos
 
 :::::{tab-set}
 
 ::::{tab-item} Validar parámetros
-```python
+
+```{code-block} python
+:linenos:
 def calcular_raiz_cuadrada(numero):
     """Calcula la raíz cuadrada."""
     if numero < 0:
@@ -816,11 +1016,17 @@ try:
 except ValueError as e:
     print(f"✗ {e}")
     print("Usá números positivos")
+
 ```
+<!-- {code-block} python -->
+
 ::::
+<!-- {tab-item} Validar parámetros -->
 
 ::::{tab-item} Validar precondiciones
-```python
+
+```{code-block} python
+:linenos:
 def dividir_pizza(porciones, personas):
     """Divide pizza entre personas."""
     # Validar precondiciones
@@ -841,11 +1047,17 @@ try:
     por_persona = dividir_pizza(8, 0)
 except ValueError as e:
     print(f"✗ {e}")
+
 ```
+<!-- {code-block} python -->
+
 ::::
+<!-- {tab-item} Validar precondiciones -->
 
 ::::{tab-item} Validar estado
-```python
+
+```{code-block} python
+:linenos:
 class CuentaBancaria:
     def __init__(self, saldo_inicial):
         self.saldo = saldo_inicial
@@ -870,16 +1082,23 @@ try:
     cuenta.retirar(150)
 except ValueError as e:
     print(f"✗ {e}")
+
 ```
+<!-- {code-block} python -->
+
 ::::
+<!-- {tab-item} Validar estado -->
 
 :::::
+<!-- {tab-set} -->
 
 ### Re-lanzar Excepciones
 
-A veces querés capturar, hacer algo (como registrar el error), y luego re-lanzar:
+A veces querés capturar, hacer algo (como registrar el error), y luego
+re-lanzar:
 
-```python
+```{code-block} python
+:linenos:
 def procesar_datos(datos):
     try:
         # Procesar
@@ -890,11 +1109,15 @@ def procesar_datos(datos):
         print(f"Error registrado: {e}")
         # Re-lanzar para que el llamador también lo maneje
         raise
-```
 
-Para re-lanzar, el `except` registra el problema y después `raise`, sin argumentos, pasa la misma excepción al llamador. El flujo queda así:
+```
+<!-- {code-block} python -->
+
+Para re-lanzar, el `except` registra el problema y después `raise`, sin
+argumentos, pasa la misma excepción al llamador. El flujo queda así:
 
 :::::{tab-set}
+
 ::::{tab-item} Diagrama de flujo
 :sync: flujo
 :::{dibu}
@@ -912,11 +1135,16 @@ steps:
         do:
           - {io: 'print(f"Error registrado: {e}")'}
           - "raise: re-lanzar el error"
+
 :::
+<!-- {dibu} -->
+
 ::::
+<!-- {tab-item} Diagrama de flujo -->
 ::::{tab-item} Bloques
 :sync: bloques
 :::{dibu}
+
 type: flowchart
 start: "procesar_datos(datos)"
 steps:
@@ -929,9 +1157,15 @@ steps:
           - {io: 'print(f"Error registrado: {e}")'}
           - "raise: re-lanzar el error"
 style: blockly
+
 :::
+<!-- {dibu} -->
+
 ::::
+<!-- {tab-item} Bloques -->
+
 :::::
+<!-- {tab-set} -->
 
 ---
 
@@ -942,7 +1176,8 @@ Podés crear tus propias excepciones para situaciones específicas de tu program
 
 ### Creando Excepciones Personalizadas
 
-```python
+```{code-block} python
+:linenos:
 # Excepción básica
 class EdadInvalidaError(Exception):
     """Se lanza cuando la edad no es válida"""
@@ -968,11 +1203,14 @@ class ErrorDeValidacion(Exception):
         self.campo = campo
         self.valor = valor
         super().__init__(f"{campo}: {mensaje} (valor: {valor})")
+
 ```
+<!-- {code-block} python -->
 
 ### Ejemplo Completo: Sistema de Usuarios
 
-```python
+```{code-block} python
+:linenos:
 # Definir excepciones personalizadas
 class UsuarioError(Exception):
     """Clase base para errores de usuario"""
@@ -1038,11 +1276,14 @@ crear_usuario_seguro("A", 25)
 
 print("\nPrueba 3: Edad inválida")
 crear_usuario_seguro("Juan Pérez", -5)
+
 ```
+<!-- {code-block} python -->
 
 ### Jerarquía de Excepciones Personalizadas
 
-```python
+```{code-block} python
+:linenos:
 # Crear una jerarquía de excepciones
 class AppError(Exception):
     """Clase base para todas las excepciones de la app"""
@@ -1073,11 +1314,13 @@ except ErrorDeAutenticacion:
 except AppError:
     # Captura cualquier error de la app
     print("Error general de la aplicación")
+
 ```
+<!-- {code-block} python -->
 
 ---
 
-(debugging)= 
+(debugging)=
 ## Debugging: Encontrar y Arreglar Errores
 
 El {term}`debugging` es el arte de encontrar por qué tu código no funciona.
@@ -1087,7 +1330,9 @@ El {term}`debugging` es el arte de encontrar por qué tu código no funciona.
 ::::{tab-set}
 
 :::{tab-item} 1. Print Debugging
-```python
+
+```{code-block} python
+:linenos:
 def calcular_promedio(numeros):
     print(f"Debug: numeros = {numeros}")
     
@@ -1104,14 +1349,20 @@ def calcular_promedio(numeros):
 
 # Usar
 calcular_promedio([10, 20, 30])
+
 ```
+<!-- {code-block} python -->
 
 **Ventajas:** Simple y rápido.
 **Desventajas:** Hay que borrar los prints después.
+
 :::
+<!-- {tab-item} 1. Print Debugging -->
 
 :::{tab-item} 2. Assertions
-```python
+
+```{code-block} python
+:linenos:
 def calcular_factorial(n):
     # Validar precondiciones
     assert n >= 0, "n debe ser no negativo"
@@ -1133,14 +1384,20 @@ try:
     calcular_factorial(-5)
 except AssertionError as e:
     print(f"✗ Assertion falló: {e}")
+
 ```
+<!-- {code-block} python -->
 
 **Ventajas:** Documenta suposiciones en el código.
 **Desventajas:** Se desactivan con `python -O`.
+
 :::
+<!-- {tab-item} 2. Assertions -->
 
 :::{tab-item} 3. Traceback
-```python
+
+```{code-block} python
+:linenos:
 import traceback
 
 def funcion_problematica():
@@ -1156,17 +1413,23 @@ def funcion_problematica():
         print("=" * 50)
         print(tb_string)
         print("=" * 50)
+
 ```
+<!-- {code-block} python -->
 
 **Ventajas:** Información completa del error.
 **Desventajas:** Puede ser verboso.
+
 :::
+<!-- {tab-item} 3. Traceback -->
 
 ::::
+<!-- {tab-set} -->
 
 ### Estrategia de Debugging
 
 :::{dibu}
+
 type: flowchart
 steps:
   - "Leer el traceback"
@@ -1183,18 +1446,21 @@ steps:
       - "Simplificar el problema"
       - "Agregar prints"
   - "¡Listo!"
+
 :::
+<!-- {dibu} -->
 
 ---
 
-(validacion-datos)= 
+(validacion-datos)=
 ## ✓ Validación de Datos
 
-La validación es el arte de asegurarte de que los datos sean correctos ANTES de usarlos.
+La validación es el arte de asegurarte de que los datos sean correctos ANTES de
+usarlos.
 
 ### Principios de Validación
 
-```{tip}
+:::{tip}
 
 **Nunca confíes en los datos de entrada**
 
@@ -1202,11 +1468,14 @@ La validación es el arte de asegurarte de que los datos sean correctos ANTES de
 - Las APIs pueden cambiar.
 - Los archivos pueden corromperse.
 - **Siempre validá** ✓.
-```
+
+:::
+<!-- {tip} -->
 
 ### Validador Genérico
 
-```python
+```{code-block} python
+:linenos:
 class Validador:
     """Clase helper para validaciones comunes."""
     
@@ -1245,15 +1514,22 @@ try:
     nombre = Validador.validar_texto("Ab", "nombre", min_largo=3)
 except ValueError as e:
     print(f"✗ {e}")
+
 ```
+<!-- {code-block} python -->
 
 :::{note} Métodos Estáticos
-Los métodos marcados con `@staticmethod` no necesitan una instancia de la clase para ser usados (no usan `self`). Son como funciones normales agrupadas dentro de una clase por organización.
+
+Los métodos marcados con `@staticmethod` no necesitan una instancia de la clase
+para ser usados (no usan `self`). Son como funciones normales agrupadas dentro
+de una clase por organización.
+
 :::
+<!-- {note} Métodos Estáticos -->
 
 ---
 
-(buenas-practicas-excepciones)= 
+(buenas-practicas-excepciones)=
 ## Buenas Prácticas
 
 ### Reglas de Oro
@@ -1261,8 +1537,10 @@ Los métodos marcados con `@staticmethod` no necesitan una instancia de la clase
 ::::{grid} 1 1 2 2
 
 :::{grid-item-card} 1. Específico, no genérico
+
 % hijitus: no
-```python
+```{code-block} python
+:linenos:
 # ✗ MAL
 try:
     codigo()
@@ -1274,12 +1552,18 @@ try:
     codigo()
 except ValueError:
     manejar_error()
+
 ```
+<!-- {code-block} python -->
+
 :::
+<!-- {grid-item-card} 1. Específico, no genérico -->
 
 :::{grid-item-card} 2. No silencies errores
+
 % hijitus: no
-```python
+```{code-block} python
+:linenos:
 # ✗ MAL
 except Exception:
     pass  # Oculta todo
@@ -1288,11 +1572,17 @@ except Exception:
 except Exception as e:
     print(f"Error: {e}")
     raise  # Re-lanza si no podés manejarlo
+
 ```
+<!-- {code-block} python -->
+
 :::
+<!-- {grid-item-card} 2. No silencies errores -->
 
 :::{grid-item-card} 3. Capturá lo más específico primero
-```python
+
+```{code-block} python
+:linenos:
 # ✓ BIEN: del más específico al más general
 try:
     codigo()
@@ -1302,21 +1592,31 @@ except OSError:
     ...
 except Exception:
     ...
+
 ```
+<!-- {code-block} python -->
+
 :::
+<!-- {grid-item-card} 3. Capturá lo más específico primero -->
 
 :::{grid-item-card} 4. Usá context managers
+
 % hijitus: no
-```python
+``` python
 # ✓ BIEN
 with open("archivo.txt") as f:
     contenido = f.read()
 # Se cierra automáticamente
 ```
+<!-- python -->
+
 :::
+<!-- {grid-item-card} 4. Usá context managers -->
 
 :::{grid-item-card} 5. Documentá excepciones
-```python
+
+```{code-block} python
+:linenos:
 def dividir(a, b):
     """Divide a entre b.
     
@@ -1325,49 +1625,62 @@ def dividir(a, b):
         TypeError: Si a o b no son números.
     """
     return a / b
+
 ```
+<!-- {code-block} python -->
+
 :::
+<!-- {grid-item-card} 5. Documentá excepciones -->
 
 :::{grid-item-card} 6. Validá temprano
-```python
+
+``` python
 # ✓ BIEN: Valida al inicio
 def procesar(datos):
     if not datos:
         raise ValueError("datos no puede estar vacío")
     # ... resto del código
 ```
+<!-- python -->
+
 :::
+<!-- {grid-item-card} 6. Validá temprano -->
 
 ::::
+<!-- {grid} 1 1 2 2 -->
 
 ---
 
-(lbyl-vs-eafp)= 
+(lbyl-vs-eafp)=
 ## Filosofías: LBYL vs EAFP
 
 En Python existen dos filosofías principales para manejar errores:
 
 ### 1. LBYL (Look Before You Leap)
-**“Mira antes de saltar”**. Verificás las condiciones antes de realizar la acción.
+**“Mira antes de saltar”**. Verificás las condiciones antes de realizar la
+acción.
 
 % hijitus: no
-```python
+``` python
 if "clave" in diccionario:
     valor = diccionario["clave"]
 else:
     valor = None
 ```
+<!-- python -->
 
 ### 2. EAFP (Easier to Ask Forgiveness than Permission)
-**“Es más fácil pedir perdón que permiso”**. Intentás la acción y manejás el error si ocurre. Es el **estilo Pythonic**.
+**“Es más fácil pedir perdón que permiso”**. Intentás la acción y manejás el
+error si ocurre. Es el **estilo Pythonic**.
 
 % hijitus: no
-```python
+``` python
 try:
     valor = diccionario["clave"]
 except KeyError:
     valor = None
 ```
+<!-- python -->
 
 ---
 
@@ -1376,15 +1689,19 @@ except KeyError:
 ::::{grid} 1
 
 :::{grid-item-card} Conceptos Clave
+
 - Las **excepciones** son eventos que interrumpen el flujo normal.
 - `try-except` permite capturar y manejar errores.
 - `else` ejecuta si NO hay error, `finally` SIEMPRE.
 - `raise` permite lanzar tus propias excepciones.
 - Las **excepciones personalizadas** ayudan a organizar errores.
 - Los **context managers** (`with`) garantizan limpieza de recursos.
+
 :::
+<!-- {grid-item-card} Conceptos Clave -->
 
 :::{grid-item-card} ✓ Checklist de Buenas Prácticas
+
 - [ ] Capturo excepciones específicas, no genéricas.
 - [ ] No silencio errores con `pass`.
 - [ ] Uso `with` para archivos y recursos.
@@ -1392,9 +1709,12 @@ except KeyError:
 - [ ] Documento qué excepciones puede lanzar mi código.
 - [ ] Uso excepciones personalizadas para mi dominio.
 - [ ] Limpio recursos en `finally` o `with`.
+
 :::
+<!-- {grid-item-card} ✓ Checklist de Buenas Prácticas -->
 
 ::::
+<!-- {grid} 1 -->
 
 ---
 
@@ -1410,16 +1730,18 @@ Implementá un validador completo para un formulario de registro.
 
 ## Referencias
 
-- [Documentación oficial de Excepciones](https://docs.python.org/3/tutorial/errors.html)
+- [Documentación oficial de
+  Excepciones](https://docs.python.org/3/tutorial/errors.html)
 - [PEP 8 - Guía de estilo](https://pep8.org/)
 - [Built-in Exceptions](https://docs.python.org/3/library/exceptions.html)
 
 ---
 
-(glosario-excepciones)= 
+(glosario-excepciones)=
 ## Glosario de Terminología
 
-```{glossary}
+:::{glossary}
+
 Excepción
 : Evento que interrumpe el flujo normal de ejecución cuando ocurre un error. Python crea un objeto de excepción con información del error. Si no se maneja, el programa termina. También conocida como **exception** en inglés.
 
@@ -1500,4 +1822,7 @@ Logging
 
 Debugging
 : Proceso de encontrar y corregir errores (bugs) en código. Técnicas: print(), debugger, logging, dividir y conquistar. También conocido como **depuración**.
+
+:::
+<!-- {glossary} -->
 

@@ -10,26 +10,34 @@ subtitle: Casos de estudio para dividir programas grandes en funciones.
 Este apéndice continúa la sección de {ref}`descomposición funcional <descomposicion-funcional>` del capítulo 5 con programas más grandes.
 
 :::{note} Antes de empezar
-Los ejemplos usan herramientas que no están en los capítulos, sino en los apéndices:
+
+Los ejemplos usan herramientas que no están en los capítulos, sino en los
+apéndices:
 - formato de números en f-strings, como `:.2f`, en el {ref}`Apéndice B <fstrings>`;
 - diccionarios, en el {ref}`Apéndice C <diccionarios>`;
 - excepciones (`try`/`except`), en el {ref}`Apéndice D <excepciones-capitulo>`;
 - métodos de cadenas, como `isupper()`, en el {ref}`Apéndice F <referencia-str>`.
 
-Si todavía no los leíste, podés seguir la idea de cada caso igual: lo importante es **cómo** se divide el programa, no cada línea.
+Si todavía no los leíste, podés seguir la idea de cada caso igual: lo importante
+es **cómo** se divide el programa, no cada línea.
+
 :::
+<!-- {note} Antes de empezar -->
 
 ## Niveles de Descomposición
 
 La descomposición suele tener varios niveles de abstracción:
 
-```{figure} ./descomposicion/niveles_descomposicion.svg
+:::{figure} ./descomposicion/niveles_descomposicion.svg
 :label: fig-niveles-descomposicion
 :align: center
 :width: 100%
 
-Niveles de descomposición: desde la función principal hasta las funciones auxiliares
-```
+Niveles de descomposición: desde la función principal hasta las funciones
+auxiliares
+
+:::
+<!-- {figure} ./descomposicion/niveles_descomposicion.svg -->
 
 :::{dibu}
 :label: fig-arbol-descomposicion
@@ -44,9 +52,12 @@ root:
       children:
         - call: "calcular_resumen(ventas)"
     - call: "guardar_reporte(reporte)"
-:::
 
-```python
+:::
+<!-- {dibu} -->
+
+```{code-block} python
+:linenos:
 # NIVEL 1: Función de máximo nivel (orquestación)
 def procesar_ventas_mensuales():
     """Función principal que coordina todo el proceso."""
@@ -73,9 +84,12 @@ def calcular_resumen(ventas):
 def calcular_total(valores):
     """Suma todos los valores."""
     return sum(valores)
-```
 
-**Principio:** Las funciones de nivel superior **usan** las de nivel inferior, creando una jerarquía clara.
+```
+<!-- {code-block} python -->
+
+**Principio:** Las funciones de nivel superior **usan** las de nivel inferior,
+creando una jerarquía clara.
 
 ## Caso de Estudio 1: Validador de Contraseñas
 
@@ -91,7 +105,8 @@ Vamos a descomponer un programa que valida contraseñas.
 
 ### Solución Sin Descomponer (Monolítica)
 
-```python
+```{code-block} python
+:linenos:
 # ✗ Todo en una función
 def validar_password(password):
     """Valida una contraseña según criterios."""
@@ -128,12 +143,15 @@ def validar_password(password):
     return True, "Contraseña válida"
 
 # Difícil de entender, modificar y testear
+
 ```
+<!-- {code-block} python -->
 
 ### Solución Descompuesta (Modular)
 
 % hijitus: no
-```python
+```{code-block} python
+:linenos:
 # ✓ Descompuesto en funciones especializadas
 
 def tiene_longitud_minima(password, minimo=8):
@@ -272,7 +290,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 ```
+<!-- {code-block} python -->
 
 **Ventajas de esta descomposición:**
 
@@ -320,7 +340,8 @@ Vamos a construir una calculadora de Índice de Masa Corporal (IMC) profesional.
 ### Análisis y Descomposición
 
 % hijitus: entrada 70 1.75 n
-```python
+```{code-block} python
+:linenos:
 # PASO 1: Identificar responsabilidades
 # - Obtener datos (input)
 # - Validar datos (validación)
@@ -506,7 +527,9 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 ```
+<!-- {code-block} python -->
 
 **Análisis de la Descomposición:**
 
@@ -529,7 +552,8 @@ if __name__ == "__main__":
 
 Dado este código monolítico, identificá qué funciones crearías:
 
-```python
+```{code-block} python
+:linenos:
 def procesar():
     # Pedir nombre
     nombre = input("Nombre: ")
@@ -565,12 +589,15 @@ def procesar():
     print(f"Precio: ${precio_final}")
 
 # ¿Qué funciones crearías? Lista al menos 5.
+
 ```
+<!-- {code-block} python -->
 
 <details>
 <summary>Ver Solución</summary>
 
-```python
+```{code-block} python
+:linenos:
 def solicitar_nombre():
     """Solicita y valida el nombre."""
     pass
@@ -603,12 +630,15 @@ def main():
     descuento = calcular_descuento(categoria)
     precio = calcular_precio_final(100, descuento)
     mostrar_resumen(nombre, categoria, precio)
+
 ```
+<!-- {code-block} python -->
 </details>
 
 ### Ejercicio 2: Sistema de Gestión de Tareas
 
-**Problema:** Diseñá la descomposición funcional para un sistema de gestión de tareas que debe:
+**Problema:** Diseñá la descomposición funcional para un sistema de gestión de
+tareas que debe:
 - Agregar tareas nuevas
 - Marcar tareas como completadas
 - Listar tareas pendientes
@@ -626,7 +656,8 @@ def main():
 <details>
 <summary>Ver Diseño Sugerido</summary>
 
-```python
+```{code-block} python
+:linenos:
 # === OPERACIONES BÁSICAS (CRUD) ===
 def agregar_tarea(tareas, descripcion, prioridad="normal"):
     """Agrega nueva tarea a la lista."""
@@ -679,7 +710,9 @@ def mostrar_tareas(tareas, titulo="Tareas"):
 def main():
     """Función principal."""
     pass
+
 ```
+<!-- {code-block} python -->
 </details>
 
 
@@ -688,7 +721,9 @@ def main():
 Para profundizar en descomposición funcional:
 
 - **Libro:** “Clean Code” de Robert C. Martin (Capítulos 3-4)
-- **Artículo:** [Function Design Principles](https://www.python.org/dev/peps/pep-0020/) (Zen of Python)
-- **Video:** [Writing Clean Functions](https://www.youtube.com/watch?v=7EmboKQH8lM)
+- **Artículo:** [Function Design
+  Principles](https://www.python.org/dev/peps/pep-0020/) (Zen of Python)
+- **Video:** [Writing Clean
+  Functions](https://www.youtube.com/watch?v=7EmboKQH8lM)
 
 ---
