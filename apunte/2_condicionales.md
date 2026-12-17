@@ -1,6 +1,6 @@
 ---
 title: Condicionales
-short_title: 2 - Condicionales
+short_title: Condicionales
 subtitle: Programas que toman decisiones con if, elif y else.
 ---
 
@@ -37,9 +37,8 @@ graph TD
 
 Hasta ahora, tus programas han sido como seguir una receta paso a paso: hacés **una cosa tras otra**, siempre en el mismo orden. Pero los programas reales necesitan ser **inteligentes**:
 
-:::::{grid} 1 1 2 2
+**Sin Control de Flujo**
 
-::::{grid-item-card} Sin Control de Flujo
 ```python
 # Programa "tonto"
 print("Buenos días")
@@ -47,9 +46,9 @@ print("Buenas tardes")
 print("Buenas noches")
 # Siempre saluda igual...
 ```
-::::
 
-::::{grid-item-card} Con Control de Flujo
+**Con Control de Flujo**
+
 % chequeo: omitir
 ```python
 # Programa "inteligente"
@@ -62,9 +61,23 @@ else:
     print("Buenas noches")
 # ¡Saluda según la hora! 
 ```
-::::
 
-:::::
+:::{dibu}
+type: number_line
+range: [0, 24]
+step: 4
+guides: true
+lines:
+  - label: "hora < 12"
+    intervals:
+      - {from: 0, to: 12, rightOpen: true, label: "Buenos días", color: amber}
+  - label: "elif hora < 20"
+    intervals:
+      - {from: 12, to: 20, rightOpen: true, label: "Buenas tardes", color: blue}
+  - label: "else"
+    intervals:
+      - {from: 20, to: 24, label: "Buenas noches", color: purple}
+:::
 
 ### Analogía del Semáforo
 
@@ -123,33 +136,10 @@ El {term}`control de flujo` es lo que convierte una secuencia fija de instruccio
 
 Todos estos usan {term}`control de flujo`:
 
-:::::{grid} 1 1 2 2
-
-::::{grid-item-card} Cajero Automático
-- **Decisión:** ¿El PIN es correcto?
-- **Repetición (capítulo 3):** Permitir 3 intentos.
-- **Menú:** Repetir hasta que elija “Salir”.
-::::
-
-::::{grid-item-card} Videojuego
-- **Decisión:** ¿El jugador chocó?
-- **Repetición (capítulo 3):** Lazo principal del juego.
-- **Validación:** ¿Quedan vidas?
-::::
-
-::::{grid-item-card} Termostato
-- **Decisión:** ¿Temperatura baja?
-- **Repetición (capítulo 3):** Revisar cada minuto.
-- **Acción:** Encender/apagar calefacción.
-::::
-
-::::{grid-item-card} Aplicación de Mensajes
-- **Decisión:** ¿Hay conexión?
-- **Repetición (capítulo 3):** Revisar nuevos mensajes.
-- **Validación:** ¿Mensaje válido?
-::::
-
-:::::
+- **Cajero Automático:** ¿El PIN es correcto? (decisión); permitir 3 intentos (repetición, cap. 3); repetir hasta elegir “Salir” (menú).
+- **Videojuego:** ¿El jugador chocó? (decisión); lazo principal del juego (repetición, cap. 3); ¿quedan vidas? (validación).
+- **Termostato:** ¿Temperatura baja? (decisión); revisar cada minuto (repetición, cap. 3); encender/apagar calefacción (acción).
+- **Aplicación de Mensajes:** ¿Hay conexión? (decisión); revisar nuevos mensajes (repetición, cap. 3); ¿mensaje válido? (validación).
 
 ### Decisiones y Repeticiones
 
@@ -170,24 +160,41 @@ Las **condicionales** son como las bifurcaciones en un camino: según la situaci
 ::::{tab-item} Diagrama de flujo
 :sync: flujo
 :::{dibu}
-type: flowchart
-steps:
+- type: flowchart
+  steps:
   - if: "edad >= 18"
     then:
       - {io: 'print("Sos mayor de edad")'}
       - {io: 'print("Podés votar")'}
+
+- type: number_line
+  range: [12, 23]
+  notation: brackets
+  subticks: 1
+  step: 1
+  intervals:
+    - { interval: "(-inf, 18]", color: "#1d4ed8", style: hatch, label: "Menor de edad" }
+    - { interval: "(18, +inf)", color: amber, style: bar, label: "Mayor de edad" }
 :::
 ::::
 ::::{tab-item} Bloques
 :sync: bloques
 :::{dibu}
-type: flowchart
-steps:
-  - if: "edad >= 18"
-    then:
-      - {io: 'print("Sos mayor de edad")'}
-      - {io: 'print("Podés votar")'}
-style: blockly
+- type: flowchart
+  steps:
+    - if: "edad >= 18"
+      then:
+        - {io: 'print("Sos mayor de edad")'}
+        - {io: 'print("Podés votar")'}
+  style: blockly
+- type: number_line
+  range: [12, 23]
+  notation: brackets
+  subticks: 1
+  step: 1
+  intervals:
+    - { interval: "(-inf, 18)", color: "#1d4ed8", style: hatch, label: "No entra al if" }
+    - { interval: "[18, +inf)", color: amber, style: bar, label: "Mayor de edad" }
 :::
 ::::
 :::::
@@ -229,9 +236,6 @@ print("Este mensaje se muestra siempre")
 
 #### Anatomía del `if`
 
-:::::{grid} 1 1 2 2
-
-::::{grid-item}
 % hijitus: no
 ```python
 if edad >= 18:
@@ -239,17 +243,12 @@ if edad >= 18:
     print("Votar")
 print("Fin")
 ```
-::::
 
-::::{grid-item}
 1. **`if`** → palabra clave.
 2. **`edad >= 18`** → condición (True/False).
 3. **`:`** → dos puntos (obligatorio).
 4. **Indentación** → define el bloque.
 5. **Sin indentar** → fuera del if.
-::::
-
-:::::
 
 :::{important} Indentación: ¡La Clave en Python!
 
@@ -260,7 +259,14 @@ Esto significa que:
 1. Si no hay indentación, hay un error de sintaxis.
 2. Si hay indentación, pero no en todas las instrucciones que queremos agrupar, nos vamos a encontrar con algo que anda, ¡pero no como esperamos!
 
-![Indentación](./2_condicionales/indentacion.svg)
+```{figure} ./2_condicionales/indentacion.svg
+:label: fig-indentacion
+:alt: Indentación
+:align: center
+:width: 90%
+
+Indentación en bloques condicionales.
+```
 
 **Reglas:**
 - ✓ Usá **4 espacios** por nivel.
@@ -311,6 +317,23 @@ if temperatura >= 10 and temperatura <= 30:
 print(f"Temperatura actual: {temperatura}°C")
 ```
 
+:::{dibu}
+type: number_line
+range: [0, 40]
+step: 5
+guides: true
+lines:
+  - label: "temperatura < 10"
+    intervals:
+      - {from: -inf, to: 10, rightOpen: true, label: "Mucho frío", color: blue}
+  - label: "10 <= temperatura <= 30"
+    intervals:
+      - {from: 10, to: 30, label: "Agradable", color: green}
+  - label: "temperatura > 30"
+    intervals:
+      - {from: 30, to: inf, leftOpen: true, label: "Mucho calor", color: red}
+:::
+
 ### La Estructura `if-else`: Dos Caminos
 
 A veces necesitás hacer **una cosa** si se cumple, y **otra cosa diferente** si no se cumple. Ahí usás `if-else`.
@@ -319,30 +342,52 @@ A veces necesitás hacer **una cosa** si se cumple, y **otra cosa diferente** si
 ::::{tab-item} Diagrama de flujo
 :sync: flujo
 :::{dibu}
-type: flowchart
-steps:
-  - if: "edad >= 18"
-    then:
-      - {io: 'print("Sos mayor de edad")'}
-      - {io: 'print("Podés votar")'}
-    else:
-      - {io: 'print("Sos menor de edad")'}
-      - {io: 'print("Todavía no podés votar")'}
+- type: flowchart
+  steps:
+    - if: "edad >= 18"
+      then:
+        - {io: 'print("Sos mayor de edad")'}
+        - {io: 'print("Podés votar")'}
+      else:
+        - {io: 'print("Sos menor de edad")'}
+        - {io: 'print("Todavía no podés votar")'}
+- type: number_line
+  range: [0, 30]
+  step: 5
+  guides: true
+  lines:
+    - label: "edad >= 18"
+      intervals:
+        - {from: 18, to: inf, label: "Mayor de edad", color: green}
+    - label: "else (edad < 18)"
+      intervals:
+        - {from: 0, to: 18, rightOpen: true, label: "Menor de edad", color: red}
 :::
 ::::
 ::::{tab-item} Bloques
 :sync: bloques
 :::{dibu}
-type: flowchart
-steps:
-  - if: "edad >= 18"
-    then:
-      - {io: 'print("Sos mayor de edad")'}
-      - {io: 'print("Podés votar")'}
-    else:
-      - {io: 'print("Sos menor de edad")'}
-      - {io: 'print("Todavía no podés votar")'}
-style: blockly
+- type: flowchart
+  steps:
+    - if: "edad >= 18"
+      then:
+        - {io: 'print("Sos mayor de edad")'}
+        - {io: 'print("Podés votar")'}
+      else:
+        - {io: 'print("Sos menor de edad")'}
+        - {io: 'print("Todavía no podés votar")'}
+  style: blockly
+- type: number_line
+  range: [0, 30]
+  step: 5
+  guides: true
+  lines:
+    - label: "edad >= 18"
+      intervals:
+        - {from: 18, to: inf, label: "Mayor de edad", color: green}
+    - label: "else (edad < 18)"
+      intervals:
+        - {from: 0, to: 18, rightOpen: true, label: "Menor de edad", color: red}
 :::
 ::::
 :::::
@@ -393,19 +438,19 @@ Usá `if-else` cuando:
 
 **Comparación visual:**
 
-:::::{grid} 1 1 2 2
+**Solo `if`**
 
-::::{grid-item-card} Solo `if`
 % hijitus: no
 ```python
 if soleado:
     print("¡Vamos al parque!")
 # Si no es soleado, no pasa nada
 ```
-**Problema:** ¿Y si llueve?
-::::
 
-::::{grid-item-card} Con `if-else`
+**Problema:** ¿Y si llueve?
+
+**Con `if-else`**
+
 % hijitus: no
 ```python
 if soleado:
@@ -414,10 +459,8 @@ else:
     print("Nos quedamos en casa")
 # Siempre hacemos algo ✓
 ```
-**Mejor:** Cubrimos ambos casos ✓
-::::
 
-:::::
+**Mejor:** Cubrimos ambos casos ✓
 
 ### La Estructura `if-elif-else`: Múltiples Caminos 
 
@@ -427,52 +470,92 @@ Cuando tenés **más de 2 opciones** a elegir, usás `elif` (abreviación de “
 ::::{tab-item} Diagrama de flujo
 :sync: flujo
 :::{dibu}
-type: flowchart
-steps:
-  - {io: 'nota = int(input("Nota: "))'}
-  - if: "nota >= 90"
-    then:
-      - {io: 'print("Excelente - A")'}
-    else:
-      - if: "nota >= 70"
-        then:
-          - {io: 'print("Muy Bueno - B")'}
-        else:
-          - if: "nota >= 60"
-            then:
-              - {io: 'print("Bueno - C")'}
-            else:
-              - if: "nota >= 40"
-                then:
-                  - {io: 'print("Regular - D")'}
-                else:
-                  - {io: 'print("Insuficiente - F")'}
+- type: flowchart
+  steps:
+    - {io: 'nota = int(input("Nota: "))'}
+    - if: "nota >= 90"
+      then:
+        - {io: 'print("Excelente - A")'}
+      else:
+        - if: "nota >= 70"
+          then:
+            - {io: 'print("Muy Bueno - B")'}
+          else:
+            - if: "nota >= 60"
+              then:
+                - {io: 'print("Bueno - C")'}
+              else:
+                - if: "nota >= 40"
+                  then:
+                    - {io: 'print("Regular - D")'}
+                  else:
+                    - {io: 'print("Insuficiente - F")'}
+- type: number_line
+  range: [0, 100]
+  step: 10
+  guides: true
+  lines:
+    - label: "nota >= 90"
+      intervals:
+        - {from: 90, to: 100, label: "Excelente - A", color: green}
+    - label: "nota >= 70"
+      intervals:
+        - {from: 70, to: 90, rightOpen: true, label: "Muy Bueno - B", color: blue}
+    - label: "nota >= 60"
+      intervals:
+        - {from: 60, to: 70, rightOpen: true, label: "Bueno - C", color: amber}
+    - label: "nota >= 40"
+      intervals:
+        - {from: 40, to: 60, rightOpen: true, label: "Regular - D", color: orange}
+    - label: "else"
+      intervals:
+        - {from: 0, to: 40, rightOpen: true, label: "Insuficiente - F", color: red}
 :::
 ::::
 ::::{tab-item} Bloques
 :sync: bloques
 :::{dibu}
-type: flowchart
-steps:
-  - {io: 'nota = int(input("Nota: "))'}
-  - if: "nota >= 90"
-    then:
-      - {io: 'print("Excelente - A")'}
-    else:
-      - if: "nota >= 70"
-        then:
-          - {io: 'print("Muy Bueno - B")'}
-        else:
-          - if: "nota >= 60"
-            then:
-              - {io: 'print("Bueno - C")'}
-            else:
-              - if: "nota >= 40"
-                then:
-                  - {io: 'print("Regular - D")'}
-                else:
-                  - {io: 'print("Insuficiente - F")'}
-style: blockly
+- type: flowchart
+  steps:
+    - {io: 'nota = int(input("Nota: "))'}
+    - if: "nota >= 90"
+      then:
+        - {io: 'print("Excelente - A")'}
+      else:
+        - if: "nota >= 70"
+          then:
+            - {io: 'print("Muy Bueno - B")'}
+          else:
+            - if: "nota >= 60"
+              then:
+                - {io: 'print("Bueno - C")'}
+              else:
+                - if: "nota >= 40"
+                  then:
+                    - {io: 'print("Regular - D")'}
+                  else:
+                    - {io: 'print("Insuficiente - F")'}
+  style: blockly
+- type: number_line
+  range: [0, 100]
+  step: 10
+  guides: true
+  lines:
+    - label: "nota >= 90"
+      intervals:
+        - {from: 90, to: 100, label: "Excelente - A", color: green}
+    - label: "nota >= 70"
+      intervals:
+        - {from: 70, to: 90, rightOpen: true, label: "Muy Bueno - B", color: blue}
+    - label: "nota >= 60"
+      intervals:
+        - {from: 60, to: 70, rightOpen: true, label: "Bueno - C", color: amber}
+    - label: "nota >= 40"
+      intervals:
+        - {from: 40, to: 60, rightOpen: true, label: "Regular - D", color: orange}
+    - label: "else"
+      intervals:
+        - {from: 0, to: 40, rightOpen: true, label: "Insuficiente - F", color: red}
 :::
 ::::
 :::::
@@ -495,6 +578,26 @@ else:
 ```
 
 Python revisa **en orden** hasta encontrar la primera que es verdadera. Una vez que encuentra una, **se detiene y no revisa las demás**.
+
+:::{dibu}
+type: number_line
+range: [0, 150]
+step: 20
+guides: true
+lines:
+  - label: "velocidad > 120"
+    intervals:
+      - {from: 120, to: inf, leftOpen: true, label: "Peligro", color: red}
+  - label: "elif velocidad > 80"
+    intervals:
+      - {from: 80, to: 120, leftOpen: true, label: "Cuidado", color: orange}
+  - label: "elif velocidad > 40"
+    intervals:
+      - {from: 40, to: 80, leftOpen: true, label: "Normal", color: green}
+  - label: "else"
+    intervals:
+      - {from: 0, to: 40, label: "Muy lento", color: blue}
+:::
 ::::
 
 #### Ejemplo Completo: Sistema de Calificaciones
@@ -543,9 +646,8 @@ print(f"\nTu nota fue: {nota}")
 ````{danger} ¡Cuidado con el orden!
 El **orden es fundamental**. Python evalúa de arriba hacia abajo y ejecuta **solo la primera** condición verdadera:
 
-:::::{grid} 1 1 2 2
+**✓ CORRECTO**
 
-::::{grid-item-card} ✓ CORRECTO
 ```python
 numero = 85
 
@@ -561,9 +663,31 @@ else:
 ```
 
 **Funciona bien:** 85 no pasa el primer filtro, pero sí el segundo.
-::::
 
-::::{grid-item-card} ✗ INCORRECTO
+:::{dibu}
+type: number_line
+range: [50, 100]
+step: 10
+guides: true
+lines:
+  - label: "numero >= 90"
+    intervals:
+      - {from: 90, to: 100, label: "A", color: green}
+  - label: "elif >= 80"
+    intervals:
+      - {from: 80, to: 90, rightOpen: true, label: "B", color: blue}
+    points:
+      - {value: 85, label: "85", color: blue}
+  - label: "elif >= 70"
+    intervals:
+      - {from: 70, to: 80, rightOpen: true, label: "C", color: amber}
+  - label: "else"
+    intervals:
+      - {from: 50, to: 70, rightOpen: true, label: "F", color: red}
+:::
+
+**✗ INCORRECTO**
+
 ```python
 numero = 85
 
@@ -577,9 +701,25 @@ elif numero >= 90:
 ```
 
 **Problema:** La primera condición "atrapa" todos los números >= 70, las siguientes nunca se ejecutan.
-::::
 
-:::::
+:::{dibu}
+type: number_line
+range: [50, 100]
+step: 10
+guides: true
+lines:
+  - label: "if >= 70"
+    intervals:
+      - {from: 70, to: 100, label: "C+ (atrapa todo)", color: red}
+    points:
+      - {value: 85, label: "85", color: red}
+  - label: "elif >= 80"
+    intervals:
+      - {from: 80, to: 100, style: hatch, label: "Nunca se alcanza", color: gray}
+  - label: "elif >= 90"
+    intervals:
+      - {from: 90, to: 100, style: hatch, label: "Nunca se alcanza", color: gray}
+:::
 
 ````
 
@@ -587,9 +727,8 @@ elif numero >= 90:
 
 #### Comparación: `if` múltiple vs `if`-`elif`-`else`
 
-:::::{grid} 1 1 2 2
+**Múltiples `if` separados**
 
-::::{grid-item-card} Múltiples `if` separados
 ```python
 edad = 25
 
@@ -611,9 +750,32 @@ Persona
 **Se ejecutan TODAS las que sean `True`**
 
 Como son tres estructura{s} {term}`condicional{es} <Condicional>` separadas, obtenemos tres resultados diferentes.
-::::
 
-::::{grid-item-card} Con `if-elif-else`
+:::{dibu}
+type: number_line
+range: [0, 30]
+step: 5
+guides: true
+lines:
+  - label: "if >= 18"
+    intervals:
+      - {from: 18, to: inf, label: "Adulto", color: green}
+    points:
+      - {value: 25, label: "25", color: green}
+  - label: "if >= 13"
+    intervals:
+      - {from: 13, to: inf, label: "Adolescente", color: blue}
+    points:
+      - {value: 25, label: "25", color: blue}
+  - label: "if >= 0"
+    intervals:
+      - {from: 0, to: inf, label: "Persona", color: amber}
+    points:
+      - {value: 25, label: "25", color: amber}
+:::
+
+**Con `if-elif-else`**
+
 ```python
 edad = 25
 
@@ -633,9 +795,25 @@ Adulto
 **Se ejecuta SOLO LA PRIMERA `True`**
 
 Como es una única estructura condicional, obtenemos un solo resultado, el primero que coincida.
-::::
 
-:::::
+:::{dibu}
+type: number_line
+range: [0, 30]
+step: 5
+guides: true
+lines:
+  - label: "if >= 18"
+    intervals:
+      - {from: 18, to: inf, label: "Adulto", color: green}
+    points:
+      - {value: 25, label: "25", color: green}
+  - label: "elif >= 13"
+    intervals:
+      - {from: 13, to: 18, rightOpen: true, label: "Adolescente", color: blue}
+  - label: "elif >= 0"
+    intervals:
+      - {from: 0, to: 13, rightOpen: true, label: "Persona", color: amber}
+:::
 
 **Experimentá con diferentes valores:**
 
@@ -661,6 +839,29 @@ else:
 
 print(f"\nTemperatura actual: {temperatura}°C")
 ```
+
+:::{dibu}
+type: number_line
+range: [-5, 45]
+step: 5
+guides: true
+lines:
+  - label: ">= 35"
+    intervals:
+      - {from: 35, to: inf, label: "Mucho calor", color: red}
+  - label: "elif >= 25"
+    intervals:
+      - {from: 25, to: 35, rightOpen: true, label: "Cálido", color: orange}
+  - label: "elif >= 15"
+    intervals:
+      - {from: 15, to: 25, rightOpen: true, label: "Agradable", color: green}
+  - label: "elif >= 5"
+    intervals:
+      - {from: 5, to: 15, rightOpen: true, label: "Frío", color: blue}
+  - label: "else"
+    intervals:
+      - {from: -inf, to: 5, rightOpen: true, label: "Mucho frío", color: purple}
+:::
 
 ### Condiciones Anidadas: `if` dentro de `if`
 
@@ -712,9 +913,8 @@ else:
 
 Es común que podamos **simplificar** usando `and` en lugar de anidar cuando la cantidad de resultados posibles es reducida.
 
-:::::{grid} 1 1 2 2
+**Anidado (más detallado)**
 
-::::{grid-item-card} Anidado (más detallado)
 % hijitus: no
 ```python
 if edad >= 18:
@@ -725,9 +925,9 @@ else:
 ```
 
 Cuando solo necesitamos dos salidas, no es necesario utilizar un segundo `if`.
-::::
 
-::::{grid-item-card} Con `and` (más simple)
+**Con `and` (más simple)**
+
 % hijitus: no
 ```python
 if edad >= 18 and tiene_licencia:
@@ -737,9 +937,6 @@ else:
 ```
 
 Al unificar las dos condiciones, simplificamos el código a un único nivel de {term}`indentación`.
-::::
-
-:::::
 
 :::{tip} ¿Cuándo anidar vs cuándo usar `and`?
 
@@ -855,6 +1052,31 @@ print("Fin")
 - Con `5`: `Hace frío` y `Fin`.
 
 Sólo se ejecuta **una** rama: la primera cuya condición es verdadera. `Fin` se muestra siempre, porque está fuera del `if` (no tiene sangría).
+
+:::{dibu}
+type: number_line
+range: [0, 40]
+step: 5
+guides: true
+lines:
+  - label: "> 30"
+    intervals:
+      - {from: 30, to: inf, leftOpen: true, label: "Hace calor", color: red}
+  - label: "elif > 20"
+    intervals:
+      - {from: 20, to: 30, leftOpen: true, label: "Está lindo", color: green}
+    points:
+      - {value: 25, label: "25", color: green}
+      - {value: 30, label: "30", color: green}
+  - label: "elif > 10"
+    intervals:
+      - {from: 10, to: 20, leftOpen: true, label: "Está fresco", color: blue}
+  - label: "else"
+    intervals:
+      - {from: -inf, to: 10, label: "Hace frío", color: purple}
+    points:
+      - {value: 5, label: "5", color: purple}
+:::
 ````
 
 ````{exercise}
@@ -890,6 +1112,47 @@ else:
 ```
 
 Python no da ningún error: es un error de lógica. Por eso conviene probar con un caso de cada rama (por ejemplo 9, 5 y 2).
+
+:::{dibu}
+- type: number_line
+  title: "✗ Orden incorrecto (nota >= 4 atrapa el 9)"
+  range: [0, 10]
+  step: 1
+  guides: true
+  lines:
+    - label: "if >= 4"
+      intervals:
+        - {from: 4, to: 10, label: "Aprobado (atrapa todo)", color: red}
+      points:
+        - {value: 9, label: "9", color: red}
+    - label: "elif >= 7"
+      intervals:
+        - {from: 7, to: 10, style: hatch, label: "Nunca se alcanza", color: gray}
+    - label: "else"
+      intervals:
+        - {from: 0, to: 4, rightOpen: true, label: "Desaprobado", color: blue}
+- type: number_line
+  title: "✓ Orden correcto (más restrictivo primero)"
+  range: [0, 10]
+  step: 1
+  guides: true
+  lines:
+    - label: "if >= 7"
+      intervals:
+        - {from: 7, to: 10, label: "Promocionado", color: green}
+      points:
+        - {value: 9, label: "9", color: green}
+    - label: "elif >= 4"
+      intervals:
+        - {from: 4, to: 7, rightOpen: true, label: "Aprobado", color: blue}
+      points:
+        - {value: 5, label: "5", color: blue}
+    - label: "else"
+      intervals:
+        - {from: 0, to: 4, rightOpen: true, label: "Desaprobado", color: red}
+      points:
+        - {value: 2, label: "2", color: red}
+:::
 ````
 
 ```{exercise}
@@ -982,6 +1245,26 @@ print(f"Descuento: ${descuento}")
 print(f"Total a pagar: ${total}")
 ```
 
+:::{dibu}
+type: number_line
+range: [0, 12000]
+step: 2000
+guides: true
+lines:
+  - label: "monto >= 10000"
+    intervals:
+      - {from: 10000, to: inf, label: "Premium (15%)", color: green}
+  - label: "elif >= 5000"
+    intervals:
+      - {from: 5000, to: 10000, rightOpen: true, label: "Intermedio (10%)", color: blue}
+  - label: "elif >= 1000"
+    intervals:
+      - {from: 1000, to: 5000, rightOpen: true, label: "Básico (5%)", color: amber}
+  - label: "else"
+    intervals:
+      - {from: 0, to: 1000, rightOpen: true, label: "Sin descuento (0%)", color: gray}
+:::
+
 ### Ejemplo 2: Clasificación de Temperatura
 
 Este es un ejemplo de clasificación tradicional en el que se muestra un mensaje diferente por rango de temperatura.
@@ -1004,6 +1287,29 @@ else:
     print("Frío - Abrigate bien")
 ```
 
+:::{dibu}
+type: number_line
+range: [-5, 45]
+step: 5
+guides: true
+lines:
+  - label: ">= 35"
+    intervals:
+      - {from: 35, to: inf, label: "Extremadamente caluroso", color: red}
+  - label: "elif >= 25"
+    intervals:
+      - {from: 25, to: 35, rightOpen: true, label: "Caluroso", color: orange}
+  - label: "elif >= 15"
+    intervals:
+      - {from: 15, to: 25, rightOpen: true, label: "Agradable", color: green}
+  - label: "elif >= 5"
+    intervals:
+      - {from: 5, to: 15, rightOpen: true, label: "Fresco", color: blue}
+  - label: "else"
+    intervals:
+      - {from: -inf, to: 5, rightOpen: true, label: "Frío", color: purple}
+:::
+
 ### Ejemplo 3: Segmentación por Edad
 
 En este ejemplo, también usamos condicionales compuestos con operadores lógicos, que nos ayudan a descartar los valores que sabemos que son imposibles primero.
@@ -1023,6 +1329,27 @@ elif edad < 18:
 else:
     print("Acceso completo permitido")
 ```
+
+:::{dibu}
+type: number_line
+range: [-20, 140]
+step: 20
+guides: true
+lines:
+  - label: "< 0 o > 120"
+    intervals:
+      - {from: -inf, to: 0, rightOpen: true, label: "Inválida", color: red}
+      - {from: 120, to: inf, leftOpen: true, label: "Inválida", color: red}
+  - label: "elif < 13"
+    intervals:
+      - {from: 0, to: 13, rightOpen: true, label: "No disponible", color: orange}
+  - label: "elif < 18"
+    intervals:
+      - {from: 13, to: 18, rightOpen: true, label: "Con supervisión", color: amber}
+  - label: "else"
+    intervals:
+      - {from: 18, to: 120, label: "Acceso completo", color: green}
+:::
 
 ---
 
@@ -1081,6 +1408,40 @@ elif nota >= 70:
 elif nota >= 60:
     print("Bueno")
 ```
+
+:::{dibu}
+- type: number_line
+  title: "✗ Lógica incorrecta ([60, 90) tapa a [70, 90) y falta >= 90)"
+  range: [50, 100]
+  step: 10
+  guides: true
+  lines:
+    - label: "if 60 <= nota < 90"
+      intervals:
+        - {from: 60, to: 90, rightOpen: true, label: "Bueno (atrapa 60..89)", color: red}
+      points:
+        - {value: 85, label: "85", color: red}
+    - label: "elif 70 <= nota < 90"
+      intervals:
+        - {from: 70, to: 90, rightOpen: true, style: hatch, label: "Nunca se alcanza", color: gray}
+- type: number_line
+  title: "✓ Orden correcto (más específico a general)"
+  range: [50, 100]
+  step: 10
+  guides: true
+  lines:
+    - label: "if >= 90"
+      intervals:
+        - {from: 90, to: 100, label: "Excelente", color: green}
+    - label: "elif >= 70"
+      intervals:
+        - {from: 70, to: 90, rightOpen: true, label: "Muy Bueno", color: blue}
+      points:
+        - {value: 85, label: "85", color: blue}
+    - label: "elif >= 60"
+      intervals:
+        - {from: 60, to: 70, rightOpen: true, label: "Bueno", color: amber}
+:::
 
 ---
 
@@ -1142,6 +1503,15 @@ EDAD_MAXIMA = 65
 if edad >= EDAD_MINIMA and edad <= EDAD_MAXIMA:
     calcular_descuento()
 ```
+
+:::{dibu}
+type: number_line
+label: "edad"
+range: [0, 80]
+step: 10
+intervals:
+  - {from: 18, to: 65, label: "EDAD_MINIMA .. EDAD_MAXIMA (descuento)", color: green}
+:::
 
 ---
 

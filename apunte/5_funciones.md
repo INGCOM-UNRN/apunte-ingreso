@@ -1,6 +1,6 @@
 ---
 title: Funciones
-short_title: 5 - Funciones
+short_title: Funciones
 subtitle: Definición, parámetros, scope, documentación y buenas prácticas.
 ---
 
@@ -664,30 +664,56 @@ def dividir_seguro(a, b):
 :label: fig-retorno-temprano
 :caption: Si b es cero, se retorna None y la función termina. Si b es distinto de cero, se retorna a dividido por b.
 :align: center
-theme: color
-type: flowchart
-start: 'dividir_seguro(a, b)'
-end: 'Fin de la función'
-steps:
-  - if: 'b == 0'
-    then:
-      - return: 'None'
-  - return: 'a / b'
+- theme: color
+  type: flowchart
+  start: 'dividir_seguro(a, b)'
+  end: 'Fin de la función'
+  steps:
+    - if: 'b == 0'
+      then:
+        - return: 'None'
+    - return: 'a / b'
+- theme: color
+  type: number_line
+  range: [-5, 5]
+  step: 1
+  guides: true
+  lines:
+    - label: "b == 0"
+      points:
+        - {value: 0, label: "None", color: red}
+    - label: "b != 0"
+      intervals:
+        - {from: -inf, to: 0, rightOpen: true, color: green}
+        - {from: 0, to: inf, leftOpen: true, label: "a / b", color: green}
 ```
 ````
 ````{tab-item} Bloques
 :sync: bloques
 ```{dibu}
-theme: color
-type: flowchart
-start: 'dividir_seguro(a, b)'
-end: 'Fin de la función'
-steps:
-  - if: 'b == 0'
-    then:
-      - return: 'None'
-  - return: 'a / b'
-style: blockly
+- theme: color
+  type: flowchart
+  start: 'dividir_seguro(a, b)'
+  end: 'Fin de la función'
+  steps:
+    - if: 'b == 0'
+      then:
+        - return: 'None'
+    - return: 'a / b'
+  style: blockly
+- theme: color
+  type: number_line
+  range: [-5, 5]
+  step: 1
+  guides: true
+  lines:
+    - label: "b == 0"
+      points:
+        - {value: 0, label: "None", color: red}
+    - label: "b != 0"
+      intervals:
+        - {from: -inf, to: 0, rightOpen: true, color: green}
+        - {from: 0, to: inf, leftOpen: true, label: "a / b", color: green}
 ```
 ````
 `````

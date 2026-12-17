@@ -1,6 +1,6 @@
 ---
 title: Primeros Pasos - Cómo Plantear Algoritmos
-short_title: 0 - Primeros Pasos
+short_title: Primeros Pasos
 subtitle: Guía práctica paso a paso para diseñar soluciones antes de programar
 ---
 
@@ -395,65 +395,105 @@ steps:
 
 La rama "Sí" queda dentro del bloque `if`. Lo que viene después de la unión de las flechas va debajo, fuera del bloque.
 
-::::{grid} 1 1 2 2
-
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
-type: flowchart
-start: false
-end: false
-steps:
-  - if: "nota >= 4"
-    then:
-      - {io: "MOSTRAR Aprobado"}
-  - {io: "MOSTRAR Fin del examen"}
+- type: flowchart
+  start: false
+  end: false
+  steps:
+    - if: "nota >= 4"
+      then:
+        - {io: "MOSTRAR Aprobado"}
+    - {io: "MOSTRAR Fin del examen"}
+- type: number_line
+  label: "nota"
+  range: [0, 10]
+  step: 1
+  intervals:
+    - {from: 4, to: 10, label: "Aprobado", color: green}
 :::
-
-:::{dibu}
-type: flowchart
-start: false
-end: false
-style: blockly
-steps:
-  - if: "nota >= 4"
-    then:
-      - {io: "MOSTRAR Aprobado"}
-  - {io: "MOSTRAR Fin del examen"}
-:::
-
 ::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+- type: flowchart
+  start: false
+  end: false
+  style: blockly
+  steps:
+    - if: "nota >= 4"
+      then:
+        - {io: "MOSTRAR Aprobado"}
+    - {io: "MOSTRAR Fin del examen"}
+- type: number_line
+  label: "nota"
+  range: [0, 10]
+  step: 1
+  intervals:
+    - {from: 4, to: 10, label: "Aprobado", color: green}
+:::
+::::
+:::::
 
 #### Decisión con dos ramas
 
 La rama "Sí" va en el hueco del `if` y la rama "No" en el del `else`.
 
-::::{grid} 1 1 2 2
-
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
 :::{dibu}
-type: flowchart
-start: false
-end: false
-steps:
-  - if: "n > 0"
-    then:
-      - {io: "MOSTRAR Positivo"}
-    else:
-      - {io: "MOSTRAR No positivo"}
+- type: flowchart
+  start: false
+  end: false
+  steps:
+    - if: "n > 0"
+      then:
+        - {io: "MOSTRAR Positivo"}
+      else:
+        - {io: "MOSTRAR No positivo"}
+- type: number_line
+  range: [-5, 5]
+  step: 1
+  guides: true
+  lines:
+    - label: "n > 0"
+      intervals:
+        - {from: 0, to: inf, leftOpen: true, label: "Positivo", color: green}
+    - label: "else (n <= 0)"
+      intervals:
+        - {from: -inf, to: 0, label: "No positivo", color: red}
 :::
-
-:::{dibu}
-type: flowchart
-start: false
-end: false
-style: blockly
-steps:
-  - if: "n > 0"
-    then:
-      - {io: "MOSTRAR Positivo"}
-    else:
-      - {io: "MOSTRAR No positivo"}
-:::
-
 ::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+- type: flowchart
+  start: false
+  end: false
+  style: blockly
+  steps:
+    - if: "n > 0"
+      then:
+        - {io: "MOSTRAR Positivo"}
+      else:
+        - {io: "MOSTRAR No positivo"}
+- type: number_line
+  range: [-5, 5]
+  step: 1
+  guides: true
+  lines:
+    - label: "n > 0"
+      intervals:
+        - {from: 0, to: inf, leftOpen: true, label: "Positivo", color: green}
+    - label: "else (n <= 0)"
+      intervals:
+        - {from: -inf, to: 0, label: "No positivo", color: red}
+:::
+::::
+:::::
 
 #### Lazo
 
@@ -552,28 +592,50 @@ Aquí introducimos una **decisión**. El rombo evalúa una {term}`condición` (�
 ::::{tab-item} Diagrama de flujo
 :sync: flujo
 :::{dibu}
-type: flowchart
-steps:
-  - {io: "LEER edad"}
-  - if: "edad >= 18"
-    then:
-      - {io: "MOSTRAR Sos mayor de edad"}
-    else:
-      - {io: "MOSTRAR Sos menor de edad"}
+- type: flowchart
+  steps:
+    - {io: "LEER edad"}
+    - if: "edad >= 18"
+      then:
+        - {io: "MOSTRAR Sos mayor de edad"}
+      else:
+        - {io: "MOSTRAR Sos menor de edad"}
+- type: number_line
+  range: [0, 30]
+  step: 5
+  guides: true
+  lines:
+    - label: "edad >= 18"
+      intervals:
+        - {from: 18, to: inf, label: "Mayor de edad", color: green}
+    - label: "else (edad < 18)"
+      intervals:
+        - {from: 0, to: 18, rightOpen: true, label: "Menor de edad", color: red}
 :::
 ::::
 ::::{tab-item} Bloques
 :sync: bloques
 :::{dibu}
-type: flowchart
-steps:
-  - {io: "LEER edad"}
-  - if: "edad >= 18"
-    then:
-      - {io: "MOSTRAR Sos mayor de edad"}
-    else:
-      - {io: "MOSTRAR Sos menor de edad"}
-style: blockly
+- type: flowchart
+  steps:
+    - {io: "LEER edad"}
+    - if: "edad >= 18"
+      then:
+        - {io: "MOSTRAR Sos mayor de edad"}
+      else:
+        - {io: "MOSTRAR Sos menor de edad"}
+  style: blockly
+- type: number_line
+  range: [0, 30]
+  step: 5
+  guides: true
+  lines:
+    - label: "edad >= 18"
+      intervals:
+        - {from: 18, to: inf, label: "Mayor de edad", color: green}
+    - label: "else (edad < 18)"
+      intervals:
+        - {from: 0, to: 18, rightOpen: true, label: "Menor de edad", color: red}
 :::
 ::::
 :::::

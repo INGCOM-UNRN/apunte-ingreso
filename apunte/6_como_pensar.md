@@ -1,6 +1,6 @@
 ---
 title: Resolver un Problema de Punta a Punta
-short_title: 6 - Resolver problemas
+short_title: Resolver problemas
 subtitle: El método de Pólya aplicado, con todo lo que ya sabés de Python.
 ---
 
@@ -119,66 +119,104 @@ El mismo plan, como diagrama de flujo y como bloques:
 ::::{tab-item} Diagrama de flujo
 :sync: flujo
 :::{dibu}
-type: flowchart
-start: INICIO
-end: FIN
-steps:
-  - "cantidad, aprobados, suma ⟸ 0"
-  - "maxima ⟸ -1"
-  - {io: "LEER nota"}
-  - while: "nota != -1"
-    do:
-      - if: "nota < 0 O nota > 10"
-        then:
-          - {io: "MOSTRAR \"Nota inválida\""}
-        else:
-          - "cantidad ⟸ cantidad + 1"
-          - "suma ⟸ suma + nota"
-          - if: "nota >= 4"
-            then:
-              - "aprobados ⟸ aprobados + 1"
-          - if: "nota > maxima"
-            then:
-              - "maxima ⟸ nota"
-      - {io: "LEER nota"}
-  - if: "cantidad = 0"
-    then:
-      - {io: "MOSTRAR \"No se cargaron notas\""}
-    else:
-      - {io: "MOSTRAR suma / cantidad, maxima, aprobados"}
+- type: flowchart
+  start: INICIO
+  end: FIN
+  steps:
+    - "cantidad, aprobados, suma ⟸ 0"
+    - "maxima ⟸ -1"
+    - {io: "LEER nota"}
+    - while: "nota != -1"
+      do:
+        - if: "nota < 0 O nota > 10"
+          then:
+            - {io: "MOSTRAR \"Nota inválida\""}
+          else:
+            - "cantidad ⟸ cantidad + 1"
+            - "suma ⟸ suma + nota"
+            - if: "nota >= 4"
+              then:
+                - "aprobados ⟸ aprobados + 1"
+            - if: "nota > maxima"
+              then:
+                - "maxima ⟸ nota"
+        - {io: "LEER nota"}
+    - if: "cantidad = 0"
+      then:
+        - {io: "MOSTRAR \"No se cargaron notas\""}
+      else:
+        - {io: "MOSTRAR suma / cantidad, maxima, aprobados"}
+- type: number_line
+  range: [-3, 13]
+  step: 1
+  guides: true
+  lines:
+    - label: "nota == -1"
+      points:
+        - {value: -1, label: "Fin (centinela)", color: amber}
+    - label: "nota < 0 o nota > 10"
+      intervals:
+        - {from: -inf, to: -1, rightOpen: true, color: red}
+        - {from: -1, to: 0, leftOpen: true, rightOpen: true, color: red}
+        - {from: 10, to: inf, leftOpen: true, label: "Inválida", color: red}
+    - label: "0 <= nota < 4"
+      intervals:
+        - {from: 0, to: 4, rightOpen: true, label: "Desaprobada", color: blue}
+    - label: "4 <= nota <= 10"
+      intervals:
+        - {from: 4, to: 10, label: "Aprobada", color: green}
 :::
 ::::
 ::::{tab-item} Bloques
 :sync: bloques
 :::{dibu}
-type: flowchart
-style: blockly
-steps:
-  - "cantidad = 0"
-  - "aprobados = 0"
-  - "suma = 0"
-  - "maxima = -1"
-  - "nota = int(input(\"Nota: \"))"
-  - while: "nota != -1"
-    do:
-      - if: "nota < 0 or nota > 10"
-        then:
-          - {io: "print(\"Nota inválida\")"}
-        else:
-          - "cantidad = cantidad + 1"
-          - "suma = suma + nota"
-          - if: "nota >= 4"
-            then:
-              - "aprobados = aprobados + 1"
-          - if: "nota > maxima"
-            then:
-              - "maxima = nota"
-      - "nota = int(input(\"Nota: \"))"
-  - if: "cantidad == 0"
-    then:
-      - {io: "print(\"No se cargaron notas\")"}
-    else:
-      - {io: "print(suma / cantidad, maxima, aprobados)"}
+- type: flowchart
+  style: blockly
+  steps:
+    - "cantidad = 0"
+    - "aprobados = 0"
+    - "suma = 0"
+    - "maxima = -1"
+    - "nota = int(input(\"Nota: \"))"
+    - while: "nota != -1"
+      do:
+        - if: "nota < 0 or nota > 10"
+          then:
+            - {io: "print(\"Nota inválida\")"}
+          else:
+            - "cantidad = cantidad + 1"
+            - "suma = suma + nota"
+            - if: "nota >= 4"
+              then:
+                - "aprobados = aprobados + 1"
+            - if: "nota > maxima"
+              then:
+                - "maxima = nota"
+        - "nota = int(input(\"Nota: \"))"
+    - if: "cantidad == 0"
+      then:
+        - {io: "print(\"No se cargaron notas\")"}
+      else:
+        - {io: "print(suma / cantidad, maxima, aprobados)"}
+- type: number_line
+  range: [-3, 13]
+  step: 1
+  guides: true
+  lines:
+    - label: "nota == -1"
+      points:
+        - {value: -1, label: "Fin (centinela)", color: amber}
+    - label: "nota < 0 o nota > 10"
+      intervals:
+        - {from: -inf, to: -1, rightOpen: true, color: red}
+        - {from: -1, to: 0, leftOpen: true, rightOpen: true, color: red}
+        - {from: 10, to: inf, leftOpen: true, label: "Inválida", color: red}
+    - label: "0 <= nota < 4"
+      intervals:
+        - {from: 0, to: 4, rightOpen: true, label: "Desaprobada", color: blue}
+    - label: "4 <= nota <= 10"
+      intervals:
+        - {from: 4, to: 10, label: "Aprobada", color: green}
 :::
 ::::
 :::::
