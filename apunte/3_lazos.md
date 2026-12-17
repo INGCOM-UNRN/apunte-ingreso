@@ -1111,37 +1111,93 @@ for i in range(5):
 Tanto `break` como `continue` **solo afectan al lazo más interno** donde se encuentran. Para controlar lazos externos, necesitamos usar {ref}`banderas de control <banderas-control>`.
 :::
 
+#### `continue` en lazos anidados
+
+`continue` salta únicamente la iteración actual del lazo más interno (`j`) y pasa al siguiente valor de `j`, sin afectar al lazo externo (`i`).
+
 ```{code-cell} ipython3
-"""Los dos saltos actúan sobre el lazo de j."""
+"""continue solo salta la iteración actual del lazo de j."""
 
 for i in range(2):
     for j in range(3):
         if j == 0:
             continue
+        print(i, j)
+    print("Fin de fila")
+```
+
+:::::{tab-set}
+::::{tab-item} Diagrama de flujo
+:sync: flujo
+:::{dibu}
+:label: fig-continue-lazos-anidados
+:caption: Con `j == 0`, `continue` pasa al siguiente valor de `j` sin ejecutar `print(i, j)`. El lazo interno sigue con `j = 1` y `j = 2`.
+:alt: La flecha de continue vuelve a la toma del próximo j dentro del lazo interno.
+:align: center
+type: flowchart
+steps:
+  - for: 'i in range(2)'
+    do:
+      - for: 'j in range(3)'
+        do:
+          - if: 'j == 0'
+            then:
+              - continue: true
+          - io: 'print(i, j)'
+      - io: 'print("Fin de fila")'
+:::
+::::
+::::{tab-item} Bloques
+:sync: bloques
+:::{dibu}
+type: flowchart
+steps:
+  - for: 'i in range(2)'
+    do:
+      - for: 'j in range(3)'
+        do:
+          - if: 'j == 0'
+            then:
+              - continue: true
+          - io: 'print(i, j)'
+      - io: 'print("Fin de fila")'
+style: blockly
+:::
+::::
+:::::
+
+En los bloques no hay flecha para `continue`: salta a la siguiente iteración del lazo que lo contiene más de cerca.
+<!-- {dibu} fig-continue-lazos-anidados -->
+
+#### `break` en lazos anidados
+
+`break` termina únicamente el lazo más interno (`j`). La ejecución sigue en `print("Fin de fila")` y el lazo externo (`i`) continúa con su siguiente iteración.
+
+```{code-cell} ipython3
+"""break solo termina el lazo de j; el lazo de i sigue."""
+
+for i in range(2):
+    for j in range(3):
         if j == 2:
             break
         print(i, j)
     print("Fin de fila")
 ```
 
-
 :::::{tab-set}
 ::::{tab-item} Diagrama de flujo
 :sync: flujo
 :::{dibu}
-:label: fig-saltos-lazos-anidados
-:caption: Con `j == 0`, `continue` pasa al siguiente valor de `j`. Con `j == 2`, `break` lleva a `print("Fin de fila")` y el lazo de `i` sigue.
-:alt: La flecha de continue vuelve a la toma del próximo j. La de break sale del lazo interno y llega a print("Fin de fila").
+:label: fig-break-lazos-anidados
+:caption: Con `j == 2`, `break` corta el lazo de `j`, lleva a `print("Fin de fila")` y el lazo de `i` sigue.
+:alt: La flecha de break sale del lazo interno y llega a print("Fin de fila"), manteniendo activo el lazo externo.
 :align: center
 type: flowchart
 steps:
-  - for: '¿Queda un i en range(2)?'
+  - for: 'i in range(2)'
     do:
-      - for: '¿Queda un j en range(3)?'
+      - for: 'j in range(3)'
         do:
-          - if: 'j == 0'
-            then:
-              - continue: true
           - if: 'j == 2'
             then:
               - break: true
@@ -1154,13 +1210,10 @@ steps:
 :::{dibu}
 type: flowchart
 steps:
-  - for: '¿Queda un i en range(2)?'
+  - for: 'i in range(2)'
     do:
-      - for: '¿Queda un j en range(3)?'
+      - for: 'j in range(3)'
         do:
-          - if: 'j == 0'
-            then:
-              - continue: true
           - if: 'j == 2'
             then:
               - break: true
@@ -1171,8 +1224,8 @@ style: blockly
 ::::
 :::::
 
-Los bloques muestran cada `for` en su forma de `while`, con la misma pregunta del rombo: en Python son `for i in range(2):` y `for j in range(3):`. Ahí no hay flechas para `continue` y `break`: ambos actúan sobre el lazo que los contiene más de cerca.
-<!-- {dibu} fig-saltos-lazos-anidados -->
+En los bloques no hay flecha para `break`: sale del lazo que lo contiene más de cerca.
+<!-- {dibu} fig-break-lazos-anidados -->
 
 Para terminar ambos lazos, usamos una {term}`bandera`:
 
