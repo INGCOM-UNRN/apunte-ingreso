@@ -282,6 +282,27 @@ for nombre, lista in notas.items():
     print(nombre, "tiene", len(lista), "notas")
 ```
 
+:::{dibu}
+:label: fig-dict-lista-valor
+:caption: El diccionario `notas` asocia cada clave a una referencia a su propia lista en memoria.
+:align: center
+type: object_heap
+variant: python
+zones: false
+frames:
+  - function: "<módulo>"
+    vars:
+      - {name: notas, ref: D}
+objects:
+  - id: D
+    type: dict
+    fields:
+      - {name: "'Ana'", ref: L1}
+      - {name: "'Bruno'", ref: L2}
+  - {id: L1, type: list, items: [9, 8, 10]}
+  - {id: L2, type: list, items: [7, 6, 9]}
+:::
+
 (dict-funciones)=
 ## Diccionarios y funciones
 

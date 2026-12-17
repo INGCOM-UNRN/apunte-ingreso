@@ -31,6 +31,21 @@ La descomposición suele tener varios niveles de abstracción:
 Niveles de descomposición: desde la función principal hasta las funciones auxiliares
 ```
 
+:::{dibu}
+:label: fig-arbol-descomposicion
+:caption: Árbol de llamadas de `procesar_ventas_mensuales()`: la función principal coordina subfunciones de nivel medio.
+:align: center
+type: call_tree
+root:
+  call: "procesar_ventas_mensuales()"
+  children:
+    - call: "cargar_ventas()"
+    - call: "generar_reporte(ventas)"
+      children:
+        - call: "calcular_resumen(ventas)"
+    - call: "guardar_reporte(reporte)"
+:::
+
 ```python
 # NIVEL 1: Función de máximo nivel (orquestación)
 def procesar_ventas_mensuales():

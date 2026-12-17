@@ -301,27 +301,28 @@ from math import funcion_secreta  # ✗ no está en math
 
 Las excepciones están organizadas en una jerarquía (familia):
 
-```{mermaid}
-graph TD
-    A[BaseException<br/>Bisabuelo] --> B[Exception<br/>Abuelo]
-    A --> C[SystemExit]
-    A --> D[KeyboardInterrupt]
-    B --> E[ValueError]
-    B --> F[TypeError]
-    B --> G[LookupError]
-    B --> H[ArithmeticError]
-    G --> I[KeyError]
-    G --> J[IndexError]
-    H --> K[ZeroDivisionError]
-    
-    style A fill:#f9f,stroke:#333,stroke-width:2px
-    style B fill:#bbf,stroke:#333,stroke-width:2px
-    style E fill:#bfb,stroke:#333,stroke-width:1px
-    style F fill:#bfb,stroke:#333,stroke-width:1px
-    style I fill:#ffb,stroke:#333,stroke-width:1px
-    style J fill:#ffb,stroke:#333,stroke-width:1px
-    style K fill:#ffb,stroke:#333,stroke-width:1px
-```
+:::{dibu}
+:label: fig-familia-excepciones
+:caption: Jerarquía simplificada de excepciones estándar de Python.
+:align: center
+type: tree
+root:
+  value: "BaseException"
+  children:
+    - value: "SystemExit"
+    - value: "KeyboardInterrupt"
+    - value: "Exception"
+      children:
+        - value: "ValueError"
+        - value: "TypeError"
+        - value: "LookupError"
+          children:
+            - value: "KeyError"
+            - value: "IndexError"
+        - value: "ArithmeticError"
+          children:
+            - value: "ZeroDivisionError"
+:::
 
 ```{tip}
 ¿Por qué importa la jerarquía? Porque podés capturar "familias" completas:
@@ -781,6 +782,17 @@ try:
 except ValueError as e:
     print(f"✗ Error de validación: {e}")
 ```
+
+:::{dibu}
+:label: fig-propagacion-raise
+:caption: `validar_edad(-5)` lanza `ValueError`; la excepción sube por la pila hasta el `except ValueError` del módulo principal.
+:align: center
+type: exception_flow
+exception: "ValueError"
+frames:
+  - {name: "<módulo>", catches: "ValueError"}
+  - {name: "validar_edad(-5)", raises: "ValueError"}
+:::
 
 ### Ejemplos Prácticos
 

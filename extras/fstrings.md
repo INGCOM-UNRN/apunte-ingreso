@@ -103,16 +103,20 @@ La anatomía de una f-string es simple:
 Anatomía de una f-string: prefijo f, comillas, expresiones entre llaves
 ```
 
-% hijitus: no
-```python
-f"Texto literal {expresion_python} más texto"
-│  └─────────────┘ └──────────────┘ └────────┘
-│        │                │             │
-│        │                │             └─ Texto normal
-│        │                └─────────────── Expresión evaluada
-│        └────────────────────────────── Texto literal
-└─────────────────────────────────────── Prefijo 'f' (requerido)
-```
+:::{dibu}
+:label: fig-fstring-anatomia-dibu
+:caption: Partes de una f-string en Python: prefijo `f`, texto literal y expresión entre llaves.
+:align: center
+type: code_anatomy
+lang: python
+code: |
+  f"Texto literal {expresion_python} más texto"
+annotations:
+  - {line: 1, match: "f", label: "Prefijo f", pos: top}
+  - {line: 1, match: "Texto literal ", label: "Texto literal", pos: bottom}
+  - {line: 1, match: "{expresion_python}", label: "Expresión evaluada", pos: top}
+  - {line: 1, match: " más texto", label: "Texto normal", pos: bottom}
+:::
 
 ### Primeros Pasos
 
@@ -379,6 +383,24 @@ titulo = "PYTHON"
 print(f"{titulo:=^30}")    # ============PYTHON============
 print(f"{titulo:*^30}")    # ************PYTHON************
 ```
+
+:::{dibu}
+:label: fig-fstring-relleno
+:caption: Grilla de ancho fijo mostrando alineación y carácter de relleno en f-strings.
+:align: center
+- type: format_grid
+  expr: 'f"{42:0>5}"'
+  width: 5
+  align: right
+  fill: "0"
+  output: "00042"
+- type: format_grid
+  expr: 'f"{42:*^10}"'
+  width: 10
+  align: center
+  fill: "*"
+  output: "****42****"
+:::
 
 ### Casos de Uso Prácticos
 
