@@ -1,6 +1,6 @@
 ---
 title: Fundamentos de Programación en Python
-short_title: 1 - Fundamentos
+short_title: Fundamentos
 subtitle: Introducción a la programación, variables, tipos de datos y operadores.
 ---
 
@@ -345,7 +345,14 @@ Python muestra un solo error por vez. Además, el `SyntaxError` de la línea 2 a
 
 Imaginate que tenés muchas cajas para guardar cosas. Cada caja tiene una **etiqueta** con un nombre (como "juguetes", "libros", "ropa") y **adentro** guardás algo específico. Una {term}`variable` en programación es exactamente eso: una caja con un nombre donde guardás información.
 
-![Variables como cajas](./1_fundamentos/variable_caja.svg)
+```{figure} ./1_fundamentos/variable_caja.svg
+:label: fig-variable-caja
+:alt: Variables como cajas
+:align: center
+:width: 90%
+
+Variables como cajas.
+```
 
 ::::{tip} Analogía del mundo real
 
@@ -548,7 +555,14 @@ Así como en el mundo real usamos diferentes tipos de información (números par
 
 Python tiene cuatro tipos básicos que son los "bloques de construcción" de cualquier programa:
 
-![Tipos de datos en Python](./1_fundamentos/tipos_datos.svg)
+```{figure} ./1_fundamentos/tipos_datos.svg
+:label: fig-tipos-datos
+:alt: Tipos de datos en Python
+:align: center
+:width: 90%
+
+Tipos de datos en Python.
+```
 
 Veamos cada uno en detalle:
 
@@ -890,7 +904,14 @@ Las comillas mandan: `"5"` y `"True"` son textos aunque parezcan un número y un
 
 Los {term}`operadores <Operador>` son símbolos que le dicen a Python qué operación matemática querés hacer. Es como los botones de una calculadora: cada uno hace algo diferente (sumar, restar, multiplicar, etc.).
 
-![Operadores Aritméticos en Python](./1_fundamentos/operadores_aritmeticos.svg)
+```{figure} ./1_fundamentos/operadores_aritmeticos.svg
+:label: fig-operadores-aritmeticos
+:alt: Operadores Aritméticos en Python
+:align: center
+:width: 90%
+
+Operadores aritméticos en Python.
+```
 
 Python tiene los {term}`operadores <Operador>` que ya conocés de matemática, ¡y algunos extras muy útiles!
 
@@ -966,7 +987,14 @@ Cuando tenés varias operaciones en una misma expresión, Python necesita saber 
 
 Python sigue el orden matemático estándar que aprendiste en la escuela (PEMDAS):
 
-![Orden de Precedencia](./1_fundamentos/precedencia_operadores.svg)
+```{figure} ./1_fundamentos/precedencia_operadores.svg
+:label: fig-precedencia-operadores
+:alt: Orden de Precedencia
+:align: center
+:width: 90%
+
+Orden de precedencia de los operadores.
+```
 
 :::{important} La regla PEMDAS
 1. **P**aréntesis → Primero lo que está entre `( )`.
@@ -1104,7 +1132,14 @@ Los **operadores de comparación** comparan dos valores y te dicen si algo es ve
 
 Estos operadores **siempre** devuelven un valor booleano: `True` o `False`.
 
-![Operadores Relacionales](./1_fundamentos/operadores_comparacion.svg)
+```{figure} ./1_fundamentos/operadores_comparacion.svg
+:label: fig-operadores-comparacion
+:alt: Operadores Relacionales
+:align: center
+:width: 90%
+
+Operadores relacionales.
+```
 
 :::{tip} Pensalo así
 Cada comparación es una **pregunta** que Python responde con verdadero o falso:
@@ -1226,7 +1261,14 @@ print("Hola" == "hola")
 
 A veces necesitás verificar **múltiples** cosas al mismo tiempo. Por ejemplo: "¿Puedo conducir?" → Necesitás tener 18 años **Y** tener licencia. Acá es donde entran los **operadores lógicos**: te permiten combinar varias condiciones (varios `True`/`False`) en una sola respuesta.
 
-![Operadores Lógicos](./1_fundamentos/operadores_logicos.svg)
+```{figure} ./1_fundamentos/operadores_logicos.svg
+:label: fig-operadores-logicos
+:alt: Operadores Lógicos
+:align: center
+:width: 90%
+
+Operadores lógicos.
+```
 
 Son solo tres, pero muy poderosos:
 
@@ -1658,7 +1700,14 @@ print(celsius, "°C son", fahrenheit, "°F")
 
 A veces tenés información en un tipo, pero necesitás usarla como otro. Por ejemplo: el usuario ingresa su edad como texto (`"18"`), pero vos necesitás un número (`18`) para hacer cálculos. Ahí es donde entra la **conversión de tipos** (o {term}`cast`).
 
-![Conversión de Tipos](./1_fundamentos/conversion_tipos.svg)
+```{figure} ./1_fundamentos/conversion_tipos.svg
+:label: fig-conversion-tipos
+:alt: Conversión de Tipos
+:align: center
+:width: 90%
+
+Conversión de tipos.
+```
 
 :::{important} ¿Cuándo necesitás convertir?
 El caso más común es con `input()`:
