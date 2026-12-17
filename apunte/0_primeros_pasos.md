@@ -243,7 +243,7 @@ Agregá dos ejemplos concretos de entrada y salida, uno con descuento y otro sin
 Estos son los símbolos fundamentales. Cada uno tiene una forma distinta, así que, de un vistazo, se sabe qué clase de paso es:
 
 (fig-simbolos-flujo)=
-:::::{grid} 1 2 2 3
+:::::{grid} 1 2 2 2
 
 ::::{grid-item-card} Óvalo: inicio y fin
 Marcan dónde empieza y dónde termina el algoritmo. Hay un solo inicio y un solo fin.
@@ -262,8 +262,8 @@ Un cálculo o una asignación: guarda un valor en una variable.
 
 :::{dibu}
 type: flowchart
-start: false
-end: false
+start: "..."
+end: "..."
 steps:
   - "suma ⟸ a + b"
 :::
@@ -274,8 +274,8 @@ Lee un dato del usuario (`LEER`) o le muestra un resultado (`MOSTRAR`).
 
 :::{dibu}
 type: flowchart
-start: false
-end: false
+start: "..."
+end: "..."
 steps:
   - {io: "LEER numero"}
   - {io: "MOSTRAR numero"}
@@ -287,8 +287,8 @@ Una pregunta por sí o por no. El camino se divide en dos y las ramas se vuelven
 
 :::{dibu}
 type: flowchart
-start: false
-end: false
+start: "..."
+end: "..."
 steps:
   - if: "¿edad >= 18?"
     then:
@@ -303,8 +303,8 @@ La misma pregunta, pero con una flecha que vuelve: mientras la respuesta sea sí
 
 :::{dibu}
 type: flowchart
-start: false
-end: false
+start: "..."
+end: "..."
 steps:
   - while: "¿contador <= 5?"
     do:
@@ -327,9 +327,11 @@ steps:
 
 Al guardar un valor, o resultado de expresión, utilizaremos `⟸` para distinguirlo del uso en las comparaciones.
 
-:::{important} Guardaespacio y delimitadores
+:::{important} Elipsis (`...`) y delimitadores
 
-1. **Guardaespacio (`...`):** Los puntos suspensivos actúan como un *placeholder* o guardaespacio en los "Símbolos del {term}`lazo`". Indican la existencia de un bloque de instrucciones arbitrario. (Los `...` no son parte del pseudocódigo, simplemente una llamada a que _puede ir ahí_).
+1. **Elipsis (`...`):** Los puntos suspensivos actúan como un *placeholder* o guardaespacio en dos casos:
+   - **Dentro de una estructura o bloque:** indican que ahí van una o más instrucciones que omitimos para enfocarnos en el símbolo o la estructura (no forman parte del pseudocódigo).
+   - **En el inicio o el fin de un diagrama de flujo:** cuando mostramos solo un **fragmento** de un algoritmo, los óvalos con `...` indican que hay pasos antes o después de ese tramo, sin necesidad de dibujar el programa completo desde `INICIO` hasta `FIN`.
 
 2. **Delimitadores de Alcance (`FIN`, `SINO`):** En pseudocódigo lineal, cláusulas como `FIN_SI` o `FIN_MIENTRAS` son obligatorias para definir el alcance (*scope*) léxico de la estructura. A diferencia de los diagramas de flujo (donde las flechas indican el cierre) o lenguajes como Python (que usan indentación), estos delimitadores evitan la ambigüedad sintáctica, especialmente al anidar múltiples estructuras de decisión o iteración. 
 
@@ -370,8 +372,8 @@ Cada flecha se convierte en un encastre: los bloques se ejecutan de arriba hacia
 
 :::{dibu}
 type: flowchart
-start: false
-end: false
+start: "..."
+end: "..."
 steps:
   - {io: "LEER a"}
   - "doble ⟸ a * 2"
@@ -380,8 +382,8 @@ steps:
 
 :::{dibu}
 type: flowchart
-start: false
-end: false
+start: "..."
+end: "..."
 style: blockly
 steps:
   - {io: "LEER a"}
@@ -400,8 +402,8 @@ La rama "Sí" queda dentro del bloque `if`. Lo que viene después de la unión d
 :sync: flujo
 :::{dibu}
 - type: flowchart
-  start: false
-  end: false
+  start: "..."
+  end: "..."
   steps:
     - if: "nota >= 4"
       then:
@@ -419,8 +421,8 @@ La rama "Sí" queda dentro del bloque `if`. Lo que viene después de la unión d
 :sync: bloques
 :::{dibu}
 - type: flowchart
-  start: false
-  end: false
+  start: "..."
+  end: "..."
   style: blockly
   steps:
     - if: "nota >= 4"
@@ -428,7 +430,8 @@ La rama "Sí" queda dentro del bloque `if`. Lo que viene después de la unión d
         - {io: "MOSTRAR Aprobado"}
     - {io: "MOSTRAR Fin del examen"}
 - type: number_line
-  label: "nota"
+  label: "nota"  start: "..."
+  end: "..."
   range: [0, 10]
   step: 1
   intervals:
@@ -446,8 +449,8 @@ La rama "Sí" va en el hueco del `if` y la rama "No" en el del `else`.
 :sync: flujo
 :::{dibu}
 - type: flowchart
-  start: false
-  end: false
+  start: "..."
+  end: "..."
   steps:
     - if: "n > 0"
       then:
@@ -471,8 +474,8 @@ La rama "Sí" va en el hueco del `if` y la rama "No" en el del `else`.
 :sync: bloques
 :::{dibu}
 - type: flowchart
-  start: false
-  end: false
+  start: "..."
+  end: "..."
   style: blockly
   steps:
     - if: "n > 0"
@@ -503,8 +506,8 @@ La flecha que vuelve al rombo no se dibuja: el bloque `while` ya indica que su c
 
 :::{dibu}
 type: flowchart
-start: false
-end: false
+start: "..."
+end: "..."
 steps:
   - while: "n > 0"
     do:
@@ -514,8 +517,8 @@ steps:
 
 :::{dibu}
 type: flowchart
-start: false
-end: false
+start: "..."
+end: "..."
 style: blockly
 steps:
   - while: "n > 0"
@@ -768,8 +771,8 @@ El rombo y sus dos ramas son un solo bloque `if` con dos huecos. `MOSTRAR mayor`
 
 :::{dibu}
 type: flowchart
-start: false
-end: false
+start: "..."
+end: "..."
 style: blockly
 steps:
   - {io: "LEER a, b"}
