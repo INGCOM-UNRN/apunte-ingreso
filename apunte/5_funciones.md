@@ -8,6 +8,7 @@ subtitle: Definición, parámetros, scope, documentación y buenas prácticas.
 # Funciones
 
 :::{note} En este capítulo
+
 **Vas a poder:**
 - Definir funciones y llamarlas con argumentos.
 - Devolver resultados con `return` y distinguirlo de `print()`.
@@ -18,7 +19,9 @@ subtitle: Definición, parámetros, scope, documentación y buenas prácticas.
 **Antes de empezar:** los {ref}`capítulos 1 a 4 <estructuras-datos>`.
 
 **Tiempo estimado:** 5 a 7 horas.
+
 :::
+<!-- {note} En este capítulo -->
 
 ---
 
@@ -27,26 +30,38 @@ subtitle: Definición, parámetros, scope, documentación y buenas prácticas.
 ::::{grid} 1 1 2 2
 
 :::{grid-item-card} Analogía: La Máquina Mágica
-Imaginate que tenés una **máquina mágica** que hace algo específico. Le ponés ingredientes (los {term}`argumentos <Argumento>`), la máquina hace su trabajo, y te devuelve un resultado.
 
-Por ejemplo: una licuadora es como una función. Le das frutas (argumentos), apretás el botón (llamás a la función), y te devuelve un licuado ({term}`valor de retorno`).
+Imaginate que tenés una **máquina mágica** que hace algo específico. Le ponés
+ingredientes (los {term}`argumentos <Argumento>`), la máquina hace su trabajo, y
+te devuelve un resultado.
+
+Por ejemplo: una licuadora es como una función. Le das frutas (argumentos),
+apretás el botón (llamás a la función), y te devuelve un licuado ({term}`valor de retorno`).
+
 :::
+<!-- {grid-item-card} Analogía: La Máquina Mágica -->
 
 :::{grid-item-card} En Programación
+
 Una {term}`función` es un bloque de código que:
 1. Tiene un **nombre** para identificarla.
 2. Puede recibir **datos de entrada** (parámetros).
 3. Realiza una **tarea específica**.
 4. Puede **devolver un resultado**.
 5. Se puede **reutilizar** todas las veces que quieras.
+
 :::
+<!-- {grid-item-card} En Programación -->
+
 ::::
+<!-- {grid} 1 1 2 2 -->
 
 ### ¿Por qué Usar Funciones?
 
 Sin funciones, tu código se vería así:
 
-```python
+```{code-block} python
+:linenos:
 # Calcular promedio del primer examen
 suma1 = 7 + 8 + 9
 cantidad1 = 3
@@ -64,12 +79,15 @@ suma3 = 9 + 9 + 10
 cantidad3 = 3
 promedio3 = suma3 / cantidad3
 print(f"Promedio examen 3: {promedio3}")
+
 ```
+<!-- {code-block} python -->
 
 Con funciones, es mucho más simple:
 
 % chequeo: omitir
-```python
+```{code-block} python
+:linenos:
 def calcular_promedio(notas):
     """Calcula el promedio de una lista de notas."""
     if not notas:
@@ -80,36 +98,48 @@ def calcular_promedio(notas):
 print(f"Promedio examen 1: {calcular_promedio([7, 8, 9])}")
 print(f"Promedio examen 2: {calcular_promedio([6, 7, 8])}")
 print(f"Promedio examen 3: {calcular_promedio([9, 9, 10])}")
+
 ```
+<!-- {code-block} python -->
 
 :::{important} Ventajas de las Funciones
+
 - **Reutilización**: Escribís el código una sola vez.
 - **Organización**: Código más limpio y fácil de leer.
 - **Mantenimiento**: Si hay que cambiar algo, lo hacés en un solo lugar.
 - **Menos errores**: Código probado y reutilizado es más confiable.
-- **Colaboración**: Varios programadores pueden trabajar en diferentes funciones.
+- **Colaboración**: Varios programadores pueden trabajar en diferentes
+  funciones.
 - **Modularidad**: Dividís problemas grandes en piezas pequeñas.
+
 :::
+<!-- {important} Ventajas de las Funciones -->
 
 (definir-funciones)=
 ## Definir y Llamar Funciones
 
 ### Tu Primera Función 
 
-Empecemos con lo más simple. Para crear una {term}`función`, usamos la palabra mágica `def` (de “definir”):
+Empecemos con lo más simple. Para crear una {term}`función`, usamos la palabra
+mágica `def` (de “definir”):
 
-```python
+``` python
 def saludar():
     """Imprime un saludo amigable."""
     print("¡Hola! Bienvenido/a a Python")
 ```
+<!-- python -->
 
-¡Felicitaciones! Acabás de crear tu primera función. Pero… ¿Por qué no pasa nada?
+¡Felicitaciones! Acabás de crear tu primera función. Pero… ¿Por qué no pasa
+nada?
 
 :::{note} ¿Por qué no imprime nada?
-Porque **definir** una {term}`función` es como escribir una receta en un libro de cocina. La receta existe, pero no se cocina automáticamente. Para que funcione, tenés que **llamarla**:
 
-```python
+Porque **definir** una {term}`función` es como escribir una receta en un libro
+de cocina. La receta existe, pero no se cocina automáticamente. Para que
+funcione, tenés que **llamarla**:
+
+``` python
 def saludar():
     """Imprime un saludo amigable."""
     print("¡Hola! Bienvenido/a a Python")
@@ -117,20 +147,25 @@ def saludar():
 # Ahora sí, llamamos a la función
 saludar()  # Esto ejecuta el código dentro de la función
 ```
+<!-- python -->
+
 :::
+<!-- {note} ¿Por qué no imprime nada? -->
 
 ### Anatomía de una Función
 
 Veamos de qué partes está hecha una {term}`función`:
 
-```{figure} ./5_funciones/funcion_basica.svg
+:::{figure} ./5_funciones/funcion_basica.svg
 :name: fig-funcion-basica
 :alt: Anatomía de una función
 :align: center
 :width: 90%
 
 Componentes de una función en Python
-```
+
+:::
+<!-- {figure} ./5_funciones/funcion_basica.svg -->
 
 :::{dibu}
 :label: fig-anatomia-funcion-dibu
@@ -149,11 +184,14 @@ annotations:
   - {line: 1, match: "nombre", label: "Parámetro", pos: bottom}
   - {line: 1, match: 'saludo="Hola"', label: "Por defecto", pos: bottom}
   - {line: 3, match: "return mensaje", label: "Valor devuelto", pos: right}
+
 :::
+<!-- {dibu} -->
 
 ::::{grid} 1 1 2 2
 
 :::{grid-item-card} Componentes Esenciales
+
 **1. Palabra clave `def`**
 Indica que vas a definir una {term}`función`.
 
@@ -165,9 +203,12 @@ Contienen los parámetros (si los hay).
 
 **4. Dos puntos `:`**
 Marcan el inicio del bloque de código.
+
 :::
+<!-- {grid-item-card} Componentes Esenciales -->
 
 :::{grid-item-card} Componentes Opcionales
+
 **5. {term}`docstring`**
 Texto entre `"""` que explica qué hace la función.
 
@@ -176,14 +217,21 @@ Código indentado que se ejecuta cuando llamás a la función.
 
 **7. Return**
 Devuelve un valor (lo veremos más adelante).
+
 :::
+<!-- {grid-item-card} Componentes Opcionales -->
+
 ::::
+<!-- {grid} 1 1 2 2 -->
 
 ### Ejemplo Paso a Paso
 
-Veamos un ejemplo completo desde la definición hasta el uso de una función. Este ejemplo muestra cómo definir una función simple sin parámetros que imprime un mensaje decorado, y luego cómo llamarla para ejecutar su código.
+Veamos un ejemplo completo desde la definición hasta el uso de una función. Este
+ejemplo muestra cómo definir una función simple sin parámetros que imprime un
+mensaje decorado, y luego cómo llamarla para ejecutar su código.
 
-```python
+```{code-block} python
+:linenos:
 # Paso 1: Definir la función
 def mostrar_bienvenida():
     """Muestra un mensaje de bienvenida decorado."""
@@ -194,12 +242,16 @@ def mostrar_bienvenida():
 
 # Paso 2: Llamar la función (ejecutarla)
 mostrar_bienvenida()
+
 ```
+<!-- {code-block} python -->
 
 :::{tip} Podés Llamarla Múltiples Veces
+
 Una vez que definiste la función, podés usarla todas las veces que quieras:
 
-```python
+```{code-block} python
+:linenos:
 def aplaudir():
     """Muestra un aplauso."""
     print("¡Bien hecho!")
@@ -210,23 +262,31 @@ aplaudir()
 aplaudir()
 print("¡Lo lograste!")
 aplaudir()
+
 ```
+<!-- {code-block} python -->
+
 :::
+<!-- {tip} Podés Llamarla Múltiples Veces -->
 
 ### Flujo de Ejecución
 
-Cuando llamás a una función, el programa “salta” al código de la función, lo ejecuta, y luego vuelve:
+Cuando llamás a una función, el programa “salta” al código de la función, lo
+ejecuta, y luego vuelve:
 
-```{figure} ./5_funciones/flujo_funcion.svg
+:::{figure} ./5_funciones/flujo_funcion.svg
 :name: fig-flujo-funcion
 :alt: Flujo de ejecución de una función
 :align: center
 :width: 90%
 
 Cómo fluye la ejecución cuando llamás a una función
-```
 
-```python
+:::
+<!-- {figure} ./5_funciones/flujo_funcion.svg -->
+
+```{code-block} python
+:linenos:
 def contar_hasta_tres():
     """Cuenta del 1 al 3."""
     print("  → Estoy dentro de la función")
@@ -240,7 +300,9 @@ print("Voy a llamar a la función...")
 contar_hasta_tres()  # Aquí "salta" a la función
 print("Volví del la función")
 print("Fin del programa")
+
 ```
+<!-- {code-block} python -->
 
 :::{dibu}
 :label: fig-pila-llamadas-funcion
@@ -250,21 +312,30 @@ type: call_stack
 frames:
   - {function: "<módulo>", vars: []}
   - {function: "contar_hasta_tres()", vars: []}
+
 :::
+<!-- {dibu} -->
 
 :::{important} Observá el Flujo
+
 1. El programa ejecuta línea por línea.
 2. Cuando llega a `contar_hasta_tres()`, **salta** a la función.
 3. Ejecuta todo el código dentro de la función.
 4. Cuando termina, **vuelve** justo después de donde fue llamada.
 5. Continúa con el resto del programa.
+
 :::
+<!-- {important} Observá el Flujo -->
 
 ### Ejercicio Práctico: Jugá con Funciones
 
-Ahora que entendés los conceptos básicos, es momento de practicar. Este ejercicio te permite combinar múltiples funciones para crear un programa más complejo. Experimentá modificando los valores, agregando nuevas funciones, o cambiando el orden de las llamadas para ver cómo afecta el resultado.
+Ahora que entendés los conceptos básicos, es momento de practicar. Este
+ejercicio te permite combinar múltiples funciones para crear un programa más
+complejo. Experimentá modificando los valores, agregando nuevas funciones, o
+cambiando el orden de las llamadas para ver cómo afecta el resultado.
 
-```python
+```{code-block} python
+:linenos:
 def dibujar_separador():
     """Dibuja una línea decorativa."""
     print("=" * 40)
@@ -280,15 +351,19 @@ mostrar_titulo("MI PRIMER PROGRAMA")
 print("Este programa usa funciones")
 print("para organizar mejor el código")
 dibujar_separador()
+
 ```
+<!-- {code-block} python -->
 
 ### Para practicar
 
-````{exercise}
+::::{exercise}
 :label: ej-fn-flujo
+
 ¿Qué muestra este programa? ¿Y si se borran las dos líneas `saludar()`?
 
-```python
+```{code-block} python
+:linenos:
 def saludar():
     print("Hola")
 
@@ -296,21 +371,30 @@ print("Inicio")
 saludar()
 saludar()
 print("Fin")
-```
-````
 
-````{solution} ej-fn-flujo
+```
+<!-- {code-block} python -->
+
+::::
+<!-- {exercise} -->
+
+::::{solution} ej-fn-flujo
 :class: dropdown
 
-```text
+``` text
 Inicio
 Hola
 Hola
 Fin
 ```
+<!-- text -->
 
-El `def` sólo **define** la función: no ejecuta su contenido. Por eso, sin las dos llamadas, el programa muestra únicamente `Inicio` y `Fin`. Con `F11` en hijitus podés ver cómo la ejecución entra a la función en cada llamada y vuelve.
-````
+El `def` sólo **define** la función: no ejecuta su contenido. Por eso, sin las
+dos llamadas, el programa muestra únicamente `Inicio` y `Fin`. Con `F11` en
+hijitus podés ver cómo la ejecución entra a la función en cada llamada y vuelve.
+
+::::
+<!-- {solution} ej-fn-flujo -->
 
 ---
 
@@ -319,9 +403,12 @@ El `def` sólo **define** la función: no ejecuta su contenido. Por eso, sin las
 
 ### Funciones que Reciben Información
 
-Las {term}`funciones <Función>` son más útiles cuando pueden trabajar con diferentes datos. Es como una licuadora: podés ponerle diferentes frutas cada vez.
+Las {term}`funciones <Función>` son más útiles cuando pueden trabajar con
+diferentes datos. Es como una licuadora: podés ponerle diferentes frutas cada
+vez.
 
-```python
+```{code-block} python
+:linenos:
 def saludar_persona(nombre):
     """Saluda a una persona por su nombre."""
     print(f"¡Hola, {nombre}! ¿Cómo estás?")
@@ -330,30 +417,38 @@ def saludar_persona(nombre):
 saludar_persona("Ana")
 saludar_persona("Bruno")
 saludar_persona("Carlos")
+
 ```
+<!-- {code-block} python -->
 
 :::{note} Vocabulario Importante
 
 **Parámetro** = La “casilla” donde va a entrar el dato (en la definición).
-```python
+``` python
 def saludar(nombre):  # ← "nombre" es el PARÁMETRO
     print(f"Hola, {nombre}")
 ```
+<!-- python -->
 
 **Argumento** = El dato real que le pasás (en la llamada).
 % hijitus: no
-```python
+``` python
 saludar("Ana")  # ← "Ana" es el ARGUMENTO
 ```
+<!-- python -->
 
-**Pensalo así**: El parámetro es como un molde, el argumento es lo que ponés en ese molde.
+**Pensalo así**: El parámetro es como un molde, el argumento es lo que ponés en
+ese molde.
+
 :::
+<!-- {note} Vocabulario Importante -->
 
 ### Múltiples Parámetros
 
 Una función puede recibir varios datos a la vez:
 
-```python
+```{code-block} python
+:linenos:
 def presentar_persona(nombre, edad, ciudad):
     """Presenta a una persona con todos sus datos."""
     print(f"Te presento a {nombre}")
@@ -362,22 +457,27 @@ def presentar_persona(nombre, edad, ciudad):
 
 presentar_persona("Ana", 20, "Buenos Aires")
 presentar_persona("Bruno", 22, "Córdoba")
-```
 
-```{figure} ./5_funciones/parametros_tipos.svg
+```
+<!-- {code-block} python -->
+
+:::{figure} ./5_funciones/parametros_tipos.svg
 :name: fig-parametros-tipos
 :alt: Tipos de parámetros y argumentos
 :align: center
 :width: 95%
 
 Diferentes formas de pasar argumentos a una función
-```
+
+:::
+<!-- {figure} ./5_funciones/parametros_tipos.svg -->
 
 ### Tipo 1: {term}`Argumentos Posicionales <Argumento posicional>`
 
 Los argumentos se pasan **en orden**. La posición importa:
 
-```python
+```{code-block} python
+:linenos:
 def restar(a, b):
     """Resta b de a."""
     resultado = a - b
@@ -386,10 +486,14 @@ def restar(a, b):
 
 restar(10, 3)   # 10 - 3 = 7
 restar(3, 10)   # 3 - 10 = -7  ← ¡Orden diferente, resultado diferente!
+
 ```
+<!-- {code-block} python -->
 
 :::{warning} ¡El Orden Importa!
-```python
+
+```{code-block} python
+:linenos:
 def describir_mascota(nombre, tipo, edad):
     """Describe una mascota."""
     print(f"{nombre} es un {tipo} de {edad} años")
@@ -401,14 +505,19 @@ describir_mascota("Firulais", "perro", 5)
 # Orden incorrecto
 describir_mascota("perro", 5, "Firulais")
 # perro es un 5 de Firulais años ✗
+
 ```
+<!-- {code-block} python -->
+
 :::
+<!-- {warning} ¡El Orden Importa! -->
 
 ### Tipo 2: {term}`Argumentos con Nombre <Argumento con nombre>` (Keyword Arguments)
 
 Podés especificar qué argumento va a qué parámetro usando su nombre:
 
-```python
+```{code-block} python
+:linenos:
 def hacer_pizza(tamaño, ingrediente, extra_queso):
     """Prepara una pizza personalizada."""
     print(f"Pizza {tamaño}")
@@ -419,16 +528,20 @@ def hacer_pizza(tamaño, ingrediente, extra_queso):
 hacer_pizza(tamaño="grande", ingrediente="pepperoni", extra_queso=True)
 hacer_pizza(extra_queso=False, ingrediente="jamón", tamaño="mediana")
 hacer_pizza(ingrediente="hongos", tamaño="chica", extra_queso=True)
+
 ```
+<!-- {code-block} python -->
 
 :::{tip} ¿Cuándo Usar Keyword Arguments?
+
 Son especialmente útiles cuando:
 - ✓ Hay muchos parámetros.
 - ✓ Algunos tienen valores por defecto.
 - ✓ Querés que el código sea más legible.
 
 % hijitus: no
-```python
+```{code-block} python
+:linenos:
 # Difícil de entender
 conectar("localhost", 8080, True, False, 30, "utf-8")
 
@@ -441,14 +554,19 @@ conectar(
     timeout=30,
     encoding="utf-8"
 )
+
 ```
+<!-- {code-block} python -->
+
 :::
+<!-- {tip} ¿Cuándo Usar Keyword Arguments? -->
 
 ### Tipo 3: Mezclar Posicionales y con Nombre
 
 Podés combinar ambos estilos, pero los posicionales **siempre van primero**:
 
-```python
+```{code-block} python
+:linenos:
 def registrar_usuario(nombre, email, edad, premium, notificaciones):
     """Registra un nuevo usuario."""
     print(f"Usuario: {nombre}")
@@ -465,22 +583,32 @@ registrar_usuario("Bruno", "bruno@mail.com", 22, True, False)
 
 # ✓ También correcto: todos con nombre
 registrar_usuario(nombre="Carlos", email="carlos@mail.com", edad=21, premium=True, notificaciones=True)
+
 ```
+<!-- {code-block} python -->
 
 :::{error} ✗ Error Común
+
 % hijitus: no
-```python
+``` python
 # ✗ MAL: keyword antes de posicionales
 registrar_usuario(nombre="Ana", "ana@mail.com", 20, False, True)
 # SyntaxError: positional argument follows keyword argument
 ```
+<!-- python -->
+
 :::
+<!-- {error} ✗ Error Común -->
 
 ### Ejemplo Práctico: Calculadora
 
-Veamos un ejemplo que combina todo lo aprendido: múltiples parámetros y cálculos internos. Esta función calcula y muestra el área y el perímetro de un rectángulo. En la próxima sección vas a ver cómo hacer que una función **devuelva** sus resultados en lugar de mostrarlos.
+Veamos un ejemplo que combina todo lo aprendido: múltiples parámetros y cálculos
+internos. Esta función calcula y muestra el área y el perímetro de un
+rectángulo. En la próxima sección vas a ver cómo hacer que una función
+**devuelva** sus resultados en lugar de mostrarlos.
 
-```python
+```{code-block} python
+:linenos:
 def calcular_rectangulo(base, altura):
     """Calcula área y perímetro de un rectángulo.
     
@@ -498,16 +626,20 @@ def calcular_rectangulo(base, altura):
 # Usar la función
 calcular_rectangulo(5, 3)
 calcular_rectangulo(base=10, altura=7)
+
 ```
+<!-- {code-block} python -->
 
 ### Para practicar
 
-````{exercise}
+::::{exercise}
 :label: ej-fn-argumentos
+
 ¿Qué muestra cada llamada? Una de ellas termina con un error: ¿cuál, y qué dice?
 
 % hijitus: no
-```python
+```{code-block} python
+:linenos:
 def describir(nombre, edad):
     print(nombre, "tiene", edad, "años")
 
@@ -515,22 +647,31 @@ describir("Ana", 20)
 describir(20, "Ana")
 describir(edad=20, nombre="Ana")
 describir("Ana")
-```
-````
 
-````{solution} ej-fn-argumentos
+```
+<!-- {code-block} python -->
+
+::::
+<!-- {exercise} -->
+
+::::{solution} ej-fn-argumentos
 :class: dropdown
 
-```text
+``` text
 Ana tiene 20 años
 20 tiene Ana años
 Ana tiene 20 años
 ```
+<!-- text -->
 
-- La segunda llamada no da error, pero el resultado no tiene sentido: los argumentos posicionales se asignan **en orden**, sin mirar qué significan.
+- La segunda llamada no da error, pero el resultado no tiene sentido: los
+  argumentos posicionales se asignan **en orden**, sin mirar qué significan.
 - Con nombres, el orden no importa.
-- La última termina con `TypeError: describir() missing 1 required positional argument: 'edad'`: falta un argumento.
-````
+- La última termina con `TypeError: describir() missing 1 required positional
+  argument: 'edad'`: falta un argumento.
+
+::::
+<!-- {solution} ej-fn-argumentos -->
 
 ---
 
@@ -539,12 +680,15 @@ Ana tiene 20 años
 
 ### print() vs return: ¿Cuál es la Diferencia?
 
-Esta es una de las confusiones más comunes cuando empezás con funciones. ¡Miremos la diferencia!
+Esta es una de las confusiones más comunes cuando empezás con funciones.
+¡Miremos la diferencia!
 
 ::::{grid} 1 1 2 2
 
 :::{grid-item-card} print() - Solo Muestra
-```python
+
+```{code-block} python
+:linenos:
 def sumar_con_print(a, b):
     resultado = a + b
     print(resultado)  # Solo lo muestra
@@ -553,15 +697,21 @@ total = sumar_con_print(5, 3)
 # Muestra: 8
 print(total)
 # Muestra: None ← ¡No retorna nada!
+
 ```
+<!-- {code-block} python -->
 
 ✗ No podés usar el resultado.  
 ✗ Solo sirve para ver en pantalla.  
 ✗ Se pierde el valor.
+
 :::
+<!-- {grid-item-card} print() - Solo Muestra -->
 
 :::{grid-item-card} return - Devuelve el Valor
-```python
+
+```{code-block} python
+:linenos:
 def sumar_con_return(a, b):
     resultado = a + b
     return resultado  # Lo devuelve
@@ -570,13 +720,19 @@ total = sumar_con_return(5, 3)
 # No muestra nada (pero guarda el valor)
 print(total)
 # Muestra: 8
+
 ```
+<!-- {code-block} python -->
 
 ✓ Podés usar el resultado.  
 ✓ Guardás el valor en una variable.  
 ✓ Podés hacer operaciones con él.
+
 :::
+<!-- {grid-item-card} return - Devuelve el Valor -->
+
 ::::
+<!-- {grid} 1 1 2 2 -->
 
 :::{dibu}
 :label: fig-print-vs-return
@@ -596,17 +752,24 @@ print(total)
     - {name: a, value: "5"}
     - {name: b, value: "3"}
   output: {value: "8"}
+
 :::
+<!-- {dibu} -->
 
 :::{important} Reglas de funciones y retornos
+
 Según la {ref}`0x0009h`:  
-**Las funciones NO deben contener `print()` a menos que ese sea su propósito específico.**
+**Las funciones NO deben contener `print()` a menos que ese sea su propósito
+específico.**
 
 ✓ **Hacé**: `return resultado`  
 ✗ **No hagas**: `print(resultado)`
 
-¿Por qué? Porque `return` te da flexibilidad para usar el resultado como quieras.
+¿Por qué? Porque `return` te da flexibilidad para usar el resultado como
+quieras.
+
 :::
+<!-- {important} Reglas de funciones y retornos -->
 
 ### La Palabra Mágica: `return`
 
@@ -614,7 +777,8 @@ Según la {ref}`0x0009h`:
 1. **Devuelve** un valor al código que llamó a la función.
 2. **Termina** la ejecución de la función inmediatamente.
 
-```python
+```{code-block} python
+:linenos:
 def sumar(a, b):
     """Suma dos números y retorna el resultado."""
     resultado = a + b
@@ -627,13 +791,16 @@ print(f"La suma es: {total}")  # La suma es: 8
 
 # También podés usarlo directamente
 print(f"El doble es: {sumar(5, 3) * 2}")  # El doble es: 16
+
 ```
+<!-- {code-block} python -->
 
 ### Ejemplo Comparativo
 
 Miremos el mismo problema resuelto de dos formas:
 
-```python
+```{code-block} python
+:linenos:
 # ✗ MAL: Usando print (no es reutilizable)
 def calcular_area_mala(base, altura):
     """Calcula el área pero solo la imprime."""
@@ -661,13 +828,17 @@ total = area1 + area2
 print(f"Área 1: {area1}")
 print(f"Área 2: {area2}")
 print(f"Total: {total}")
+
 ```
+<!-- {code-block} python -->
 
 ### Return Múltiple: Salidas Tempranas
 
-Podés tener varios `return` en una función. Cuando se ejecuta uno, la función termina:
+Podés tener varios `return` en una función. Cuando se ejecuta uno, la función
+termina:
 
-```python
+```{code-block} python
+:linenos:
 def clasificar_nota(nota):
     """Clasifica una nota en Aprobado/Desaprobado.
     
@@ -691,12 +862,17 @@ def clasificar_nota(nota):
 print(clasificar_nota(8))    # ✓ Aprobado
 print(clasificar_nota(4))    # ✗ Desaprobado
 print(clasificar_nota(11))   # ✗ Nota inválida
+
 ```
+<!-- {code-block} python -->
 
-:::{tip} Early Return (Retorno Temprano)
-Según la {ref}`0x0008h`, es un patrón idiomático en Python validar primero y salir temprano:
+::::::{tip} Early Return (Retorno Temprano)
 
-```python
+Según la {ref}`0x0008h`, es un patrón idiomático en Python validar primero y
+salir temprano:
+
+```{code-block} python
+:linenos:
 def dividir_seguro(a, b):
     """Divide dos números de forma segura."""
     # ✓ BIEN: Validar y salir temprano
@@ -704,12 +880,15 @@ def dividir_seguro(a, b):
         return None  # o return 0, o lanzar un error
     
     return a / b  # Si llegamos acá, sabemos que b != 0
-```
 
-`````{tab-set}
-````{tab-item} Diagrama de flujo
+```
+<!-- {code-block} python -->
+
+:::::{tab-set}
+
+::::{tab-item} Diagrama de flujo
 :sync: flujo
-```{dibu}
+:::{dibu}
 :label: fig-retorno-temprano
 :caption: Si b es cero, se retorna None y la función termina. Si b es distinto de cero, se retorna a dividido por b.
 :align: center
@@ -735,11 +914,16 @@ def dividir_seguro(a, b):
       intervals:
         - {from: -inf, to: 0, rightOpen: true, color: green}
         - {from: 0, to: inf, leftOpen: true, label: "a / b", color: green}
-```
-````
-````{tab-item} Bloques
+
+:::
+<!-- {dibu} -->
+
+::::
+<!-- {tab-item} Diagrama de flujo -->
+::::{tab-item} Bloques
 :sync: bloques
-```{dibu}
+:::{dibu}
+
 - theme: color
   type: flowchart
   start: 'dividir_seguro(a, b)'
@@ -763,11 +947,18 @@ def dividir_seguro(a, b):
       intervals:
         - {from: -inf, to: 0, rightOpen: true, color: green}
         - {from: 0, to: inf, leftOpen: true, label: "a / b", color: green}
-```
-````
-`````
 
-```python
+:::
+<!-- {dibu} -->
+
+::::
+<!-- {tab-item} Bloques -->
+
+:::::
+<!-- {tab-set} -->
+
+```{code-block} python
+:linenos:
 # ✗ MAL: Anidar todo en un if
 def dividir_anidado(a, b):
     """Versión con anidamiento innecesario."""
@@ -775,18 +966,31 @@ def dividir_anidado(a, b):
         return a / b
     else:
         return None  # else innecesario
+
 ```
-:::
+<!-- {code-block} python -->
+
+::::::
+<!-- {tip} Early Return (Retorno Temprano) -->
 
 ### Retornar Múltiples Valores
 
-Python te permite retornar varios valores a la vez: se escriben separados por comas después de `return`, y quien llama a la función los recibe en el mismo orden, en varias variables separadas por comas.
+Python te permite retornar varios valores a la vez: se escriben separados por
+comas después de `return`, y quien llama a la función los recibe en el mismo
+orden, en varias variables separadas por comas.
 
 :::{note} ¿Qué es lo que se retorna?
-Python agrupa esos valores en una **tupla**, una secuencia parecida a una lista pero que no se puede modificar. Para este capítulo alcanza con saber que se puede recorrer y acceder por índice, como una lista. El detalle está en el {ref}`Apéndice F <referencia-tuple>`.
-:::
 
-```python
+Python agrupa esos valores en una **tupla**, una secuencia parecida a una lista
+pero que no se puede modificar. Para este capítulo alcanza con saber que se
+puede recorrer y acceder por índice, como una lista. El detalle está en el
+{ref}`Apéndice F <referencia-tuple>`.
+
+:::
+<!-- {note} ¿Qué es lo que se retorna? -->
+
+```{code-block} python
+:linenos:
 def calcular_rectangulo(base, altura):
     """Calcula área y perímetro de un rectángulo.
     
@@ -805,13 +1009,17 @@ print(f"Área: {a}, Perímetro: {p}")
 resultado = calcular_rectangulo(5, 3)
 print(f"Resultado: {resultado}")  # (15, 16)
 print(f"Área: {resultado[0]}, Perímetro: {resultado[1]}")
+
 ```
+<!-- {code-block} python -->
 
 ### Return sin Valor: `None`
 
-Si una función no tiene `return`, o tiene `return` sin valor, automáticamente retorna `None`:
+Si una función no tiene `return`, o tiene `return` sin valor, automáticamente
+retorna `None`:
 
-```python
+```{code-block} python
+:linenos:
 def funcion_sin_return():
     """Esta función no retorna nada explícitamente."""
     x = 10
@@ -828,12 +1036,16 @@ def funcion_con_return_vacio():
 
 resultado2 = funcion_con_return_vacio()
 print(f"Resultado 2: {resultado2}")  # None
+
 ```
+<!-- {code-block} python -->
 
 :::{note} ¿Cuándo Usar `return` sin Valor?
+
 Es útil para **salir temprano** de una función sin retornar nada:
 
-```python
+```{code-block} python
+:linenos:
 def procesar_usuario(usuario):
     """Procesa un usuario si es válido."""
     if usuario is None:
@@ -846,14 +1058,23 @@ def procesar_usuario(usuario):
 
 procesar_usuario(None)
 procesar_usuario("Ana")
+
 ```
+<!-- {code-block} python -->
+
 :::
+<!-- {note} ¿Cuándo Usar `return` sin Valor? -->
 
 ### Ejercicio Práctico: Calculadora
 
-Construyamos una calculadora completa que demuestra el uso de `return` en diferentes situaciones. Esta función evalúa la operación solicitada y retorna el resultado apropiado, o `None` en casos de error. Observá cómo el uso de `return` permite que el código que llama a la función pueda usar el resultado para tomar decisiones.
+Construyamos una calculadora completa que demuestra el uso de `return` en
+diferentes situaciones. Esta función evalúa la operación solicitada y retorna el
+resultado apropiado, o `None` en casos de error. Observá cómo el uso de `return`
+permite que el código que llama a la función pueda usar el resultado para tomar
+decisiones.
 
-```python
+```{code-block} python
+:linenos:
 def calculadora(operacion, a, b):
     """Calculadora simple que retorna el resultado.
     
@@ -887,15 +1108,19 @@ if resultado is None:
     print("Error: No se puede dividir por cero")
 else:
     print(f"Resultado: {resultado}")
+
 ```
+<!-- {code-block} python -->
 
 ### Para practicar
 
-````{exercise}
+::::{exercise}
 :label: ej-fn-print-return
+
 ¿Qué muestra este programa? Pensalo línea por línea.
 
-```python
+```{code-block} python
+:linenos:
 def doble_a(x):
     print(x * 2)
 
@@ -905,25 +1130,36 @@ def doble_b(x):
 r1 = doble_a(5)
 r2 = doble_b(5)
 print(r1, r2)
-```
-````
 
-````{solution} ej-fn-print-return
+```
+<!-- {code-block} python -->
+
+::::
+<!-- {exercise} -->
+
+::::{solution} ej-fn-print-return
 :class: dropdown
 
-```text
+``` text
 10
 None 10
 ```
+<!-- text -->
 
-El `10` del primer renglón lo muestra `doble_a` **durante** la llamada. Pero `doble_a` no devuelve nada, así que `r1` vale `None`. `doble_b` no muestra nada y devuelve `10`, que queda guardado en `r2`.
-````
+El `10` del primer renglón lo muestra `doble_a` **durante** la llamada. Pero
+`doble_a` no devuelve nada, así que `r1` vale `None`. `doble_b` no muestra nada
+y devuelve `10`, que queda guardado en `r2`.
 
-````{exercise}
+::::
+<!-- {solution} ej-fn-print-return -->
+
+::::{exercise}
 :label: ej-fn-falta-return
-`es_par(4)` da `True`, pero `es_par(3)` da `None` en lugar de `False`. Encontrá el error y corregilo.
 
-```python
+`es_par(4)` da `True`, pero `es_par(3)` da `None` en lugar de `False`. Encontrá
+el error y corregilo.
+
+``` python
 def es_par(n):
     if n % 2 == 0:
         return True
@@ -931,32 +1167,45 @@ def es_par(n):
 print(es_par(4))
 print(es_par(3))
 ```
-````
+<!-- python -->
 
-````{solution} ej-fn-falta-return
+::::
+<!-- {exercise} -->
+
+::::{solution} ej-fn-falta-return
 :class: dropdown
 
-Con un número impar, el `if` no se cumple y la función llega al final sin pasar por ningún `return`, así que devuelve `None`. Todos los caminos tienen que devolver algo:
+Con un número impar, el `if` no se cumple y la función llega al final sin pasar
+por ningún `return`, así que devuelve `None`. Todos los caminos tienen que
+devolver algo:
 
-```python
+``` python
 def es_par(n):
     if n % 2 == 0:
         return True
     return False
 ```
+<!-- python -->
 
 Más corto, devolviendo directamente la comparación: `return n % 2 == 0`.
-````
 
-```{exercise}
+::::
+<!-- {solution} ej-fn-falta-return -->
+
+:::{exercise}
 :label: ej-fn-area
-Escribí una función `area_rectangulo(base, altura)` que **devuelva** el área. Usala para mostrar la suma de las áreas de un rectángulo de 3 × 4 y otro de 5 × 2.
-```
 
-````{solution} ej-fn-area
+Escribí una función `area_rectangulo(base, altura)` que **devuelva** el área.
+Usala para mostrar la suma de las áreas de un rectángulo de 3 × 4 y otro de 5 ×
+2.
+
+:::
+<!-- {exercise} -->
+
+::::{solution} ej-fn-area
 :class: dropdown
 
-```python
+``` python
 def area_rectangulo(base, altura):
     """Devuelve el área de un rectángulo de base por altura."""
     return base * altura
@@ -965,9 +1214,13 @@ def area_rectangulo(base, altura):
 total = area_rectangulo(3, 4) + area_rectangulo(5, 2)
 print("Área total:", total)  # 22
 ```
+<!-- python -->
 
-Como la función devuelve el valor en lugar de mostrarlo, el resultado se puede sumar, comparar o guardar. Con un `print` adentro no se podría.
-````
+Como la función devuelve el valor en lugar de mostrarlo, el resultado se puede
+sumar, comparar o guardar. Con un `print` adentro no se podría.
+
+::::
+<!-- {solution} ej-fn-area -->
 
 ---
 
@@ -976,24 +1229,32 @@ Como la función devuelve el valor en lugar de mostrarlo, el resultado se puede 
 
 ### ¿Qué es el Scope?
 
-El {term}`scope` (alcance) es como el “territorio” donde vive una variable. Determina **dónde podés usar** una variable en tu código.
+El {term}`scope` (alcance) es como el “territorio” donde vive una variable.
+Determina **dónde podés usar** una variable en tu código.
 
 :::{tip} Pensalo Como Casas
 
 Imaginate que cada función es una casa:
-- Las variables **dentro** de la casa son **privadas** (locales) - solo existen ahí.
-- Las variables **fuera** de las casas son **públicas** (globales) - todos pueden verlas.
-- Desde adentro de la casa podés ver afuera, pero desde afuera NO podés ver adentro.
-:::
+- Las variables **dentro** de la casa son **privadas** (locales) - solo existen
+  ahí.
+- Las variables **fuera** de las casas son **públicas** (globales) - todos
+  pueden verlas.
+- Desde adentro de la casa podés ver afuera, pero desde afuera NO podés ver
+  adentro.
 
-```{figure} ./5_funciones/scope.svg
+:::
+<!-- {tip} Pensalo Como Casas -->
+
+:::{figure} ./5_funciones/scope.svg
 :name: fig-scope
 :alt: Scope de variables
 :align: center
 :width: 90%
 
 Visualización del alcance (scope) de las variables
-```
+
+:::
+<!-- {figure} ./5_funciones/scope.svg -->
 
 :::{dibu}
 :label: fig-scope-python
@@ -1003,15 +1264,20 @@ type: scopes
 variant: python
 scopes:
   - {name: "Global", vars: [{name: PI, value: "3.14"}, {name: x, value: 10}]}
-  - {name: "Local (calcular)", vars: [{name: x, value: 5}, {name: resultado, value: 15.7}]}
+  - {name: "Local (calcular)", vars: [{name: x, value: 5}, {name: resultado,
+    value: 15.7}]}
 lookup: x
+
 :::
+<!-- {dibu} -->
 
 ### Variables Locales: Las que Viven Dentro
 
-Las variables creadas **dentro de una función** son **locales** - solo existen dentro de esa función:
+Las variables creadas **dentro de una función** son **locales** - solo existen
+dentro de esa función:
 
-```python
+```{code-block} python
+:linenos:
 def calcular_promedio():
     """Calcula el promedio de tres notas."""
     nota1 = 8  # ← Variable LOCAL
@@ -1024,16 +1290,22 @@ resultado = calcular_promedio()
 print(f"Promedio: {resultado}")  # ✓ Funciona
 
 # print(nota1)  # ✗ Error: NameError: name 'nota1' is not defined
+
 ```
+<!-- {code-block} python -->
 
 :::{important} Características de Variables Locales
+
 1. **Nacen** cuando se ejecuta la función.
 2. **Mueren** cuando la función termina.
 3. **No se ven** desde afuera de la función.
 4. Cada llamada a la función crea variables nuevas.
-:::
 
-```python
+:::
+<!-- {important} Características de Variables Locales -->
+
+```{code-block} python
+:linenos:
 def contar():
     """Cada llamada tiene su propia variable local."""
     contador = 0  # ← Nueva variable cada vez
@@ -1044,13 +1316,16 @@ def contar():
 contar()  # Contador: 1
 contar()  # Contador: 1 ← Siempre 1, no se acumula
 contar()  # Contador: 1
+
 ```
+<!-- {code-block} python -->
 
 ### Variables Globales: Las que Todos Ven
 
 Las variables definidas **fuera de todas las funciones** son **globales**:
 
-```python
+```{code-block} python
+:linenos:
 # Variable global (fuera de funciones)
 mensaje = "¡Hola desde el scope global!"
 contador_global = 0
@@ -1062,12 +1337,17 @@ def mostrar_mensaje():
 
 mostrar_mensaje()
 print(mensaje)  # ✓ También se puede usar acá
+
 ```
+<!-- {code-block} python -->
 
 :::{warning} Leer Sí, Modificar NO
-Las funciones pueden **leer** variables globales, pero NO deberían **modificarlas**:
 
-```python
+Las funciones pueden **leer** variables globales, pero NO deberían
+**modificarlas**:
+
+```{code-block} python
+:linenos:
 puntos = 100  # Variable global
 
 def sumar_puntos_mal():
@@ -1088,8 +1368,12 @@ def sumar_puntos_bien(puntos_actuales, puntos_nuevos):
 # Uso correcto
 puntos = sumar_puntos_bien(puntos, 10)
 print(f"Puntos: {puntos}")  # 110
+
 ```
+<!-- {code-block} python -->
+
 :::
+<!-- {warning} Leer Sí, Modificar NO -->
 
 Según la {ref}`0x000Bh`, **evitá usar `global`**. En su lugar:
 - Pasá los datos como parámetros.
@@ -1097,9 +1381,11 @@ Según la {ref}`0x000Bh`, **evitá usar `global`**. En su lugar:
 
 ### Constantes Globales: La Excepción
 
-Las **constantes** (valores que no cambian) globales **sí son aceptables**. Se escriben en MAYÚSCULAS:
+Las **constantes** (valores que no cambian) globales **sí son aceptables**. Se
+escriben en MAYÚSCULAS:
 
-```python
+```{code-block} python
+:linenos:
 # ✓ Constantes globales (SOLO LECTURA)
 PI = 3.14159
 GRAVEDAD = 9.81
@@ -1117,20 +1403,31 @@ def calcular_precio_con_iva(precio):
 
 print(f"Área del círculo: {calcular_area_circulo(5)}")
 print(f"Precio con IVA: ${calcular_precio_con_iva(100)}")
+
 ```
+<!-- {code-block} python -->
 
 :::{tip} Reglas para Constantes
+
 - Escribilas en `MAYUSCULAS_CON_GUIONES`.
 - Ponelas al principio del archivo.
 - NUNCA las modifiques (de ahí el nombre “constantes”).
 - Está bien leerlas desde funciones.
+
 :::
+<!-- {tip} Reglas para Constantes -->
 
 ### Ejemplo Completo: Scope en Acción
 
-Este ejemplo integra todos los conceptos de scope (alcance) vistos anteriormente. Muestra una función que interactúa tanto con variables locales como con constantes globales, demostrando las mejores prácticas: las variables locales para cálculos internos, y las constantes globales para valores que no cambian. Observá cómo las variables locales solo existen dentro de la función y no son accesibles desde afuera.
+Este ejemplo integra todos los conceptos de scope (alcance) vistos
+anteriormente. Muestra una función que interactúa tanto con variables locales
+como con constantes globales, demostrando las mejores prácticas: las variables
+locales para cálculos internos, y las constantes globales para valores que no
+cambian. Observá cómo las variables locales solo existen dentro de la función y
+no son accesibles desde afuera.
 
-```python
+```{code-block} python
+:linenos:
 # Scope GLOBAL
 DESCUENTO_PREMIUM = 0.20  # Constante global
 nombre_tienda = "PyShop"  # Variable global (no se recomienda modificar)
@@ -1168,15 +1465,19 @@ total = calcular_precio_final(100, True)
 # Variables locales NO existen acá
 # print(descuento)  # ✗ Error: NameError
 # print(precio_final)  # ✗ Error: NameError
+
 ```
+<!-- {code-block} python -->
 
 ::::{note} Para profundizar: shadowing, cuando se ocultan variables
 :class: dropdown
 
 
-Si una variable local tiene el mismo nombre que una global, la local “oculta” a la global:
+Si una variable local tiene el mismo nombre que una global, la local “oculta” a
+la global:
 
-```python
+```{code-block} python
+:linenos:
 x = "global"  # Variable global
 
 def funcion_con_shadow():
@@ -1186,10 +1487,14 @@ def funcion_con_shadow():
 
 funcion_con_shadow()
 print(f"Fuera de la función: {x}")  # global ← No cambió
+
 ```
+<!-- {code-block} python -->
 
 :::{error} ✗ Error Común: Confundir Scope
-```python
+
+```{code-block} python
+:linenos:
 total = 0  # Global
 
 def sumar_malo(numero):
@@ -1206,31 +1511,45 @@ def sumar_bien(total_actual, numero):
 
 total = sumar_bien(total, 5)
 print(f"Total: {total}")
+
 ```
+<!-- {code-block} python -->
+
 :::
+<!-- {error} ✗ Error Común: Confundir Scope -->
 
 ::::
+<!-- {note} Para profundizar: shadowing, cuando se ocultan variables -->
 
 ### Reglas de Oro del Scope
 
 ::::{grid} 1 1 2 2
 
 :::{grid-item-card} ✓ HACÉ
+
 - Usar parámetros para pasar datos.
 - Retornar resultados.
 - Usar constantes globales (MAYÚSCULAS).
 - Mantener variables locales.
+
 :::
+<!-- {grid-item-card} ✓ HACÉ -->
 
 :::{grid-item-card} ✗ NO HAGAS
+
 - Usar `global` para modificar variables.
 - Depender de variables globales mutables.
 - Nombres que ocultan variables globales importantes.
 - Efectos secundarios en funciones.
-:::
-::::
 
-```python
+:::
+<!-- {grid-item-card} ✗ NO HAGAS -->
+
+::::
+<!-- {grid} 1 1 2 2 -->
+
+```{code-block} python
+:linenos:
 x = "global"  # Scope global
 
 def funcion_externa():
@@ -1247,15 +1566,19 @@ def funcion_externa():
 
 funcion_externa()
 # print(y)  # ✗ Error: y no existe aquí
+
 ```
+<!-- {code-block} python -->
 
 ### Para practicar
 
-````{exercise}
+::::{exercise}
 :label: ej-fn-local
+
 ¿Qué muestra este programa? ¿Qué pasa si se agrega `print(n)` al final?
 
-```python
+```{code-block} python
+:linenos:
 def sumar_uno(n):
     n = n + 1
     return n
@@ -1263,16 +1586,25 @@ def sumar_uno(n):
 x = 5
 y = sumar_uno(x)
 print(x, y)
-```
-````
 
-````{solution} ej-fn-local
+```
+<!-- {code-block} python -->
+
+::::
+<!-- {exercise} -->
+
+::::{solution} ej-fn-local
 :class: dropdown
 
-Muestra `5 6`. Al llamar a la función, `n` empieza con el mismo valor que `x`. Pero `n = n + 1` calcula un valor nuevo y se lo asigna **sólo a `n`**: `x` sigue valiendo 5.
+Muestra `5 6`. Al llamar a la función, `n` empieza con el mismo valor que `x`.
+Pero `n = n + 1` calcula un valor nuevo y se lo asigna **sólo a `n`**: `x` sigue
+valiendo 5.
 
-`print(n)` al final termina con `NameError: name 'n' is not defined`: `n` es una variable **local**, que existe sólo mientras se ejecuta la función.
-````
+`print(n)` al final termina con `NameError: name 'n' is not defined`: `n` es una
+variable **local**, que existe sólo mientras se ejecuta la función.
+
+::::
+<!-- {solution} ej-fn-local -->
 
 ---
 
@@ -1281,7 +1613,8 @@ Muestra `5 6`. Al llamar a la función, `n` empieza con el mismo valor que `x`. 
 
 Podés definir valores por defecto para parámetros:
 
-```python
+```{code-block} python
+:linenos:
 def saludar(nombre, saludo="Hola"):
     """Saluda a una persona.
     
@@ -1300,13 +1633,16 @@ print(saludar("Ana"))  # Hola, Ana!
 # Especificar valor diferente
 print(saludar("Ana", "Buenos días"))  # Buenos días, Ana!
 print(saludar("Ana", saludo="Buenas tardes"))  # Buenas tardes, Ana!
+
 ```
+<!-- {code-block} python -->
 
 ### Orden de Parámetros
 
 Los parámetros con valores por defecto deben ir **después** de los obligatorios:
 
-```python
+```{code-block} python
+:linenos:
 # ✓ Correcto
 def presentar(nombre, edad, ciudad="Buenos Aires"):
     print(f"{nombre}, {edad} años, {ciudad}")
@@ -1314,16 +1650,20 @@ def presentar(nombre, edad, ciudad="Buenos Aires"):
 # ✗ Incorrecto - SyntaxError
 # def presentar(nombre, ciudad="Buenos Aires", edad):
 #     print(f"{nombre}, {edad} años, {ciudad}")
+
 ```
+<!-- {code-block} python -->
 
 ::::{note} Para profundizar: valores por defecto mutables
 :class: dropdown
 
 
 :::{danger} No usar listas o diccionarios vacíos como default
+
 Los valores por defecto mutables se crean una sola vez:
 
-```python
+```{code-block} python
+:linenos:
 # ✗ Problema común
 def agregar_item(item, lista=[]):
     lista.append(item)
@@ -1343,18 +1683,24 @@ def agregar_item(item, lista=None):
 
 print(agregar_item(1))  # [1]
 print(agregar_item(2))  # [2] ✓ Como esperamos
+
 ```
+<!-- {code-block} python -->
+
 :::
+<!-- {danger} No usar listas o diccionarios vacíos como default -->
 
 ::::
+<!-- {note} Para profundizar: valores por defecto mutables -->
 
 ### Para practicar
 
-````{exercise}
+::::{exercise}
 :label: ej-fn-defecto
+
 ¿Qué muestra cada línea?
 
-```python
+``` python
 def potencia(base, exponente=2):
     return base ** exponente
 
@@ -1362,13 +1708,19 @@ print(potencia(3))
 print(potencia(2, 3))
 print(potencia(exponente=3, base=2))
 ```
-````
+<!-- python -->
 
-````{solution} ej-fn-defecto
+::::
+<!-- {exercise} -->
+
+::::{solution} ej-fn-defecto
 :class: dropdown
 
-`9`, `8` y `8`. Si no se pasa el exponente, vale 2. Si se pasa, por posición o por nombre, reemplaza al valor por defecto.
-````
+`9`, `8` y `8`. Si no se pasa el exponente, vale 2. Si se pasa, por posición o
+por nombre, reemplaza al valor por defecto.
+
+::::
+<!-- {solution} ej-fn-defecto -->
 
 ---
 
@@ -1379,9 +1731,14 @@ Según la {ref}`0x000Ah`, todas las funciones deben tener un {term}`docstring`.
 
 ### Formato de Docstrings
 
-Los docstrings son comentarios especiales que documentan qué hace una función, qué parámetros recibe, qué retorna, y qué errores puede producir. Son fundamentales para que otros programadores (y vos en el futuro) entiendan cómo usar la función sin tener que leer todo su código. Python tiene convenciones específicas para escribir buenos docstrings.
+Los docstrings son comentarios especiales que documentan qué hace una función,
+qué parámetros recibe, qué retorna, y qué errores puede producir. Son
+fundamentales para que otros programadores (y vos en el futuro) entiendan cómo
+usar la función sin tener que leer todo su código. Python tiene convenciones
+específicas para escribir buenos docstrings.
 
-```python
+```{code-block} python
+:linenos:
 def calcular_promedio(numeros):
     """Calcula el promedio de una lista de números.
     
@@ -1407,7 +1764,9 @@ def calcular_promedio(numeros):
     if not numeros:
         return 0
     return sum(numeros) / len(numeros)
+
 ```
+<!-- {code-block} python -->
 
 **Componentes de un buen docstring:**
 1. **Resumen de una línea**: Qué hace la función.
@@ -1419,9 +1778,12 @@ def calcular_promedio(numeros):
 
 ### Docstring de Una Línea
 
-Para funciones muy simples y directas, donde el propósito es obvio, un docstring de una sola línea es suficiente. Este debe ser una frase imperativa que describa el efecto de la función.
+Para funciones muy simples y directas, donde el propósito es obvio, un docstring
+de una sola línea es suficiente. Este debe ser una frase imperativa que describa
+el efecto de la función.
 
-```python
+```{code-block} python
+:linenos:
 def es_par(numero):
     """Retorna True si el número es par."""
     return numero % 2 == 0
@@ -1429,13 +1791,19 @@ def es_par(numero):
 def cuadrado(x):
     """Retorna el cuadrado de x."""
     return x **2
+
 ```
+<!-- {code-block} python -->
 
 ### Acceder a Docstrings
 
-Python almacena los docstrings en el atributo especial `__doc__` de la función. Esto permite que otros programas (y la función `help()`) puedan mostrar la documentación automáticamente. Es una de las características que hace que Python sea “autodocumentado”: el código lleva su propia documentación integrada.
+Python almacena los docstrings en el atributo especial `__doc__` de la función.
+Esto permite que otros programas (y la función `help()`) puedan mostrar la
+documentación automáticamente. Es una de las características que hace que Python
+sea “autodocumentado”: el código lleva su propia documentación integrada.
 
-```python
+```{code-block} python
+:linenos:
 def suma(a, b):
     """Retorna la suma de a y b."""
     return a + b
@@ -1446,7 +1814,9 @@ print(suma.__doc__)
 
 # Usar help()
 help(suma)
+
 ```
+<!-- {code-block} python -->
 
 ---
 
@@ -1455,13 +1825,18 @@ help(suma)
 :class: dropdown
 
 
-En Python, las funciones son **objetos de primera clase**: pueden asignarse a variables, pasarse como argumentos, y retornarse desde otras funciones.
+En Python, las funciones son **objetos de primera clase**: pueden asignarse a
+variables, pasarse como argumentos, y retornarse desde otras funciones.
 
 **Asignar Funciones a Variables**
 
-Una de las características más poderosas de Python es que las funciones son objetos como cualquier otro. Podés asignar una función a una variable, y esa variable se comportará exactamente como la función original. Esto es útil para crear alias de funciones o para almacenar funciones en estructuras de datos.
+Una de las características más poderosas de Python es que las funciones son
+objetos como cualquier otro. Podés asignar una función a una variable, y esa
+variable se comportará exactamente como la función original. Esto es útil para
+crear alias de funciones o para almacenar funciones en estructuras de datos.
 
-```python
+```{code-block} python
+:linenos:
 def saludar(nombre):
     """Saluda a una persona."""
     return f"¡Hola, {nombre}!"
@@ -1471,13 +1846,20 @@ mi_funcion = saludar
 
 # Llamar a través de la variable
 print(mi_funcion("Ana"))  # ¡Hola, Ana!
+
 ```
+<!-- {code-block} python -->
 
 **Pasar Funciones como Argumentos**
 
-Una función puede recibir otra función como parámetro, lo que permite crear código muy flexible y reutilizable. Este patrón es común en programación funcional y permite que una función modifique su comportamiento basándose en la función que recibe. Es la base de muchas características avanzadas de Python como `map()`, `filter()`, y `sorted()` con funciones personalizadas.
+Una función puede recibir otra función como parámetro, lo que permite crear
+código muy flexible y reutilizable. Este patrón es común en programación
+funcional y permite que una función modifique su comportamiento basándose en la
+función que recibe. Es la base de muchas características avanzadas de Python
+como `map()`, `filter()`, y `sorted()` con funciones personalizadas.
 
-```python
+```{code-block} python
+:linenos:
 def aplicar_operacion(a, b, operacion):
     """Aplica una operación a dos números.
     
@@ -1502,9 +1884,12 @@ def multiplicar(x, y):
 # Pasar funciones como argumentos
 print(aplicar_operacion(5, 3, sumar))        # 8
 print(aplicar_operacion(5, 3, multiplicar))  # 15
+
 ```
+<!-- {code-block} python -->
 
 :::
+<!-- {note} Para profundizar: funciones como objetos -->
 
 ---
 
@@ -1517,9 +1902,14 @@ Una función **recursiva** es una que se llama a sí misma.
 
 **Ejemplo: Factorial**
 
-El factorial es un ejemplo clásico de recursión. Una función recursiva se define en términos de sí misma: el factorial de n es n multiplicado por el factorial de n-1. Toda función recursiva necesita un caso base (que detiene la recursión) y un caso recursivo (que sigue llamándose a sí misma). Sin el caso base, la función entraría en un loop infinito.
+El factorial es un ejemplo clásico de recursión. Una función recursiva se define
+en términos de sí misma: el factorial de n es n multiplicado por el factorial de
+n-1. Toda función recursiva necesita un caso base (que detiene la recursión) y
+un caso recursivo (que sigue llamándose a sí misma). Sin el caso base, la
+función entraría en un loop infinito.
 
-```python
+```{code-block} python
+:linenos:
 def factorial(n):
     """Calcula el factorial de n recursivamente.
     
@@ -1538,7 +1928,9 @@ def factorial(n):
 
 print(factorial(5))  # 120
 # 5! = 5 × 4 × 3 × 2 × 1 = 120
+
 ```
+<!-- {code-block} python -->
 
 **Flujo de ejecución:**
 ```
@@ -1560,7 +1952,8 @@ Toda función {term}`recursiva <Recursión>` necesita:
 1. **Caso base**: Condición de parada.
 2. **Caso recursivo**: Llamada a sí misma con problema más pequeño.
 
-```python
+```{code-block} python
+:linenos:
 def suma_recursiva(n):
     """Suma números de 1 a n recursivamente.
     
@@ -1579,21 +1972,28 @@ def suma_recursiva(n):
 
 print(suma_recursiva(5))  # 15
 # 5 + 4 + 3 + 2 + 1 = 15
+
 ```
+<!-- {code-block} python -->
 
 :::{warning} Cuidado con recursión infinita
+
 Sin caso base, la función se llamará infinitamente:
 
-```python
+``` python
 # ✗ Recursión infinita
 def mala_recursion(n):
     return mala_recursion(n - 1)  # No hay caso base!
 
 # Esto causará: RecursionError: maximum recursion depth exceeded
 ```
+<!-- python -->
+
 :::
+<!-- {warning} Cuidado con recursión infinita -->
 
 ::::
+<!-- {note} Para profundizar: recursión -->
 
 ---
 
@@ -1602,16 +2002,23 @@ def mala_recursion(n):
 
 :::{tip} ¿Qué es la Descomposición Funcional?
 
-La **descomposición funcional** es el proceso de dividir un problema complejo en subproblemas más pequeños y manejables, donde cada subproblema se resuelve con una función específica.
+La **descomposición funcional** es el proceso de dividir un problema complejo en
+subproblemas más pequeños y manejables, donde cada subproblema se resuelve con
+una función específica.
 
-Es como desarmar un motor complejo en sus piezas individuales: pistones, bielas, válvulas… cada una con una función clara y específica.
+Es como desarmar un motor complejo en sus piezas individuales: pistones, bielas,
+válvulas… cada una con una función clara y específica.
+
 :::
+<!-- {tip} ¿Qué es la Descomposición Funcional? -->
 
 ### ¿Por qué Descomponer?
 
-Imaginate que tenés que escribir un programa de gestión de biblioteca. Si intentás escribir todo en una sola función gigante, terminás con algo así:
+Imaginate que tenés que escribir un programa de gestión de biblioteca. Si
+intentás escribir todo en una sola función gigante, terminás con algo así:
 
-```python
+```{code-block} python
+:linenos:
 # ✗ Código monolítico (todo junto)
 def sistema_biblioteca():
     """Función gigante que hace TODO."""
@@ -1622,7 +2029,9 @@ def sistema_biblioteca():
     # - Calcular multas
     # - Generar reportes
     # ... ¡imposible de mantener!
+
 ```
+<!-- {code-block} python -->
 
 **Problemas de este enfoque:**
 - **Difícil de debuggear**: Si hay un error, ¿dónde está?
@@ -1637,7 +2046,8 @@ def sistema_biblioteca():
 
 Cada función debe hacer **una sola cosa**, y hacerla bien.
 
-```python
+```{code-block} python
+:linenos:
 # ✗ Hace demasiadas cosas
 def procesar_pedido(cliente, items):
     # Valida cliente
@@ -1673,13 +2083,17 @@ def enviar_email(cliente, factura):
 def actualizar_inventario(items):
     """Solo actualiza el stock."""
     pass
+
 ```
+<!-- {code-block} python -->
 
 #### 2. Abstracción: Esconder la Complejidad
 
-Las funciones te permiten **usar** algo sin necesitar saber **cómo** funciona internamente.
+Las funciones te permiten **usar** algo sin necesitar saber **cómo** funciona
+internamente.
 
-```python
+```{code-block} python
+:linenos:
 # Función de alto nivel (abstracción)
 def procesar_pedido(cliente, items):
     """Orquesta todas las operaciones."""
@@ -1692,13 +2106,16 @@ def procesar_pedido(cliente, items):
     return factura
 
 # ¡Fácil de leer y entender el flujo general!
+
 ```
+<!-- {code-block} python -->
 
 #### 3. DRY (Don’t Repeat Yourself)
 
 Si hacés algo más de una vez, probablemente debería ser una función.
 
-```python
+```{code-block} python
+:linenos:
 # ✗ Código repetitivo
 edad1 = 2024 - 1998
 edad2 = 2024 - 2005
@@ -1712,7 +2129,9 @@ def calcular_edad(año_nacimiento):
 edad1 = calcular_edad(1998)
 edad2 = calcular_edad(2005)
 edad3 = calcular_edad(1990)
+
 ```
+<!-- {code-block} python -->
 
 ### Proceso de Descomposición: Paso a Paso
 
@@ -1740,7 +2159,8 @@ Cada verbo es potencialmente una función.
 
 #### Paso 2: Diseñar la Estructura
 
-```python
+```{code-block} python
+:linenos:
 # Estructura de alto nivel (pseudocódigo)
 def main():
     notas = pedir_notas()
@@ -1751,12 +2171,15 @@ def main():
     if not aprobado:
         nota_necesaria = calcular_nota_recuperatorio(promedio)
         print(f"Necesitás {nota_necesaria} en el recuperatorio")
+
 ```
+<!-- {code-block} python -->
 
 #### Paso 3: Implementar Cada Función
 
 % hijitus: entrada 8 9 7
-```python
+```{code-block} python
+:linenos:
 def pedir_notas():
     """Solicita las 3 notas al usuario.
     
@@ -1856,7 +2279,9 @@ def main():
 
 # Ejecutar el programa
 main()
+
 ```
+<!-- {code-block} python -->
 
 #### Paso 4: Analizar los Beneficios
 
@@ -1865,7 +2290,9 @@ Comparemos:
 ::::{grid} 1 1 2 2
 
 :::{grid-item-card} ✗ Sin Descomposición
-```python
+
+```{code-block} python
+:linenos:
 # Todo en una función
 def sistema_notas():
     # 80 líneas mezcladas
@@ -1873,17 +2300,23 @@ def sistema_notas():
     # Imposible de testear
     # No reutilizable
     pass
+
 ```
+<!-- {code-block} python -->
 
 **Problemas:**
 - No se puede reutilizar `calcular_promedio`.
 - No se puede testear `verificar_aprobacion` aisladamente.
 - Cambiar la lógica de input rompe todo.
+
 :::
+<!-- {grid-item-card} ✗ Sin Descomposición -->
 
 :::{grid-item-card} ✓ Con Descomposición
+
 % hijitus: no
-```python
+```{code-block} python
+:linenos:
 # Funciones separadas
 pedir_notas()
 calcular_promedio()
@@ -1891,16 +2324,21 @@ verificar_aprobacion()
 mostrar_resultado()
 calcular_nota_recuperatorio()
 main()
+
 ```
+<!-- {code-block} python -->
 
 **Ventajas:**
 - ✓ Cada función se puede testear sola.
 - ✓ `calcular_promedio` se reutiliza en otros programas.
 - ✓ Cambiar input no afecta cálculos.
 - ✓ Fácil de entender y mantener.
+
 :::
+<!-- {grid-item-card} ✓ Con Descomposición -->
 
 ::::
+<!-- {grid} 1 1 2 2 -->
 
 ### Estrategias de Descomposición
 
@@ -1908,7 +2346,8 @@ main()
 
 Empezás con la función principal y vas detallando:
 
-```python
+```{code-block} python
+:linenos:
 # 1. Definir qué hace el programa en alto nivel
 def procesar_ventas():
     datos = cargar_datos()
@@ -1925,7 +2364,9 @@ def analizar_datos(datos):
 def limpiar_datos(datos):
     # Implementación detallada
     pass
+
 ```
+<!-- {code-block} python -->
 
 **Ventaja:** Ves el panorama completo primero.
 
@@ -1933,7 +2374,8 @@ def limpiar_datos(datos):
 
 Empezás con las funciones más básicas y construís hacia arriba:
 
-```python
+```{code-block} python
+:linenos:
 # 1. Funciones básicas primero
 def es_numero_valido(texto):
     """Devuelve True si texto no está vacío y tiene sólo dígitos."""
@@ -1959,7 +2401,9 @@ def obtener_numero_valido(mensaje):
 def main():
     edad = obtener_numero_valido("Ingresá tu edad: ")
     # ...
+
 ```
+<!-- {code-block} python -->
 
 **Ventaja:** Cada pieza está testeada antes de combinarla.
 
@@ -1967,7 +2411,8 @@ def main():
 
 Agrupá funciones según su tipo de responsabilidad:
 
-```python
+```{code-block} python
+:linenos:
 # === VALIDACIÓN ===
 def validar_email(email):
     pass
@@ -1995,7 +2440,9 @@ def guardar_en_archivo(datos, archivo):
 
 def cargar_desde_archivo(archivo):
     pass
+
 ```
+<!-- {code-block} python -->
 
 ### Indicadores de que Necesitás Descomponer
 
@@ -2032,7 +2479,9 @@ Tu función probablemente necesita descomponerse si:
        # ... 10 líneas ...
        # ¡Cada sección debería ser una función!
    ```
+
 :::
+<!-- {danger} Señales de Alerta -->
 
 ### Checklist de Descomposición
 
@@ -2051,19 +2500,33 @@ Antes de considerar que tu descomposición está completa, verificá:
 
 
 :::{seealso} Para profundizar
-En el {ref}`Apéndice E <descomposicion-profundidad>` hay dos casos de estudio completos (un validador de contraseñas y una calculadora de IMC), los niveles de descomposición y más ejercicios. Usan algunas herramientas de los apéndices, como las excepciones y los diccionarios.
+
+En el {ref}`Apéndice E <descomposicion-profundidad>` hay dos casos de estudio
+completos (un validador de contraseñas y una calculadora de IMC), los niveles de
+descomposición y más ejercicios. Usan algunas herramientas de los apéndices,
+como las excepciones y los diccionarios.
+
 :::
+<!-- {seealso} Para profundizar -->
 
 (errores-comunes-funciones)=
 ## Errores Comunes
 
-Cuando un error tiene mensaje, empezá por su última línea: dice qué tipo de error es y por qué. Si no recordás cómo se lee, está en {ref}`leer-errores`. Los errores de lógica no dan mensaje: se encuentran probando con casos cuyo resultado conocés.
+Cuando un error tiene mensaje, empezá por su última línea: dice qué tipo de
+error es y por qué. Si no recordás cómo se lee, está en {ref}`leer-errores`. Los
+errores de lógica no dan mensaje: se encuentran probando con casos cuyo
+resultado conocés.
 
 ### 1. Olvidar el Return
 
-Uno de los errores más frecuentes es olvidar la sentencia `return`, especialmente cuando venís de lenguajes donde las funciones pueden “devolver” valores automáticamente. En Python, si una función no tiene `return`, retorna `None` implícitamente. Esto causa que tu función calcule algo pero no lo devuelva, haciendo imposible usar ese resultado.
+Uno de los errores más frecuentes es olvidar la sentencia `return`,
+especialmente cuando venís de lenguajes donde las funciones pueden “devolver”
+valores automáticamente. En Python, si una función no tiene `return`, retorna
+`None` implícitamente. Esto causa que tu función calcule algo pero no lo
+devuelva, haciendo imposible usar ese resultado.
 
-```python
+```{code-block} python
+:linenos:
 # ✗ Olvidó return
 def sumar(a, b):
     resultado = a + b  # No retorna nada
@@ -2077,14 +2540,21 @@ def sumar(a, b):
 
 total = sumar(5, 3)
 print(total)  # 8
+
 ```
+<!-- {code-block} python -->
 
 ### 2. Confundir Parámetros y Argumentos
 
-Los parámetros son las variables que defines en la función, mientras que los argumentos son los valores concretos que pasás cuando la llamás. Un error común es pasar una cantidad incorrecta de argumentos o en el orden equivocado. Python te avisará con un `TypeError` si la cantidad no coincide, pero el orden incorrecto puede causar resultados erróneos sin error explícito.
+Los parámetros son las variables que defines en la función, mientras que los
+argumentos son los valores concretos que pasás cuando la llamás. Un error común
+es pasar una cantidad incorrecta de argumentos o en el orden equivocado. Python
+te avisará con un `TypeError` si la cantidad no coincide, pero el orden
+incorrecto puede causar resultados erróneos sin error explícito.
 
 % hijitus: no
-```python
+```{code-block} python
+:linenos:
 # ✗ Cantidad incorrecta de argumentos
 def saludar(nombre, edad):
     print(f"Hola {nombre}, tenés {edad} años")
@@ -2093,13 +2563,20 @@ saludar("Ana")  # ✗ TypeError: saludar() missing 1 required positional argumen
 
 # ✓ Argumentos correctos
 saludar("Ana", 20)
+
 ```
+<!-- {code-block} python -->
 
 ### 3. Modificar Argumentos Mutables
 
-Cuando pasás un objeto mutable (como una lista o diccionario) a una función y lo modificás dentro, estás modificando el objeto original, no una copia. Esto puede causar efectos secundarios inesperados que son difíciles de rastrear. La solución es crear una nueva estructura de datos en lugar de modificar la que recibiste, o documentar explícitamente que la función modifica el argumento.
+Cuando pasás un objeto mutable (como una lista o diccionario) a una función y lo
+modificás dentro, estás modificando el objeto original, no una copia. Esto puede
+causar efectos secundarios inesperados que son difíciles de rastrear. La
+solución es crear una nueva estructura de datos en lugar de modificar la que
+recibiste, o documentar explícitamente que la función modifica el argumento.
 
-```python
+```{code-block} python
+:linenos:
 # ✗ Efecto secundario inesperado
 def duplicar_valores(lista):
     for i in range(len(lista)):
@@ -2122,11 +2599,15 @@ original = [1, 2, 3]
 duplicada = duplicar_valores(original)
 print(original)   # [1, 2, 3] ✓
 print(duplicada)  # [2, 4, 6]
+
 ```
+<!-- {code-block} python -->
 
-El siguiente ejemplo muestra qué cambia cuando modificás la lista y qué cambia cuando reasignás el parámetro.
+El siguiente ejemplo muestra qué cambia cuando modificás la lista y qué cambia
+cuando reasignás el parámetro.
 
-```python
+```{code-block} python
+:linenos:
 def modificar(valores):
     """Agrega 9 a la lista y luego reasigna el parámetro local."""
     valores.append(9)
@@ -2135,7 +2616,9 @@ def modificar(valores):
 datos = [1, 2]
 modificar(datos)
 print(datos)  # [1, 2, 9]
+
 ```
+<!-- {code-block} python -->
 
 :::{dibu}
 :label: fig-parametro-mutable
@@ -2163,14 +2646,21 @@ snapshots:
     objects:
       - {id: A, type: list, elements: [1, 2, 9]}
       - {id: B, type: list, elements: [0]}
+
 :::
+<!-- {dibu} -->
 <!-- {dibu} fig-parametro-mutable -->
 
 ### 4. No Documentar Funciones
 
-Según las reglas de estilo del curso, toda función debe tener un docstring. Sin documentación, otros programadores (incluido vos en el futuro) tienen que leer todo el código para entender qué hace la función. Un buen docstring explica qué hace la función, qué parámetros recibe, qué retorna, y cualquier comportamiento especial o excepciones que pueda lanzar.
+Según las reglas de estilo del curso, toda función debe tener un docstring. Sin
+documentación, otros programadores (incluido vos en el futuro) tienen que leer
+todo el código para entender qué hace la función. Un buen docstring explica qué
+hace la función, qué parámetros recibe, qué retorna, y cualquier comportamiento
+especial o excepciones que pueda lanzar.
 
-```python
+```{code-block} python
+:linenos:
 # ✗ Sin documentación
 def calc(x, y, z):
     return x * y + z
@@ -2188,15 +2678,22 @@ def calcular_costo_total(precio_unitario, cantidad, envio):
         El costo total (items + envío).
     """
     return precio_unitario * cantidad + envio
+
 ```
+<!-- {code-block} python -->
 
 ::::{note} Para profundizar: valor por defecto mutable
 :class: dropdown
 
 
-Este es uno de los errores más sutiles y peligrosos en Python. Los valores por defecto se evalúan una sola vez cuando se define la función, no cada vez que se llama. Si usás un objeto mutable (lista, diccionario) como valor por defecto, ese mismo objeto será compartido entre todas las llamadas a la función, causando comportamiento inesperado y bugs muy difíciles de encontrar.
+Este es uno de los errores más sutiles y peligrosos en Python. Los valores por
+defecto se evalúan una sola vez cuando se define la función, no cada vez que se
+llama. Si usás un objeto mutable (lista, diccionario) como valor por defecto,
+ese mismo objeto será compartido entre todas las llamadas a la función, causando
+comportamiento inesperado y bugs muy difíciles de encontrar.
 
-```python
+```{code-block} python
+:linenos:
 # ✗ PELIGRO: Lista mutable como default
 def agregar_tarea(tarea, lista=[]):
     """¡Lista compartida entre llamadas!"""
@@ -2220,19 +2717,32 @@ def agregar_tarea(tarea, lista=None):
 print(agregar_tarea("Estudiar"))     # ['Estudiar']
 print(agregar_tarea("Ejercitar"))   # ['Ejercitar'] ✓
 print(agregar_tarea("Descansar"))   # ['Descansar'] ✓
+
 ```
+<!-- {code-block} python -->
 
 :::{danger} Error Sutil pero Crítico
-Los valores por defecto se evalúan **UNA SOLA VEZ** cuando se define la función. Si usás una lista o diccionario como default, ¡será compartido entre todas las llamadas!
+
+Los valores por defecto se evalúan **UNA SOLA VEZ** cuando se define la función.
+Si usás una lista o diccionario como default, ¡será compartido entre todas las
+llamadas!
+
 :::
+<!-- {danger} Error Sutil pero Crítico -->
 
 ::::
+<!-- {note} Para profundizar: valor por defecto mutable -->
 
 ### 5. No Usar Parámetros con Nombre
 
-Cuando una función tiene múltiples parámetros booleanos o del mismo tipo, pasar argumentos posicionalmente hace el código difícil de leer. No queda claro qué significa cada valor. Usar argumentos con nombre (keyword arguments) hace el código autoexplicativo y previene errores de orden. Es especialmente importante para parámetros opcionales o booleanos.
+Cuando una función tiene múltiples parámetros booleanos o del mismo tipo, pasar
+argumentos posicionalmente hace el código difícil de leer. No queda claro qué
+significa cada valor. Usar argumentos con nombre (keyword arguments) hace el
+código autoexplicativo y previene errores de orden. Es especialmente importante
+para parámetros opcionales o booleanos.
 
-```python
+```{code-block} python
+:linenos:
 # ✗ Difícil de entender
 def crear_cuenta(activa, tipo, creditos, notificaciones):
     pass
@@ -2247,7 +2757,9 @@ crear_cuenta(
     creditos=100,
     notificaciones=False
 )
+
 ```
+<!-- {code-block} python -->
 
 ---
 
@@ -2258,7 +2770,8 @@ crear_cuenta(
 
 Según la {ref}`0x000Ch`, cada función debe hacer una sola cosa:
 
-```python
+```{code-block} python
+:linenos:
 # ✗ Hace demasiado
 def procesar_y_mostrar_datos(datos):
     """Procesa y muestra datos."""
@@ -2293,13 +2806,21 @@ datos = [1, 2, 3, 4, 5]
 promedio = calcular_promedio(datos)
 texto = formatear_promedio(promedio)
 print(texto)
+
 ```
+<!-- {code-block} python -->
 
 ### 2. Nombres Descriptivos
 
-Los nombres de funciones y parámetros deben comunicar claramente su propósito. Un nombre descriptivo hace que el código sea autoexplicativo, eliminando la necesidad de comentarios adicionales. Usá verbos para funciones (calculan, obtienen, verifican) y sustantivos descriptivos para parámetros. Evitá abreviaturas crípticas o nombres de una sola letra excepto en contextos muy específicos como índices de loops.
+Los nombres de funciones y parámetros deben comunicar claramente su propósito.
+Un nombre descriptivo hace que el código sea autoexplicativo, eliminando la
+necesidad de comentarios adicionales. Usá verbos para funciones (calculan,
+obtienen, verifican) y sustantivos descriptivos para parámetros. Evitá
+abreviaturas crípticas o nombres de una sola letra excepto en contextos muy
+específicos como índices de loops.
 
-```python
+```{code-block} python
+:linenos:
 # ✗ Nombres poco claros
 def calc(x, y):
     return x / y
@@ -2308,13 +2829,16 @@ def calc(x, y):
 def calcular_promedio(suma_total, cantidad_elementos):
     """Calcula el promedio de elementos."""
     return suma_total / cantidad_elementos
+
 ```
+<!-- {code-block} python -->
 
 ### 3. Evitar Efectos Secundarios
 
 Las funciones deben evitar modificar argumentos mutables:
 
-```python
+```{code-block} python
+:linenos:
 # ✗ Modifica el argumento
 def agregar_iva_mal(precios):
     """Agrega IVA a lista de precios."""
@@ -2329,13 +2853,16 @@ def agregar_iva(precios):
     for precio in precios:
         con_iva.append(precio * 1.21)
     return con_iva
+
 ```
+<!-- {code-block} python -->
 
 ### 4. Parámetros Razonables
 
 No uses demasiados parámetros:
 
-```python
+```{code-block} python
+:linenos:
 # ✗ Demasiados parámetros
 def crear_usuario(nombre, apellido, edad, email, telefono, 
                   direccion, ciudad, codigo_postal, pais):
@@ -2351,13 +2878,16 @@ def crear_usuario(nombre, apellido, datos_contacto):
         datos_contacto: Lista con email, teléfono y dirección.
     """
     pass
+
 ```
+<!-- {code-block} python -->
 
 ### 5. Funciones Pequeñas
 
 Una función no debería tener más de ~20-30 líneas:
 
-```python
+```{code-block} python
+:linenos:
 # ✓ Función pequeña y enfocada
 def es_email_valido(email):
     """Verifica si un email es válido."""
@@ -2374,13 +2904,21 @@ def procesar_inscripcion(datos):
     registrar_log(usuario)
     
     return True
+
 ```
+<!-- {code-block} python -->
 
 ### 6. Retornar, No Imprimir
 
-Las funciones deben retornar valores, no imprimirlos. Imprimir dentro de una función mezcla la lógica de cálculo con la presentación, haciendo la función menos reutilizable. Si una función imprime directamente, no podés usar su resultado en cálculos posteriores, guardarlo en un archivo, o mostrarlo de forma diferente. Separar la lógica de la presentación es un principio fundamental del buen diseño de software.
+Las funciones deben retornar valores, no imprimirlos. Imprimir dentro de una
+función mezcla la lógica de cálculo con la presentación, haciendo la función
+menos reutilizable. Si una función imprime directamente, no podés usar su
+resultado en cálculos posteriores, guardarlo en un archivo, o mostrarlo de forma
+diferente. Separar la lógica de la presentación es un principio fundamental del
+buen diseño de software.
 
-```python
+```{code-block} python
+:linenos:
 # ✗ Imprime en lugar de retornar
 def calcular_total(precios):
     total = sum(precios)
@@ -2401,7 +2939,9 @@ def calcular_total(precios):
 # El código que llama decide qué hacer con el resultado
 total = calcular_total([150, 320, 75])
 print(f"Total: ${total}")
+
 ```
+<!-- {code-block} python -->
 
 ---
 
@@ -2409,13 +2949,23 @@ print(f"Total: ${total}")
 
 Del [banco de enunciados](https://ingcom-unrn.github.io/enunciados-python/):
 
-1. [Los ejercicios del capítulo 5](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-5.html), para resolver en [hijitus](https://ingcom-unrn.github.io/hijitus/).
-2. Las guías que acompañan todo el curso. Están ordenadas de menor a mayor: hacé las que usan lo visto hasta este capítulo.
-   - [Pruebas de escritorio en Python](https://ingcom-unrn.github.io/enunciados-python/guias/escritorio-python.html): seguir un programa con una tabla, sin la computadora.
-   - [Parsons en Python](https://ingcom-unrn.github.io/enunciados-python/guias/parsons-python.html): ordenar e indentar líneas mezcladas.
-   - [Depuración](https://ingcom-unrn.github.io/enunciados-python/guias/depuracion.html): encontrar errores con el depurador de hijitus.
+1. [Los ejercicios del capítulo
+   5](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-5.html),
+   para resolver en [hijitus](https://ingcom-unrn.github.io/hijitus/).
+2. Las guías que acompañan todo el curso. Están ordenadas de menor a mayor: hacé
+   las que usan lo visto hasta este capítulo.
+   - [Pruebas de escritorio en
+     Python](https://ingcom-unrn.github.io/enunciados-python/guias/escritorio-python.html):
+     seguir un programa con una tabla, sin la computadora.
+   - [Parsons en
+     Python](https://ingcom-unrn.github.io/enunciados-python/guias/parsons-python.html):
+     ordenar e indentar líneas mezcladas.
+   -
+     [Depuración](https://ingcom-unrn.github.io/enunciados-python/guias/depuracion.html):
+     encontrar errores con el depurador de hijitus.
 
-También vale volver a los ejercicios de los capítulos anteriores y reescribirlos con funciones.
+También vale volver a los ejercicios de los capítulos anteriores y reescribirlos
+con funciones.
 
 
 ---
@@ -2424,7 +2974,8 @@ También vale volver a los ejercicios de los capítulos anteriores y reescribirl
 ## Resumen
 Repasemos todo lo aprendido sobre funciones con un mapa mental:
 
-```{mermaid}
+:::{mermaid}
+
 mindmap
   root((Funciones))
     Definición
@@ -2449,54 +3000,76 @@ mindmap
       DRY No repetir
       Nombres claros
       Sin side effects
-```
+
+:::
+<!-- {mermaid} -->
 
 :::::{grid} 1 1 2 2
 
 ::::{grid-item-card} Definición
+
 Bloque de código reutilizable.
-```python
+``` python
 def saludar(nombre):
     return f"Hola {nombre}"
 ```
+<!-- python -->
+
 ::::
+<!-- {grid-item-card} Definición -->
 
 ::::{grid-item-card} Parámetros
+
 Datos de entrada flexibles.
-```python
+``` python
 def func(a, b=10, c=None):
     pass
 ```
+<!-- python -->
+
 ::::
+<!-- {grid-item-card} Parámetros -->
 
 ::::{grid-item-card} Retorno
+
 Devolver resultados, no imprimir.
-```python
+``` python
 def sumar(a, b):
     return a + b
 ```
+<!-- python -->
+
 ::::
+<!-- {grid-item-card} Retorno -->
 
 ::::{grid-item-card} Scope
+
 Alcance de variables.
-```python
+``` python
 x = 10  # Global
 def f():
     y = 5  # Local
 ```
+<!-- python -->
+
 ::::
+<!-- {grid-item-card} Scope -->
 
 :::::
+<!-- {grid} 1 1 2 2 -->
 
 ### Checklist de Buenas Prácticas
 
 Marcá lo que ya aplicás en tus funciones:
 
-- [ ] **Nombre descriptivo:** Indica claramente qué hace (`calcular_promedio` vs `calc`).
+- [ ] **Nombre descriptivo:** Indica claramente qué hace (`calcular_promedio` vs
+  `calc`).
 - [ ] **Responsabilidad Única (SRP):** Hace una sola cosa bien.
 - [ ] **Docstring:** Tiene documentación explicando qué hace, args y return.
-- [ ] **Return vs Print:** Retorna valores en lugar de imprimirlos (salvo funciones de UI).
-- [ ] **Sin Efectos Secundarios:** No modifica variables globales ni argumentos mutables inesperadamente.
+- [ ] **Return vs Print:** Retorna valores en lugar de imprimirlos (salvo
+  funciones de UI).
+- [ ] **Sin Efectos Secundarios:** No modifica variables globales ni argumentos
+  mutables inesperadamente.
 - [ ] **Tamaño:** Es breve y fácil de leer (aprox. 20-30 líneas).
 - [ ] **Parámetros:** Tiene una cantidad razonable de parámetros (máx 3-4).
 
@@ -2506,9 +3079,11 @@ Si marcaste todo, ¡estás escribiendo funciones de calidad profesional!
 
 ### ¿Qué sigue?
 
-Con las funciones tenés todas las herramientas del curso. En el {ref}`capítulo 6 <como-pensar>` las vas a usar juntas para resolver problemas completos, de punta a punta.
+Con las funciones tenés todas las herramientas del curso. En el {ref}`capítulo 6 <como-pensar>` las vas a usar juntas para resolver problemas completos, de punta
+a punta.
 
-```{mermaid}
+:::{mermaid}
+
 graph LR
     A[Capítulo 5<br/>Funciones] --> B[Capítulo 6<br/>Resolver problemas]
     B --> C[Apéndices<br/>Para profundizar]
@@ -2516,7 +3091,9 @@ graph LR
     style A fill:#c8e6c9,stroke:#2e7d32,stroke-width:3px
     style B fill:#fff9c4,stroke:#f57f17
     style C fill:#e1f5fe,stroke:#0277bd
-```
+
+:::
+<!-- {mermaid} -->
 
 :::{important} Practica, practica, practica
 
@@ -2527,18 +3104,22 @@ No pases al siguiente capítulo hasta que puedas:
 2. Explicar la diferencia entre `print` y `return`.
 3. Entender por qué una variable definida dentro de una función no existe fuera.
 
-**Recordá:** Los mejores programadores del mundo no llegaron ahí por ser genios, sino por **practicar constantemente**. Cada error que cometas hoy es una lección que no olvidarás mañana.
+**Recordá:** Los mejores programadores del mundo no llegaron ahí por ser genios,
+sino por **practicar constantemente**. Cada error que cometas hoy es una lección
+que no olvidarás mañana.
 
 ¡Vamos Manaos!
 
 :::
+<!-- {important} Practica, practica, practica -->
 
 ---
 
 (glosario-funciones)=
 ## Glosario
 
-```{glossary}
+:::{glossary}
+
 Función
 : Bloque de código reutilizable que realiza una tarea específica. Se define una vez con `def` y puede llamarse muchas veces. Puede recibir datos ({term}`parámetros <parámetro>`), procesarlos y devolver un resultado ({term}`return`).
 
@@ -2631,20 +3212,42 @@ Descomposición funcional
 
 Abstracción
 : Ocultar detalles de implementación complejos detrás de una interfaz simple (la función). Los usuarios de la función no necesitan saber **cómo** funciona, solo **qué** hace.
-```
+
+:::
+<!-- {glossary} -->
 
 % deckard export apunte: inicio (generado: no editar a mano)
 :::{seealso} Ejercicios para practicar
-- **[Funciones](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/tema-funciones.html)**: 12 ejercicios en el banco de enunciados.
-  - [División por cero](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/depurar-division-por-cero.html) · B3 · ~10 min
-  - [Error de indentación](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/depurar-error-de-indentacion.html) · B3 · ~10 min
-  - [Parámetros faltantes](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/depurar-parametros-faltantes.html) · B3 · ~10 min
-  - [Return en el lugar incorrecto](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/depurar-return-en-el-lugar-incorrecto.html) · B3 · ~10 min
-  - [Error lógico en condición](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/depurar-error-logico-en-condicion.html) · B3 · ~10 min
-- **[Alcance de las variables](https://ingcom-unrn.github.io/enunciados-python/consignas/alcance/tema-alcance.html)**: 1 ejercicios en el banco de enunciados.
-  - [Scope de variables](https://ingcom-unrn.github.io/enunciados-python/consignas/alcance/depurar-scope-de-variables.html) · B3 · ~10 min
 
-Desde la página de cada ejercicio, «▶ Abrir en hijitus» lo abre en [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso:
+-
+  **[Funciones](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/tema-funciones.html)**:
+  12 ejercicios en el banco de enunciados.
+  - [División por
+    cero](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/depurar-division-por-cero.html)
+    · B3 · ~10 min
+  - [Error de
+    indentación](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/depurar-error-de-indentacion.html)
+    · B3 · ~10 min
+  - [Parámetros
+    faltantes](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/depurar-parametros-faltantes.html)
+    · B3 · ~10 min
+  - [Return en el lugar
+    incorrecto](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/depurar-return-en-el-lugar-incorrecto.html)
+    · B3 · ~10 min
+  - [Error lógico en
+    condición](https://ingcom-unrn.github.io/enunciados-python/consignas/funciones/depurar-error-logico-en-condicion.html)
+    · B3 · ~10 min
+- **[Alcance de las
+  variables](https://ingcom-unrn.github.io/enunciados-python/consignas/alcance/tema-alcance.html)**:
+  1 ejercicios en el banco de enunciados.
+  - [Scope de
+    variables](https://ingcom-unrn.github.io/enunciados-python/consignas/alcance/depurar-scope-de-variables.html)
+    · B3 · ~10 min
+
+Desde la página de cada ejercicio, «▶ Abrir en hijitus» lo abre en
+[hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso:
 ahí lo resolvés en texto o con bloques, y lo ejecutás y depurás paso a paso.
+
 :::
+<!-- {seealso} Ejercicios para practicar -->
 % deckard export apunte: fin

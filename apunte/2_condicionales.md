@@ -8,49 +8,62 @@ subtitle: Programas que toman decisiones con if, elif y else.
 # Condicionales
 
 :::{note} En este capítulo
+
 **Vas a poder:**
 - Hacer que un programa tome decisiones con `if`, `elif` y `else`.
 - Combinar condiciones con `and`, `or` y `not`, y anidar decisiones.
 - Clasificar valores en rangos sin dejar casos afuera.
 
-**Antes de empezar:** el {ref}`capítulo 1 <fundamentos>`, sobre todo los operadores de comparación y lógicos.
+**Antes de empezar:** el {ref}`capítulo 1 <fundamentos>`, sobre todo los
+operadores de comparación y lógicos.
 
 **Tiempo estimado:** 2 a 3 horas.
+
 :::
+<!-- {note} En este capítulo -->
 
 ::::{tip} Mapa del capítulo
 :class: dropdown
 
-```{mermaid}
+:::{mermaid}
+
 graph TD
     A[Introducción] --> B[if simple]
     B[if simple] --> C[if-else]
     C[if-else] --> D[if-elif-else]
     D[if-elif-else] --> E[Condiciones anidadas]
     E[Condiciones anidadas] --> F[Ejemplos prácticos]
-```
+
+:::
+<!-- {mermaid} -->
+
 ::::
+<!-- {tip} Mapa del capítulo -->
 
 ## Introducción y Motivación
 
 ### ¿Qué es el Control de Flujo?
 
-Hasta ahora, tus programas han sido como seguir una receta paso a paso: hacés **una cosa tras otra**, siempre en el mismo orden. Pero los programas reales necesitan ser **inteligentes**:
+Hasta ahora, tus programas han sido como seguir una receta paso a paso: hacés
+**una cosa tras otra**, siempre en el mismo orden. Pero los programas reales
+necesitan ser **inteligentes**:
 
 **Sin Control de Flujo**
 
-```python
+``` python
 # Programa "tonto"
 print("Buenos días")
 print("Buenas tardes")
 print("Buenas noches")
 # Siempre saluda igual...
 ```
+<!-- python -->
 
 **Con Control de Flujo**
 
 % chequeo: omitir
-```python
+```{code-block} python
+:linenos:
 # Programa "inteligente"
 hora = 14
 if hora < 12:
@@ -60,9 +73,12 @@ elif hora < 20:
 else:
     print("Buenas noches")
 # ¡Saluda según la hora! 
+
 ```
+<!-- {code-block} python -->
 
 :::{dibu}
+
 type: number_line
 range: [0, 24]
 step: 4
@@ -77,16 +93,20 @@ lines:
   - label: "else"
     intervals:
       - {from: 20, to: 24, label: "Buenas noches", color: purple}
+
 :::
+<!-- {dibu} -->
 
 ### Analogía del Semáforo
 
 Imaginate que sos un auto en una intersección:
 
 :::::{tab-set}
+
 ::::{tab-item} Diagrama de flujo
 :sync: flujo
 :::{dibu}
+
 type: flowchart
 steps:
   - "Llego al semáforo"
@@ -99,11 +119,16 @@ steps:
           - "Freno con cuidado"
         else:
           - "Me detengo (rojo)"
+
 :::
+<!-- {dibu} -->
+
 ::::
+<!-- {tab-item} Diagrama de flujo -->
 ::::{tab-item} Bloques
 :sync: bloques
 :::{dibu}
+
 type: flowchart
 steps:
   - "Llego al semáforo"
@@ -117,33 +142,50 @@ steps:
         else:
           - "Me detengo (rojo)"
 style: blockly
-:::
-::::
-:::::
 
-Eso es **{term}`control de flujo`**: tu programa “mira” la situación y **decide** qué hacer, como vos decidís según el color del semáforo.
+:::
+<!-- {dibu} -->
+
+::::
+<!-- {tab-item} Bloques -->
+
+:::::
+<!-- {tab-set} -->
+
+Eso es **{term}`control de flujo`**: tu programa “mira” la situación y
+**decide** qué hacer, como vos decidís según el color del semáforo.
 
 :::{important} ¿Por qué es tan importante?
-El {term}`control de flujo` es lo que convierte una secuencia fija de instrucciones en un programa que puede:
+
+El {term}`control de flujo` es lo que convierte una secuencia fija de
+instrucciones en un programa que puede:
 
 - **Tomar decisiones** basadas en datos.
 - **Evitar repetir código** (no copies y pegues 100 veces).
 - **Crear programas interactivos** que responden al usuario.
 - **Manejar diferentes escenarios** en el mismo programa.
+
 :::
+<!-- {important} ¿Por qué es tan importante? -->
 
 ### Ejemplos del Mundo Real
 
 Todos estos usan {term}`control de flujo`:
 
-- **Cajero Automático:** ¿El PIN es correcto? (decisión); permitir 3 intentos (repetición, cap. 3); repetir hasta elegir “Salir” (menú).
-- **Videojuego:** ¿El jugador chocó? (decisión); lazo principal del juego (repetición, cap. 3); ¿quedan vidas? (validación).
-- **Termostato:** ¿Temperatura baja? (decisión); revisar cada minuto (repetición, cap. 3); encender/apagar calefacción (acción).
-- **Aplicación de Mensajes:** ¿Hay conexión? (decisión); revisar nuevos mensajes (repetición, cap. 3); ¿mensaje válido? (validación).
+- **Cajero Automático:** ¿El PIN es correcto? (decisión); permitir 3 intentos
+  (repetición, cap. 3); repetir hasta elegir “Salir” (menú).
+- **Videojuego:** ¿El jugador chocó? (decisión); lazo principal del juego
+  (repetición, cap. 3); ¿quedan vidas? (validación).
+- **Termostato:** ¿Temperatura baja? (decisión); revisar cada minuto
+  (repetición, cap. 3); encender/apagar calefacción (acción).
+- **Aplicación de Mensajes:** ¿Hay conexión? (decisión); revisar nuevos mensajes
+  (repetición, cap. 3); ¿mensaje válido? (validación).
 
 ### Decisiones y Repeticiones
 
-El control de flujo tiene dos herramientas. Las **decisiones** eligen qué camino sigue el programa según los datos; las **repeticiones** vuelven a ejecutar un bloque mientras haga falta. Los ejemplos de arriba combinan las dos.
+El control de flujo tiene dos herramientas. Las **decisiones** eligen qué camino
+sigue el programa según los datos; las **repeticiones** vuelven a ejecutar un
+bloque mientras haga falta. Los ejemplos de arriba combinan las dos.
 
 Este capítulo trata las decisiones: `if`, `elif` y `else`. El {ref}`capítulo 3 <lazos-capitulo>` trata las repeticiones.
 
@@ -154,12 +196,15 @@ Este capítulo trata las decisiones: `if`, `elif` y `else`. El {ref}`capítulo 3
 
 ### ¿Qué son las Condicionales? 
 
-Las **condicionales** son como las bifurcaciones en un camino: según la situación, tu programa toma un camino u otro.
+Las **condicionales** son como las bifurcaciones en un camino: según la
+situación, tu programa toma un camino u otro.
 
 :::::{tab-set}
+
 ::::{tab-item} Diagrama de flujo
 :sync: flujo
 :::{dibu}
+
 - type: flowchart
   steps:
   - if: "edad >= 18"
@@ -173,13 +218,20 @@ Las **condicionales** son como las bifurcaciones en un camino: según la situaci
   subticks: 1
   step: 1
   intervals:
-    - { interval: "(-inf, 18]", color: "#1d4ed8", style: hatch, label: "Menor de edad" }
-    - { interval: "(18, +inf)", color: amber, style: bar, label: "Mayor de edad" }
+    - { interval: "(-inf, 18]", color: "#1d4ed8", style: hatch, label: "Menor de
+      edad" }
+    - { interval: "(18, +inf)", color: amber, style: bar, label: "Mayor de edad"
+      }
+
 :::
+<!-- {dibu} -->
+
 ::::
+<!-- {tab-item} Diagrama de flujo -->
 ::::{tab-item} Bloques
 :sync: bloques
 :::{dibu}
+
 - type: flowchart
   steps:
     - if: "edad >= 18"
@@ -193,17 +245,25 @@ Las **condicionales** son como las bifurcaciones en un camino: según la situaci
   subticks: 1
   step: 1
   intervals:
-    - { interval: "(-inf, 18)", color: "#1d4ed8", style: hatch, label: "No entra al if" }
-    - { interval: "[18, +inf)", color: amber, style: bar, label: "Mayor de edad" }
+    - { interval: "(-inf, 18)", color: "#1d4ed8", style: hatch, label: "No entra
+      al if" }
+    - { interval: "[18, +inf)", color: amber, style: bar, label: "Mayor de edad"
+      }
+
 :::
+<!-- {dibu} -->
+
 ::::
+<!-- {tab-item} Bloques -->
+
 :::::
+<!-- {tab-set} -->
 
 ::::{tip} Analogía: El Guardia de Seguridad
 
 Imaginate un guardia en la entrada de un boliche:
 
-```python
+``` python
 edad = 17
 
 if edad >= 18:
@@ -211,12 +271,15 @@ if edad >= 18:
     
 print("Que tengas buen día")  # Esto se ejecuta siempre
 ```
+<!-- python -->
 
 - **Si** tenés 18+ → te deja pasar Y te saluda.
 - **Si** tenés menos → solo te saluda.
 
 El guardia **decide** basándose en tu edad. ¡Eso es una condicional!
+
 ::::
+<!-- {tip} Analogía: El Guardia de Seguridad -->
 
 ---
 
@@ -224,7 +287,8 @@ El guardia **decide** basándose en tu edad. ¡Eso es una condicional!
 
 La forma más básica: “Si se cumple esto, hacé aquello”.
 
-```{code-cell} ipython3
+:::{code-cell} ipython3
+
 edad = 18
 
 if edad >= 18:
@@ -232,17 +296,20 @@ if edad >= 18:
     print("Podés votar")
     
 print("Este mensaje se muestra siempre")
-```
+
+:::
+<!-- {code-cell} ipython3 -->
 
 #### Anatomía del `if`
 
 % hijitus: no
-```python
+``` python
 if edad >= 18:
     print("Mayor")
     print("Votar")
 print("Fin")
 ```
+<!-- python -->
 
 1. **`if`** → palabra clave.
 2. **`edad >= 18`** → condición (True/False).
@@ -266,27 +333,35 @@ annotations:
   - {line: 1, match: "if", label: "Palabra clave", pos: top}
   - {line: 1, match: "edad >= 18", label: "Condición (bool)", pos: top}
   - {line: 1, match: ":", label: "Dos puntos", pos: right}
-  - {line: 2, match: 'print("Mayor")', label: "Dentro del if (4 espacios)", pos: right}
-  - {line: 4, match: 'print("Fin")', label: "Fuera del if (siempre corre)", pos: right}
+  - {line: 2, match: 'print("Mayor")', label: "Dentro del if (4 espacios)", pos:
+    right}
+  - {line: 4, match: 'print("Fin")', label: "Fuera del if (siempre corre)", pos:
+    right}
+
 :::
+<!-- {dibu} -->
 
-:::{important} Indentación: ¡La Clave en Python!
+::::{important} Indentación: ¡La Clave en Python!
 
-Python es **especial**: usa **espacios** para definir {term}`bloques <Bloque>` de código (no llaves `{}` como otros lenguajes).
+Python es **especial**: usa **espacios** para definir {term}`bloques <Bloque>`
+de código (no llaves `{}` como otros lenguajes).
 
 Esto significa que:
 
 1. Si no hay indentación, hay un error de sintaxis.
-2. Si hay indentación, pero no en todas las instrucciones que queremos agrupar, nos vamos a encontrar con algo que anda, ¡pero no como esperamos!
+2. Si hay indentación, pero no en todas las instrucciones que queremos agrupar,
+   nos vamos a encontrar con algo que anda, ¡pero no como esperamos!
 
-```{figure} ./2_condicionales/indentacion.svg
+:::{figure} ./2_condicionales/indentacion.svg
 :label: fig-indentacion
 :alt: Indentación
 :align: center
 :width: 90%
 
 Indentación en bloques condicionales.
-```
+
+:::
+<!-- {figure} ./2_condicionales/indentacion.svg -->
 
 **Reglas:**
 - ✓ Usá **4 espacios** por nivel.
@@ -296,7 +371,8 @@ Indentación en bloques condicionales.
 - ✗ NO olvidar los dos puntos `: `.
 
 % hijitus: no
-```python
+```{code-block} python
+:linenos:
 # ✓ CORRECTO
 if edad >= 18:
     print("Mayor de edad")  # 4 espacios
@@ -310,15 +386,21 @@ print("Mayor de edad")  # IndentationError!
 if edad >= 18:
   print("Esto")    # 2 espacios
     print("Malo")  # 4 espacios - ¡No funciona!
+
 ```
+<!-- {code-block} python -->
 
-> Aunque los editores de texto para programar nos ayudan con este tema, es importante para que no nos encontremos con sorpresas al copiar y pegar, o si por alguna razón no tenemos acceso a un editor de textos apropiado.
+> Aunque los editores de texto para programar nos ayudan con este tema, es
+  importante para que no nos encontremos con sorpresas al copiar y pegar, o si
+  por alguna razón no tenemos acceso a un editor de textos apropiado.
 
-:::
+::::
+<!-- {important} Indentación: ¡La Clave en Python! -->
 
 **Experimentá con `if`:**
 
-```{code-cell} ipython3
+:::{code-cell} ipython3
+
 # Probá cambiando los valores
 temperatura = 25
 
@@ -335,9 +417,12 @@ if temperatura >= 10 and temperatura <= 30:
     print("   Buen día para salir")
 
 print(f"Temperatura actual: {temperatura}°C")
-```
+
+:::
+<!-- {code-cell} ipython3 -->
 
 :::{dibu}
+
 type: number_line
 range: [0, 40]
 step: 5
@@ -352,16 +437,21 @@ lines:
   - label: "temperatura > 30"
     intervals:
       - {from: 30, to: inf, leftOpen: true, label: "Mucho calor", color: red}
+
 :::
+<!-- {dibu} -->
 
 ### La Estructura `if-else`: Dos Caminos
 
-A veces necesitás hacer **una cosa** si se cumple, y **otra cosa diferente** si no se cumple. Ahí usás `if-else`.
+A veces necesitás hacer **una cosa** si se cumple, y **otra cosa diferente** si
+no se cumple. Ahí usás `if-else`.
 
 :::::{tab-set}
+
 ::::{tab-item} Diagrama de flujo
 :sync: flujo
 :::{dibu}
+
 - type: flowchart
   steps:
     - if: "edad >= 18"
@@ -382,11 +472,16 @@ A veces necesitás hacer **una cosa** si se cumple, y **otra cosa diferente** si
     - label: "else (edad < 18)"
       intervals:
         - {from: 0, to: 18, rightOpen: true, label: "Menor de edad", color: red}
+
 :::
+<!-- {dibu} -->
+
 ::::
+<!-- {tab-item} Diagrama de flujo -->
 ::::{tab-item} Bloques
 :sync: bloques
 :::{dibu}
+
 - type: flowchart
   steps:
     - if: "edad >= 18"
@@ -408,9 +503,15 @@ A veces necesitás hacer **una cosa** si se cumple, y **otra cosa diferente** si
     - label: "else (edad < 18)"
       intervals:
         - {from: 0, to: 18, rightOpen: true, label: "Menor de edad", color: red}
+
 :::
+<!-- {dibu} -->
+
 ::::
+<!-- {tab-item} Bloques -->
+
 :::::
+<!-- {tab-set} -->
 
 ::::{tip} Analogía: Moneda al Aire
 
@@ -418,7 +519,7 @@ Tirás una moneda:
 - **Si** sale cara → ganás
 - **Si** sale cruz (`else`) → perdés
 
-```python
+``` python
 moneda = "cara"
 
 if moneda == "cara":
@@ -426,11 +527,15 @@ if moneda == "cara":
 else:
     print("Perdiste")
 ```
+<!-- python -->
 
 **Siempre pasa UNA de las dos cosas**, nunca ambas.
-::::
 
-```{code-cell} ipython3
+::::
+<!-- {tip} Analogía: Moneda al Aire -->
+
+:::{code-cell} ipython3
+
 edad = 16
 
 if edad >= 18:
@@ -441,9 +546,12 @@ else:
     print("Todavía no podés votar")
     
 print("Gracias por consultar")
-```
+
+:::
+<!-- {code-cell} ipython3 -->
 
 :::{note} ¿Cuándo usar `if-else`?
+
 Usá `if-else` cuando:
 - Hay **exactamente 2 opciones** (blanco o negro, sí o no).
 - **Siempre** querés hacer algo (una cosa u otra).
@@ -454,42 +562,49 @@ Usá `if-else` cuando:
 - Día/Noche.
 - Par/Impar.
 - Usuario logueado / No logueado.
+
 :::
+<!-- {note} ¿Cuándo usar `if-else`? -->
 
 **Comparación visual:**
 
 **Solo `if`**
 
 % hijitus: no
-```python
+``` python
 if soleado:
     print("¡Vamos al parque!")
 # Si no es soleado, no pasa nada
 ```
+<!-- python -->
 
 **Problema:** ¿Y si llueve?
 
 **Con `if-else`**
 
 % hijitus: no
-```python
+``` python
 if soleado:
     print("¡Vamos al parque!")
 else:
     print("Nos quedamos en casa")
 # Siempre hacemos algo ✓
 ```
+<!-- python -->
 
 **Mejor:** Cubrimos ambos casos ✓
 
 ### La Estructura `if-elif-else`: Múltiples Caminos 
 
-Cuando tenés **más de 2 opciones** a elegir, usás `elif` (abreviación de “else if”).
+Cuando tenés **más de 2 opciones** a elegir, usás `elif` (abreviación de “else
+if”).
 
 :::::{tab-set}
+
 ::::{tab-item} Diagrama de flujo
 :sync: flujo
 :::{dibu}
+
 - type: flowchart
   steps:
     - {io: 'nota = int(input("Nota: "))'}
@@ -520,21 +635,29 @@ Cuando tenés **más de 2 opciones** a elegir, usás `elif` (abreviación de “
         - {from: 90, to: 100, label: "Excelente - A", color: green}
     - label: "nota >= 70"
       intervals:
-        - {from: 70, to: 90, rightOpen: true, label: "Muy Bueno - B", color: blue}
+        - {from: 70, to: 90, rightOpen: true, label: "Muy Bueno - B", color:
+          blue}
     - label: "nota >= 60"
       intervals:
         - {from: 60, to: 70, rightOpen: true, label: "Bueno - C", color: amber}
     - label: "nota >= 40"
       intervals:
-        - {from: 40, to: 60, rightOpen: true, label: "Regular - D", color: orange}
+        - {from: 40, to: 60, rightOpen: true, label: "Regular - D", color:
+          orange}
     - label: "else"
       intervals:
-        - {from: 0, to: 40, rightOpen: true, label: "Insuficiente - F", color: red}
+        - {from: 0, to: 40, rightOpen: true, label: "Insuficiente - F", color:
+          red}
+
 :::
+<!-- {dibu} -->
+
 ::::
+<!-- {tab-item} Diagrama de flujo -->
 ::::{tab-item} Bloques
 :sync: bloques
 :::{dibu}
+
 - type: flowchart
   steps:
     - {io: 'nota = int(input("Nota: "))'}
@@ -566,25 +689,35 @@ Cuando tenés **más de 2 opciones** a elegir, usás `elif` (abreviación de “
         - {from: 90, to: 100, label: "Excelente - A", color: green}
     - label: "nota >= 70"
       intervals:
-        - {from: 70, to: 90, rightOpen: true, label: "Muy Bueno - B", color: blue}
+        - {from: 70, to: 90, rightOpen: true, label: "Muy Bueno - B", color:
+          blue}
     - label: "nota >= 60"
       intervals:
         - {from: 60, to: 70, rightOpen: true, label: "Bueno - C", color: amber}
     - label: "nota >= 40"
       intervals:
-        - {from: 40, to: 60, rightOpen: true, label: "Regular - D", color: orange}
+        - {from: 40, to: 60, rightOpen: true, label: "Regular - D", color:
+          orange}
     - label: "else"
       intervals:
-        - {from: 0, to: 40, rightOpen: true, label: "Insuficiente - F", color: red}
+        - {from: 0, to: 40, rightOpen: true, label: "Insuficiente - F", color:
+          red}
+
 :::
+<!-- {dibu} -->
+
 ::::
+<!-- {tab-item} Bloques -->
+
 :::::
+<!-- {tab-set} -->
 
 ::::{tip} Analogía: El Semáforo de 4 Luces
 
 Imaginate un semáforo especial con 4 luces que indica velocidades:
 
-```python
+```{code-block} python
+:linenos:
 velocidad = 80
 
 if velocidad > 120:
@@ -595,11 +728,15 @@ elif velocidad > 40:
     print("Velocidad normal, bien")
 else:
     print("Muy lento, podés acelerar")
-```
 
-Python revisa **en orden** hasta encontrar la primera que es verdadera. Una vez que encuentra una, **se detiene y no revisa las demás**.
+```
+<!-- {code-block} python -->
+
+Python revisa **en orden** hasta encontrar la primera que es verdadera. Una vez
+que encuentra una, **se detiene y no revisa las demás**.
 
 :::{dibu}
+
 type: number_line
 range: [0, 150]
 step: 20
@@ -617,12 +754,17 @@ lines:
   - label: "else"
     intervals:
       - {from: 0, to: 40, label: "Muy lento", color: blue}
+
 :::
+<!-- {dibu} -->
+
 ::::
+<!-- {tip} Analogía: El Semáforo de 4 Luces -->
 
 #### Ejemplo Completo: Sistema de Calificaciones
 
-```{code-cell} ipython3
+:::{code-cell} ipython3
+
 nota = 85
 
 if nota >= 90:
@@ -642,7 +784,9 @@ else:
     print("   Reprobado")
 
 print(f"\nTu nota fue: {nota}")
-```
+
+:::
+<!-- {code-cell} ipython3 -->
 
 #### ¿Cómo Funciona?
 
@@ -659,16 +803,15 @@ print(f"\nTu nota fue: {nota}")
 - **4.** ~~ ¿`nota >= 40`? ~~ → No se evalúa
 - **5.** ~~ `else` ~~ → No se ejecuta
 
-::::
+::::{danger} ¡Cuidado con el orden!
 
-:::::
-
-````{danger} ¡Cuidado con el orden!
-El **orden es fundamental**. Python evalúa de arriba hacia abajo y ejecuta **solo la primera** condición verdadera:
+El **orden es fundamental**. Python evalúa de arriba hacia abajo y ejecuta
+**solo la primera** condición verdadera:
 
 **✓ CORRECTO**
 
-```python
+```{code-block} python
+:linenos:
 numero = 85
 
 # Orden: más restrictivo → menos
@@ -680,11 +823,14 @@ elif numero >= 70:
     print("C")
 else:
     print("F")
+
 ```
+<!-- {code-block} python -->
 
 **Funciona bien:** 85 no pasa el primer filtro, pero sí el segundo.
 
 :::{dibu}
+
 type: number_line
 range: [50, 100]
 step: 10
@@ -704,11 +850,14 @@ lines:
   - label: "else"
     intervals:
       - {from: 50, to: 70, rightOpen: true, label: "F", color: red}
+
 :::
+<!-- {dibu} -->
 
 **✗ INCORRECTO**
 
-```python
+```{code-block} python
+:linenos:
 numero = 85
 
 # Con el orden invertido, obtenemos el resultado incorrecto
@@ -718,11 +867,15 @@ elif numero >= 80:
     print("B")   # Nunca se alcanza
 elif numero >= 90:
     print("A")   # Nunca se alcanza
-```
 
-**Problema:** La primera condición "atrapa" todos los números >= 70, las siguientes nunca se ejecutan.
+```
+<!-- {code-block} python -->
+
+**Problema:** La primera condición "atrapa" todos los números >= 70, las
+siguientes nunca se ejecutan.
 
 :::{dibu}
+
 type: number_line
 range: [50, 100]
 step: 10
@@ -739,17 +892,22 @@ lines:
   - label: "elif >= 90"
     intervals:
       - {from: 90, to: 100, unreachable: true, label: "Nunca se alcanza"}
+
 :::
+<!-- {dibu} -->
 
-````
+::::
+<!-- {danger} ¡Cuidado con el orden! -->
 
-**Regla de oro:** Siempre ordená de **más específico/restrictivo** a **menos específico**.
+**Regla de oro:** Siempre ordená de **más específico/restrictivo** a **menos
+específico**.
 
 #### Comparación: `if` múltiple vs `if`-`elif`-`else`
 
 **Múltiples `if` separados**
 
-```python
+```{code-block} python
+:linenos:
 edad = 25
 
 if edad >= 18:
@@ -758,7 +916,9 @@ if edad >= 13:
     print("Adolescente")
 if edad >= 0:
     print("Persona")
+
 ```
+<!-- {code-block} python -->
 
 **Resultado:**
 ```
@@ -769,9 +929,11 @@ Persona
 
 **Se ejecutan TODAS las que sean `True`**
 
-Como son tres estructura{s} {term}`condicional{es} <Condicional>` separadas, obtenemos tres resultados diferentes.
+Como son tres estructura{s} {term}`condicional{es} <Condicional>` separadas,
+obtenemos tres resultados diferentes.
 
 :::{dibu}
+
 type: number_line
 range: [0, 30]
 step: 5
@@ -788,11 +950,14 @@ lines:
   - label: "if >= 0"
     intervals:
       - {from: 0, to: inf, label: "Persona", color: amber}
+
 :::
+<!-- {dibu} -->
 
 **Con `if-elif-else`**
 
-```python
+```{code-block} python
+:linenos:
 edad = 25
 
 if edad >= 18:
@@ -801,7 +966,9 @@ elif edad >= 13:
     print("Adolescente")
 elif edad >= 0:
     print("Persona")
+
 ```
+<!-- {code-block} python -->
 
 **Resultado:**
 ```
@@ -810,9 +977,11 @@ Adulto
 
 **Se ejecuta SOLO LA PRIMERA `True`**
 
-Como es una única estructura condicional, obtenemos un solo resultado, el primero que coincida.
+Como es una única estructura condicional, obtenemos un solo resultado, el
+primero que coincida.
 
 :::{dibu}
+
 type: number_line
 range: [0, 30]
 step: 5
@@ -829,11 +998,14 @@ lines:
   - label: "elif >= 0"
     intervals:
       - {from: 0, to: 13, rightOpen: true, label: "Persona", color: amber}
+
 :::
+<!-- {dibu} -->
 
 **Experimentá con diferentes valores:**
 
-```{code-cell} ipython3
+:::{code-cell} ipython3
+
 # Programa: Recomendación de actividad según la temperatura
 temperatura = 25
 
@@ -854,9 +1026,12 @@ else:
     print("   Recomendación: Quedáte adentro")
 
 print(f"\nTemperatura actual: {temperatura}°C")
-```
+
+:::
+<!-- {code-cell} ipython3 -->
 
 :::{dibu}
+
 type: number_line
 range: [-5, 45]
 step: 5
@@ -877,11 +1052,14 @@ lines:
   - label: "else"
     intervals:
       - {from: -inf, to: 5, rightOpen: true, label: "Mucho frío", color: purple}
+
 :::
+<!-- {dibu} -->
 
 ### Condiciones Anidadas: `if` dentro de `if`
 
-A veces necesitás verificar **una cosa dentro de otra**, como muñecas rusas. Eso se llama **anidamiento**.
+A veces necesitás verificar **una cosa dentro de otra**, como muñecas rusas. Eso
+se llama **anidamiento**.
 
 ::::{tip} Analogía: Seguridad del Banco
 
@@ -890,7 +1068,8 @@ Para entrar a la bóveda de un banco:
 2. **Si** tu ID es correcta, **entonces** verifican tu huella.
 3. **Si** ambas son correctas → Acceso permitido.
 
-```python
+```{code-block} python
+:linenos:
 id_correcta = True
 huella_correcta = True
 
@@ -903,12 +1082,17 @@ if id_correcta:
         print("✗ Huella incorrecta - Acceso denegado")
 else:
     print("✗ ID incorrecta - Acceso denegado")
+
 ```
+<!-- {code-block} python -->
+
 ::::
+<!-- {tip} Analogía: Seguridad del Banco -->
 
 **Ejemplo clásico:**
 
-```{code-cell} ipython3
+:::{code-cell} ipython3
+
 edad = 20
 tiene_licencia = True
 
@@ -923,36 +1107,42 @@ if edad >= 18:
 else:
     print("✗ Sos menor de edad")
     print("Sos muy chico para manejar")
-```
+
+:::
+<!-- {code-cell} ipython3 -->
 
 #### Simplificación con Operadores Lógicos
 
-Es común que podamos **simplificar** usando `and` en lugar de anidar cuando la cantidad de resultados posibles es reducida.
+Es común que podamos **simplificar** usando `and` en lugar de anidar cuando la
+cantidad de resultados posibles es reducida.
 
 **Anidado (más detallado)**
 
 % hijitus: no
-```python
+``` python
 if edad >= 18:
     if tiene_licencia:
         print("Podés manejar")
 else:
     print("No podes manejar")
 ```
+<!-- python -->
 
 Cuando solo necesitamos dos salidas, no es necesario utilizar un segundo `if`.
 
 **Con `and` (más simple)**
 
 % hijitus: no
-```python
+``` python
 if edad >= 18 and tiene_licencia:
     print("Podés manejar")
 else:
     print("No podes manejar")
 ```
+<!-- python -->
 
-Al unificar las dos condiciones, simplificamos el código a un único nivel de {term}`indentación`.
+Al unificar las dos condiciones, simplificamos el código a un único nivel de
+{term}`indentación`.
 
 :::{tip} ¿Cuándo anidar vs cuándo usar `and`?
 
@@ -966,12 +1156,16 @@ Al unificar las dos condiciones, simplificamos el código a un único nivel de {
 - Solo necesitas dos caminos en una condición múltiple.
 - Querés código más simple y legible.
 
-**Regla general:** Si podés usar `and`, mejor; hará que el código sea más simple.
+**Regla general:** Si podés usar `and`, mejor; hará que el código sea más
+simple.
+
 :::
+<!-- {tip} ¿Cuándo anidar vs cuándo usar `and`? -->
 
 **Ejemplo combinado:**
 
-```{code-cell} ipython3
+:::{code-cell} ipython3
+
 # Sistema de acceso a un club
 edad = 21
 es_socio = True
@@ -990,28 +1184,37 @@ if edad >= 18:
 else:
     print("Lo sentimos, solo mayores de 18")
     print("   No podés ingresar")
-```
+
+:::
+<!-- {code-cell} ipython3 -->
 
 :::{note} Condicionales complejos
 
-No lo hemos explorado en los ejemplos, pero los condicionales lógicos, ¡pueden ser realmente complicados!
+No lo hemos explorado en los ejemplos, pero los condicionales lógicos, ¡pueden
+ser realmente complicados!
 
 Por ejemplo:
 % hijitus: no
-```python
+```{code-block} python
+:linenos:
 puede_acceder = (es_mayor or tiene_permiso) and tiene_dinero and en_bariloche
 # Puede entrar si: 
 #    - tiene la edad o está autorizado, 
 #    - aparte de tambien:
 #    - tiene que tener plata y 
 #    - tiene que estar en Bariloche.
-```
 
-Y tan complicado como sea necesario, pero la clave acá está en que **el resultado final** es un “sí” o un “no”. Este condicional no nos indicaría *la razón* por la cual entró o no, solo el resultado final.
+```
+<!-- {code-block} python -->
+
+Y tan complicado como sea necesario, pero la clave acá está en que **el
+resultado final** es un “sí” o un “no”. Este condicional no nos indicaría *la
+razón* por la cual entró o no, solo el resultado final.
 
 :::
+<!-- {note} Condicionales complejos -->
 
-:::{note} Para profundizar: valores «truthy» y «falsy»
+::::{note} Para profundizar: valores «truthy» y «falsy»
 :class: dropdown
 
 
@@ -1019,9 +1222,11 @@ En Python, ciertos valores se consideran “falsos” en un contexto booleano:
 - `False`, `None`, `0`, `0.0`.
 - [Secuencias](./4_estructuras.md) vacías: `""`, `[]`, `{}`, `()`.
 
-Todos los demás valores se consideran “verdaderos”. Sin embargo, según las buenas prácticas, es preferible ser **explícito**:
+Todos los demás valores se consideran “verdaderos”. Sin embargo, según las
+buenas prácticas, es preferible ser **explícito**:
 
-```{code-cell} ipython3
+:::{code-cell} ipython3
+
 nombre = ""
 
 # Menos claro (aunque funciona)
@@ -1036,17 +1241,23 @@ if len(nombre) > 0:
 if nombre != "":
     print("Tiene nombre")
 # Pero documentalo si no es obvio
-```
 
 :::
+<!-- {code-cell} ipython3 -->
+
+::::
+<!-- {note} Para profundizar: valores «truthy» y «falsy» -->
 
 ### Para practicar
 
-````{exercise}
+::::{exercise}
 :label: ej-c-predecir-if
-¿Qué muestra este programa? Respondé para `temperatura = 25`, después para `30` y después para `5`.
 
-```python
+¿Qué muestra este programa? Respondé para `temperatura = 25`, después para `30`
+y después para `5`.
+
+```{code-block} python
+:linenos:
 temperatura = 25
 if temperatura > 30:
     print("Hace calor")
@@ -1057,19 +1268,26 @@ elif temperatura > 10:
 else:
     print("Hace frío")
 print("Fin")
-```
-````
 
-````{solution} ej-c-predecir-if
+```
+<!-- {code-block} python -->
+
+::::
+<!-- {exercise} -->
+
+::::{solution} ej-c-predecir-if
 :class: dropdown
 
 - Con `25`: `Está lindo` y `Fin`.
-- Con `30`: `Está lindo` y `Fin`. `30 > 30` es falso, así que no entra en la primera rama.
+- Con `30`: `Está lindo` y `Fin`. `30 > 30` es falso, así que no entra en la
+  primera rama.
 - Con `5`: `Hace frío` y `Fin`.
 
-Sólo se ejecuta **una** rama: la primera cuya condición es verdadera. `Fin` se muestra siempre, porque está fuera del `if` (no tiene sangría).
+Sólo se ejecuta **una** rama: la primera cuya condición es verdadera. `Fin` se
+muestra siempre, porque está fuera del `if` (no tiene sangría).
 
 :::{dibu}
+
 type: number_line
 range: [0, 40]
 step: 5
@@ -1092,15 +1310,22 @@ lines:
       - {from: -inf, to: 10, label: "Hace frío", color: purple}
     points:
       - {value: 5, label: "5", color: purple}
-:::
-````
 
-````{exercise}
+:::
+<!-- {dibu} -->
+
+::::
+<!-- {solution} ej-c-predecir-if -->
+
+::::{exercise}
 :label: ej-c-orden-elif
-Con la nota `9`, este programa muestra `Aprobado` en lugar de `Promocionado`. Encontrá el error y corregilo.
+
+Con la nota `9`, este programa muestra `Aprobado` en lugar de `Promocionado`.
+Encontrá el error y corregilo.
 
 % hijitus: entrada 8
-```python
+```{code-block} python
+:linenos:
 nota = int(input("Nota: "))
 if nota >= 4:
     print("Aprobado")
@@ -1108,16 +1333,22 @@ elif nota >= 7:
     print("Promocionado")
 else:
     print("Desaprobado")
-```
-````
 
-````{solution} ej-c-orden-elif
+```
+<!-- {code-block} python -->
+
+::::
+<!-- {exercise} -->
+
+::::{solution} ej-c-orden-elif
 :class: dropdown
 
-Con `9`, la primera condición (`9 >= 4`) ya es verdadera, así que nunca se llega a preguntar `nota >= 7`. Las condiciones más exigentes tienen que ir primero:
+Con `9`, la primera condición (`9 >= 4`) ya es verdadera, así que nunca se llega
+a preguntar `nota >= 7`. Las condiciones más exigentes tienen que ir primero:
 
 % hijitus: entrada 8
-```python
+```{code-block} python
+:linenos:
 nota = int(input("Nota: "))
 if nota >= 7:
     print("Promocionado")
@@ -1125,11 +1356,15 @@ elif nota >= 4:
     print("Aprobado")
 else:
     print("Desaprobado")
-```
 
-Python no da ningún error: es un error de lógica. Por eso conviene probar con un caso de cada rama (por ejemplo 9, 5 y 2).
+```
+<!-- {code-block} python -->
+
+Python no da ningún error: es un error de lógica. Por eso conviene probar con un
+caso de cada rama (por ejemplo 9, 5 y 2).
 
 :::{dibu}
+
 - type: number_line
   title: "✗ Orden incorrecto (nota >= 4 atrapa el 9)"
   range: [0, 10]
@@ -1143,7 +1378,8 @@ Python no da ningún error: es un error de lógica. Por eso conviene probar con 
         - {value: 9, label: "9", color: red}
     - label: "elif >= 7"
       intervals:
-        - {from: 7, to: 10, style: hatch, label: "Nunca se alcanza", color: gray}
+        - {from: 7, to: 10, style: hatch, label: "Nunca se alcanza", color:
+          gray}
     - label: "else"
       intervals:
         - {from: 0, to: 4, rightOpen: true, label: "Desaprobado", color: blue}
@@ -1168,14 +1404,21 @@ Python no da ningún error: es un error de lógica. Por eso conviene probar con 
         - {from: 0, to: 4, rightOpen: true, label: "Desaprobado", color: red}
       points:
         - {value: 2, label: "2", color: red}
-:::
-````
 
-```{exercise}
+:::
+<!-- {dibu} -->
+
+::::
+<!-- {solution} ej-c-orden-elif -->
+
+::::{exercise}
 :label: ej-c-flujo-a-python
-Escribí en Python el algoritmo de este diagrama de flujo. Después armá en hijitus el mismo programa con bloques.
+
+Escribí en Python el algoritmo de este diagrama de flujo. Después armá en
+hijitus el mismo programa con bloques.
 
 :::{dibu}
+
 type: flowchart
 start: INICIO
 end: FIN
@@ -1186,24 +1429,32 @@ steps:
       - {io: "MOSTRAR \"par\""}
     else:
       - {io: "MOSTRAR \"impar\""}
-:::
-```
 
-````{solution} ej-c-flujo-a-python
+:::
+<!-- {dibu} -->
+
+::::
+<!-- {exercise} -->
+
+::::{solution} ej-c-flujo-a-python
 :class: dropdown
 
-Cada símbolo se traduce a una instrucción. El rombo es el `if`, sus dos salidas son las dos ramas y el punto donde se vuelven a juntar es el fin de la sangría (ver {ref}`flujo-bloques`).
+Cada símbolo se traduce a una instrucción. El rombo es el `if`, sus dos salidas
+son las dos ramas y el punto donde se vuelven a juntar es el fin de la sangría
+(ver {ref}`flujo-bloques`).
 
 % hijitus: entrada 7
-```python
+``` python
 n = int(input("Número: "))
 if n % 2 == 0:
     print("par")
 else:
     print("impar")
 ```
+<!-- python -->
 
 :::{dibu}
+
 type: flowchart
 style: blockly
 steps:
@@ -1213,26 +1464,35 @@ steps:
       - {io: "print(\"par\")"}
     else:
       - {io: "print(\"impar\")"}
+
 :::
-````
+<!-- {dibu} -->
+
+::::
+<!-- {solution} ej-c-flujo-a-python -->
 
 ---
 
 (ejemplos-condicionales)=
 ## Ejemplos Prácticos con Condicionales
 
-A continuación, unos ejemplos de uso de condicionales `if-elif` para clasificación.
+A continuación, unos ejemplos de uso de condicionales `if-elif` para
+clasificación.
 
 ### Ejemplo 1: Calculadora de Descuento
 
 
 
-En este ejemplo, mostramos cómo aplicar diferentes niveles de descuento basándonos en el monto total de una compra. Usamos una estructura `if-elif-else` para verificar los rangos de precios, empezando por el monto más alto para asegurar que se aplique el mejor descuento posible.
+En este ejemplo, mostramos cómo aplicar diferentes niveles de descuento
+basándonos en el monto total de una compra. Usamos una estructura `if-elif-else`
+para verificar los rangos de precios, empezando por el monto más alto para
+asegurar que se aplique el mejor descuento posible.
 
 
 
 % hijitus: entrada 15000
-```python
+```{code-block} python
+:linenos:
 
 """Programa que calcula descuento según el monto de compra."""
 
@@ -1259,9 +1519,12 @@ total = monto - descuento
 print(f"Monto original: ${monto}")
 print(f"Descuento: ${descuento}")
 print(f"Total a pagar: ${total}")
+
 ```
+<!-- {code-block} python -->
 
 :::{dibu}
+
 type: number_line
 range: [0, 12000]
 step: 2000
@@ -1272,21 +1535,28 @@ lines:
       - {from: 10000, to: inf, label: "Premium (15%)", color: green}
   - label: "elif >= 5000"
     intervals:
-      - {from: 5000, to: 10000, rightOpen: true, label: "Intermedio (10%)", color: blue}
+      - {from: 5000, to: 10000, rightOpen: true, label: "Intermedio (10%)",
+        color: blue}
   - label: "elif >= 1000"
     intervals:
-      - {from: 1000, to: 5000, rightOpen: true, label: "Básico (5%)", color: amber}
+      - {from: 1000, to: 5000, rightOpen: true, label: "Básico (5%)", color:
+        amber}
   - label: "else"
     intervals:
-      - {from: 0, to: 1000, rightOpen: true, label: "Sin descuento (0%)", color: gray}
+      - {from: 0, to: 1000, rightOpen: true, label: "Sin descuento (0%)", color:
+        gray}
+
 :::
+<!-- {dibu} -->
 
 ### Ejemplo 2: Clasificación de Temperatura
 
-Este es un ejemplo de clasificación tradicional en el que se muestra un mensaje diferente por rango de temperatura.
+Este es un ejemplo de clasificación tradicional en el que se muestra un mensaje
+diferente por rango de temperatura.
 
 % hijitus: entrada 22
-```python
+```{code-block} python
+:linenos:
 """Clasifica la temperatura y da recomendaciones."""
 
 temperatura = float(input("Ingrese la temperatura en °C: "))
@@ -1301,9 +1571,12 @@ elif temperatura >= 5:
     print("Fresco - Llevá una campera")
 else:
     print("Frío - Abrigate bien")
+
 ```
+<!-- {code-block} python -->
 
 :::{dibu}
+
 type: number_line
 range: [-5, 45]
 step: 5
@@ -1324,14 +1597,18 @@ lines:
   - label: "else"
     intervals:
       - {from: -inf, to: 5, rightOpen: true, label: "Frío", color: purple}
+
 :::
+<!-- {dibu} -->
 
 ### Ejemplo 3: Segmentación por Edad
 
-En este ejemplo, también usamos condicionales compuestos con operadores lógicos, que nos ayudan a descartar los valores que sabemos que son imposibles primero.
+En este ejemplo, también usamos condicionales compuestos con operadores lógicos,
+que nos ayudan a descartar los valores que sabemos que son imposibles primero.
 
 % hijitus: entrada 20 s
-```python
+```{code-block} python
+:linenos:
 """Valida si una persona puede acceder a cierto contenido."""
 
 edad = int(input("Ingrese su edad: "))
@@ -1344,9 +1621,12 @@ elif edad < 18:
     print("Acceso permitido con supervisión de un adulto")
 else:
     print("Acceso completo permitido")
+
 ```
+<!-- {code-block} python -->
 
 :::{dibu}
+
 type: number_line
 range: [-20, 140]
 step: 20
@@ -1358,28 +1638,38 @@ lines:
       - {from: 120, to: inf, leftOpen: true, label: "Inválida", color: red}
   - label: "elif < 13"
     intervals:
-      - {from: 0, to: 13, rightOpen: true, label: "No disponible", color: orange}
+      - {from: 0, to: 13, rightOpen: true, label: "No disponible", color:
+        orange}
   - label: "elif < 18"
     intervals:
-      - {from: 13, to: 18, rightOpen: true, label: "Con supervisión", color: amber}
+      - {from: 13, to: 18, rightOpen: true, label: "Con supervisión", color:
+        amber}
   - label: "else"
     intervals:
       - {from: 18, to: 120, label: "Acceso completo", color: green}
+
 :::
+<!-- {dibu} -->
 
 ---
 
-(errores-comunes-control)= 
+(errores-comunes-control)=
 ## Errores Comunes
 
-Cuando un error tiene mensaje, empezá por su última línea: dice qué tipo de error es y por qué. Si no recordás cómo se lee, está en {ref}`leer-errores`. Los errores de lógica no dan mensaje: se encuentran probando con casos cuyo resultado conocés.
+Cuando un error tiene mensaje, empezá por su última línea: dice qué tipo de
+error es y por qué. Si no recordás cómo se lee, está en {ref}`leer-errores`. Los
+errores de lógica no dan mensaje: se encuentran probando con casos cuyo
+resultado conocés.
 
 ### 1. Olvidar la indentación
 
-El error más frecuente al empezar con Python es olvidar los espacios al inicio de las líneas dentro de un bloque. Recordá que Python usa la indentación para saber qué código pertenece al `if` o al lazo.
+El error más frecuente al empezar con Python es olvidar los espacios al inicio
+de las líneas dentro de un bloque. Recordá que Python usa la indentación para
+saber qué código pertenece al `if` o al lazo.
 
 % hijitus: no
-```python
+```{code-block} python
+:linenos:
 # ✗ Error de sintaxis
 if edad >= 18:
 print("Mayor de edad")  # IndentationError
@@ -1387,14 +1677,19 @@ print("Mayor de edad")  # IndentationError
 # ✓ Correcto
 if edad >= 18:
     print("Mayor de edad")
+
 ```
+<!-- {code-block} python -->
 
 ### 2. Usar `=` en lugar de `==`
 
-Es fácil confundir el operador de asignación (`=`) con el de comparación (`==`). Si usás un solo igual en una condición `if` o `while`, Python te dará un error de sintaxis porque estás intentando guardar un valor en lugar de comparar.
+Es fácil confundir el operador de asignación (`=`) con el de comparación (`==`).
+Si usás un solo igual en una condición `if` o `while`, Python te dará un error
+de sintaxis porque estás intentando guardar un valor en lugar de comparar.
 
 % hijitus: no
-```python
+```{code-block} python
+:linenos:
 # ✗ Asignación en lugar de comparación
 if edad = 18:  # SyntaxError
     print("Tiene 18")
@@ -1402,13 +1697,19 @@ if edad = 18:  # SyntaxError
 # ✓ Correcto
 if edad == 18:
     print("Tiene 18")
+
 ```
+<!-- {code-block} python -->
 
 ### 3. Condiciones incorrectas en rangos
 
-Cuando clasificamos valores en rangos (como notas o edades), el orden importa mucho. Si chequeamos rangos intermedios antes que los extremos, o si usamos operadores incorrectos, podemos dejar casos sin cubrir o clasificarlos mal. Siempre ordená de más específico a más general.
+Cuando clasificamos valores en rangos (como notas o edades), el orden importa
+mucho. Si chequeamos rangos intermedios antes que los extremos, o si usamos
+operadores incorrectos, podemos dejar casos sin cubrir o clasificarlos mal.
+Siempre ordená de más específico a más general.
 
-```python
+```{code-block} python
+:linenos:
 # ✗ Lógica incorrecta
 nota = 85
 if nota >= 60 and nota < 90:  # No captura 60-69
@@ -1423,9 +1724,12 @@ elif nota >= 70:
     print("Muy Bueno")
 elif nota >= 60:
     print("Bueno")
+
 ```
+<!-- {code-block} python -->
 
 :::{dibu}
+
 - type: number_line
   title: "✗ Lógica incorrecta ([60, 90) tapa a [70, 90) y falta >= 90)"
   range: [50, 100]
@@ -1434,12 +1738,14 @@ elif nota >= 60:
   lines:
     - label: "if 60 <= nota < 90"
       intervals:
-        - {from: 60, to: 90, rightOpen: true, label: "Bueno (atrapa 60..89)", color: red}
+        - {from: 60, to: 90, rightOpen: true, label: "Bueno (atrapa 60..89)",
+          color: red}
       points:
         - {value: 85, label: "85", color: red}
     - label: "elif 70 <= nota < 90"
       intervals:
-        - {from: 70, to: 90, rightOpen: true, style: hatch, label: "Nunca se alcanza", color: gray}
+        - {from: 70, to: 90, rightOpen: true, style: hatch, label: "Nunca se
+          alcanza", color: gray}
 - type: number_line
   title: "✓ Orden correcto (más específico a general)"
   range: [50, 100]
@@ -1457,7 +1763,9 @@ elif nota >= 60:
     - label: "elif >= 60"
       intervals:
         - {from: 60, to: 70, rightOpen: true, label: "Bueno", color: amber}
+
 :::
+<!-- {dibu} -->
 
 ---
 
@@ -1466,10 +1774,13 @@ elif nota >= 60:
 
 ### 1. Condiciones Legibles
 
-Si tenés un `if` con muchas condiciones unidas por `and` u `or`, es difícil de leer y entender. Es mejor asignar esas condiciones a variables booleanas con nombres explicativos antes del `if`.
+Si tenés un `if` con muchas condiciones unidas por `and` u `or`, es difícil de
+leer y entender. Es mejor asignar esas condiciones a variables booleanas con
+nombres explicativos antes del `if`.
 
 % hijitus: no
-```{code-cell} ipython3
+:::{code-cell} ipython3
+
 # ✗ Difícil de leer
 if a > 18 and b == True and c != 0 and (d == "admin" or d == "superuser"):
     hacer_algo()
@@ -1482,14 +1793,19 @@ es_administrador = d == "admin" or d == "superuser"
 
 if es_mayor_edad and esta_activo and tiene_saldo and es_administrador:
     hacer_algo()
-```
+
+:::
+<!-- {code-cell} ipython3 -->
 
 ### 2. Evitar Anidación Excesiva
 
-Tener muchos `if` dentro de otros `if` (código “flecha”) hace que el programa sea difícil de seguir. A menudo podés simplificar combinando condiciones con `and`.
+Tener muchos `if` dentro de otros `if` (código “flecha”) hace que el programa
+sea difícil de seguir. A menudo podés simplificar combinando condiciones con
+`and`.
 
 % hijitus: no
-```{code-cell} ipython3
+:::{code-cell} ipython3
+
 # ✗ Muy anidado (Spaghetti code)
 if condicion1:
     if condicion2:
@@ -1500,14 +1816,19 @@ if condicion1:
 # ✓ Utilizá condiciones combinadas
 if condicion1 and condicion2 and condicion3 and condicion4:
     hacer_algo()
-```
+
+:::
+<!-- {code-cell} ipython3 -->
 
 ### 3. Constantes para Valores Mágicos
 
-Evitá usar números sueltos en tus condiciones (como `18` o `65`) porque nadie sabrá qué significan si leen tu código después. Definí constantes con nombres claros en mayúsculas al principio de tu programa.
+Evitá usar números sueltos en tus condiciones (como `18` o `65`) porque nadie
+sabrá qué significan si leen tu código después. Definí constantes con nombres
+claros en mayúsculas al principio de tu programa.
 
 % hijitus: no
-```{code-cell} ipython3
+:::{code-cell} ipython3
+
 # ✗ "Números mágicos" (18 y 65 aparecen de la nada)
 if edad >= 18 and edad <= 65:
     calcular_descuento()
@@ -1518,16 +1839,22 @@ EDAD_MAXIMA = 65
 
 if edad >= EDAD_MINIMA and edad <= EDAD_MAXIMA:
     calcular_descuento()
-```
+
+:::
+<!-- {code-cell} ipython3 -->
 
 :::{dibu}
+
 type: number_line
 label: "edad"
 range: [0, 80]
 step: 10
 intervals:
-  - {from: 18, to: 65, label: "EDAD_MINIMA .. EDAD_MAXIMA (descuento)", color: green}
+  - {from: 18, to: 65, label: "EDAD_MINIMA .. EDAD_MAXIMA (descuento)", color:
+    green}
+
 :::
+<!-- {dibu} -->
 
 ---
 
@@ -1535,21 +1862,38 @@ intervals:
 
 Del [banco de enunciados](https://ingcom-unrn.github.io/enunciados-python/):
 
-1. [Los ejercicios del capítulo 2](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-2.html), para resolver en [hijitus](https://ingcom-unrn.github.io/hijitus/).
-2. Las guías que acompañan todo el curso. Están ordenadas de menor a mayor: hacé las que usan lo visto hasta este capítulo.
-   - [Pruebas de escritorio en Python](https://ingcom-unrn.github.io/enunciados-python/guias/escritorio-python.html): seguir un programa con una tabla, sin la computadora.
-   - [Parsons en Python](https://ingcom-unrn.github.io/enunciados-python/guias/parsons-python.html): ordenar e indentar líneas mezcladas.
-   - [Depuración](https://ingcom-unrn.github.io/enunciados-python/guias/depuracion.html): encontrar errores con el depurador de hijitus.
+1. [Los ejercicios del capítulo
+   2](https://ingcom-unrn.github.io/enunciados-python/guias/capitulo-2.html),
+   para resolver en [hijitus](https://ingcom-unrn.github.io/hijitus/).
+2. Las guías que acompañan todo el curso. Están ordenadas de menor a mayor: hacé
+   las que usan lo visto hasta este capítulo.
+   - [Pruebas de escritorio en
+     Python](https://ingcom-unrn.github.io/enunciados-python/guias/escritorio-python.html):
+     seguir un programa con una tabla, sin la computadora.
+   - [Parsons en
+     Python](https://ingcom-unrn.github.io/enunciados-python/guias/parsons-python.html):
+     ordenar e indentar líneas mezcladas.
+   -
+     [Depuración](https://ingcom-unrn.github.io/enunciados-python/guias/depuracion.html):
+     encontrar errores con el depurador de hijitus.
 
 :::{tip} Con IA
-Si usás IA para practicar, diseñá vos las condiciones: decidir qué comparar y en qué orden es justamente lo que estás aprendiendo. En el {ref}`Apéndice Z <uso-ia-control-flujo>` hay ejemplos de pedidos útiles para este capítulo, y la guía [Uso responsable de la IA](https://ingcom-unrn.github.io/enunciados-python/guias/uso-ia.html) tiene ejercicios para practicarlo.
+
+Si usás IA para practicar, diseñá vos las condiciones: decidir qué comparar y en
+qué orden es justamente lo que estás aprendiendo. En el {ref}`Apéndice Z <uso-ia-control-flujo>` hay ejemplos de pedidos útiles para este capítulo, y la
+guía [Uso responsable de la
+IA](https://ingcom-unrn.github.io/enunciados-python/guias/uso-ia.html) tiene
+ejercicios para practicarlo.
+
 :::
+<!-- {tip} Con IA -->
 
 ---
 
 ## Resumen
 
-```{mermaid}
+:::{mermaid}
+
 mindmap
   root((Condicionales))
     if simple
@@ -1564,7 +1908,9 @@ mindmap
     Anidadas
       if dentro de if
       Simplificar con and/or
-```
+
+:::
+<!-- {mermaid} -->
 
 | Estructura | Cuándo usarla | Qué se ejecuta |
 |:--|:--|:--|
@@ -1580,18 +1926,24 @@ Marcá lo que ya dominás:
 - [ ] Combinar condiciones con `and`, `or` y `not`.
 - [ ] Ordenar las condiciones de un `elif` para no dejar rangos sin cubrir.
 - [ ] Indentar los bloques para que Python sepa qué depende de cada condición.
+
 :::
+<!-- {tip} Checklist de lo aprendido -->
 
 ### ¿Qué sigue?
 
-Tus programas ya pueden elegir, pero todavía hacen cada cosa una sola vez. En el {ref}`capítulo 3 <lazos-capitulo>` vas a ver cómo **repetir** instrucciones con `while` y `for`, y cómo se combinan los lazos con las decisiones de este capítulo.
+Tus programas ya pueden elegir, pero todavía hacen cada cosa una sola vez. En el
+{ref}`capítulo 3 <lazos-capitulo>` vas a ver cómo **repetir** instrucciones con
+`while` y `for`, y cómo se combinan los lazos con las decisiones de este
+capítulo.
 
 ---
 
 (glosario-control-flujo)=
 ## Glosario
 
-```{glossary}
+:::{glossary}
+
 Control de flujo
 : Capacidad de un programa para tomar decisiones y repetir acciones según condiciones. Permite que el código no solo ejecute instrucciones secuencialmente, sino que "piense" y se adapte.
 
@@ -1630,18 +1982,36 @@ Cortocircuito
 
 Números mágicos
 : Valores literales numéricos en el código sin explicación de su significado. Dificultan la lectura y el mantenimiento. Ejemplo: `if edad >= 18` (¿por qué 18?). Mejor usar constantes descriptivas: `EDAD_MINIMA = 18`.
-```
+
+:::
+<!-- {glossary} -->
 
 % deckard export apunte: inicio (generado: no editar a mano)
 :::{seealso} Ejercicios para practicar
-- **[Condicionales](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/tema-condicionales.html)**: 11 ejercicios en el banco de enunciados.
-  - [Clasificación de nota](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/escritorio-clasificacion-de-nota.html) · B3 · ~10 min
-  - [Número mayor](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/escritorio-numero-mayor.html) · B3 · ~10 min
-  - [Mayoría de edad](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/mayoria-de-edad.html) · B3 · ~10 min
-  - [Par o impar](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/par-o-impar.html) · B3 · ~10 min
-  - [Calificación](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/parsons-calificacion.html) · B3 · ~10 min
 
-Desde la página de cada ejercicio, «▶ Abrir en hijitus» lo abre en [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso:
+-
+  **[Condicionales](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/tema-condicionales.html)**:
+  11 ejercicios en el banco de enunciados.
+  - [Clasificación de
+    nota](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/escritorio-clasificacion-de-nota.html)
+    · B3 · ~10 min
+  - [Número
+    mayor](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/escritorio-numero-mayor.html)
+    · B3 · ~10 min
+  - [Mayoría de
+    edad](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/mayoria-de-edad.html)
+    · B3 · ~10 min
+  - [Par o
+    impar](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/par-o-impar.html)
+    · B3 · ~10 min
+  -
+    [Calificación](https://ingcom-unrn.github.io/enunciados-python/consignas/condicionales/parsons-calificacion.html)
+    · B3 · ~10 min
+
+Desde la página de cada ejercicio, «▶ Abrir en hijitus» lo abre en
+[hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso:
 ahí lo resolvés en texto o con bloques, y lo ejecutás y depurás paso a paso.
+
 :::
+<!-- {seealso} Ejercicios para practicar -->
 % deckard export apunte: fin
