@@ -6,23 +6,41 @@ subtitle: Sistema de evaluación por niveles para entregas de código en Python
 
 ## Introducción
 
-Esta rúbrica establece un sistema de evaluación de 10 niveles para las entregas de código en el curso. El objetivo es proporcionar un marco transparente y objetivo que valore tanto la **corrección funcional** como la **calidad del código**, con especial énfasis en la **legibilidad**, **claridad** y **apropiación de las herramientas** utilizadas.
+Esta rúbrica establece un sistema de evaluación de 10 niveles para las entregas
+de código en el curso. El objetivo es proporcionar un marco transparente y
+objetivo que valore tanto la **corrección funcional** como la **calidad del
+código**, con especial énfasis en la **legibilidad**, **claridad** y
+**apropiación de las herramientas** utilizadas.
 
 :::{important} Principio Fundamental
-La evaluación prioriza la **claridad y simplicidad** sobre la sofisticación técnica. El uso de características avanzadas del lenguaje que no han sido cubiertas en el curso puede resultar en una **penalización** o **descalificación** de la entrega, incluso si el código funciona correctamente.
+
+La evaluación prioriza la **claridad y simplicidad** sobre la sofisticación
+técnica. El uso de características avanzadas del lenguaje que no han sido
+cubiertas en el curso puede resultar en una **penalización** o
+**descalificación** de la entrega, incluso si el código funciona correctamente.
+
 :::
+<!-- {important} Principio Fundamental -->
 
 ### Filosofía de Evaluación
 
 La rúbrica se fundamenta en los siguientes principios:
 
-1. **Progresión pedagógica:** Se espera que utilices únicamente las herramientas y conceptos presentados hasta el momento del curso
-2. **Claridad sobre complejidad:** Un código simple y legible es preferible a una solución compleja y "elegante"
-3. **Proceso sobre resultado:** Se valora la estructura del pensamiento reflejada en el código
-4. **Buenas prácticas:** Adherencia a las reglas de estilo establecidas (ver {ref}`0x0000h`)
+1. **Progresión pedagógica:** Se espera que utilices únicamente las herramientas
+   y conceptos presentados hasta el momento del curso
+2. **Claridad sobre complejidad:** Un código simple y legible es preferible a
+   una solución compleja y "elegante"
+3. **Proceso sobre resultado:** Se valora la estructura del pensamiento
+   reflejada en el código
+4. **Buenas prácticas:** Adherencia a las reglas de estilo establecidas (ver
+   {ref}`0x0000h`)
 
 :::{warning} Sobre el Uso de Herramientas Externas
-El uso de **herramientas de generación automática de código** (IA, Copilot, ChatGPT, etc.) para resolver ejercicios del *exámen* está **prohibido** y constituye una falta grave. Las entregas sospechosas de ser generadas automáticamente serán evaluadas con nivel 0 y reportadas.
+
+El uso de **herramientas de generación automática de código** (IA, Copilot,
+ChatGPT, etc.) para resolver ejercicios del *exámen* está **prohibido** y
+constituye una falta grave. Las entregas sospechosas de ser generadas
+automáticamente serán evaluadas con nivel 0 y reportadas.
 
 Sin embargo, podés usar estas herramientas para:
 - Entender conceptos teóricos
@@ -30,8 +48,11 @@ Sin embargo, podés usar estas herramientas para:
 - Obtener explicaciones de errores
 - Reformular código que ya escribiste
 
-La clave es que **el código final debe ser tuyo y reflejar tu nivel de comprensión actual**.
+La clave es que **el código final debe ser tuyo y reflejar tu nivel de
+comprensión actual**.
+
 :::
+<!-- {warning} Sobre el Uso de Herramientas Externas -->
 
 ---
 
@@ -111,7 +132,8 @@ Cada entrega se evalúa según cuatro dimensiones principales:
 
 #### Ejemplo de Código Nivel 10
 
-```python
+```{code-block} python
+:linenos:
 def calcular_promedio_aprobados(calificaciones):
     """Calcula el promedio de las calificaciones aprobadas.
     
@@ -152,7 +174,9 @@ def calcular_promedio_aprobados(calificaciones):
     
     promedio = suma_aprobados / cantidad_aprobados
     return promedio
+
 ```
+<!-- {code-block} python -->
 
 **Por qué es nivel 10:**
 - Validación completa y robusta
@@ -185,7 +209,8 @@ def calcular_promedio_aprobados(calificaciones):
 
 #### Ejemplo de Código Nivel 9
 
-```python
+```{code-block} python
+:linenos:
 def calcular_promedio_aprobados(calificaciones):
     """Calcula el promedio de las calificaciones aprobadas."""
     if not calificaciones:
@@ -203,7 +228,9 @@ def calcular_promedio_aprobados(calificaciones):
         return 0
     
     return suma_aprobados / cantidad_aprobados
+
 ```
+<!-- {code-block} python -->
 
 **Diferencias con nivel 10:**
 - Falta validación del rango de notas
@@ -234,7 +261,8 @@ def calcular_promedio_aprobados(calificaciones):
 
 #### Ejemplo de Código Nivel 8
 
-```python
+```{code-block} python
+:linenos:
 def promedio_aprobados(notas):
     """Calcula promedio de aprobados."""
     suma = 0
@@ -251,7 +279,9 @@ def promedio_aprobados(notas):
         resultado = 0
     
     return resultado
+
 ```
+<!-- {code-block} python -->
 
 **Por qué es nivel 8:**
 - Funciona bien pero no valida lista vacía explícitamente
@@ -283,7 +313,8 @@ def promedio_aprobados(notas):
 
 #### Ejemplo de Código Nivel 7
 
-```python
+```{code-block} python
+:linenos:
 def funcion(lista):
     s = 0
     c = 0
@@ -295,7 +326,9 @@ def funcion(lista):
         return s / c
     else:
         return 0
+
 ```
+<!-- {code-block} python -->
 
 **Problemas:**
 - Nombres no descriptivos (`s`, `c`, `x`, `funcion`)
@@ -327,7 +360,8 @@ def funcion(lista):
 
 #### Ejemplo de Código Nivel 6
 
-```python
+```{code-block} python
+:linenos:
 def f(l):
     s=0
     c=0
@@ -336,7 +370,9 @@ def f(l):
             s=s+l[i]
             c=c+1
     return s/c if c>0 else 0
+
 ```
+<!-- {code-block} python -->
 
 **Problemas graves:**
 - Nombres completamente crípticos
@@ -368,14 +404,17 @@ def f(l):
 
 #### Ejemplo de Código Nivel 5
 
-```python
+```{code-block} python
+:linenos:
 def calcular(lista):
     suma=0
     for elemento in lista:
         if elemento>=6:
             suma=suma+elemento
     return suma/len(lista)  # ERROR: no cuenta solo aprobados
+
 ```
+<!-- {code-block} python -->
 
 **Problemas críticos:**
 - Error lógico: divide por total en lugar de cantidad de aprobados
@@ -405,7 +444,8 @@ def calcular(lista):
 
 #### Ejemplo de Código Nivel 4
 
-```python
+```{code-block} python
+:linenos:
 def promedio(lista):
     suma=0
     contador=6
@@ -413,7 +453,9 @@ def promedio(lista):
         suma=suma+i
         contador=contador+1
     return suma/contador
+
 ```
+<!-- {code-block} python -->
 
 **Errores fundamentales:**
 - Inicializa `contador` en 6 (¿?)
@@ -438,12 +480,13 @@ def promedio(lista):
 
 #### Ejemplo de Código Nivel 3
 
-```python
+``` python
 def calcular_promedio(lista):
     for i in lista:
         suma = i + i
     return suma / i
 ```
+<!-- python -->
 
 **Errores críticos:**
 - `suma` no inicializada antes del loop
@@ -467,14 +510,17 @@ def calcular_promedio(lista):
 
 #### Ejemplo de Código Nivel 2
 
-```python
+```{code-block} python
+:linenos:
 def promedio(lista)
     suma = 0
     for nota lista:
         if nota > 6
             suma = nota
     promedio = suma
+
 ```
+<!-- {code-block} python -->
 
 **Errores fatales:**
 - Sin `:` en definición de función
@@ -498,7 +544,10 @@ def promedio(lista)
 - Código completamente irrelevante al problema
 
 :::{danger} Plagio y Generación Automática
-Las entregas que constituyan plagio o uso inapropiado de herramientas automáticas recibirán **nivel 1** automáticamente y se reportarán según el régimen académico de la institución.
+
+Las entregas que constituyan plagio o uso inapropiado de herramientas
+automáticas recibirán **nivel 1** automáticamente y se reportarán según el
+régimen académico de la institución.
 
 **Indicadores de generación automática:**
 - Uso de características avanzadas no enseñadas
@@ -506,8 +555,11 @@ Las entregas que constituyan plagio o uso inapropiado de herramientas automátic
 - Comentarios en inglés o excesivamente detallados
 - Type hints avanzados
 - Comprehensions complejas en etapas tempranas
-- Patrones de código típicos de IA (uso de `any()`, `all()`, etc. antes de enseñarse)
+- Patrones de código típicos de IA (uso de `any()`, `all()`, etc. antes de
+  enseñarse)
+
 :::
+<!-- {danger} Plagio y Generación Automática -->
 
 ---
 
@@ -526,11 +578,13 @@ Las entregas que constituyan plagio o uso inapropiado de herramientas automátic
 
 ## Criterios de Penalización
 
-Además de los niveles base, existen penalizaciones específicas que pueden aplicarse:
+Además de los niveles base, existen penalizaciones específicas que pueden
+aplicarse:
 
 ### Uso de Características No Enseñadas (-10 a -30 puntos)
 
-El uso de características del lenguaje que **no han sido cubiertas** en el curso resulta en penalización:
+El uso de características del lenguaje que **no han sido cubiertas** en el curso
+resulta en penalización:
 
 **Penalización Menor (-10 puntos):**
 - List comprehensions antes de ser enseñadas
@@ -538,7 +592,8 @@ El uso de características del lenguaje que **no han sido cubiertas** en el curs
 - Métodos de string avanzados no vistos
 - Funciones built-in no presentadas
 
-```python
+```{code-block} python
+:linenos:
 # ✗ Penalización si no se vieron comprehensions
 aprobados = [n for n in notas if n >= 6]
 
@@ -547,7 +602,9 @@ aprobados = []
 for nota in notas:
     if nota >= 6:
         aprobados.append(nota)
+
 ```
+<!-- {code-block} python -->
 
 **Penalización Media (-20 puntos):**
 - Funciones lambda
@@ -563,10 +620,15 @@ for nota in notas:
 - Características que claramente exceden el nivel
 
 :::{warning} ¿Cómo Saber Qué Está Permitido?
-**Regla simple:** Solo podés usar lo que fue **explícitamente enseñado** en las clases hasta el momento de la entrega.
 
-Si tenés dudas, preguntá en el foro o consulta con los docentes **antes** de entregar.
+**Regla simple:** Solo podés usar lo que fue **explícitamente enseñado** en las
+clases hasta el momento de la entrega.
+
+Si tenés dudas, preguntá en el foro o consulta con los docentes **antes** de
+entregar.
+
 :::
+<!-- {warning} ¿Cómo Saber Qué Está Permitido? -->
 
 ### Violaciones de Estilo Graves (-5 a -15 puntos)
 
@@ -625,14 +687,18 @@ Si tenés dudas, preguntá en el foro o consulta con los docentes **antes** de e
 
 Para ilustrar las diferencias entre niveles, consideramos el siguiente problema:
 
-```{admonition} Problema
+:::{admonition} Problema
 :class: note
-Escribir una función que reciba una lista de números y retorne cuántos son pares.
-```
+Escribir una función que reciba una lista de números y retorne cuántos son
+pares.
+
+:::
+<!-- {admonition} Problema -->
 
 ### Solución Nivel 10
 
-```python
+```{code-block} python
+:linenos:
 def contar_pares(numeros):
     """Cuenta la cantidad de números pares en una lista.
     
@@ -661,11 +727,14 @@ def contar_pares(numeros):
             contador_pares += 1
     
     return contador_pares
+
 ```
+<!-- {code-block} python -->
 
 ### Solución Nivel 8
 
-```python
+```{code-block} python
+:linenos:
 def contar_pares(numeros):
     """Cuenta números pares."""
     cantidad = 0
@@ -675,29 +744,37 @@ def contar_pares(numeros):
             cantidad = cantidad + 1
     
     return cantidad
+
 ```
+<!-- {code-block} python -->
 
 ### Solución Nivel 6
 
-```python
+```{code-block} python
+:linenos:
 def contar(lista):
     c = 0
     for n in lista:
         if n%2==0:
             c=c+1
     return c
+
 ```
+<!-- {code-block} python -->
 
 ### Solución Nivel 4
 
-```python
+```{code-block} python
+:linenos:
 def contar_pares(lista):
     contador=0
     for i in range(len(lista)):
         if lista[i]/2==0:  # ERROR: usa / en lugar de %
             contador=contador+1
     return contador
+
 ```
+<!-- {code-block} python -->
 
 ---
 
@@ -736,8 +813,12 @@ Antes de entregar tu código, usá este checklist:
 - [ ] ¿Entiendo por qué funciona?
 
 :::{tip} Si Respondiste "No" a Alguna Pregunta
-Ese es un punto de mejora **antes** de entregar. Revisá el código y ajustalo hasta poder responder "Sí" a todas las preguntas relevantes a tu nivel.
+
+Ese es un punto de mejora **antes** de entregar. Revisá el código y ajustalo
+hasta poder responder "Sí" a todas las preguntas relevantes a tu nivel.
+
 :::
+<!-- {tip} Si Respondiste "No" a Alguna Pregunta -->
 
 ---
 
@@ -761,8 +842,13 @@ Es normal y esperado que tu nivel mejore a lo largo del curso:
 - Demostrar madurez en la programación
 
 :::{note} Nivel 10 es Aspiracional
-El nivel 10 representa código excepcional que supera las expectativas. No es necesario alcanzarlo para aprobar con excelencia. Un nivel 8-9 consistente demuestra dominio completo del material.
+
+El nivel 10 representa código excepcional que supera las expectativas. No es
+necesario alcanzarlo para aprobar con excelencia. Un nivel 8-9 consistente
+demuestra dominio completo del material.
+
 :::
+<!-- {note} Nivel 10 es Aspiracional -->
 
 ---
 
@@ -788,11 +874,14 @@ El nivel 10 representa código excepcional que supera las expectativas. No es ne
 
 ### ¿Qué pasa si mi código funciona, pero es "feo"?
 
-Tu nota se verá afectada. Recordá que la legibilidad vale **30%** de la evaluación. Un código que funciona perfectamente, pero es ilegible no supera nivel 7.
+Tu nota se verá afectada. Recordá que la legibilidad vale **30%** de la
+evaluación. Un código que funciona perfectamente, pero es ilegible no supera
+nivel 7.
 
 ### ¿Puedo copiar código de internet?
 
-**No.** Copiar código sin entenderlo constituye plagio y resultará en nivel 1. Podés:
+**No.** Copiar código sin entenderlo constituye plagio y resultará en nivel 1.
+Podés:
 - Consultar documentación oficial de Python
 - Leer explicaciones de conceptos
 - Ver ejemplos para **entender** técnicas
@@ -801,13 +890,17 @@ Pero el código entregado **debe ser tuyo**.
 
 ### ¿Qué pasa si uso algo "avanzado" sin darme cuenta?
 
-Si es un uso menor y el resto del código demuestra comprensión apropiada, probablemente solo sea una observación. Pero si el código completo está por encima del nivel del curso, se considerará sospechoso de generación automática.
+Si es un uso menor y el resto del código demuestra comprensión apropiada,
+probablemente solo sea una observación. Pero si el código completo está por
+encima del nivel del curso, se considerará sospechoso de generación automática.
 
 ### ¿Cómo sé qué tan "descriptivo" debe ser un nombre?
 
-Un buen test: ¿Otra persona que lee tu código puede entender qué hace la variable sin contexto adicional? ({ref}`0x0001h`)
+Un buen test: ¿Otra persona que lee tu código puede entender qué hace la
+variable sin contexto adicional? ({ref}`0x0001h`)
 
-```python
+```{code-block} python
+:linenos:
 # ✗ Poco descriptivo
 x = 25
 t = 100
@@ -815,25 +908,30 @@ t = 100
 # ✓ Descriptivo
 edad_minima = 25
 tiempo_espera_segundos = 100
+
 ```
+<!-- {code-block} python -->
 
 ### ¿Los comentarios mejoran mi nota?
 
 **Solo si son útiles.** Comentarios que explican lo obvio no aportan:
 
-```python
+``` python
 # ✗ Comentario redundante
 i = i + 1  # Incrementa i en 1
 
 # ✓ Comentario útil
 i += 1  # Saltamos el encabezado para procesar solo datos
 ```
+<!-- python -->
 
 Ver {ref}`0x000Ah` para guías sobre comentarios.
 
 ### ¿Qué pasa si entrego tarde?
 
-Las políticas de entregas tardías son independientes de esta rúbrica y se especifican en el programa de la materia. Esta rúbrica evalúa **calidad de código**, no puntualidad.
+Las políticas de entregas tardías son independientes de esta rúbrica y se
+especifican en el programa de la materia. Esta rúbrica evalúa **calidad de
+código**, no puntualidad.
 
 ---
 
@@ -864,7 +962,8 @@ Las políticas de entregas tardías son independientes de esta rúbrica y se esp
 
 ## Conclusión
 
-Esta rúbrica busca ser una herramienta de **transparencia** y **aprendizaje**. El objetivo no es solo asignar una calificación, sino ayudarte a:
+Esta rúbrica busca ser una herramienta de **transparencia** y **aprendizaje**.
+El objetivo no es solo asignar una calificación, sino ayudarte a:
 
 1. **Entender** qué se espera en cada nivel
 2. **Identificar** áreas de mejora específicas
@@ -873,12 +972,17 @@ Esta rúbrica busca ser una herramienta de **transparencia** y **aprendizaje**. 
 
 :::{admonition} Mensaje Final
 :class: important
-La programación es una habilidad que se desarrolla con **práctica** y **reflexión**. No te desanimes si tus primeras entregas no alcanzan el nivel deseado. Cada ejercicio es una oportunidad de aprender y mejorar.
+La programación es una habilidad que se desarrolla con **práctica** y
+**reflexión**. No te desanimes si tus primeras entregas no alcanzan el nivel
+deseado. Cada ejercicio es una oportunidad de aprender y mejorar.
 
-Lo más importante no es el nivel que alcanzás hoy, sino la **trayectoria de mejora** que demostrás a lo largo del curso.
+Lo más importante no es el nivel que alcanzás hoy, sino la **trayectoria de
+mejora** que demostrás a lo largo del curso.
 
 ¡Éxitos en tus entregas!
+
 :::
+<!-- {admonition} Mensaje Final -->
 
 ---
 

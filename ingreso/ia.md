@@ -7,43 +7,75 @@ description: Guía para aprovechar la IA como herramienta de aprendizaje efectiv
 (uso-ia)=
 # Uso Responsable de Inteligencia Artificial
 
-La Inteligencia Artificial (IA) puede ser una herramienta poderosa para potenciar tu aprendizaje en programación, pero solo si se usa de manera estratégica y responsable. Este apéndice te guía sobre cómo sacar el máximo provecho de asistentes de IA sin comprometer tu desarrollo como programador.
+La Inteligencia Artificial (IA) puede ser una herramienta poderosa para
+potenciar tu aprendizaje en programación, pero solo si se usa de manera
+estratégica y responsable. Este apéndice te guía sobre cómo sacar el máximo
+provecho de asistentes de IA sin comprometer tu desarrollo como programador.
 
 ## La Metáfora del Gimnasio
 
 :::{epigraph}
-"Usar la IA para las tareas escolares es como pagar la suscripción al gimnasio y pedirle a alguien que vaya por vos."
 
--- José Escamilla, Director del Instituto para el Futuro de la Educación, Tecnológico de Monterrey[^escamilla]
+"Usar la IA para las tareas escolares es como pagar la suscripción al gimnasio y
+pedirle a alguien que vaya por vos."
+
+-- José Escamilla, Director del Instituto para el Futuro de la Educación,
+Tecnológico de Monterrey[^escamilla]
+
 :::
+<!-- {epigraph} -->
 
-[^escamilla]: Braginski, R. (2025). "José Escamilla: 'Usar la IA para las tareas escolares es como pagar la suscripción al gimnasio y pedirle a alguien que vaya por vos'". *Clarín*.
+[^escamilla]: Braginski, R. (2025). "José Escamilla: 'Usar la IA para las tareas
+escolares es como pagar la suscripción al gimnasio y pedirle a alguien que vaya
+por vos'". *Clarín*.
 
-Esta metáfora, propuesta por el especialista en tecnología educativa José Escamilla, captura perfectamente el dilema central del uso de IA en el aprendizaje. Si querés desarrollar músculo, no sirve que alguien entrene por vos. Del mismo modo, si querés desarrollar **pensamiento computacional**, no sirve "mandar a la IA" a pensar por vos.
+Esta metáfora, propuesta por el especialista en tecnología educativa José
+Escamilla, captura perfectamente el dilema central del uso de IA en el
+aprendizaje. Si querés desarrollar músculo, no sirve que alguien entrene por
+vos. Del mismo modo, si querés desarrollar **pensamiento computacional**, no
+sirve "mandar a la IA" a pensar por vos.
 
 ### Descarga Cognitiva y Deuda Cognitiva
 
-Escamilla introduce dos conceptos clave para entender el impacto de la IA en el aprendizaje:
+Escamilla introduce dos conceptos clave para entender el impacto de la IA en el
+aprendizaje:
 
-**Descarga cognitiva** es cuando delegamos un proceso mental a una herramienta externa. Siempre existió: hacer una lista de compras es una descarga cognitiva (no memorizás todo, lo ponés en papel). La calculadora también lo es. No hay nada malo en la descarga cognitiva *per se*.
+**Descarga cognitiva** es cuando delegamos un proceso mental a una herramienta
+externa. Siempre existió: hacer una lista de compras es una descarga cognitiva
+(no memorizás todo, lo ponés en papel). La calculadora también lo es. No hay
+nada malo en la descarga cognitiva *per se*.
 
-**Deuda cognitiva** es lo que se acumula cuando la descarga ocurre *antes* de que desarrollemos la habilidad subyacente. Es la diferencia entre:
+**Deuda cognitiva** es lo que se acumula cuando la descarga ocurre *antes* de
+que desarrollemos la habilidad subyacente. Es la diferencia entre:
 - Usar calculadora después de entender aritmética (descarga saludable)
 - Usar calculadora en lugar de aprender aritmética (deuda cognitiva)
 
-Con la IA, la descarga es de otro nivel: analiza, resume, critica, programa. Son habilidades del pensamiento *fundamentales* que, si nunca desarrollamos, generan una deuda cognitiva profunda.
+Con la IA, la descarga es de otro nivel: analiza, resume, critica, programa. Son
+habilidades del pensamiento *fundamentales* que, si nunca desarrollamos, generan
+una deuda cognitiva profunda.
 
 :::{note}
+
 **¿Por qué los propios estudiantes lo notan?**
 
-En estudios recientes, los estudiantes que más usaban IA reportaban sentir que "no estaban aprendiendo lo suficiente". Esta percepción intuitiva de los estudiantes coincide con lo que los docentes observan: existe una correlación entre uso intensivo de IA y menor desarrollo de habilidades cognitivas.
+En estudios recientes, los estudiantes que más usaban IA reportaban sentir que
+"no estaban aprendiendo lo suficiente". Esta percepción intuitiva de los
+estudiantes coincide con lo que los docentes observan: existe una correlación
+entre uso intensivo de IA y menor desarrollo de habilidades cognitivas.
+
 :::
+<!-- {note} -->
 
 ### El Escritorio Analógico y el Digital
 
-Escamilla propone una imagen útil: necesitamos tener una silla con **dos escritorios**. En el escritorio analógico dibujamos, hacemos esquemas, pensamos con lápiz y papel. En el escritorio digital, trabajamos con herramientas tecnológicas incluida la IA.
+Escamilla propone una imagen útil: necesitamos tener una silla con **dos
+escritorios**. En el escritorio analógico dibujamos, hacemos esquemas, pensamos
+con lápiz y papel. En el escritorio digital, trabajamos con herramientas
+tecnológicas incluida la IA.
 
-La clave está en **ser intencionales** sobre cuándo usar cada uno. No todo tiene que pasar por la IA. Hay momentos donde el pensamiento "en papel" —sin asistencia— es lo que construye las conexiones neuronales que necesitás.
+La clave está en **ser intencionales** sobre cuándo usar cada uno. No todo tiene
+que pasar por la IA. Hay momentos donde el pensamiento "en papel" —sin
+asistencia— es lo que construye las conexiones neuronales que necesitás.
 
 Para programación, esto se traduce en:
 
@@ -57,9 +89,14 @@ Para programación, esto se traduce en:
 
 ### Zonas Libres de IA
 
-Una estrategia práctica que propone Escamilla es definir **"zonas libres de IA"** en tu aprendizaje: momentos o tareas donde deliberadamente no usás asistencia artificial. Esto no es un castigo, es entrenamiento.
+Una estrategia práctica que propone Escamilla es definir **"zonas libres de
+IA"** en tu aprendizaje: momentos o tareas donde deliberadamente no usás
+asistencia artificial. Esto no es un castigo, es entrenamiento.
 
-Del mismo modo que un atleta no usa siempre el equipamiento de competencia durante el entrenamiento (a veces corre con peso extra, en superficies difíciles), vos necesitás momentos donde resuelvas problemas *sin* la IA para desarrollar el "músculo cognitivo".
+Del mismo modo que un atleta no usa siempre el equipamiento de competencia
+durante el entrenamiento (a veces corre con peso extra, en superficies
+difíciles), vos necesitás momentos donde resuelvas problemas *sin* la IA para
+desarrollar el "músculo cognitivo".
 
 **Ejemplos de zonas libres de IA:**
 - Los primeros 20 minutos enfrentando un problema nuevo
@@ -69,26 +106,39 @@ Del mismo modo que un atleta no usa siempre el equipamiento de competencia duran
 
 ### El Riesgo de la Cámara de Eco
 
-Escamilla señala otro problema sutil: cuando muchos estudiantes usan IA para resolver los mismos problemas, tienden a converger en las *mismas* soluciones. La IA presenta ejemplos en cierto orden, todos se quedan con los primeros, y se pierde diversidad de pensamiento.
+Escamilla señala otro problema sutil: cuando muchos estudiantes usan IA para
+resolver los mismos problemas, tienden a converger en las *mismas* soluciones.
+La IA presenta ejemplos en cierto orden, todos se quedan con los primeros, y se
+pierde diversidad de pensamiento.
 
-Esto es especialmente problemático en programación, donde la creatividad y la capacidad de encontrar soluciones alternativas son habilidades valiosas. Si todos resuelven todo igual porque todos usaron el mismo prompt, estamos perdiendo algo importante.
+Esto es especialmente problemático en programación, donde la creatividad y la
+capacidad de encontrar soluciones alternativas son habilidades valiosas. Si
+todos resuelven todo igual porque todos usaron el mismo prompt, estamos
+perdiendo algo importante.
 
 **Para evitar la cámara de eco:**
 - Intentá tu propia solución *antes* de consultar la IA
 - Si usás IA, pedí explícitamente "otras formas de resolver esto"
-- Compará tu enfoque con el de la IA: ¿por qué son diferentes? ¿cuál es mejor y por qué?
+- Compará tu enfoque con el de la IA: ¿por qué son diferentes? ¿cuál es mejor y
+  por qué?
 
 ## Filosofía de Uso
 
 :::{important}
+
 **La IA es un tutor, no un sustituto**
 
-El objetivo de usar IA en tu aprendizaje no es obtener respuestas rápidas, sino **profundizar tu comprensión**. Cada interacción debe dejarte con más conocimiento, no menos responsabilidad sobre tu código.
+El objetivo de usar IA en tu aprendizaje no es obtener respuestas rápidas, sino
+**profundizar tu comprensión**. Cada interacción debe dejarte con más
+conocimiento, no menos responsabilidad sobre tu código.
+
 :::
+<!-- {important} -->
 
 ### Principios Fundamentales
 
-1. **Transparencia**: Siempre declarás cuando usaste IA para generar o modificar código
+1. **Transparencia**: Siempre declarás cuando usaste IA para generar o modificar
+   código
 2. **Comprensión**: No usés código que no entendés completamente
 3. **Iteración**: Usá la IA para refinar tu razonamiento, no para evitarlo
 4. **Verificación**: Siempre probá y validá el código generado por IA
@@ -99,11 +149,16 @@ El objetivo de usar IA en tu aprendizaje no es obtener respuestas rápidas, sino
 
 **Durante el Aprendizaje:**
 
-- **Explicar conceptos**: "Explicame qué es un {term}`algoritmo` usando ejemplos cotidianos"
-- **Revisar tu código**: "Revisá este código que escribí y explicame qué errores tiene"
-- **Generar ejemplos**: "Dame 3 ejemplos progresivamente más complejos de {term}`lazo` `while`"
-- **Debuggear con guía**: "Tengo este error [error], ¿qué pasos puedo seguir para encontrar el problema?"
-- **Explorar alternativas**: "¿De qué otras formas podría resolver este problema?"
+- **Explicar conceptos**: "Explicame qué es un {term}`algoritmo` usando ejemplos
+  cotidianos"
+- **Revisar tu código**: "Revisá este código que escribí y explicame qué errores
+  tiene"
+- **Generar ejemplos**: "Dame 3 ejemplos progresivamente más complejos de
+  {term}`lazo` `while`"
+- **Debuggear con guía**: "Tengo este error [error], ¿qué pasos puedo seguir
+  para encontrar el problema?"
+- **Explorar alternativas**: "¿De qué otras formas podría resolver este
+  problema?"
 
 **Durante la Práctica:**
 
@@ -121,30 +176,42 @@ El objetivo de usar IA en tu aprendizaje no es obtener respuestas rápidas, sino
 - **Usar código generado** sin poder explicar cada línea
 
 :::{warning}
+
 **Trampa del Aprendizaje Superficial**
 
-Si solo copiás y pegás código de la IA, estás creando la ilusión de progreso sin desarrollar las habilidades necesarias. Cuando te enfrentes a un problema real sin IA, no tendrás las herramientas mentales para resolverlo.
+Si solo copiás y pegás código de la IA, estás creando la ilusión de progreso sin
+desarrollar las habilidades necesarias. Cuando te enfrentes a un problema real
+sin IA, no tendrás las herramientas mentales para resolverlo.
+
 :::
+<!-- {warning} -->
 
 ## Técnicas de Prompting Efectivo
 
-La forma en que te comunicás con una IA determina en gran medida la calidad de la respuesta que vas a obtener. Un "prompt" (instrucción o consulta) bien estructurado puede ser la diferencia entre recibir una explicación que te ilumina y una respuesta genérica que no te sirve.
+La forma en que te comunicás con una IA determina en gran medida la calidad de
+la respuesta que vas a obtener. Un "prompt" (instrucción o consulta) bien
+estructurado puede ser la diferencia entre recibir una explicación que te
+ilumina y una respuesta genérica que no te sirve.
 
-Esta sección te enseña a formular prompts que maximicen tu aprendizaje, no que maximicen la cantidad de código que la IA escribe por vos.
+Esta sección te enseña a formular prompts que maximicen tu aprendizaje, no que
+maximicen la cantidad de código que la IA escribe por vos.
 
 ### Estructura de un Buen Prompt
 
 Un prompt efectivo para aprendizaje tiene cuatro componentes fundamentales:
 
-```text
+``` text
 [CONTEXTO] + [OBJETIVO] + [RESTRICCIONES] + [FORMATO DESEADO]
 ```
+<!-- text -->
 
 Veamos cada componente en detalle:
 
 #### 1. Contexto: ¿Quién sos y qué sabés?
 
-El contexto le dice a la IA *desde dónde* estás haciendo la pregunta. Sin contexto, la IA no sabe si sos un principiante absoluto o un programador experimentado, y puede darte respuestas demasiado simples o demasiado avanzadas.
+El contexto le dice a la IA *desde dónde* estás haciendo la pregunta. Sin
+contexto, la IA no sabe si sos un principiante absoluto o un programador
+experimentado, y puede darte respuestas demasiado simples o demasiado avanzadas.
 
 **Elementos del contexto:**
 - Tu nivel actual (principiante, estudiante de primer año, etc.)
@@ -161,12 +228,18 @@ El contexto le dice a la IA *desde dónde* estás haciendo la pregunta. Sin cont
 | "Ayuda con código" | "Soy principiante y estoy haciendo mi primer programa con listas" |
 
 :::{tip}
-**Regla práctica**: Si alguien leyera solo tu contexto, debería poder imaginar aproximadamente qué tipo de respuesta necesitás.
+
+**Regla práctica**: Si alguien leyera solo tu contexto, debería poder imaginar
+aproximadamente qué tipo de respuesta necesitás.
+
 :::
+<!-- {tip} -->
 
 #### 2. Objetivo: ¿Qué querés lograr?
 
-El objetivo especifica *qué* querés que la IA haga. Cuanto más específico, mejor. "Ayudame" no es un objetivo; "explicame por qué mi lazo no termina" sí lo es.
+El objetivo especifica *qué* querés que la IA haga. Cuanto más específico,
+mejor. "Ayudame" no es un objetivo; "explicame por qué mi lazo no termina" sí lo
+es.
 
 **Tipos de objetivos para aprendizaje:**
 
@@ -187,7 +260,9 @@ El objetivo especifica *qué* querés que la IA haga. Cuanto más específico, m
 
 #### 3. Restricciones: ¿Qué NO querés?
 
-Las restricciones son fundamentales para el aprendizaje porque evitan que la IA te "resuelva" el problema. Son los límites que ponés para mantener el control de tu proceso de aprendizaje.
+Las restricciones son fundamentales para el aprendizaje porque evitan que la IA
+te "resuelva" el problema. Son los límites que ponés para mantener el control de
+tu proceso de aprendizaje.
 
 **Restricciones comunes para aprender:**
 
@@ -200,17 +275,26 @@ Las restricciones son fundamentales para el aprendizaje porque evitan que la IA 
 
 **Por qué las restricciones importan:**
 
-Sin restricciones, la IA por defecto tiende a darte la "mejor" solución según sus criterios, que puede incluir técnicas avanzadas que no conocés, resolver el problema por vos, o usar bibliotecas que no necesitás. Las restricciones te devuelven el control.
+Sin restricciones, la IA por defecto tiende a darte la "mejor" solución según
+sus criterios, que puede incluir técnicas avanzadas que no conocés, resolver el
+problema por vos, o usar bibliotecas que no necesitás. Las restricciones te
+devuelven el control.
 
 :::{warning}
+
 **Sin restricciones, perdés el aprendizaje**
 
-Si no ponés restricciones, la IA va a resolver el problema por vos. Es como pedirle a alguien que te "ayude" con un rompecabezas y que termine armándolo entero mientras vos mirás.
+Si no ponés restricciones, la IA va a resolver el problema por vos. Es como
+pedirle a alguien que te "ayude" con un rompecabezas y que termine armándolo
+entero mientras vos mirás.
+
 :::
+<!-- {warning} -->
 
 #### 4. Formato Deseado: ¿Cómo querés la respuesta?
 
-El formato le indica a la IA *cómo* estructurar su respuesta. Esto es especialmente útil cuando necesitás información organizada de cierta manera.
+El formato le indica a la IA *cómo* estructurar su respuesta. Esto es
+especialmente útil cuando necesitás información organizada de cierta manera.
 
 **Formatos útiles para aprendizaje:**
 
@@ -224,22 +308,24 @@ El formato le indica a la IA *cómo* estructurar su respuesta. Esto es especialm
 
 **Ejemplo de formato específico:**
 
-```text
+``` text
 Explicame qué es una lista en Python. Organizá tu respuesta así:
 1. Analogía: algo del mundo real que funcione parecido
 2. Definición técnica: en una o dos oraciones
 3. Ejemplo mínimo: el código más simple posible
 4. Errores comunes: qué suele confundir a los principiantes
 ```
+<!-- text -->
 
 ### Anatomía de un Prompt Completo
 
 Veamos cómo se combinan los cuatro componentes en un prompt real:
 
-````{admonition} Ejemplo: Prompt Completo Anotado
+::::{admonition} Ejemplo: Prompt Completo Anotado
 :class: note
 
-```text
+```{code-block} text
+:linenos:
 [CONTEXTO]
 Estoy aprendiendo Python en el curso de ingreso. Ya vi variables, 
 input/print, y condicionales. Ahora estoy empezando con lazos.
@@ -254,17 +340,22 @@ mencioné que conozco.
 [FORMATO]
 Dame una regla simple para decidir cuál usar, seguida de un ejemplo 
 de cada caso donde se note claramente por qué uno es mejor que el otro.
+
 ```
-````
+<!-- {code-block} text -->
+
+::::
+<!-- {admonition} Ejemplo: Prompt Completo Anotado -->
 
 ### Ejemplo Básico: Prompt Pobre vs. Efectivo
 
 Veamos la diferencia en la práctica:
 
 ✗ **Prompt Pobre:**
-```text
+``` text
 dame codigo para sumar numeros
 ```
+<!-- text -->
 
 **Problemas de este prompt:**
 - Sin contexto: ¿Sos principiante? ¿Qué lenguaje? ¿Qué tipo de números?
@@ -272,10 +363,11 @@ dame codigo para sumar numeros
 - Sin restricciones: La IA puede darte cualquier solución
 - Sin formato: No sabés qué tipo de respuesta vas a recibir
 
-**Resultado probable:** Un código que funciona pero que no entendés, posiblemente usando técnicas que no conocés.
+**Resultado probable:** Un código que funciona pero que no entendés,
+posiblemente usando técnicas que no conocés.
 
 ✓ **Prompt Efectivo:**
-```text
+``` text
 Estoy aprendiendo sobre lazos en Python. Necesito escribir un programa que:
 - Pida números al usuario hasta que ingrese 0
 - Sume todos los números ingresados
@@ -283,6 +375,7 @@ Estoy aprendiendo sobre lazos en Python. Necesito escribir un programa que:
 
 No me des la solución completa. Primero explicame qué estructuras debo usar y luego dame pistas para cada paso.
 ```
+<!-- text -->
 
 **Por qué funciona:**
 - **Contexto:** "Estoy aprendiendo sobre lazos en Python" — sabe tu nivel y tema
@@ -290,29 +383,35 @@ No me des la solución completa. Primero explicame qué estructuras debo usar y 
 - **Restricciones:** "No me des la solución completa" — mantenés el control
 - **Formato:** "Primero explicame... luego dame pistas" — estructura la ayuda
 
-**Resultado probable:** Una explicación de que necesitás un `while` con condición de corte, seguida de preguntas guía como "¿Qué variable necesitás para ir acumulando la suma?"
+**Resultado probable:** Una explicación de que necesitás un `while` con
+condición de corte, seguida de preguntas guía como "¿Qué variable necesitás para
+ir acumulando la suma?"
 
 ### Errores Comunes en Prompts
 
 #### Error 1: Pedir código directamente
 
 ✗ "Dame el código para ordenar una lista"
-✓ "Explicame cómo funciona el algoritmo de ordenamiento burbuja. Después de que lo entienda, voy a intentar implementarlo yo"
+✓ "Explicame cómo funciona el algoritmo de ordenamiento burbuja. Después de que
+lo entienda, voy a intentar implementarlo yo"
 
 #### Error 2: No dar contexto de nivel
 
 ✗ "¿Cómo hago para que no se repitan elementos?"
-✓ "Soy principiante en Python y solo conozco listas. ¿Cómo puedo evitar agregar elementos duplicados a una lista?"
+✓ "Soy principiante en Python y solo conozco listas. ¿Cómo puedo evitar agregar
+elementos duplicados a una lista?"
 
 #### Error 3: Preguntas demasiado amplias
 
 ✗ "Explicame funciones"
-✓ "Explicame para qué sirve el `return` en una función. Entiendo que las funciones agrupan código, pero no entiendo qué hace `return`"
+✓ "Explicame para qué sirve el `return` en una función. Entiendo que las
+funciones agrupan código, pero no entiendo qué hace `return`"
 
 #### Error 4: No especificar qué tipo de ayuda necesitás
 
 ✗ "Mi código no funciona" + [código]
-✓ "Mi código debería sumar los pares de la lista pero suma todos. ¿Podés ayudarme a encontrar dónde está el error sin corregirlo directamente?"
+✓ "Mi código debería sumar los pares de la lista pero suma todos. ¿Podés
+ayudarme a encontrar dónde está el error sin corregirlo directamente?"
 
 ### Checklist para Antes de Enviar un Prompt
 
@@ -327,75 +426,118 @@ Antes de enviar tu prompt a la IA, verificá:
 
 ### Técnicas Avanzadas de Prompting
 
-Las técnicas de *prompting* son estrategias para comunicarse efectivamente con la IA y obtener respuestas que realmente contribuyan al aprendizaje. A diferencia de simplemente "hacer preguntas", estas técnicas están diseñadas para mantener al estudiante activo en el proceso de resolución de problemas.
+Las técnicas de *prompting* son estrategias para comunicarse efectivamente con
+la IA y obtener respuestas que realmente contribuyan al aprendizaje. A
+diferencia de simplemente "hacer preguntas", estas técnicas están diseñadas para
+mantener al estudiante activo en el proceso de resolución de problemas.
 
 :::{important}
-El objetivo de estas técnicas no es obtener respuestas más rápido, sino **aprender más profundamente**. Cada técnica está pensada para que la IA funcione como un tutor que guía, no como un oráculo que resuelve.
+
+El objetivo de estas técnicas no es obtener respuestas más rápido, sino
+**aprender más profundamente**. Cada técnica está pensada para que la IA
+funcione como un tutor que guía, no como un oráculo que resuelve.
+
 :::
+<!-- {important} -->
 
 #### 1. Prompting Socrático
 
-El método socrático consiste en aprender a través de preguntas que desafían nuestras suposiciones y nos llevan a descubrir las respuestas por nosotros mismos. Cuando le pedimos a la IA que adopte este rol, transformamos la interacción de "obtener una solución" a "construir comprensión".
+El método socrático consiste en aprender a través de preguntas que desafían
+nuestras suposiciones y nos llevan a descubrir las respuestas por nosotros
+mismos. Cuando le pedimos a la IA que adopte este rol, transformamos la
+interacción de "obtener una solución" a "construir comprensión".
 
-**¿Cuándo usarlo?** Cuando te enfrentás a un problema nuevo y no sabés por dónde empezar, o cuando querés desarrollar tu capacidad de análisis y descomposición de problemas.
+**¿Cuándo usarlo?** Cuando te enfrentás a un problema nuevo y no sabés por dónde
+empezar, o cuando querés desarrollar tu capacidad de análisis y descomposición
+de problemas.
 
-**¿Por qué funciona?** Porque el aprendizaje más duradero ocurre cuando descubrimos las respuestas, no cuando nos las dan. Las preguntas guiadas activan el pensamiento crítico y ayudan a identificar qué conceptos ya dominamos y cuáles necesitan refuerzo.
+**¿Por qué funciona?** Porque el aprendizaje más duradero ocurre cuando
+descubrimos las respuestas, no cuando nos las dan. Las preguntas guiadas activan
+el pensamiento crítico y ayudan a identificar qué conceptos ya dominamos y
+cuáles necesitan refuerzo.
 
-````{admonition} Plantilla: Prompting Socrático
+::::{admonition} Plantilla: Prompting Socrático
 :class: tip
 
-```text
+``` text
 Tengo que resolver este problema: [descripción]
 
 En lugar de darme la solución, haceme preguntas que me ayuden a pensar en cómo resolverlo. Después de cada respuesta mía, evaluá si voy por buen camino y haceme la siguiente pregunta.
 ```
-````
+<!-- text -->
+
+::::
+<!-- {admonition} Plantilla: Prompting Socrático -->
 
 **Ejemplo concreto:**
 
-> *"Tengo que escribir una función que determine si un número es primo. En lugar de darme la solución, haceme preguntas que me ayuden a pensar en cómo resolverlo."*
+> *"Tengo que escribir una función que determine si un número es primo. En lugar
+  de darme la solución, haceme preguntas que me ayuden a pensar en cómo
+  resolverlo."*
 
-La IA podría responder: *"¿Qué significa que un número sea primo? ¿Qué números tendrías que verificar para determinar si 17 es primo?"*
+La IA podría responder: *"¿Qué significa que un número sea primo? ¿Qué números
+tendrías que verificar para determinar si 17 es primo?"*
 
 #### 2. Explicación por Capas
 
-Esta técnica aprovecha que los conceptos técnicos pueden entenderse en múltiples niveles de abstracción. Pedir explicaciones en capas permite construir una comprensión progresiva, desde la intuición general hasta los detalles de implementación.
+Esta técnica aprovecha que los conceptos técnicos pueden entenderse en múltiples
+niveles de abstracción. Pedir explicaciones en capas permite construir una
+comprensión progresiva, desde la intuición general hasta los detalles de
+implementación.
 
-**¿Cuándo usarlo?** Cuando un concepto te resulta abstracto o difícil de conectar con lo que ya sabés. También es útil para preparar explicaciones propias o para verificar que realmente entendés algo a fondo.
+**¿Cuándo usarlo?** Cuando un concepto te resulta abstracto o difícil de
+conectar con lo que ya sabés. También es útil para preparar explicaciones
+propias o para verificar que realmente entendés algo a fondo.
 
-**¿Por qué funciona?** El aprendizaje efectivo requiere conectar ideas nuevas con conocimiento previo. Las capas de explicación crean "puentes cognitivos" entre lo familiar y lo nuevo.
+**¿Por qué funciona?** El aprendizaje efectivo requiere conectar ideas nuevas
+con conocimiento previo. Las capas de explicación crean "puentes cognitivos"
+entre lo familiar y lo nuevo.
 
-````{admonition} Plantilla: Explicación por Capas
+::::{admonition} Plantilla: Explicación por Capas
 :class: tip
 
-```text
+``` text
 Explicame qué es [concepto] en tres niveles:
 1. Nivel 1: Como para alguien sin conocimientos de programación
 2. Nivel 2: Con más detalle técnico para un estudiante de primer año
 3. Nivel 3: Con los detalles de implementación en Python
 ```
-````
+<!-- text -->
+
+::::
+<!-- {admonition} Plantilla: Explicación por Capas -->
 
 **Ejemplo concreto:**
 
 > *"Explicame qué es la recursión en tres niveles..."*
 
-- **Nivel 1:** "Es como mirarte en dos espejos enfrentados: cada reflejo contiene otro reflejo más pequeño."
-- **Nivel 2:** "Es cuando una función se llama a sí misma para resolver una versión más pequeña del mismo problema."
-- **Nivel 3:** "En Python, cada llamada recursiva agrega un frame al call stack, con su propio scope de variables locales..."
+- **Nivel 1:** "Es como mirarte en dos espejos enfrentados: cada reflejo
+  contiene otro reflejo más pequeño."
+- **Nivel 2:** "Es cuando una función se llama a sí misma para resolver una
+  versión más pequeña del mismo problema."
+- **Nivel 3:** "En Python, cada llamada recursiva agrega un frame al call stack,
+  con su propio scope de variables locales..."
 
 #### 3. Debugging Guiado
 
-El debugging es una habilidad fundamental que solo se desarrolla practicándola. Cuando pedís que te corrijan el código directamente, perdés la oportunidad de entrenar esta capacidad. El debugging guiado mantiene la responsabilidad del análisis en vos, pero con apoyo estructurado.
+El debugging es una habilidad fundamental que solo se desarrolla practicándola.
+Cuando pedís que te corrijan el código directamente, perdés la oportunidad de
+entrenar esta capacidad. El debugging guiado mantiene la responsabilidad del
+análisis en vos, pero con apoyo estructurado.
 
-**¿Cuándo usarlo?** Cuando tu código no funciona y ya invertiste tiempo tratando de encontrar el error sin éxito. Es especialmente valioso para errores lógicos (el código corre pero produce resultados incorrectos).
+**¿Cuándo usarlo?** Cuando tu código no funciona y ya invertiste tiempo tratando
+de encontrar el error sin éxito. Es especialmente valioso para errores lógicos
+(el código corre pero produce resultados incorrectos).
 
-**¿Por qué funciona?** Porque desarrolla la habilidad de leer código críticamente y formular hipótesis sobre su comportamiento. Estas habilidades son transferibles a cualquier problema futuro.
+**¿Por qué funciona?** Porque desarrolla la habilidad de leer código
+críticamente y formular hipótesis sobre su comportamiento. Estas habilidades son
+transferibles a cualquier problema futuro.
 
-````{admonition} Plantilla: Debugging Guiado
+::::{admonition} Plantilla: Debugging Guiado
 :class: tip
 
-```text
+```{code-block} text
+:linenos:
 Tengo este código que debería hacer [descripción] pero obtiene [resultado incorrecto]:
 
 [código con error]
@@ -404,15 +546,20 @@ No me corrijas el código directamente. En su lugar:
 1. Ayudame a identificar qué parte del código es responsable del problema
 2. Explicame qué está haciendo esa parte
 3. Haceme preguntas para que yo descubra el error
+
 ```
-````
+<!-- {code-block} text -->
+
+::::
+<!-- {admonition} Plantilla: Debugging Guiado -->
 
 **Variante para errores de ejecución:**
 
-````{admonition} Plantilla: Debugging con Mensaje de Error
+::::{admonition} Plantilla: Debugging con Mensaje de Error
 :class: tip
 
-```text
+```{code-block} text
+:linenos:
 Estoy debuggeando este código:
 
 [código con error]
@@ -425,21 +572,31 @@ Lo que ya intenté:
 - [intento 2]
 
 ¿Qué otras estrategias de debugging puedo usar para encontrar el problema? Guiame en el proceso sin darme la solución directa.
+
 ```
-````
+<!-- {code-block} text -->
+
+::::
+<!-- {admonition} Plantilla: Debugging con Mensaje de Error -->
 
 #### 4. Revisión Paso a Paso
 
-Antes de escribir código, es valioso validar el enfoque conceptual. Esta técnica te ayuda a detectar problemas en tu estrategia *antes* de invertir tiempo en implementarla, y desarrolla la habilidad de planificar soluciones.
+Antes de escribir código, es valioso validar el enfoque conceptual. Esta técnica
+te ayuda a detectar problemas en tu estrategia *antes* de invertir tiempo en
+implementarla, y desarrolla la habilidad de planificar soluciones.
 
-**¿Cuándo usarlo?** Antes de empezar a codear un problema complejo, o cuando tenés una idea de solución pero no estás seguro de que sea correcta o eficiente.
+**¿Cuándo usarlo?** Antes de empezar a codear un problema complejo, o cuando
+tenés una idea de solución pero no estás seguro de que sea correcta o eficiente.
 
-**¿Por qué funciona?** La planificación explícita reduce errores y retrabajo. Además, articular tu plan en palabras ayuda a detectar inconsistencias en tu propio razonamiento.
+**¿Por qué funciona?** La planificación explícita reduce errores y retrabajo.
+Además, articular tu plan en palabras ayuda a detectar inconsistencias en tu
+propio razonamiento.
 
-````{admonition} Plantilla: Revisión de Plan
+::::{admonition} Plantilla: Revisión de Plan
 :class: tip
 
-```text
+```{code-block} text
+:linenos:
 Quiero resolver: [problema]
 
 Mi plan es:
@@ -448,27 +605,42 @@ Mi plan es:
 3. [paso 3]
 
 ¿Es correcto mi enfoque? Si hay algo mejorable, explicame por qué y ayudame a refinarlo antes de escribir código.
+
 ```
-````
+<!-- {code-block} text -->
+
+::::
+<!-- {admonition} Plantilla: Revisión de Plan -->
 
 **Ejemplo concreto:**
 
-> *"Quiero escribir un programa que encuentre el segundo número más grande en una lista. Mi plan es: 1) ordenar la lista, 2) devolver el penúltimo elemento. ¿Es correcto mi enfoque?"*
+> *"Quiero escribir un programa que encuentre el segundo número más grande en
+  una lista. Mi plan es: 1) ordenar la lista, 2) devolver el penúltimo elemento.
+  ¿Es correcto mi enfoque?"*
 
-La IA podría señalar: *"Tu enfoque funciona, pero ordenar tiene complejidad O(n log n). ¿Se te ocurre una forma de hacerlo en una sola pasada por la lista?"*
+La IA podría señalar: *"Tu enfoque funciona, pero ordenar tiene complejidad O(n
+log n). ¿Se te ocurre una forma de hacerlo en una sola pasada por la lista?"*
 
 #### 5. Comprensión de Conceptos
 
-Cuando un concepto no termina de "hacer clic", esta técnica estructura la conversación para que la IA pueda identificar exactamente qué parte necesita aclaración y proporcionar explicaciones desde múltiples ángulos.
+Cuando un concepto no termina de "hacer clic", esta técnica estructura la
+conversación para que la IA pueda identificar exactamente qué parte necesita
+aclaración y proporcionar explicaciones desde múltiples ángulos.
 
-**¿Cuándo usarlo?** Cuando leíste sobre un tema pero sentís que no lo entendés completamente, o cuando podés seguir un ejemplo pero no sabrías aplicarlo a un caso nuevo.
+**¿Cuándo usarlo?** Cuando leíste sobre un tema pero sentís que no lo entendés
+completamente, o cuando podés seguir un ejemplo pero no sabrías aplicarlo a un
+caso nuevo.
 
-**¿Por qué funciona?** Al explicitar qué sabés y qué no, le das contexto a la IA para calibrar su explicación. Las múltiples perspectivas (analogía, código, errores comunes) aumentan las chances de que alguna conecte con tu forma de pensar.
+**¿Por qué funciona?** Al explicitar qué sabés y qué no, le das contexto a la IA
+para calibrar su explicación. Las múltiples perspectivas (analogía, código,
+errores comunes) aumentan las chances de que alguna conecte con tu forma de
+pensar.
 
-````{admonition} Plantilla: Comprensión de Conceptos
+::::{admonition} Plantilla: Comprensión de Conceptos
 :class: tip
 
-```text
+```{code-block} text
+:linenos:
 Estoy estudiando [tema] y no entiendo [concepto específico].
 
 Lo que sí entiendo hasta ahora:
@@ -482,21 +654,32 @@ Lo que me confunde:
 1. Una analogía del mundo real
 2. Un ejemplo simple en código
 3. Qué errores comunes se cometen con este concepto?
+
 ```
-````
+<!-- {code-block} text -->
+
+::::
+<!-- {admonition} Plantilla: Comprensión de Conceptos -->
 
 #### 6. Revisión de Código Propio
 
-Una vez que tu código funciona, hay una oportunidad de aprendizaje adicional: entender cómo mejorarlo. Esta técnica convierte la revisión de código en una instancia educativa.
+Una vez que tu código funciona, hay una oportunidad de aprendizaje adicional:
+entender cómo mejorarlo. Esta técnica convierte la revisión de código en una
+instancia educativa.
 
-**¿Cuándo usarlo?** Después de que tu código pasa las pruebas básicas. Es especialmente útil para desarrollar criterio sobre calidad de código y buenas prácticas.
+**¿Cuándo usarlo?** Después de que tu código pasa las pruebas básicas. Es
+especialmente útil para desarrollar criterio sobre calidad de código y buenas
+prácticas.
 
-**¿Por qué funciona?** Ver tu propio código con ojos críticos es difícil. Un revisor externo puede señalar patrones que no notamos y sugerir alternativas que expanden nuestro repertorio de soluciones.
+**¿Por qué funciona?** Ver tu propio código con ojos críticos es difícil. Un
+revisor externo puede señalar patrones que no notamos y sugerir alternativas que
+expanden nuestro repertorio de soluciones.
 
-````{admonition} Plantilla: Revisión de Código
+::::{admonition} Plantilla: Revisión de Código
 :class: tip
 
-```text
+```{code-block} text
+:linenos:
 Escribí este código para [objetivo]:
 
 [tu código]
@@ -508,35 +691,48 @@ Por favor revisalo y dame feedback sobre:
 4. ¿Cómo podría hacerlo más eficiente?
 
 Explicame cada sugerencia de mejora, no solo me des el código corregido.
+
 ```
-````
+<!-- {code-block} text -->
+
+::::
+<!-- {admonition} Plantilla: Revisión de Código -->
 
 #### 7. Generación de Ejercicios
 
-La práctica deliberada requiere ejercicios que desafíen exactamente lo que necesitás mejorar. Esta técnica usa la IA como generador de problemas personalizados.
+La práctica deliberada requiere ejercicios que desafíen exactamente lo que
+necesitás mejorar. Esta técnica usa la IA como generador de problemas
+personalizados.
 
-**¿Cuándo usarlo?** Cuando terminaste los ejercicios disponibles pero querés más práctica, o cuando necesitás ejercicios que apunten a una debilidad específica.
+**¿Cuándo usarlo?** Cuando terminaste los ejercicios disponibles pero querés más
+práctica, o cuando necesitás ejercicios que apunten a una debilidad específica.
 
-**¿Por qué funciona?** La práctica espaciada y variada es más efectiva que repetir el mismo tipo de problema. Tener ejercicios con casos de prueba permite verificar tu solución de forma independiente.
+**¿Por qué funciona?** La práctica espaciada y variada es más efectiva que
+repetir el mismo tipo de problema. Tener ejercicios con casos de prueba permite
+verificar tu solución de forma independiente.
 
-````{admonition} Plantilla: Generación de Ejercicios
+::::{admonition} Plantilla: Generación de Ejercicios
 :class: tip
 
-```text
+``` text
 Generame 5 ejercicios sobre [tema] con estas características:
 - Dificultad: principiante/intermedio/avanzado
 - Que practiquen específicamente: [concepto]
 - Con ejemplos de entrada y salida esperada
 - Sin darme las soluciones todavía
 ```
-````
+<!-- text -->
+
+::::
+<!-- {admonition} Plantilla: Generación de Ejercicios -->
 
 **Variante para profundizar después de resolver un ejercicio:**
 
-````{admonition} Plantilla: Práctica Adicional
+::::{admonition} Plantilla: Práctica Adicional
 :class: tip
 
-```text
+```{code-block} text
+:linenos:
 Resolví este ejercicio:
 
 [descripción y tu solución]
@@ -545,21 +741,34 @@ Ahora quiero profundizar. ¿Podrías:
 1. Sugerirme variaciones del problema que exploren otros aspectos del concepto
 2. Proponerme un ejercicio ligeramente más difícil que practique las mismas ideas
 3. Darme casos de prueba especiales para mi solución
+
 ```
-````
+<!-- {code-block} text -->
+
+::::
+<!-- {admonition} Plantilla: Práctica Adicional -->
 
 #### 8. Método de Feynman Inverso
 
-El método de Feynman tradicional consiste en explicar un concepto con palabras simples para verificar que realmente lo entendés. La versión *inversa* le pide a la IA que actúe como un estudiante al que vos le enseñás, pero que hace preguntas incisivas y señala inconsistencias en tu explicación.
+El método de Feynman tradicional consiste en explicar un concepto con palabras
+simples para verificar que realmente lo entendés. La versión *inversa* le pide a
+la IA que actúe como un estudiante al que vos le enseñás, pero que hace
+preguntas incisivas y señala inconsistencias en tu explicación.
 
-**¿Cuándo usarlo?** Cuando creés que entendés un concepto pero querés verificarlo, o cuando te preparás para un examen y necesitás detectar lagunas en tu conocimiento. También es excelente antes de explicarle algo a un compañero.
+**¿Cuándo usarlo?** Cuando creés que entendés un concepto pero querés
+verificarlo, o cuando te preparás para un examen y necesitás detectar lagunas en
+tu conocimiento. También es excelente antes de explicarle algo a un compañero.
 
-**¿Por qué funciona?** Enseñar es la forma más efectiva de aprender. Cuando intentás explicar algo y te hacen preguntas difíciles, se exponen las partes que "sabías" superficialmente pero no en profundidad. La IA puede hacer de "estudiante curioso" sin cansarse ni juzgarte.
+**¿Por qué funciona?** Enseñar es la forma más efectiva de aprender. Cuando
+intentás explicar algo y te hacen preguntas difíciles, se exponen las partes que
+"sabías" superficialmente pero no en profundidad. La IA puede hacer de
+"estudiante curioso" sin cansarse ni juzgarte.
 
-````{admonition} Plantilla: Feynman Inverso
+::::{admonition} Plantilla: Feynman Inverso
 :class: tip
 
-```text
+```{code-block} text
+:linenos:
 Quiero explicarte [concepto] como si fueras un estudiante que no sabe nada del tema.
 
 Tu rol es:
@@ -570,23 +779,32 @@ Tu rol es:
 5. Al final, decirme qué partes de mi explicación fueron claras y cuáles necesitan trabajo
 
 Empiezo: [tu explicación del concepto]
+
 ```
-````
+<!-- {code-block} text -->
+
+::::
+<!-- {admonition} Plantilla: Feynman Inverso -->
 
 **Ejemplo concreto:**
 
-> *"Quiero explicarte qué es una variable en programación como si fueras un estudiante que no sabe nada del tema. Tu rol es escuchar y hacerme preguntas difíciles..."*
+> *"Quiero explicarte qué es una variable en programación como si fueras un
+  estudiante que no sabe nada del tema. Tu rol es escuchar y hacerme preguntas
+  difíciles..."*
 > 
 > *"Una variable es como una caja donde guardás cosas."*
 
-La IA podría preguntar: *"¿Qué tipo de cosas puedo guardar? ¿Puedo guardar más de una cosa en la misma caja? ¿Qué pasa si quiero guardar algo más grande que la caja?"*
+La IA podría preguntar: *"¿Qué tipo de cosas puedo guardar? ¿Puedo guardar más
+de una cosa en la misma caja? ¿Qué pasa si quiero guardar algo más grande que la
+caja?"*
 
 **Variante para preparación de exámenes:**
 
-````{admonition} Plantilla: Feynman para Exámenes
+::::{admonition} Plantilla: Feynman para Exámenes
 :class: tip
 
-```text
+```{code-block} text
+:linenos:
 Estoy preparándome para un examen sobre [tema]. Voy a explicarte los conceptos principales y vos actuás como un profesor que evalúa si mi comprensión es correcta y completa.
 
 Después de cada explicación mía:
@@ -596,16 +814,21 @@ Después de cada explicación mía:
 4. Haceme una pregunta de seguimiento que podría aparecer en un examen
 
 Empiezo con [concepto 1]: [tu explicación]
+
 ```
-````
+<!-- {code-block} text -->
+
+::::
+<!-- {admonition} Plantilla: Feynman para Exámenes -->
 
 ## Flujo de Trabajo Recomendado
 
 ### Ciclo de Aprendizaje con IA
 
-```{mermaid}
+:::{mermaid}
 
-%%{init: {'theme':'base', 'themeVariables': { 'primaryColor':'#e3f2fd','primaryTextColor':'#000','primaryBorderColor':'#1976d2','lineColor':'#424242','secondaryColor':'#fff3e0','tertiaryColor':'#f3e5f5','noteTextColor':'#000','noteBkgColor':'#fff9c4','textColor':'#000','fontSize':'16px'}}}%%
+%%{init: {'theme':'base', 'themeVariables': {
+'primaryColor':'#e3f2fd','primaryTextColor':'#000','primaryBorderColor':'#1976d2','lineColor':'#424242','secondaryColor':'#fff3e0','tertiaryColor':'#f3e5f5','noteTextColor':'#000','noteBkgColor':'#fff9c4','textColor':'#000','fontSize':'16px'}}}%%
 
 flowchart TD
     A[Problema o Concepto Nuevo] --> B{¿Entiendo el problema?}
@@ -639,7 +862,9 @@ flowchart TD
     class B,G,I decision
     class D,E,F,H,K,M,N action
     class C,J,L aiAction
-```
+
+:::
+<!-- {mermaid} -->
 
 ### Protocolo de Uso Paso a Paso
 
@@ -659,7 +884,8 @@ flowchart TD
 **Situación**: No entendés cómo funcionan las funciones con parámetros
 
 **Tu Prompt:**
-```text
+```{code-block} text
+:linenos:
 Estoy aprendiendo sobre funciones en Python. Entiendo que son bloques de código reutilizables, pero me confunde cómo funcionan los parámetros.
 
 Específicamente:
@@ -668,7 +894,9 @@ Específicamente:
 - ¿Por qué a veces cambia y a veces no?
 
 Explicamelo con ejemplos simples, comparando qué pasa con números vs listas.
+
 ```
+<!-- {code-block} text -->
 
 **Por qué es efectivo:**
 - Muestra qué entendés y qué no
@@ -681,10 +909,11 @@ Explicamelo con ejemplos simples, comparando qué pasa con números vs listas.
 **Situación**: Tu programa da un resultado incorrecto
 
 **Tu Prompt:**
-::::{code-block} text
+````{code-block} text
 Escribí este código para calcular el promedio de números positivos:
 
-```python
+`````{code-block} python
+:linenos:
 def promedio_positivos(numeros):
     suma = 0
     contador = 0
@@ -693,7 +922,9 @@ def promedio_positivos(numeros):
             suma += num
         contador += 1
     return suma / contador
-```
+
+`````
+<!-- {code-block} python -->
 
 Con la lista [5, -3, 2, -1, 4] esperaba obtener 3.67 pero obtengo 1.6
 
@@ -701,7 +932,6 @@ No me des la corrección directa. Ayudame a razonar:
 1. ¿Qué está haciendo mi código paso a paso?
 2. ¿Qué variable(s) podría estar calculando mal?
 3. ¿Qué podría agregar para ver qué está pasando?
-```text
 
 **Por qué es efectivo:**
 - Muestra el código y el error específico
@@ -714,23 +944,26 @@ No me des la corrección directa. Ayudame a razonar:
 **Situación**: Querés mejorar tu solución
 
 **Tu Prompt:**
-```
+
+````{code-block} text
+:linenos:
 Resolví este ejercicio [descripción]:
 
 ```python
 [tu código]
 ```
 
-Funciona correctamente, pero me gustaría mejorarlo. 
+Funciona correctamente, pero me gustaría mejorarlo.
 
 ¿Podrías revisar:
-1. ¿Los nombres de variables son claros? ({ref}`0x0001h`)
+1. ¿Los nombres de variables son claros? (Regla 0x0001h)
 2. ¿Hay forma de simplificar la lógica sin perder claridad?
 3. ¿Estoy manejando bien los casos límite?
 4. ¿Qué tests adicionales debería agregar?
 
 Para cada punto, explicame POR QUÉ sería una mejora, no solo QUÉ cambiar.
-::::
+````
+<!-- {code-block} text -->
 
 **Por qué es efectivo:**
 - Ya tenés una solución funcionando
@@ -760,26 +993,33 @@ Después de usar IA para ayudarte, preguntate:
 4. **¿Podría enseñarle esto a alguien más?**
 5. **¿Aprendí algo nuevo que puedo aplicar en otros contextos?**
 
-Si respondiste "No" a alguna, dedicá más tiempo a estudiar esa parte antes de continuar.
+Si respondiste "No" a alguna, dedicá más tiempo a estudiar esa parte antes de
+continuar.
 
 ### Regla del 80/20
 
 :::{tip}
+
 **Esfuerzo Propio vs IA**
 
-Intentá que el 80% del trabajo sea tuyo (pensar, diseñar, escribir, debuggear) y solo el 20% sea asistido por IA (explicaciones, validación, refinamiento).
+Intentá que el 80% del trabajo sea tuyo (pensar, diseñar, escribir, debuggear) y
+solo el 20% sea asistido por IA (explicaciones, validación, refinamiento).
 
 Si estos porcentajes están invertidos, no estás aprendiendo efectivamente.
+
 :::
+<!-- {tip} -->
 
 ## Herramientas de IA Disponibles
 
 ### Asistentes Conversacionales
 
 - **ChatGPT** (OpenAI): Excelente para explicaciones y generación de ejemplos
-- **Claude** (Anthropic): Bueno para explicaciones detalladas y análisis de código
+- **Claude** (Anthropic): Bueno para explicaciones detalladas y análisis de
+  código
 - **Gemini** (Google): Integrado con búsqueda, útil para contexto adicional
-- **Copilot Chat** (GitHub): Especializado en programación, contexto del repositorio
+- **Copilot Chat** (GitHub): Especializado en programación, contexto del
+  repositorio
 
 ### Asistentes de Código
 
@@ -799,13 +1039,18 @@ Si estos porcentajes están invertidos, no estás aprendiendo efectivamente.
 
 ## Casos de Uso Prácticos
 
-Esta sección presenta escenarios concretos donde la IA puede potenciar tu aprendizaje de programación. Cada caso incluye el contexto, la plantilla de prompt y un ejemplo desarrollado para ilustrar cómo aplicarlo.
+Esta sección presenta escenarios concretos donde la IA puede potenciar tu
+aprendizaje de programación. Cada caso incluye el contexto, la plantilla de
+prompt y un ejemplo desarrollado para ilustrar cómo aplicarlo.
 
 ### Caso 1: Preparación para Ejercicios
 
 #### El Contexto
 
-Muchos estudiantes se lanzan directamente a resolver ejercicios sin preparación previa, lo que resulta en frustración cuando aparecen dificultades. Esta técnica de "calentamiento cognitivo" te prepara mentalmente antes de enfrentar problemas nuevos, activando el conocimiento relevante y anticipando obstáculos comunes.
+Muchos estudiantes se lanzan directamente a resolver ejercicios sin preparación
+previa, lo que resulta en frustración cuando aparecen dificultades. Esta técnica
+de "calentamiento cognitivo" te prepara mentalmente antes de enfrentar problemas
+nuevos, activando el conocimiento relevante y anticipando obstáculos comunes.
 
 **¿Cuándo aplicarlo?**
 - Antes de una sesión de práctica con ejercicios nuevos
@@ -814,10 +1059,11 @@ Muchos estudiantes se lanzan directamente a resolver ejercicios sin preparación
 
 #### La Plantilla
 
-````{admonition} Plantilla: Preparación para Ejercicios
+::::{admonition} Plantilla: Preparación para Ejercicios
 :class: tip
 
-```text
+```{code-block} text
+:linenos:
 Voy a practicar ejercicios sobre [tema]. Antes de empezar:
 
 1. Resumime los conceptos clave que necesito dominar
@@ -826,13 +1072,18 @@ Voy a practicar ejercicios sobre [tema]. Antes de empezar:
 4. ¿Qué debería repasar si encuentro dificultades?
 
 No me des soluciones, solo prepárame para resolverlos independientemente.
+
 ```
-````
+<!-- {code-block} text -->
+
+::::
+<!-- {admonition} Plantilla: Preparación para Ejercicios -->
 
 #### Ejemplo Desarrollado
 
 **Prompt:**
-> "Voy a practicar ejercicios sobre lazos `while` en Python. Antes de empezar, preparame para resolverlos independientemente."
+> "Voy a practicar ejercicios sobre lazos `while` en Python. Antes de empezar,
+  preparame para resolverlos independientemente."
 
 **Respuesta típica de la IA:**
 
@@ -862,7 +1113,10 @@ No me des soluciones, solo prepárame para resolverlos independientemente.
 
 #### El Contexto
 
-Cuando cometés el mismo tipo de error una y otra vez, no es casualidad: hay un patrón de pensamiento o un concepto mal comprendido detrás. Simplemente corregir cada instancia no resuelve el problema de raíz. Esta técnica te ayuda a identificar y atacar la causa fundamental.
+Cuando cometés el mismo tipo de error una y otra vez, no es casualidad: hay un
+patrón de pensamiento o un concepto mal comprendido detrás. Simplemente corregir
+cada instancia no resuelve el problema de raíz. Esta técnica te ayuda a
+identificar y atacar la causa fundamental.
 
 **¿Cuándo aplicarlo?**
 - Cuando notás que te equivocás de la misma manera repetidamente
@@ -871,10 +1125,11 @@ Cuando cometés el mismo tipo de error una y otra vez, no es casualidad: hay un 
 
 #### La Plantilla
 
-````{admonition} Plantilla: Análisis de Errores Recurrentes
+::::{admonition} Plantilla: Análisis de Errores Recurrentes
 :class: tip
 
-```text
+```{code-block} text
+:linenos:
 Noto que cometo repetidamente este tipo de error: [descripción]
 
 Por ejemplo, en estos casos:
@@ -886,13 +1141,18 @@ Por ejemplo, en estos casos:
 2. ¿Qué concepto fundamental no estoy comprendiendo bien?
 3. ¿Qué estrategia puedo usar para evitarlo en el futuro?
 4. ¿Qué ejercicios específicos me ayudarían a superarlo?
+
 ```
-````
+<!-- {code-block} text -->
+
+::::
+<!-- {admonition} Plantilla: Análisis de Errores Recurrentes -->
 
 #### Ejemplo Desarrollado
 
 **Prompt:**
-> "Noto que cometo repetidamente el error de modificar una lista mientras la recorro con un `for`. Por ejemplo:
+> "Noto que cometo repetidamente el error de modificar una lista mientras la
+  recorro con un `for`. Por ejemplo:
 > - Intenté eliminar elementos de una lista dentro de un `for elemento in lista`
 > - Intenté agregar elementos a una lista mientras la iteraba
 > 
@@ -900,15 +1160,25 @@ Por ejemplo, en estos casos:
 
 **Respuesta típica de la IA:**
 
-> **Por qué es común:** Este error ocurre porque intuitivamente pensamos que el `for` "ve" la lista como estaba al inicio. Pero Python itera sobre la lista *en tiempo real*: si la modificás, el iterador se confunde porque la posición de los elementos cambió.
+> **Por qué es común:** Este error ocurre porque intuitivamente pensamos que el
+  `for` "ve" la lista como estaba al inicio. Pero Python itera sobre la lista
+  *en tiempo real*: si la modificás, el iterador se confunde porque la posición
+  de los elementos cambió.
 > 
-> **Concepto fundamental:** La diferencia entre *iterar* (recorrer) y *mutar* (modificar). Son operaciones que no deberían mezclarse en el mismo momento. Es como intentar contar cartas de una baraja mientras alguien más está agregando y sacando cartas.
+> **Concepto fundamental:** La diferencia entre *iterar* (recorrer) y *mutar*
+  (modificar). Son operaciones que no deberían mezclarse en el mismo momento. Es
+  como intentar contar cartas de una baraja mientras alguien más está agregando
+  y sacando cartas.
 > 
 > **Estrategias para evitarlo:**
-> 1. **Crear una copia:** `for elemento in lista.copy():` o `for elemento in lista[:]:`
-> 2. **Construir lista nueva:** En lugar de eliminar de la original, crear una nueva con los elementos que querés conservar
-> 3. **Iterar hacia atrás:** Si necesitás eliminar, usar índices en orden inverso
-> 4. **Usar comprensión de listas:** `nueva = [x for x in lista if condicion(x)]`
+> 1. **Crear una copia:** `for elemento in lista.copy():` o `for elemento in
+     lista[:]:`
+> 2. **Construir lista nueva:** En lugar de eliminar de la original, crear una
+     nueva con los elementos que querés conservar
+> 3. **Iterar hacia atrás:** Si necesitás eliminar, usar índices en orden
+     inverso
+> 4. **Usar comprensión de listas:** `nueva = [x for x in lista if
+     condicion(x)]`
 > 
 > **Ejercicios para practicar:**
 > 1. Dada una lista de números, crear una nueva lista solo con los pares
@@ -919,7 +1189,10 @@ Por ejemplo, en estos casos:
 
 #### El Contexto
 
-Una vez que resolvés un problema, es tentador pasar al siguiente. Pero quedarte un momento más para explorar *otras* formas de resolverlo desarrolla flexibilidad mental y criterio técnico. Los programadores experimentados conocen múltiples enfoques y saben elegir el más apropiado para cada situación.
+Una vez que resolvés un problema, es tentador pasar al siguiente. Pero quedarte
+un momento más para explorar *otras* formas de resolverlo desarrolla
+flexibilidad mental y criterio técnico. Los programadores experimentados conocen
+múltiples enfoques y saben elegir el más apropiado para cada situación.
 
 **¿Cuándo aplicarlo?**
 - Después de resolver un ejercicio, especialmente si fue difícil
@@ -928,10 +1201,11 @@ Una vez que resolvés un problema, es tentador pasar al siguiente. Pero quedarte
 
 #### La Plantilla
 
-````{admonition} Plantilla: Exploración de Alternativas
+::::{admonition} Plantilla: Exploración de Alternativas
 :class: tip
 
-```text
+```{code-block} text
+:linenos:
 Resolví este problema así:
 
 [tu solución]
@@ -944,8 +1218,12 @@ Me gustaría explorar enfoques alternativos:
 4. ¿Qué tendría que cambiar del problema para que otra solución sea mejor?
 
 Ayudame a desarrollar intuición sobre cuándo usar cada enfoque.
+
 ```
-````
+<!-- {code-block} text -->
+
+::::
+<!-- {admonition} Plantilla: Exploración de Alternativas -->
 
 #### Ejemplo Desarrollado
 
@@ -976,7 +1254,8 @@ Ayudame a desarrollar intuición sobre cuándo usar cada enfoque.
 > def maximo(lista):
 >     return max(lista)
 > ```
-> *Ventaja:* Conciso y claro. *Desventaja:* No aprendés cómo funciona internamente.
+> *Ventaja:* Conciso y claro. *Desventaja:* No aprendés cómo funciona
+  internamente.
 > 
 > **Alternativa 3: Reduce**
 > ```python
@@ -987,18 +1266,24 @@ Ayudame a desarrollar intuición sobre cuándo usar cada enfoque.
 > *Ventaja:* Enfoque funcional. *Desventaja:* Menos legible para principiantes.
 > 
 > **Cuándo usar cada una:**
-> - **Tu solución (ordenar):** Cuando también necesitás otros elementos ordenados
-> - **Recorrido lineal:** Cuando la eficiencia importa y querés entender el algoritmo
+> - **Tu solución (ordenar):** Cuando también necesitás otros elementos
+    ordenados
+> - **Recorrido lineal:** Cuando la eficiencia importa y querés entender el
+    algoritmo
 > - **Built-in `max()`:** En código de producción, siempre que sea posible
 > - **Reduce:** Cuando estás en un contexto de programación funcional
 > 
-> **Si el problema cambiara a "encontrar los 3 máximos"**, tu enfoque de ordenar sería más natural que el recorrido lineal.
+> **Si el problema cambiara a "encontrar los 3 máximos"**, tu enfoque de ordenar
+  sería más natural que el recorrido lineal.
 
 ### Caso 4: Conexión de Conceptos
 
 #### El Contexto
 
-El conocimiento aislado es frágil. Cuando entendés cómo los conceptos se relacionan entre sí, construís una red de comprensión más robusta y flexible. Esta técnica te ayuda a integrar lo nuevo con lo que ya sabés, creando conexiones que facilitan la transferencia de aprendizaje.
+El conocimiento aislado es frágil. Cuando entendés cómo los conceptos se
+relacionan entre sí, construís una red de comprensión más robusta y flexible.
+Esta técnica te ayuda a integrar lo nuevo con lo que ya sabés, creando
+conexiones que facilitan la transferencia de aprendizaje.
 
 **¿Cuándo aplicarlo?**
 - Al aprender un concepto nuevo que parece relacionado con algo anterior
@@ -1007,10 +1292,11 @@ El conocimiento aislado es frágil. Cuando entendés cómo los conceptos se rela
 
 #### La Plantilla
 
-````{admonition} Plantilla: Conexión de Conceptos
+::::{admonition} Plantilla: Conexión de Conceptos
 :class: tip
 
-```text
+```{code-block} text
+:linenos:
 Estoy estudiando [concepto nuevo] y antes aprendí [concepto anterior].
 
 ¿Podrías ayudarme a conectar ambos conceptos?:
@@ -1021,27 +1307,38 @@ Estoy estudiando [concepto nuevo] y antes aprendí [concepto anterior].
 4. Dame un ejemplo que use ambos conceptos integrados
 
 Quiero entender cómo construir sobre lo que ya sé.
+
 ```
-````
+<!-- {code-block} text -->
+
+::::
+<!-- {admonition} Plantilla: Conexión de Conceptos -->
 
 #### Ejemplo Desarrollado
 
 **Prompt:**
-> "Estoy estudiando funciones y antes aprendí sobre lazos `for`. ¿Cómo se relacionan estos conceptos?"
+> "Estoy estudiando funciones y antes aprendí sobre lazos `for`. ¿Cómo se
+  relacionan estos conceptos?"
 
 **Respuesta típica de la IA:**
 
 > **Cómo se relacionan:**
-> Los lazos y las funciones son herramientas complementarias de abstracción. Los lazos abstraen la *repetición* ("hacé esto muchas veces"), mientras que las funciones abstraen *acciones* ("hacé esto, sin importar los detalles de cómo").
+> Los lazos y las funciones son herramientas complementarias de abstracción. Los
+  lazos abstraen la *repetición* ("hacé esto muchas veces"), mientras que las
+  funciones abstraen *acciones* ("hacé esto, sin importar los detalles de
+  cómo").
 > 
 > **Cuándo usar uno vs el otro:**
 > - **Solo lazo:** Cuando la repetición es simple y se usa una sola vez
 > - **Solo función:** Cuando la acción no involucra repetición pero se reutiliza
-> - **Función con lazo adentro:** Cuando querés encapsular una operación repetitiva para reutilizarla
-> - **Lazo que llama funciones:** Cuando cada iteración necesita una operación compleja
+> - **Función con lazo adentro:** Cuando querés encapsular una operación
+    repetitiva para reutilizarla
+> - **Lazo que llama funciones:** Cuando cada iteración necesita una operación
+    compleja
 > 
 > **Cómo se combinan:**
-> Las funciones pueden *contener* lazos (encapsulando la repetición) o pueden ser *llamadas desde* lazos (ejecutándose en cada iteración).
+> Las funciones pueden *contener* lazos (encapsulando la repetición) o pueden
+  ser *llamadas desde* lazos (ejecutándose en cada iteración).
 > 
 > **Ejemplo integrado:**
 > ```python
@@ -1061,13 +1358,18 @@ Quiero entender cómo construir sobre lo que ya sé.
 >         primos.append(numero)
 > ```
 > 
-> **La conexión profunda:** Ambos reducen la complejidad cognitiva. El lazo evita escribir lo mismo 100 veces. La función evita entender los detalles de "cómo saber si es primo" cada vez que lo necesitás.
+> **La conexión profunda:** Ambos reducen la complejidad cognitiva. El lazo
+  evita escribir lo mismo 100 veces. La función evita entender los detalles de
+  "cómo saber si es primo" cada vez que lo necesitás.
 
 ### Caso 5: Preparación para Debugging
 
 #### El Contexto
 
-Antes de buscar ayuda con un error, es valioso preparar una descripción clara del problema. Este proceso de preparación muchas veces te lleva a encontrar el error vos mismo (fenómeno conocido como *rubber duck debugging*). Si no lo encontrás, al menos tendrás una pregunta bien formulada.
+Antes de buscar ayuda con un error, es valioso preparar una descripción clara
+del problema. Este proceso de preparación muchas veces te lleva a encontrar el
+error vos mismo (fenómeno conocido como *rubber duck debugging*). Si no lo
+encontrás, al menos tendrás una pregunta bien formulada.
 
 **¿Cuándo aplicarlo?**
 - Antes de pedir ayuda con un error
@@ -1076,10 +1378,11 @@ Antes de buscar ayuda con un error, es valioso preparar una descripción clara d
 
 #### La Plantilla
 
-````{admonition} Plantilla: Preparación para Debugging
+::::{admonition} Plantilla: Preparación para Debugging
 :class: tip
 
-```text
+```{code-block} text
+:linenos:
 Estoy trabado con un problema. Antes de pedirte ayuda directa, quiero organizar mi comprensión:
 
 **Qué debería hacer el código:**
@@ -1096,112 +1399,164 @@ Estoy trabado con un problema. Antes de pedirte ayuda directa, quiero organizar 
 [qué creo que puede estar mal y por qué]
 
 ¿Mi análisis va por buen camino? ¿Qué más debería verificar antes de mirar el código con más detalle?
+
 ```
-````
+<!-- {code-block} text -->
+
+::::
+<!-- {admonition} Plantilla: Preparación para Debugging -->
 
 #### Ejemplo Desarrollado
 
 **Prompt:**
-> "Estoy trabado con un problema. Mi código debería sumar los números de una lista, pero siempre devuelve 0.
+> "Estoy trabado con un problema. Mi código debería sumar los números de una
+  lista, pero siempre devuelve 0.
 > 
 > Lo que ya verifiqué:
 > - La lista no está vacía (tiene [1, 2, 3, 4, 5])
 > - El lazo sí se ejecuta (puse un print adentro)
 > 
-> Mi hipótesis: Creo que el problema está en cómo inicializo o actualizo la variable de suma, pero no estoy seguro."
+> Mi hipótesis: Creo que el problema está en cómo inicializo o actualizo la
+  variable de suma, pero no estoy seguro."
 
 **Respuesta típica de la IA:**
 
-> Tu análisis va muy bien encaminado. Tu hipótesis sobre la inicialización/actualización es la dirección correcta.
+> Tu análisis va muy bien encaminado. Tu hipótesis sobre la
+  inicialización/actualización es la dirección correcta.
 > 
 > **Preguntas para verificar tu hipótesis:**
 > 1. ¿Dónde inicializás la variable `suma`? ¿Antes del lazo o dentro?
-> 2. ¿Qué operador estás usando? ¿`suma = suma + elemento` o `suma + elemento` (sin asignación)?
+> 2. ¿Qué operador estás usando? ¿`suma = suma + elemento` o `suma + elemento`
+     (sin asignación)?
 > 3. ¿Estás devolviendo `suma` *después* del lazo, o dentro de él?
 > 
-> **Experimento sugerido:** Agregá un `print(f"suma = {suma}")` dentro del lazo, justo después de la línea donde intentás actualizar `suma`. Esto te mostrará si el valor está cambiando o no.
+> **Experimento sugerido:** Agregá un `print(f"suma = {suma}")` dentro del lazo,
+  justo después de la línea donde intentás actualizar `suma`. Esto te mostrará
+  si el valor está cambiando o no.
 > 
-> Si `suma` permanece en 0 durante todo el lazo, el problema está en la actualización. Si cambia pero al final es 0, el problema está en dónde lo inicializás o devolvés.
+> Si `suma` permanece en 0 durante todo el lazo, el problema está en la
+  actualización. Si cambia pero al final es 0, el problema está en dónde lo
+  inicializás o devolvés.
 
-(uso-ia-control-flujo)= 
+(uso-ia-control-flujo)=
 ### Caso 6: Condicionales y Lazos
 
 :::{important} La IA: Tu Asistente de Aprendizaje, No Tu Reemplazo
-Aprender {term}`control de flujo` es aprender a **pensar algorítmicamente**. La IA puede ayudarte a refinar tu lógica, pero no puede desarrollar esta habilidad por vos. **Vos debés ser quien diseñe la solución.**
+
+Aprender {term}`control de flujo` es aprender a **pensar algorítmicamente**. La
+IA puede ayudarte a refinar tu lógica, pero no puede desarrollar esta habilidad
+por vos. **Vos debés ser quien diseñe la solución.**
+
 :::
+<!-- {important} La IA: Tu Asistente de Aprendizaje, No Tu Reemplazo -->
 
 #### Buenas Prácticas para Control de Flujo
 
 ##### Generar Ejercicios Adicionales
 
-- “Genera cinco ejercicios sobre condicionales `if-elif-else` que involucren validación de rangos de números”.
-- “Crea ejercicios de lazos `while` que requieran el uso de banderas de control”.
+- “Genera cinco ejercicios sobre condicionales `if-elif-else` que involucren
+  validación de rangos de números”.
+- “Crea ejercicios de lazos `while` que requieran el uso de banderas de
+  control”.
 
 ##### Obtener Pistas sobre Lógica
 
-- “Tengo un programa que debe verificar si un número está entre 10 y 20. Mi condición es `if numero > 10 and numero < 20:` pero falla con 10 y 20. ¿Por qué?”
-- “Estoy escribiendo un lazo para pedir números hasta que el usuario ingrese 0, pero no sé cómo estructurarlo. ¿Cuál sería el esqueleto básico?”
+- “Tengo un programa que debe verificar si un número está entre 10 y 20. Mi
+  condición es `if numero > 10 and numero < 20:` pero falla con 10 y 20. ¿Por
+  qué?”
+- “Estoy escribiendo un lazo para pedir números hasta que el usuario ingrese 0,
+  pero no sé cómo estructurarlo. ¿Cuál sería el esqueleto básico?”
 
 ##### Refactorizar Condiciones Complejas
 
-- “Esta condición es muy larga y difícil de leer: `if (edad >= 18 and tiene_dni and (es_estudiante or es_empleado)) or es_admin:`. ¿Cómo puedo mejorarla?”
+- “Esta condición es muy larga y difícil de leer: `if (edad >= 18 and tiene_dni
+  and (es_estudiante or es_empleado)) or es_admin:`. ¿Cómo puedo mejorarla?”
 
 #### Errores Comunes en este Módulo
 
 :::{warning} No pidas que la IA diseñe tu algoritmo
-El diseño del algoritmo (decidir qué condiciones usar, cómo estructurar el lazo, cuándo terminar) es **la habilidad que estás aprendiendo**. Si la IA lo hace por vos, no estás aprendiendo nada.
+
+El diseño del algoritmo (decidir qué condiciones usar, cómo estructurar el lazo,
+cuándo terminar) es **la habilidad que estás aprendiendo**. Si la IA lo hace por
+vos, no estás aprendiendo nada.
 
 **Desarrollá tu algoritmo primero**, luego pedí ayuda para refinarlo.
+
 :::
+<!-- {warning} No pidas que la IA diseñe tu algoritmo -->
 
 #### Ejercicio de Reflexión
 
-Antes de pedir ayuda a la IA sobre un ejercicio de {term}`control de flujo`, preguntate:
+Antes de pedir ayuda a la IA sobre un ejercicio de {term}`control de flujo`,
+preguntate:
 
 1. ¿Cuál es la condición que quiero verificar?
 2. ¿Qué debe pasar si es verdadera? ¿Y si es falsa?
 3. ¿Necesito repetir algo? ¿Cuántas veces? ¿Hasta cuándo?
 
-Si podés responder estas preguntas, **ya sabés cómo resolver el ejercicio**. La IA solo debería ayudarte con detalles de sintaxis o refinamiento.
+Si podés responder estas preguntas, **ya sabés cómo resolver el ejercicio**. La
+IA solo debería ayudarte con detalles de sintaxis o refinamiento.
 
 ## Ética y Responsabilidad Académica
 
-El uso de IA en contextos educativos plantea cuestiones éticas importantes que van más allá de simplemente "está permitido" o "está prohibido". Esta sección explora las dimensiones éticas del uso de IA en tu formación como programador.
+El uso de IA en contextos educativos plantea cuestiones éticas importantes que
+van más allá de simplemente "está permitido" o "está prohibido". Esta sección
+explora las dimensiones éticas del uso de IA en tu formación como programador.
 
 ### Por Qué Importa la Integridad Académica
 
-La integridad académica no es una regla arbitraria diseñada para complicarte la vida. Existe porque:
+La integridad académica no es una regla arbitraria diseñada para complicarte la
+vida. Existe porque:
 
-1. **El aprendizaje requiere esfuerzo**: Las conexiones neuronales que forman conocimiento duradero se construyen cuando enfrentás dificultades y las superás. Delegar el esfuerzo a la IA es como pedirle a alguien que haga ejercicio por vos y esperar desarrollar músculo.
+1. **El aprendizaje requiere esfuerzo**: Las conexiones neuronales que forman
+   conocimiento duradero se construyen cuando enfrentás dificultades y las
+   superás. Delegar el esfuerzo a la IA es como pedirle a alguien que haga
+   ejercicio por vos y esperar desarrollar músculo.
 
-2. **Las evaluaciones miden tu capacidad, no la de la IA**: Cuando un docente evalúa tu trabajo, está tratando de entender qué sabés y qué necesitás reforzar. Si la IA hace el trabajo, esa información se pierde y no podemos ayudarte donde realmente lo necesitás.
+2. **Las evaluaciones miden tu capacidad, no la de la IA**: Cuando un docente
+   evalúa tu trabajo, está tratando de entender qué sabés y qué necesitás
+   reforzar. Si la IA hace el trabajo, esa información se pierde y no podemos
+   ayudarte donde realmente lo necesitás.
 
-3. **Tu título certifica tus habilidades**: Cuando te recibas, tu título dirá que *vos* tenés ciertas competencias. Si las adquirió la IA, estás comenzando tu carrera profesional con una deuda de conocimiento que eventualmente se cobrará.
+3. **Tu título certifica tus habilidades**: Cuando te recibas, tu título dirá
+   que *vos* tenés ciertas competencias. Si las adquirió la IA, estás comenzando
+   tu carrera profesional con una deuda de conocimiento que eventualmente se
+   cobrará.
 
-4. **La confianza es fundamental**: El ecosistema académico funciona sobre la confianza. Cuando esa confianza se rompe, todos perdemos: se implementan controles más estrictos, se reduce la flexibilidad, y el ambiente de aprendizaje se deteriora.
+4. **La confianza es fundamental**: El ecosistema académico funciona sobre la
+   confianza. Cuando esa confianza se rompe, todos perdemos: se implementan
+   controles más estrictos, se reduce la flexibilidad, y el ambiente de
+   aprendizaje se deteriora.
 
 ### En Evaluaciones Formales
 
 :::{danger}
+
 **Prohibido en Evaluaciones Formales**
 
-Durante exámenes, parciales, y trabajos evaluativos individuales, el uso de IA está **estrictamente prohibido** salvo indicación explícita contraria.
+Durante exámenes, parciales, y trabajos evaluativos individuales, el uso de IA
+está **estrictamente prohibido** salvo indicación explícita contraria.
 
-Usar IA en estas situaciones constituye **plagio académico** y tiene consecuencias serias, que pueden incluir:
+Usar IA en estas situaciones constituye **plagio académico** y tiene
+consecuencias serias, que pueden incluir:
 - Anulación del examen o trabajo
 - Nota cero en la materia
 - Sanciones disciplinarias según el reglamento de la universidad
 - Registro en tu legajo académico
+
 :::
+<!-- {danger} -->
 
 #### ¿Qué Cuenta Como "Usar IA" en una Evaluación?
 
 Para evitar ambigüedades, esto incluye:
 
-- **Usar ChatGPT, Claude, Gemini, o cualquier chatbot** para generar código, pseudocódigo, o explicaciones
+- **Usar ChatGPT, Claude, Gemini, o cualquier chatbot** para generar código,
+  pseudocódigo, o explicaciones
 - **Usar GitHub Copilot u otros asistentes de código** durante la evaluación
 - **Copiar código de una sesión anterior** con IA y adaptarlo
-- **Pedir a la IA que explique el problema** para entenderlo mejor durante el examen
+- **Pedir a la IA que explique el problema** para entenderlo mejor durante el
+  examen
 - **Usar IA para verificar tu solución** antes de entregarla
 
 #### ¿Qué SÍ Podés Hacer?
@@ -1213,43 +1568,59 @@ Para evitar ambigüedades, esto incluye:
 
 ### El Problema del "Solo para Entender"
 
-Un argumento común es: *"Solo usé la IA para entender el problema, después lo resolví yo"*. Este argumento tiene varios problemas:
+Un argumento común es: *"Solo usé la IA para entender el problema, después lo
+resolví yo"*. Este argumento tiene varios problemas:
 
-1. **La línea es difusa**: ¿Dónde termina "entender" y empieza "resolver"? Si la IA te explicó el enfoque correcto, ¿realmente lo resolviste vos?
+1. **La línea es difusa**: ¿Dónde termina "entender" y empieza "resolver"? Si la
+   IA te explicó el enfoque correcto, ¿realmente lo resolviste vos?
 
-2. **Parte de la evaluación es la comprensión**: Entender un problema es una habilidad que se evalúa. Si delegás esa parte, no estás siendo evaluado completamente.
+2. **Parte de la evaluación es la comprensión**: Entender un problema es una
+   habilidad que se evalúa. Si delegás esa parte, no estás siendo evaluado
+   completamente.
 
-3. **No es verificable**: No hay forma de que el docente sepa qué parte hiciste vos y qué parte "entendiste" con ayuda de IA.
+3. **No es verificable**: No hay forma de que el docente sepa qué parte hiciste
+   vos y qué parte "entendiste" con ayuda de IA.
 
-4. **Creás dependencia**: Si necesitás IA para entender problemas, ¿qué vas a hacer en una entrevista laboral o cuando necesites resolver algo sin conexión a internet?
+4. **Creás dependencia**: Si necesitás IA para entender problemas, ¿qué vas a
+   hacer en una entrevista laboral o cuando necesites resolver algo sin conexión
+   a internet?
 
 ### En Trabajos Prácticos y Proyectos
 
-Las políticas para trabajos prácticos varían según la cátedra y el tipo de trabajo. **Siempre consultá con tu docente** cuáles son las reglas específicas. En general:
+Las políticas para trabajos prácticos varían según la cátedra y el tipo de
+trabajo. **Siempre consultá con tu docente** cuáles son las reglas específicas.
+En general:
 
 #### Cuando el Uso de IA Está Explícitamente Prohibido
 
-Tratalo igual que una evaluación formal. No uses IA para ninguna parte del trabajo.
+Tratalo igual que una evaluación formal. No uses IA para ninguna parte del
+trabajo.
 
 #### Cuando el Uso de IA Está Permitido con Condiciones
 
 Si está permitido usar IA en un trabajo, seguí estas pautas:
 
-1. **Documentá su uso exhaustivamente**: Indicá qué partes fueron asistidas por IA y cómo
+1. **Documentá su uso exhaustivamente**: Indicá qué partes fueron asistidas por
+   IA y cómo
 2. **Citá apropiadamente**: Especificá qué herramienta usaste y para qué
 3. **Explicá las modificaciones**: Qué cambiaste del código generado y por qué
-4. **Asumí responsabilidad total**: El código es tuyo aunque lo ayudó IA; si tiene errores o problemas, son tus errores
-5. **Demostrá comprensión**: Debés poder explicar cada línea de código que entregues
+4. **Asumí responsabilidad total**: El código es tuyo aunque lo ayudó IA; si
+   tiene errores o problemas, son tus errores
+5. **Demostrá comprensión**: Debés poder explicar cada línea de código que
+   entregues
 
 #### Cuando No Hay Indicación Explícita
 
-En caso de duda, **preguntá antes**. No asumas que está permitido solo porque no se mencionó explícitamente.
+En caso de duda, **preguntá antes**. No asumas que está permitido solo porque no
+se mencionó explícitamente.
 
 ### Declaración de Uso de IA
 
-Cuando entregues código asistido por IA (donde esté permitido), incluí una declaración detallada:
+Cuando entregues código asistido por IA (donde esté permitido), incluí una
+declaración detallada:
 
-```text
+```{code-block} text
+:linenos:
 """
 DECLARACIÓN DE USO DE IA EN ESTE TRABAJO
 
@@ -1278,7 +1649,9 @@ Verificación:
 Firma: [Tu nombre]
 Fecha: [Fecha]
 """
+
 ```
+<!-- {code-block} text -->
 
 ### Consecuencias del Uso No Ético
 
@@ -1286,80 +1659,114 @@ Fecha: [Fecha]
 
 - **Anulación del trabajo**: Nota cero sin posibilidad de recuperación
 - **Sanción en la materia**: Puede implicar reprobar la cursada completa
-- **Registro disciplinario**: Queda en tu legajo y puede afectar becas, intercambios, etc.
+- **Registro disciplinario**: Queda en tu legajo y puede afectar becas,
+  intercambios, etc.
 
 #### Consecuencias Profesionales Futuras
 
-- **Habilidades no desarrolladas**: En entrevistas técnicas, donde no podés usar IA, las deficiencias se notan
-- **Dependencia problemática**: Incapacidad de resolver problemas sin asistencia de IA
-- **Síndrome del impostor amplificado**: Saber que no merecés tu título crea ansiedad y estrés
-- **Reputación profesional**: En equipos de trabajo, eventualmente se nota quién sabe y quién no
+- **Habilidades no desarrolladas**: En entrevistas técnicas, donde no podés usar
+  IA, las deficiencias se notan
+- **Dependencia problemática**: Incapacidad de resolver problemas sin asistencia
+  de IA
+- **Síndrome del impostor amplificado**: Saber que no merecés tu título crea
+  ansiedad y estrés
+- **Reputación profesional**: En equipos de trabajo, eventualmente se nota quién
+  sabe y quién no
 
 #### El Costo Oculto: Tu Autoconfianza
 
-Cada vez que usás IA de forma no ética, reforzás internamente el mensaje de que "no podés solo/a". Esto erosiona tu confianza en tus propias capacidades y crea un ciclo de dependencia difícil de romper.
+Cada vez que usás IA de forma no ética, reforzás internamente el mensaje de que
+"no podés solo/a". Esto erosiona tu confianza en tus propias capacidades y crea
+un ciclo de dependencia difícil de romper.
 
 ### Casos Grises y Cómo Navegarlos
 
 #### "Usé IA para estudiar, no para el trabajo"
 
-**Situación**: Usaste IA para entender conceptos mientras estudiabas, pero el trabajo lo hiciste desde cero sin IA.
+**Situación**: Usaste IA para entender conceptos mientras estudiabas, pero el
+trabajo lo hiciste desde cero sin IA.
 
-**Análisis**: Esto generalmente es aceptable y es un buen uso de IA como herramienta de aprendizaje. La clave es que al momento de hacer el trabajo, el conocimiento estaba en tu cabeza, no en una ventana de chat.
+**Análisis**: Esto generalmente es aceptable y es un buen uso de IA como
+herramienta de aprendizaje. La clave es que al momento de hacer el trabajo, el
+conocimiento estaba en tu cabeza, no en una ventana de chat.
 
-**Recomendación**: No necesitás declararlo, pero asegurate de que realmente podés reproducir el trabajo sin IA.
+**Recomendación**: No necesitás declararlo, pero asegurate de que realmente
+podés reproducir el trabajo sin IA.
 
 #### "La IA me dio una idea que yo implementé diferente"
 
-**Situación**: Consultaste a la IA, te dio un enfoque, pero vos implementaste algo distinto basándote en esa idea.
+**Situación**: Consultaste a la IA, te dio un enfoque, pero vos implementaste
+algo distinto basándote en esa idea.
 
-**Análisis**: Zona gris. La idea vino de la IA aunque la implementación sea tuya.
+**Análisis**: Zona gris. La idea vino de la IA aunque la implementación sea
+tuya.
 
-**Recomendación**: Si el uso de IA está permitido con documentación, declaralo. Si no está permitido, probablemente esto también esté prohibido.
+**Recomendación**: Si el uso de IA está permitido con documentación, declaralo.
+Si no está permitido, probablemente esto también esté prohibido.
 
 #### "Solo usé la IA para corregir errores de sintaxis"
 
-**Situación**: Escribiste todo el código pero usaste IA para encontrar por qué no compilaba.
+**Situación**: Escribiste todo el código pero usaste IA para encontrar por qué
+no compilaba.
 
-**Análisis**: Depende del contexto. Si la evaluación es de lógica de programación, esto puede ser aceptable. Si parte de la evaluación es escribir código sintácticamente correcto, no lo es.
+**Análisis**: Depende del contexto. Si la evaluación es de lógica de
+programación, esto puede ser aceptable. Si parte de la evaluación es escribir
+código sintácticamente correcto, no lo es.
 
 **Recomendación**: Consultá con el docente antes de hacerlo.
 
 ### Principios para Decisiones Éticas
 
-Cuando enfrentes una situación donde no estés seguro si usar IA es apropiado, hacete estas preguntas:
+Cuando enfrentes una situación donde no estés seguro si usar IA es apropiado,
+hacete estas preguntas:
 
-1. **Prueba de la transparencia**: ¿Estarías cómodo si el docente viera exactamente cómo usaste la IA?
+1. **Prueba de la transparencia**: ¿Estarías cómodo si el docente viera
+   exactamente cómo usaste la IA?
 
-2. **Prueba del aprendizaje**: ¿Este uso me está ayudando a aprender, o está aprendiendo por mí?
+2. **Prueba del aprendizaje**: ¿Este uso me está ayudando a aprender, o está
+   aprendiendo por mí?
 
-3. **Prueba de la reproducibilidad**: ¿Podría hacer esto mismo sin IA si me lo pidieran ahora?
+3. **Prueba de la reproducibilidad**: ¿Podría hacer esto mismo sin IA si me lo
+   pidieran ahora?
 
-4. **Prueba de la honestidad**: Si alguien me pregunta "¿lo hiciste vos?", ¿puedo decir "sí" sin sentir que estoy mintiendo?
+4. **Prueba de la honestidad**: Si alguien me pregunta "¿lo hiciste vos?",
+   ¿puedo decir "sí" sin sentir que estoy mintiendo?
 
-5. **Prueba del mérito**: ¿El crédito que voy a recibir por este trabajo refleja genuinamente mi esfuerzo y habilidad?
+5. **Prueba del mérito**: ¿El crédito que voy a recibir por este trabajo refleja
+   genuinamente mi esfuerzo y habilidad?
 
-Si la respuesta a cualquiera de estas preguntas es "no", probablemente estés cruzando una línea ética.
+Si la respuesta a cualquiera de estas preguntas es "no", probablemente estés
+cruzando una línea ética.
 
 ### Cultivar Hábitos Éticos
 
-La ética no es algo que se "activa" solo para evaluaciones. Es un hábito que se construye día a día:
+La ética no es algo que se "activa" solo para evaluaciones. Es un hábito que se
+construye día a día:
 
-- **Practicá sin IA regularmente**: Dedicá tiempo a resolver problemas solo/a para mantener tus habilidades
-- **Sé honesto/a con vos mismo/a**: Reconocé cuando estás usando IA como muleta vs. como herramienta
-- **Celebrá tus logros propios**: El código que escribiste vos tiene un valor que el código copiado nunca tendrá
-- **Pedí ayuda humana**: Docentes, compañeros, tutores, están para ayudarte a aprender de forma legítima
+- **Practicá sin IA regularmente**: Dedicá tiempo a resolver problemas solo/a
+  para mantener tus habilidades
+- **Sé honesto/a con vos mismo/a**: Reconocé cuando estás usando IA como muleta
+  vs. como herramienta
+- **Celebrá tus logros propios**: El código que escribiste vos tiene un valor
+  que el código copiado nunca tendrá
+- **Pedí ayuda humana**: Docentes, compañeros, tutores, están para ayudarte a
+  aprender de forma legítima
 
 ## Recursos Complementarios
 
 ### Para Practicar
 
-- [Uso responsable de la IA](https://ingcom-unrn.github.io/enunciados-python/guias/uso-ia.html), la guía del banco de enunciados: prompts deficientes para mejorar, prompting socrático, explicación por capas y casos éticos.
+- [Uso responsable de la
+  IA](https://ingcom-unrn.github.io/enunciados-python/guias/uso-ia.html), la
+  guía del banco de enunciados: prompts deficientes para mejorar, prompting
+  socrático, explicación por capas y casos éticos.
 
 ### Para Profundizar
 
-- [Anthropic's Prompt Engineering Guide](https://docs.anthropic.com/claude/docs/introduction-to-prompt-design)
-- [OpenAI's Best Practices](https://platform.openai.com/docs/guides/prompt-engineering)
+- [Anthropic's Prompt Engineering
+  Guide](https://docs.anthropic.com/claude/docs/introduction-to-prompt-design)
+- [OpenAI's Best
+  Practices](https://platform.openai.com/docs/guides/prompt-engineering)
 - [Learn Prompting](https://learnprompting.org/)
 
 ### Comunidades
@@ -1369,10 +1776,15 @@ La ética no es algo que se "activa" solo para evaluaciones. Es un hábito que s
 - **GitHub Discussions**: En repositorios educativos
 
 :::{note}
+
 **La IA es una herramienta, vos sos el artesano**
 
-La calidad de tu aprendizaje no depende de la IA que uses, sino de **cómo la uses**. Los mejores programadores usan IA para amplificar su pensamiento, no para reemplazarlo.
+La calidad de tu aprendizaje no depende de la IA que uses, sino de **cómo la
+uses**. Los mejores programadores usan IA para amplificar su pensamiento, no
+para reemplazarlo.
+
 :::
+<!-- {note} -->
 
 ## Checklist de Uso Responsable
 
@@ -1388,34 +1800,63 @@ Antes de usar IA, verificá:
 
 ## Conclusión
 
-La IA puede ser tu mejor aliado en el aprendizaje de programación, pero solo si la usás con intención y disciplina. No se trata de obtener código que funcione, sino de **desarrollar tu capacidad de pensar como programador**.
+La IA puede ser tu mejor aliado en el aprendizaje de programación, pero solo si
+la usás con intención y disciplina. No se trata de obtener código que funcione,
+sino de **desarrollar tu capacidad de pensar como programador**.
 
-Cada vez que uses IA, preguntate: **"¿Esto me está haciendo un mejor programador, o solo me está sacando del paso?"**
+Cada vez que uses IA, preguntate: **"¿Esto me está haciendo un mejor
+programador, o solo me está sacando del paso?"**
 
-La respuesta honesta a esa pregunta determinará si estás construyendo habilidades duraderas o solo acumulando código que no entendés.
+La respuesta honesta a esa pregunta determinará si estás construyendo
+habilidades duraderas o solo acumulando código que no entendés.
 
 :::{important}
+
 **Tu objetivo no es código funcionando, es comprensión profunda**
 
-El código que entendés profundamente es código que podés mantener, modificar, debuggear y mejorar. El código que solo copiaste es una bomba de tiempo esperando a explotar.
+El código que entendés profundamente es código que podés mantener, modificar,
+debuggear y mejorar. El código que solo copiaste es una bomba de tiempo
+esperando a explotar.
+
 :::
+<!-- {important} -->
 
 ---
 
-**Recordá**: Los ejercicios, evaluaciones y proyectos están diseñados para **construir tu pensamiento computacional**. Si delegás ese proceso a la IA, estás comprometiendo tu desarrollo profesional futuro.
+**Recordá**: Los ejercicios, evaluaciones y proyectos están diseñados para
+**construir tu pensamiento computacional**. Si delegás ese proceso a la IA,
+estás comprometiendo tu desarrollo profesional futuro.
 
-Usá la IA como un maestro paciente que te guía, no como un servicio de fotocopiado. Tu futuro como programador depende de las habilidades que desarrolles hoy.
+Usá la IA como un maestro paciente que te guía, no como un servicio de
+fotocopiado. Tu futuro como programador depende de las habilidades que
+desarrolles hoy.
 
 % deckard export apunte: inicio (generado: no editar a mano)
 :::{seealso} Ejercicios para practicar
-- **[Uso responsable de la IA](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/tema-ia.html)**: 15 ejercicios en el banco de enunciados.
-  - [Completar prompts parciales](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/ia-completar-prompts-parciales.html) · B3 · ~15 min
-  - [Debugging guiado](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/ia-debugging-guiado.html) · B3 · ~15 min
-  - [Explicación por capas](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/ia-explicacion-por-capas.html) · B3 · ~15 min
-  - [Identificar prompts deficientes](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/ia-identificar-prompts-deficientes.html) · B3 · ~15 min
-  - [Método de feynman inverso](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/ia-metodo-de-feynman-inverso.html) · B3 · ~15 min
 
-Desde la página de cada ejercicio, «▶ Abrir en hijitus» lo abre en [hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso:
+- **[Uso responsable de la
+  IA](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/tema-ia.html)**:
+  15 ejercicios en el banco de enunciados.
+  - [Completar prompts
+    parciales](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/ia-completar-prompts-parciales.html)
+    · B3 · ~15 min
+  - [Debugging
+    guiado](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/ia-debugging-guiado.html)
+    · B3 · ~15 min
+  - [Explicación por
+    capas](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/ia-explicacion-por-capas.html)
+    · B3 · ~15 min
+  - [Identificar prompts
+    deficientes](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/ia-identificar-prompts-deficientes.html)
+    · B3 · ~15 min
+  - [Método de feynman
+    inverso](https://ingcom-unrn.github.io/enunciados-python/consignas/ia/ia-metodo-de-feynman-inverso.html)
+    · B3 · ~15 min
+
+Desde la página de cada ejercicio, «▶ Abrir en hijitus» lo abre en
+[hijitus](https://ingcom-unrn.github.io/hijitus/), el entorno del curso:
 ahí lo resolvés en texto o con bloques, y lo ejecutás y depurás paso a paso.
+
 :::
+<!-- {seealso} Ejercicios para practicar -->
 % deckard export apunte: fin
