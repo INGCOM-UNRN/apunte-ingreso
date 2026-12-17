@@ -447,6 +447,23 @@ contador = contador + 1
 print(contador)  # Salida: 6
 ```
 
+:::{dibu}
+:label: fig-reasignacion-memoria
+:caption: Al reasignar `contador`, el nombre pasa a apuntar al nuevo entero en memoria.
+:align: center
+type: object_heap
+variant: python
+zones: false
+frames:
+  - function: "<módulo>"
+    vars:
+      - {name: contador, ref: N3}
+objects:
+  - {id: N1, type: int, value: 0, label: "antes"}
+  - {id: N2, type: int, value: 5, label: "luego"}
+  - {id: N3, type: int, value: 6, label: "actual"}
+:::
+
 **Experimentá con reasignación:**
 
 ```{code-cell} ipython3
@@ -1014,6 +1031,26 @@ resultado = (2 + 3) * 4
 print(resultado)  # Salida: 20 (primero 2+3, luego *4)
 ```
 
+:::{dibu}
+:label: fig-precedencia-eval
+:caption: Evaluación paso a paso de `2 + 3 * 4` frente a `(2 + 3) * 4`.
+:align: center
+- type: expr_eval
+  title: "Sin paréntesis"
+  expr: "2 + 3 * 4"
+  showTypes: true
+  steps:
+    - {sub: "3 * 4", result: "12", rule: "1. Multiplicación (*)"}
+    - {sub: "2 + 12", result: "14", rule: "2. Suma (+)"}
+- type: expr_eval
+  title: "Con paréntesis"
+  expr: "(2 + 3) * 4"
+  showTypes: true
+  steps:
+    - {sub: "(2 + 3)", result: "5", rule: "1. Paréntesis"}
+    - {sub: "5 * 4", result: "20", rule: "2. Multiplicación (*)"}
+:::
+
 :::{tip} Usar paréntesis para claridad
 Aunque conozcas la precedencia de operadores, usar paréntesis hace el código explícitamente claro:
 
@@ -1148,6 +1185,32 @@ Cada comparación es una **pregunta** que Python responde con verdadero o falso:
 - `precio < 100` → "¿El precio es menor que 100?"
 :::
 
+:::{dibu}
+:label: fig-relacionales-recta
+:caption: Valores de `x` que hacen verdadera cada comparación respecto de `5`. El círculo lleno incluye el `5`; el círculo vacío lo excluye.
+:align: center
+type: number_line
+range: [0, 10]
+step: 1
+guides: true
+lines:
+  - label: "x == 5"
+    points:
+      - {value: 5, label: "5", color: blue}
+  - label: "x > 5"
+    intervals:
+      - {from: 5, to: inf, leftOpen: true, color: green}
+  - label: "x >= 5"
+    intervals:
+      - {from: 5, to: inf, color: green}
+  - label: "x < 5"
+    intervals:
+      - {from: -inf, to: 5, rightOpen: true, color: orange}
+  - label: "x <= 5"
+    intervals:
+      - {from: -inf, to: 5, color: orange}
+:::
+
 ```{code-cell} ipython3
 # Igualdad
 print(5 == 5)   # Salida: True
@@ -1269,6 +1332,24 @@ A veces necesitás verificar **múltiples** cosas al mismo tiempo. Por ejemplo: 
 
 Operadores lógicos.
 ```
+
+:::{dibu}
+:label: fig-tablas-verdad-python
+:caption: Tablas de verdad de `and` y `or` en Python con evaluación en cortocircuito.
+:align: center
+- type: truth_table
+  title: "A and B"
+  variant: python
+  shortCircuit: true
+  vars: [A, B]
+  expr: "A and B"
+- type: truth_table
+  title: "A or B"
+  variant: python
+  shortCircuit: true
+  vars: [A, B]
+  expr: "A or B"
+:::
 
 Son solo tres, pero muy poderosos:
 
@@ -1726,6 +1807,17 @@ Sin la conversión, `"18" + 5` daría error (¡no podés sumar texto con número
 :::
 
 Es como tener un traductor entre diferentes "idiomas" de datos.
+
+:::{dibu}
+:label: fig-casting-caja
+:caption: `int("18")` recibe una cadena y devuelve el entero equivalente.
+:align: center
+type: func_box
+name: "int(texto)"
+inputs:
+  - {name: texto, value: '"18" (str)'}
+output: {value: "18 (int)"}
+:::
 
 ### Funciones de Conversión
 

@@ -250,6 +250,26 @@ print("Fin")
 4. **Indentación** → define el bloque.
 5. **Sin indentar** → fuera del if.
 
+:::{dibu}
+:label: fig-anatomia-if
+:caption: Anatomía de un bloque `if` con guías de indentación.
+:align: center
+type: code_anatomy
+lang: python
+showIndent: true
+code: |
+  if edad >= 18:
+      print("Mayor")
+      print("Votar")
+  print("Fin")
+annotations:
+  - {line: 1, match: "if", label: "Palabra clave", pos: top}
+  - {line: 1, match: "edad >= 18", label: "Condición (bool)", pos: top}
+  - {line: 1, match: ":", label: "Dos puntos", pos: right}
+  - {line: 2, match: 'print("Mayor")', label: "Dentro del if (4 espacios)", pos: right}
+  - {line: 4, match: 'print("Fin")', label: "Fuera del if (siempre corre)", pos: right}
+:::
+
 :::{important} Indentación: ¡La Clave en Python!
 
 Python es **especial**: usa **espacios** para definir {term}`bloques <Bloque>` de código (no llaves `{}` como otros lenguajes).
@@ -669,6 +689,8 @@ type: number_line
 range: [50, 100]
 step: 10
 guides: true
+probes:
+  - {value: 85, label: "numero = 85"}
 lines:
   - label: "numero >= 90"
     intervals:
@@ -676,8 +698,6 @@ lines:
   - label: "elif >= 80"
     intervals:
       - {from: 80, to: 90, rightOpen: true, label: "B", color: blue}
-    points:
-      - {value: 85, label: "85", color: blue}
   - label: "elif >= 70"
     intervals:
       - {from: 70, to: 80, rightOpen: true, label: "C", color: amber}
@@ -707,18 +727,18 @@ type: number_line
 range: [50, 100]
 step: 10
 guides: true
+probes:
+  - {value: 85, label: "numero = 85"}
 lines:
   - label: "if >= 70"
     intervals:
       - {from: 70, to: 100, label: "C+ (atrapa todo)", color: red}
-    points:
-      - {value: 85, label: "85", color: red}
   - label: "elif >= 80"
     intervals:
-      - {from: 80, to: 100, style: hatch, label: "Nunca se alcanza", color: gray}
+      - {from: 80, to: 100, unreachable: true, label: "Nunca se alcanza"}
   - label: "elif >= 90"
     intervals:
-      - {from: 90, to: 100, style: hatch, label: "Nunca se alcanza", color: gray}
+      - {from: 90, to: 100, unreachable: true, label: "Nunca se alcanza"}
 :::
 
 ````
@@ -756,22 +776,18 @@ type: number_line
 range: [0, 30]
 step: 5
 guides: true
+probes:
+  - {value: 25, label: "edad = 25"}
 lines:
   - label: "if >= 18"
     intervals:
       - {from: 18, to: inf, label: "Adulto", color: green}
-    points:
-      - {value: 25, label: "25", color: green}
   - label: "if >= 13"
     intervals:
       - {from: 13, to: inf, label: "Adolescente", color: blue}
-    points:
-      - {value: 25, label: "25", color: blue}
   - label: "if >= 0"
     intervals:
       - {from: 0, to: inf, label: "Persona", color: amber}
-    points:
-      - {value: 25, label: "25", color: amber}
 :::
 
 **Con `if-elif-else`**
@@ -801,12 +817,12 @@ type: number_line
 range: [0, 30]
 step: 5
 guides: true
+probes:
+  - {value: 25, label: "edad = 25"}
 lines:
   - label: "if >= 18"
     intervals:
       - {from: 18, to: inf, label: "Adulto", color: green}
-    points:
-      - {value: 25, label: "25", color: green}
   - label: "elif >= 13"
     intervals:
       - {from: 13, to: 18, rightOpen: true, label: "Adolescente", color: blue}

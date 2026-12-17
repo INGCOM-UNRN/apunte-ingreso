@@ -2022,6 +2022,24 @@ nombres = ["Ana", "Beto", "Carla"]
 print(", ".join(nombres))  # Ana, Beto, Carla
 ```
 
+:::{dibu}
+:label: fig-split-join
+:caption: `split()` separa una cadena en una lista nueva; `join()` reúne una lista de cadenas en una sola cadena.
+:align: center
+- type: sequence_op
+  before: {id: linea, type: str, items: ["4 8 15"]}
+  op: "linea.split()"
+  returns: '["4", "8", "15"]'
+  inPlace: false
+  after: {id: partes, type: list, items: ['"4"', '"8"', '"15"']}
+- type: sequence_op
+  before: {id: nombres, type: list, items: ['"Ana"', '"Beto"', '"Carla"']}
+  op: '", ".join(nombres)'
+  returns: '"Ana, Beto, Carla"'
+  inPlace: false
+  after: {id: texto, type: str, items: ['"Ana, Beto, Carla"']}
+:::
+
 #### Para practicar
 
 ````{exercise}
@@ -2167,13 +2185,41 @@ print(dif_simetrica)  # {1, 2, 3, 6, 7, 8}
 **Diagrama de operaciones:**
 
 :::{dibu}
-type: venn
-sets: [A, B]
-shade: ["A ∪ B", "A ∩ B", "A − B"]
-regions:
-  A: [1, 2, 3]
-  "A,B": [4, 5]
-  B: [6, 7, 8]
+:label: fig-venn-operaciones
+:caption: Las cuatro operaciones de conjuntos sobre `A = {1, 2, 3, 4, 5}` y `B = {4, 5, 6, 7, 8}`.
+:align: center
+- type: venn
+  title: "Unión (A | B)"
+  sets: [A, B]
+  shade: ["A ∪ B"]
+  regions:
+    A: [1, 2, 3]
+    "A,B": [4, 5]
+    B: [6, 7, 8]
+- type: venn
+  title: "Intersección (A & B)"
+  sets: [A, B]
+  shade: ["A ∩ B"]
+  regions:
+    A: [1, 2, 3]
+    "A,B": [4, 5]
+    B: [6, 7, 8]
+- type: venn
+  title: "Diferencia (A - B)"
+  sets: [A, B]
+  shade: ["A − B"]
+  regions:
+    A: [1, 2, 3]
+    "A,B": [4, 5]
+    B: [6, 7, 8]
+- type: venn
+  title: "Diferencia simétrica (A ^ B)"
+  sets: [A, B]
+  shade: ["A △ B"]
+  regions:
+    A: [1, 2, 3]
+    "A,B": [4, 5]
+    B: [6, 7, 8]
 :::
 
 ### Métodos de Verificación
@@ -2311,6 +2357,24 @@ numeros = [3, 1, 4]
 ordenados = sorted(numeros)  # Retorna nueva lista
 ```
 
+:::{dibu}
+:label: fig-sort-vs-sorted
+:caption: `sort()` modifica la lista original in-place y devuelve `None`; `sorted()` deja intacta la original y devuelve una lista nueva.
+:align: center
+- type: sequence_op
+  before: {id: numeros, type: list, items: [3, 1, 4]}
+  op: "numeros.sort()"
+  returns: "None"
+  inPlace: true
+  after: {id: numeros, type: list, items: [1, 3, 4]}
+- type: sequence_op
+  before: {id: numeros, type: list, items: [3, 1, 4]}
+  op: "sorted(numeros)"
+  returns: "[1, 3, 4]"
+  inPlace: false
+  after: {id: ordenados, type: list, items: [1, 3, 4]}
+:::
+
 ### 3. Olvidar que sets no tienen orden
 
 Los sets son colecciones no ordenadas, por lo que no podés acceder a elementos por índice como lo harías con listas. Si necesitás orden y acceso por índice, usá una lista. Si necesitás tanto las ventajas de un set (unicidad, operaciones rápidas) como acceso ocasional por índice, convertí temporalmente a lista.
@@ -2336,6 +2400,25 @@ copia = original.copy()
 copia[0][0] = 999
 print(original)  # [[999, 2], [3, 4]] - ¡modificó el original!
 ```
+
+:::{dibu}
+:label: fig-copia-superficial
+:caption: Con `original.copy()`, las listas externas `L1` y `L2` son distintas, pero ambas apuntan a las mismas sublistas `S1` y `S2`.
+:align: center
+type: object_heap
+variant: python
+zones: false
+frames:
+  - function: "<módulo>"
+    vars:
+      - {name: original, ref: L1}
+      - {name: copia, ref: L2}
+objects:
+  - {id: L1, type: list, items: [{ref: S1}, {ref: S2}]}
+  - {id: L2, type: list, items: [{ref: S1}, {ref: S2}]}
+  - {id: S1, type: list, items: [999, 2]}
+  - {id: S2, type: list, items: [3, 4]}
+:::
 
 ---
 

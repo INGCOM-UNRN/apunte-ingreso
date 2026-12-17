@@ -800,6 +800,24 @@ for i in range(5, 0, -1):
     print(i)  # 5, 4, 3, 2, 1
 ```
 
+:::{dibu}
+:label: fig-range-saltos
+:caption: `range(start, stop, step)` genera valores discretos dando saltos de tamaño `step` sin incluir `stop`.
+:align: center
+- type: number_line
+  variant: range
+  start: 0
+  stop: 10
+  step: 2
+  title: "range(0, 10, 2)"
+- type: number_line
+  variant: range
+  start: 5
+  stop: 0
+  step: -1
+  title: "range(5, 0, -1)"
+:::
+
 ### Iterando sobre Strings
 
 Las cadenas de texto también son secuencias y son el ejemplo perfecto para empezar a iterar:

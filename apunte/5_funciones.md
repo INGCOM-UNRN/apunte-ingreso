@@ -132,6 +132,25 @@ Veamos de qué partes está hecha una {term}`función`:
 Componentes de una función en Python
 ```
 
+:::{dibu}
+:label: fig-anatomia-funcion-dibu
+:caption: Partes de la definición de una función en Python.
+:align: center
+type: code_anatomy
+lang: python
+showIndent: true
+code: |
+  def saludar(nombre, saludo="Hola"):
+      mensaje = f"{saludo}, {nombre}"
+      return mensaje
+annotations:
+  - {line: 1, match: "def", label: "Palabra clave", pos: top}
+  - {line: 1, match: "saludar", label: "Nombre (snake_case)", pos: top}
+  - {line: 1, match: "nombre", label: "Parámetro", pos: bottom}
+  - {line: 1, match: 'saludo="Hola"', label: "Por defecto", pos: bottom}
+  - {line: 3, match: "return mensaje", label: "Valor devuelto", pos: right}
+:::
+
 ::::{grid} 1 1 2 2
 
 :::{grid-item-card} Componentes Esenciales
@@ -222,6 +241,16 @@ contar_hasta_tres()  # Aquí "salta" a la función
 print("Volví del la función")
 print("Fin del programa")
 ```
+
+:::{dibu}
+:label: fig-pila-llamadas-funcion
+:caption: Pila de llamadas mientras corre `contar_hasta_tres()`: su marco se apila sobre `<módulo>` y desaparece al retornar.
+:align: center
+type: call_stack
+frames:
+  - {function: "<módulo>", vars: []}
+  - {function: "contar_hasta_tres()", vars: []}
+:::
 
 :::{important} Observá el Flujo
 1. El programa ejecuta línea por línea.
@@ -548,6 +577,26 @@ print(total)
 ✓ Podés hacer operaciones con él.
 :::
 ::::
+
+:::{dibu}
+:label: fig-print-vs-return
+:caption: `sumar_con_print` envía `8` a la consola y devuelve `None`; `sumar_con_return` devuelve `8` al llamador.
+:align: center
+- type: func_box
+  name: "sumar_con_print(a, b)"
+  inputs:
+    - {name: a, value: "5"}
+    - {name: b, value: "3"}
+  sideEffects:
+    - {target: consola, label: "print(8)"}
+  output: {value: "None", style: implicit}
+- type: func_box
+  name: "sumar_con_return(a, b)"
+  inputs:
+    - {name: a, value: "5"}
+    - {name: b, value: "3"}
+  output: {value: "8"}
+:::
 
 :::{important} Reglas de funciones y retornos
 Según la {ref}`0x0009h`:  
@@ -945,6 +994,18 @@ Imaginate que cada función es una casa:
 
 Visualización del alcance (scope) de las variables
 ```
+
+:::{dibu}
+:label: fig-scope-python
+:caption: Resolución de nombres en Python: una función busca primero en su ámbito local y luego en el ámbito global.
+:align: center
+type: scopes
+variant: python
+scopes:
+  - {name: "Global", vars: [{name: PI, value: "3.14"}, {name: x, value: 10}]}
+  - {name: "Local (calcular)", vars: [{name: x, value: 5}, {name: resultado, value: 15.7}]}
+lookup: x
+:::
 
 ### Variables Locales: Las que Viven Dentro
 
